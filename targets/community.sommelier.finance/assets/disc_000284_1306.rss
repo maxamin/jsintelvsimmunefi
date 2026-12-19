@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>[SIPS-142] Upcoming Real Yield ETH Liquidity Mining Incentives Proposal</title>
+    <link>https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306</link>
+    <description>This forum post is to discuss the upcoming Governance proposal for additional liquidity incentives on the Real Yield ETH Cellar, which will go up for vote on Friday, April 26, 2024.
+
+## Description
+
+This proposal is intended to authorize a one-time transfer of 250,000 SOMM from the community pool to the CellarStaking contract, which will be used to further incentivize cellar depositors on Ethereum Mainnet. This program will distribute the authorized amount of tokens over a period of 30 days, starting at the date this proposal passes and is enacted. The total amount of tokens for the proposed program represents 0.217% of the tokens in the community pool.
+
+These funds will be used to maintain TVL in the Real Yield ETH Cellar. In the future, Sommelier may consider launching similar incentive programs with different parameters. Any future incentive program is outside the scope of this governance action and will require a new proposal.
+
+The tokens prescribed by the program will be distributed pro rata to users on Ethereum Mainnet who elect to bond yieldETH in Sommelier’s staking contract. The CellarStaking smart contract (cellar-staking/CellarStaking.sol at main · PeggyJV/cellar-staking · GitHub) governs the bonding of yieldETH and the distribution of the tokens reserved for SOMM rewards. Pro rata allocation is determined based on share of the pool, where that share is equal to the amount of the user’s yieldETH tokens deposited, multiplied by a “boost” determined by the amount of time those cellar shares are locked for. Shares receive a 10% boost by locking for 7 days, a 30% boost for locking for 14 days, and a 50% boost for locking for 21 days.
+
+This smart contract, 0x955a31153e6764FE892757AcE79123ae996B0aFB, is based on canonical staking conventions used across the Ethereum Virtual Machine, principally the Synthetix staking rewards contract, originally developed in 2018. Variations of this code have secured billions of dollars of rewards across various EVM-compatible blockchains. The CellarStaking smart contract has been audited by Macro, with the audit available here: cellar-contracts/Macro_Cellar_CellarStaking_07_2022.pdf at main · PeggyJV/cellar-contracts · GitHub.
+
+A multisig on Ethereum Mainnet, 0x7340D1FeCD4B64A4ac34f826B21c945d44d7407F and operated by Sommelier contributors, has administrative powers to govern the parameters of the program under a 4-of-7 signing scheme. The staking program must be funded with SOMM tokens directly from the Gravity Bridge; the multisig will not control any tokens reserved for the program.
+
+The multisig is able to perform the following actions:
+
+Schedule a certain amount of tokens owned by the contract for distribution (via notifyRewardAmount)
+
+Set the duration of future rewards programs (via setRewardsDuration)
+
+Set the minimum deposit in yieldETH tokens in order to participate in the rewards program (via setMinimumDeposit)
+
+Pause and unpause bonding operations in emergency scenarios (via setPaused)
+
+Trigger a one-time emergency shutdown on the contract, which stops new reward accumulation and allows all depositors to withdraw their assets immediately, disregarding unbonding times (via emergencyStop).
+
+The multisig is currently composed of a mix of early developers on the Sommelier Chain and protocol, Ethereum smart contract developers, and cellar strategists:
+
+Zaki Manian
+Kristi Polsdam
+Joseph Terrigno
+Stephanie Vaughan
+Sunand Raghupathi
+Crispy Mangoes
+Josh Kessler
+
+This proposal, if accepted, will spend 250,000 SOMM from the community pool in order to fund the CellarStaking contract according to the parameters of this proposal. The multisig shall be responsible for enacting the program according to the parameters of this proposal once the requisite SOMM tokens are funded by the validators.
+
+## Reference Links:
+
+CellarStaking Contract: cellar-staking/CellarStaking.sol at main · PeggyJV/cellar-staking · GitHub
+
+CellarStaking deployment:
+
+0x955a31153e6764FE892757AcE79123ae996B0aFB
+
+Ethereum Mainnet multisig: Safe{Wallet}
+
+Macro Audit: cellar-contracts/Macro_Cellar_CellarStaking_07_2022.pdf at main · PeggyJV/cellar-contracts · GitHub
+
+Synthetix Staking Rewards Contract: synthetix/StakingRewards.sol at v2.63.1-alpha · Synthetixio/synthetix · GitHub</description>
+    
+    <lastBuildDate>Thu, 25 Apr 2024 17:53:37 +0000</lastBuildDate>
+    <category>Governance</category>
+    <atom:link href="https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306.md" rel="alternate" type="text/markdown" />
+      <item>
+        <title>[SIPS-142] Upcoming Real Yield ETH Liquidity Mining Incentives Proposal</title>
+        <dc:creator><![CDATA[7seas.capital]]></dc:creator>
+        <description><![CDATA[
+            <p>This forum post is to discuss the upcoming Governance proposal for additional liquidity incentives on the Real Yield ETH Cellar, which will go up for vote on Friday, April 26, 2024.</p>
+<h2><a name="p-2711-description-1" class="anchor" href="https://community.sommelier.finance#p-2711-description-1" aria-label="Heading link"></a>Description</h2>
+<p>This proposal is intended to authorize a one-time transfer of 250,000 SOMM from the community pool to the CellarStaking contract, which will be used to further incentivize cellar depositors on Ethereum Mainnet. This program will distribute the authorized amount of tokens over a period of 30 days, starting at the date this proposal passes and is enacted. The total amount of tokens for the proposed program represents 0.217% of the tokens in the community pool.</p>
+<p>These funds will be used to maintain TVL in the Real Yield ETH Cellar. In the future, Sommelier may consider launching similar incentive programs with different parameters. Any future incentive program is outside the scope of this governance action and will require a new proposal.</p>
+<p>The tokens prescribed by the program will be distributed pro rata to users on Ethereum Mainnet who elect to bond yieldETH in Sommelier’s staking contract. The CellarStaking smart contract (cellar-staking/CellarStaking.sol at main · PeggyJV/cellar-staking · GitHub) governs the bonding of yieldETH and the distribution of the tokens reserved for SOMM rewards. Pro rata allocation is determined based on share of the pool, where that share is equal to the amount of the user’s yieldETH tokens deposited, multiplied by a “boost” determined by the amount of time those cellar shares are locked for. Shares receive a 10% boost by locking for 7 days, a 30% boost for locking for 14 days, and a 50% boost for locking for 21 days.</p>
+<p>This smart contract, 0x955a31153e6764FE892757AcE79123ae996B0aFB, is based on canonical staking conventions used across the Ethereum Virtual Machine, principally the Synthetix staking rewards contract, originally developed in 2018. Variations of this code have secured billions of dollars of rewards across various EVM-compatible blockchains. The CellarStaking smart contract has been audited by Macro, with the audit available here: cellar-contracts/Macro_Cellar_CellarStaking_07_2022.pdf at main · PeggyJV/cellar-contracts · GitHub.</p>
+<p>A multisig on Ethereum Mainnet, 0x7340D1FeCD4B64A4ac34f826B21c945d44d7407F and operated by Sommelier contributors, has administrative powers to govern the parameters of the program under a 4-of-7 signing scheme. The staking program must be funded with SOMM tokens directly from the Gravity Bridge; the multisig will not control any tokens reserved for the program.</p>
+<p>The multisig is able to perform the following actions:</p>
+<p>Schedule a certain amount of tokens owned by the contract for distribution (via notifyRewardAmount)</p>
+<p>Set the duration of future rewards programs (via setRewardsDuration)</p>
+<p>Set the minimum deposit in yieldETH tokens in order to participate in the rewards program (via setMinimumDeposit)</p>
+<p>Pause and unpause bonding operations in emergency scenarios (via setPaused)</p>
+<p>Trigger a one-time emergency shutdown on the contract, which stops new reward accumulation and allows all depositors to withdraw their assets immediately, disregarding unbonding times (via emergencyStop).</p>
+<p>The multisig is currently composed of a mix of early developers on the Sommelier Chain and protocol, Ethereum smart contract developers, and cellar strategists:</p>
+<p>Zaki Manian<br>
+Kristi Polsdam<br>
+Joseph Terrigno<br>
+Stephanie Vaughan<br>
+Sunand Raghupathi<br>
+Crispy Mangoes<br>
+Josh Kessler</p>
+<p>This proposal, if accepted, will spend 250,000 SOMM from the community pool in order to fund the CellarStaking contract according to the parameters of this proposal. The multisig shall be responsible for enacting the program according to the parameters of this proposal once the requisite SOMM tokens are funded by the validators.</p>
+<h2><a name="p-2711-reference-links-2" class="anchor" href="https://community.sommelier.finance#p-2711-reference-links-2" aria-label="Heading link"></a>Reference Links:</h2>
+<p>CellarStaking Contract: cellar-staking/CellarStaking.sol at main · PeggyJV/cellar-staking · GitHub</p>
+<p>CellarStaking deployment:</p>
+<p>0x955a31153e6764FE892757AcE79123ae996B0aFB</p>
+<p>Ethereum Mainnet multisig: Safe{Wallet}</p>
+<p>Macro Audit: cellar-contracts/Macro_Cellar_CellarStaking_07_2022.pdf at main · PeggyJV/cellar-contracts · GitHub</p>
+<p>Synthetix Staking Rewards Contract: synthetix/StakingRewards.sol at v2.63.1-alpha · Synthetixio/synthetix · GitHub</p>
+          <p><a href="https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306/1">Read full topic</a></p>
+        ]]></description>
+        <link>https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306/1</link>
+        <pubDate>Thu, 25 Apr 2024 14:46:57 +0000</pubDate>
+        <guid isPermaLink="false">community.sommelier.finance-post-1306-1</guid>
+        <source url="https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306.rss">[SIPS-142] Upcoming Real Yield ETH Liquidity Mining Incentives Proposal</source>
+      </item>
+  </channel>
+</rss>

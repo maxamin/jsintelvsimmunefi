@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Profile validations</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-75" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-75" />
+    <meta property="og:title" content="Profile validations" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-75: Profile validations</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-06-10T00:00:00.000Z">2022-06-10</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-75"
+              >https://adr.decentraland.org/adr/ADR-75</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/marianogoldman"
+              >marianogoldman</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-75-profile-validations.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-75-profile-validations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-75-profile-validations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      During deployment of a profile content server currently runs a lot of validations on the
+      profile. However, there are a few more validations that are important to implement:
+    </p>
+    <ul>
+      <li>
+        if the profile contains wearables
+        <ul>
+          <li>all wearables should be a valid emote name or a valid urn.</li>
+          <li>all wearables that are nfts should be owned by the address deploying the profile.</li>
+        </ul>
+      </li>
+      <li>
+        if the profile contains names that are nfts, they should be owned by the address deploying
+        the profile.
+      </li>
+    </ul>
+    <p>
+      These validations should hold not only for organic deployments but also when synchronizing
+      state from other catalysts.
+    </p>
+    <blockquote>
+      <p>
+        Because these validations are introduced at this stage, deployments prior to this ADR will
+        not be validated as they may not be compliant.
+      </p>
+    </blockquote>
+    <p>
+      Regardless of what happened at the time of deployment, later on, when the profile is
+      retrieved, it is done using lambas profiles endpoints. Lambda endpoints take care of removing
+      any names or wearables that might have been owned by the profile at the time of deployment but
+      are no longer owned. This currently allows a user to deploy a profile containing stuff they
+      don't own, but as soon as they fetch their profile they get a sanitized profile with only what
+      the user owns. This is precisely the situation we want to avoid with these new validations.
+    </p>
+    <h3><a id="valid-urn" class="anchor" aria-hidden="true" href="#valid-urn"></a>Valid URN</h3>
+    <p>Each wearable listed in the avatar has to be:</p>
+    <ul>
+      <li>either an emote name matching the regex <code>/[a-z]+/i</code>,</li>
+      <li>
+        or it has to be correctly parsed by <code>parseUrn</code> function from
+        <a href="https://github.com/decentraland/urn-resolver">@dcl/urn-resolver</a>.
+      </li>
+    </ul>
+    <h3>
+      <a id="wearable-ownership" class="anchor" aria-hidden="true" href="#wearable-ownership"></a
+      >Wearable Ownership
+    </h3>
+    <p>Each wearable listed in the avatar has to be owned by the address deploying the profile.</p>
+    <p>
+      For this validation, a check is made using TheGraph against the collection graphs both in
+      <a
+        href="https://thegraph.com/hosted-service/subgraph/decentraland/collections-ethereum-mainnet"
+        >Ethereum (L1)</a
+      >
+      and
+      <a href="https://thegraph.com/hosted-service/subgraph/decentraland/collections-matic-mainnet"
+        >Polygon (L2)</a
+      >
+      network.
+    </p>
+    <h3>
+      <a id="names-ownership" class="anchor" aria-hidden="true" href="#names-ownership"></a>Names
+      Ownership
+    </h3>
+    <p>Each name listed in the avatar has to be owned by the address deploying the profile.</p>
+    <p>
+      For this validation, a check is made using TheGraph against the marketplace graph in
+      <a href="https://thegraph.com/hosted-service/subgraph/decentraland/marketplace"
+        >Ethereum (L1)</a
+      >
+      network.
+    </p>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered options
+    </h2>
+    <h3>
+      <a
+        id="use-the-exact-same-checks-lambdas-is-doing-when-retrieving-the-profiles"
+        class="anchor"
+        aria-hidden="true"
+        href="#use-the-exact-same-checks-lambdas-is-doing-when-retrieving-the-profiles"
+      ></a
+      >Use the exact same checks lambdas is doing when retrieving the profiles
+    </h3>
+    <p>
+      This is perfect for organic deployments. But the problem is that it uses the
+      &quot;current&quot; state of ownership, not the one at the time of deployment, so this would
+      fail the validations for the deployment during synchronization.
+    </p>
+    <h3>
+      <a
+        id="use-the-entity-timestamp-to-validate-ownership-at-the-time-of-the-deployment"
+        class="anchor"
+        aria-hidden="true"
+        href="#use-the-entity-timestamp-to-validate-ownership-at-the-time-of-the-deployment"
+      ></a
+      >Use the entity timestamp to validate ownership at the time of the deployment
+    </h3>
+    <p>
+      These validations are a tad more complex as they involve figuring out the height of the
+      network at the time of the timestamp of the deployment, and then running the ownership
+      validation on the given block.
+    </p>
+    <p>For determining the network height the following graphs are used:</p>
+    <ul>
+      <li>
+        For
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-mainnet"
+          >Ethereum</a
+        >
+        (L1).
+      </li>
+      <li>
+        For
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-matic-mainnet"
+          >Polygon</a
+        >
+        (L2).
+      </li>
+    </ul>
+    <p>
+      Once the block is determined a check is made using either the marketplace (for names) or the
+      collections (for wearables) graphs but specifying the query to be run on that particular
+      block. Actually, the check is done twice for given block and for a block 5 minutes in the
+      past. This way if changes in ownership occur during that window of time, the validation will
+      succeed anyway.
+    </p>
+    <h3>
+      <a
+        id="reuse-new-validations-in-lambda"
+        class="anchor"
+        aria-hidden="true"
+        href="#reuse-new-validations-in-lambda"
+      ></a
+      >Reuse new validations in lambda
+    </h3>
+    <p>
+      Another option considered was the possibility of re-using the new validation code in the
+      lambdas (replacing existing lambdas code) that filters non-owned items, so that there is no
+      code duplication with the same logic in two repos.
+    </p>
+    <p>
+      As mentioned above, the lambdas are running similar checks but always against the latest block
+      of the blockchains. In order to reuse the new code a block needs to be specified, so a new
+      request would be needed to figure out the current height of the blockchain. And in the case of
+      wearables, as the ownership query is done against 2 different blockchains (Ethereum and
+      Polygon) then the height of each needs to be determined, not just one.
+    </p>
+    <p>
+      The following table compares the complexity of the new time-based validations compared to
+      current implementation in lambdas, and the number of requests that in each case.
+    </p>
+    <table>
+      <tr>
+        <th></th>
+        <th>Current approach</th>
+        <th>New approach</th>
+      </tr>
+      <tr>
+        <td>Name ownership</td>
+        <td>
+          1 request to L1 marketplace graph with n queries (1 for each profile) <br /><br />
+          Total requests: 1 <br />
+          Total queries: n <br />
+        </td>
+        <td>
+          1 request to L1 block graph to figure out current block<br />
+          2 requests to L1 marketplace graph: 1 for current block, 1 for block 5 minutes ago.<br />
+          Each request contains n queries (1 for each profile).<br /><br />
+          Total requests: 1 + 2 = 3 <br />
+          Total queries: 1 + 2*n = 2n+1 <br />
+        </td>
+      </tr>
+      <tr>
+        <td>Wearables ownership</td>
+        <td>
+          1 request to L1 and 1 request to L2 collections graphs, each with n queries (1 for each
+          profile).<br /><br />
+          Total requests: 2<br />
+          Total queries: 2*n = 2n<br />
+        </td>
+        <td>
+          1 request to L1 block graph to figure out current block (can probably reuse from names,
+          but needs extra coding)<br />
+          1 request to L2 block graph to figure out current block<br />
+          1 requests to collection graph for each network for each block. So it is 4 requests with n
+          queries each.<br />
+          Total requests: 2+2*2=6<br />
+          Total queries: 2+4*n = 4n+2<br />
+        </td>
+      </tr>
+    </table>
+    <blockquote>
+      <p>
+        Depending on the number of profiles to be retrieved, pagination can potentially generate
+        more requests according to the number of pages needed to fetch all the profiles.
+      </p>
+    </blockquote>
+    <p>
+      As seen in the table, the number of requests/queries grows so much that it doesn't seem like a
+      good solution for several reasons:
+    </p>
+    <ul>
+      <li>More requests -&gt; more time before lambdas can respond and users are waiting.</li>
+      <li>
+        More requests -&gt; more money (if DCL needs to start paying for them, which seems it will
+        be the case soon).
+      </li>
+    </ul>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      We will use the entity timestamp to validate ownership at the time of the deployment for both
+      organic deployments and synchronization.
+    </p>
+    <p>We will keep lambdas profile cleansing code as is.</p>
+    <h2><a id="deadline" class="anchor" aria-hidden="true" href="#deadline"></a>Deadline</h2>
+    <pre><code>ADR75_DEADLINE: 2022-07-20T00:00:00Z
+Unix Timestamp: 1658275200000
+</code></pre>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <p>
+      Deployments after this ADR is effective will no longer be allowed when deploying either
+      invalid URNs or use nft names or wearables that are not owned by the address deploying the
+      profile.
+    </p>
+    <p>
+      All deployments prior to this ADR being effective will not be validated as they might not be
+      compliant.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

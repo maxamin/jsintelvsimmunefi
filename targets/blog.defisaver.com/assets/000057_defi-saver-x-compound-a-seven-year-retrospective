@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver x Compound: A seven-year retrospective</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Today, we&#x27;re taking you through our 7-year journey with the Compound protocol. Read about how our first integration beyond Maker sparked CDP Saver&#x27;s rebranding to DeFi Saver, and how our UI and tooling evolved alongside Compound.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/defi-saver-x-compound-a-seven-year-retrospective/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver x Compound: A seven-year retrospective">
+    <meta property="og:description" content="Today, we&#x27;re taking you through our 7-year journey with the Compound protocol. Read about how our first integration beyond Maker sparked CDP Saver&#x27;s rebranding to DeFi Saver, and how our UI and tooling evolved alongside Compound.">
+    <meta property="og:url" content="https://blog.defisaver.com/defi-saver-x-compound-a-seven-year-retrospective/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg">
+    <meta property="article:published_time" content="2026-07-28T14:49:56.000Z">
+    <meta property="article:modified_time" content="2026-07-28T14:49:56.000Z">
+    <meta property="article:tag" content="Protocols">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver x Compound: A seven-year retrospective">
+    <meta name="twitter:description" content="Today, we&#x27;re taking you through our 7-year journey with the Compound protocol. Read about how our first integration beyond Maker sparked CDP Saver&#x27;s rebranding to DeFi Saver, and how our UI and tooling evolved alongside Compound.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/defi-saver-x-compound-a-seven-year-retrospective/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alex">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Protocols">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alex",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2025/05/J58A1700.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/alex/",
+        "sameAs": []
+    },
+    "headline": "DeFi Saver x Compound: A seven-year retrospective",
+    "url": "https://blog.defisaver.com/defi-saver-x-compound-a-seven-year-retrospective/",
+    "datePublished": "2026-07-28T14:49:56.000Z",
+    "dateModified": "2026-07-28T14:49:56.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Protocols",
+    "description": "Today, we're taking you through our 7-year journey with the Compound protocol. Read about how our first integration beyond Maker sparked CDP Saver's rebranding to DeFi Saver, and how our UI and tooling evolved alongside Compound.",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-x-compound-a-seven-year-retrospective/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-protocols is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-protocols">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/protocols/">Protocols</a>
+
+                <h1 class="gh-article-title">DeFi Saver x Compound: A seven-year retrospective</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alex/">
+                        <img src="https://blog.defisaver.com/content/images/2025/05/J58A1700.jpg" alt="Alex">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alex/">Alex</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-07-28">Jul 28, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">6 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Today, we&#x27;re taking you through our 7-year journey with the Compound protocol. Read about how our first integration beyond Maker sparked CDP Saver&#x27;s rebranding to DeFi Saver, and how our UI and tooling evolved alongside Compound.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg 300w,
+                    /content/images/size/w720/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg 720w,
+                    /content/images/size/w960/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg 960w,
+                    /content/images/size/w1200/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg 1200w,
+                    /content/images/size/w2000/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/07/DeFi-Saver-x-Compound_-A-seven-year-retrospective-01@2x--1-.jpg"
+            alt="DeFi Saver x Compound: A seven-year retrospective"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p><strong>Years of Collaboration:</strong> Since 2019 | <strong>Total All-Time Transactions:</strong> 60,294 | <strong>Unique User Addresses:</strong> 4,667| <strong>Current Compound Automation subscribers:</strong> 50|&nbsp;</p><p>We have been partnering with <a href="https://app.defisaver.com/compound?ref=blog.defisaver.com"><u>Compound</u></a> ever since the early days of DeFi itself. But to understand what a seven-year partnership means in DeFi, you have to do a bit of time travel.&nbsp;</p><p>Let’s go back to mid-2019. The phrase <em>DeFi Summer </em>hadn't been uttered yet; <em>yield farming</em> wasn't a thing; gas prices were measured in single-digit gwei (compared to triple-digit gas prices of 2021). And if you wanted to manage positions across different protocols, your only option was to keep five different browser tabs open, stare at a calculator, and hope your manual txs went through before the market moved.&nbsp;</p><p>In this early ecosystem, Compound and DeFi Saver (then known as CDP Saver) were built on a shared, fundamental idea: DeFi could be much more intuitive and safer to navigate.</p><p>What started as a simple integration to help users bridge the gap between Maker and Compound V2 ultimately tracked the entire evolutionary arc of DeFi itself.</p><p>"In 2019, Compound became our first integration outside of Maker, a milestone that transitioned DeFi Saver from a single-protocol tool into an all-encompassing DeFi management platform. Our long-standing collaboration with the Compound team has enabled us to continually innovate, offering advanced features like single-transaction leverage management and automated protection against liquidations." - <strong>Nikola Jankovic</strong>, our Chief Marketing Officer </p><h1 id="where-it-started-beyond-single-protocol-management"><strong>Where It Started: Beyond Single-Protocol Management</strong></h1><p>As mentioned, we first started collaborating in mid-2019, when DeFi Saver was still known as CDP Saver.&nbsp;</p><p>Back then, we mostly catered to MakerDAO users, offering tools for advanced position management and automated liquidation protection.&nbsp;</p><p>However, as the DeFi space began to grow and new protocols such as Compound emerged, we soon realized it was time to expand the toolkit to support those new, emerging projects. The very first protocol we added outside of MakerDAO was Compound V2 in June 2019, which at the time prompted CDP Savers' rebrand to&nbsp; DeFi Saver<strong>.</strong></p><p>In practice, this meant extensive wallet support and custom-made recipes that allowed users to borrow DAI from Maker and supply it to Compound in a single tx, or withdraw funds from Compound and use them to repay Maker debt - all without manually moving assets between protocols.&nbsp;</p><p>Looking back, these were the predecessors of what would later become an integral part of the DFS toolkit. <a href="https://app.defisaver.com/quick-start?utm_source=CompoundContentCoop&utm_medium=XArticle&utm_campaign=CompoundContentCoop&utm_id=Contentcoop"><u>Zaps</u></a> (custom-made recipes executed within 1 tx) now span to cover much more complex use cases.</p><h1 id="how-it-deepened-the-leap-to-advanced-automation"><strong>How It Deepened: The Leap to Advanced Automation</strong></h1><p>By mid-2020, <a href="https://medium.com/defi-saver/introducing-our-completely-new-compound-dashboard-30a19c5486ad?ref=blog.defisaver.com"><u>DeFi Saver's support for Compound</u></a> had evolved from a simple integration into an advanced position management toolkit.&nbsp;</p><p>The launch of a completely redesigned Compound dashboard marked a shift toward giving users the same level of control and tooling that had previously been available primarily for MakerDAO positions.&nbsp;</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/07/data-src-image-b88d0992-a491-4368-bf18-f3f927ff6bf5.png" class="kg-image" alt="A snapshot of the DFS x Compound V2 UI from 2020" loading="lazy" width="1350" height="1144" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/data-src-image-b88d0992-a491-4368-bf18-f3f927ff6bf5.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/data-src-image-b88d0992-a491-4368-bf18-f3f927ff6bf5.png 1000w, https://blog.defisaver.com/content/images/2026/07/data-src-image-b88d0992-a491-4368-bf18-f3f927ff6bf5.png 1350w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">A snapshot of the DFS x Compound V2 UI from 2020.</span></figcaption></figure><p>Users could now easily view key risk metrics such as borrow power, collateralization ratio, and liquidation thresholds within a single interface. But more importantly, Compound users could then use 1-tx tools like Boost &amp; Repay to increase or reduce leverage atomically (with DFS handling borrowing, swapping, and collateral management behind the scenes).&nbsp;</p><p>However, these tools at the time did require them to use a DSProxy smart wallet. To make adoption easier, we built a migration option for users holding Compound positions in standard EOAs. Using DyDx, users could repay their existing debt, move their cTokens into a smart wallet, and recreate the exact same position under the new setup, within a single transaction.</p><p>This laid the groundwork for bringing DeFi Saver’s <a href="https://blog.defisaver.com/introducing-compound-automation---automatic-liquidation-protection-for-compound-is-now-live/"><u>signature Automation</u></a> over to Compound in July 2020.</p><h1 id="compound-v3-and-defi-saver"><strong>Compound V3 and DeFi Saver</strong></h1><p>When <a href="https://medium.com/compound-finance/compound-iii-is-live-a7983dee7e60?ref=blog.defisaver.com"><u>Compound v3</u></a> rolled out in 2022, it introduced a key new functionality that prompted our team to enhance its interoperability.&nbsp;</p><p>&nbsp;The Compound team introduced a new 'permit' function that allowed for the execution of advanced, multi-step actions on a position with the use of special 'operator' contracts.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">What’s new in Compound V3?<br><br>Complete breakdown of <a href="https://x.com/compoundfinance?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@compoundfinance</a> V3 new features following its initial Mainnet launch with USDC as a base asset.<br><br>- Single borrowable asset<br>- Interest only in the base asset<br>- New liquidation mechanism<br>- Gap between CF &amp; LT<br>- Min. debt size<br><br>🧵👇</p>— definikola (@definikola) <a href="https://x.com/definikola/status/1568219096696721409?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">September 9, 2022</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>Before V3, if a user wanted to use advanced features like Boost, Repay, or automated leverage, they had to migrate their position into a DSProxy. While it worked great, it was a bit of a hassle for users who just wanted to keep things simple and stick to their standard EOAs.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/07/data-src-image-bb6627dc-f269-4ab0-9a8c-0984bf95aded.jpeg" class="kg-image" alt=" A snapshot of the DeFi Saver x Compound V3 UI from 2022" loading="lazy" width="1600" height="900" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/data-src-image-bb6627dc-f269-4ab0-9a8c-0984bf95aded.jpeg 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/data-src-image-bb6627dc-f269-4ab0-9a8c-0984bf95aded.jpeg 1000w, https://blog.defisaver.com/content/images/2026/07/data-src-image-bb6627dc-f269-4ab0-9a8c-0984bf95aded.jpeg 1600w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;"> A snapshot of the DeFi Saver x Compound V3 UI from 2022.</span></figcaption></figure><p>With V3, our team was able to completely <a href="https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/"><u>rethink this setup</u></a>.&nbsp;</p><p>Now, the user could use DFS Boost, Repay, and Automation directly on their standard EOA-based Compound V3 positions. A smart wallet was still working hard in the background as an "operator" to execute the moves, but it no longer needs to actually hold the position.</p><p>All of this prompted DFS to introduce:</p><ul><li><strong>Notifications</strong> (for position changes through channels such as Telegram and email).</li><li><strong>Recipe creator</strong>: to create and save custom DeFi strategies that bundle multiple actions up into single txs.</li><li><strong>Loan Shifter:</strong> to move positions from V2 to V3 (or for debt, collateral, and protocol shifts).</li></ul><p>Fast forward to December 2022, and things came full circle. The DeFi Saver Extension launched right inside the native Compound interface using Compound's Extensions Framework. This ultimately brought those advanced management and automation tools directly to Compound users without them ever having to leave the app.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/07/data-src-image-982e54b0-1552-453f-8cd2-17ab89892d1b.jpeg" class="kg-image" alt="A snapshot of the DeFi Saver extension within the native Compound V3 UI." loading="lazy" width="1600" height="1342" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/data-src-image-982e54b0-1552-453f-8cd2-17ab89892d1b.jpeg 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/data-src-image-982e54b0-1552-453f-8cd2-17ab89892d1b.jpeg 1000w, https://blog.defisaver.com/content/images/2026/07/data-src-image-982e54b0-1552-453f-8cd2-17ab89892d1b.jpeg 1600w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">A snapshot of the DeFi Saver extension within the native Compound V3 UI.</span></figcaption></figure><h1 id="the-current-chapter"><strong>The current chapter</strong></h1><p>As you know, DeFi Saver today supports more than a dozen DeFi’s most prominent protocols and offers a suite of powerful tools to manage them all within a single dashboard.</p><p>And today, when you open Compound V3 inside DeFi Saver, you’ll be interacting with a simple layout with a real-time risk monitoring dashboard, a one-click leverage panel for instant Boosts and Repays, and a dedicated Automation hub for setting up your 24/7 liquidation protection.&nbsp;</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/07/data-src-image-e85ae85f-77ec-474f-9a4e-4d16c15c9b6a.png" class="kg-image" alt="A snapshot of DeFi Saver's current UI for Compoun v3." loading="lazy" width="1970" height="1552" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/data-src-image-e85ae85f-77ec-474f-9a4e-4d16c15c9b6a.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/data-src-image-e85ae85f-77ec-474f-9a4e-4d16c15c9b6a.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/07/data-src-image-e85ae85f-77ec-474f-9a4e-4d16c15c9b6a.png 1600w, https://blog.defisaver.com/content/images/2026/07/data-src-image-e85ae85f-77ec-474f-9a4e-4d16c15c9b6a.png 1970w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">A snapshot of DeFi Saver's current UI for Compoun v3.</span></figcaption></figure><p>In practical terms, just some of the things DFS xCompound V3 users have access to are:</p><ol><li><strong>Automated Liquidation Protection:</strong> If a market downturn threatens your position, DFS Automation automatically steps in, sells a portion of your supplied collateral, and repays enough debt to safely put you back in the green.</li><li><strong>Use Recipe Creator:</strong> Create and save custom DeFi strategies that combine multiple actions into one tx.</li><li><strong>Automated Take-Profit &amp; Stop-Loss Strategies:</strong> You can set precise asset price targets. Want to completely unwind your leveraged position if ETH hits a certain target, or cut your losses if the market drops too fast? DFS will execute the entire multi-step unwind automatically in a single block.</li></ol><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/07/data-src-image-443a5fe0-1285-491e-8d1e-4d00983a36f0.png" class="kg-image" alt="" loading="lazy" width="2000" height="972" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/data-src-image-443a5fe0-1285-491e-8d1e-4d00983a36f0.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/data-src-image-443a5fe0-1285-491e-8d1e-4d00983a36f0.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/07/data-src-image-443a5fe0-1285-491e-8d1e-4d00983a36f0.png 1600w, https://blog.defisaver.com/content/images/2026/07/data-src-image-443a5fe0-1285-491e-8d1e-4d00983a36f0.png 2004w" sizes="(min-width: 720px) 720px"></figure><ol start="4"><li><strong>Loan Shifter</strong> to migrate legacy Compound V2 positions over to V3 (switching the entire position from one protocol to another).</li></ol><p>And speaking of legacy users, there is one important thing to note: even though Compound V2 still holds $89.45M in TVL, all new supplies and borrows are now fully disabled to push users toward V3. This freeze had unfortunately left legacy users unable to actively manage risk in shifting markets, as they could only withdraw collateral or manually pay back debt.</p><p>To give users an alternative, in December of last year we rolled out Repay (with collateral), available for <em>all</em> Compound V2 positions.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">The Compound V2 protocol, launched in early 2019, still has a TVL of $275m.<br><br>But as of December 1st all new supplies and borrowings are fully disabled in order to push users towards V3.<br><br>This unfortunately also renders users unable to actively manage their positions and adjust… <a href="https://t.co/luNYWL1qbk?ref=blog.defisaver.com">pic.twitter.com/luNYWL1qbk</a></p>— DeFi Saver (@DeFiSaver) <a href="https://x.com/DeFiSaver/status/2004163911239848345?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">December 25, 2025</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>Whether your legacy position sits on a standard EOA or a smart wallet, you can now use your existing collateral to instantly wipe out debt in a single transaction.&nbsp;</p><p>Seven years later, DeFi Saver’s mission remains exactly the same: keeping your collateral safe, flexible, and completely under your control.&nbsp;</p><h2 id="by-the-numbers"><strong>By the numbers</strong></h2><p>Since the partnership in 2019, Compound x DeFi Saver users have completed 60,000+ transactions, including 6,421 automated executions. As we near <a href="https://www.comp.xyz/t/compound-v4-program-funding-proposal/7711?u=compound_foundation&ref=blog.defisaver.com"><u>Compound V4</u></a>, we look forward to penning the next chapter of our shared history with one of our longest-standing partners.</p><p>That would be a wrap-up of this historical overview of the DeFi Saver x Compound long-standing partnership.</p><p>Until the next post, stay safe out there!<br><br><strong>Stay connected:</strong></p><p>🌍:&nbsp;<a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬:&nbsp;<a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢:&nbsp;<a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/morpho-midnight-is-live-on-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 300w,
+                            /content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 720w,
+                            /content/images/size/w960/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 960w,
+                            /content/images/size/w1200/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 1200w,
+                            /content/images/size/w2000/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg"
+                    alt="Morpho Midnight is live on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Morpho Midnight is live on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Morpho Midnight is up and running on DeFi Saver, and today, we’re taking you through how it works, what it brings to the table, and everything you can do with Midnight, via DFS.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-08-28">Aug 28, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 300w,
+                            /content/images/size/w720/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 720w,
+                            /content/images/size/w960/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 960w,
+                            /content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 1200w,
+                            /content/images/size/w2000/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg"
+                    alt="DeFi Saver case study: The role of Automation during mass liquidation events"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver case study: The role of Automation during mass liquidation events</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Today we&#39;re taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Nat</span>
+                <time class="gh-card-date" datetime="2026-07-23">Jul 23, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

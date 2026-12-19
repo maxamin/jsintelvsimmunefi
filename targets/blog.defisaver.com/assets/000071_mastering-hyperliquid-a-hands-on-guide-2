@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mastering Hyperliquid on DeFi Saver</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="We&#x27;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#x27;ve also introduced our first-ever DFS Rewards campaign. But today, we&#x27;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/mastering-hyperliquid-a-hands-on-guide-2/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mastering Hyperliquid on DeFi Saver">
+    <meta property="og:description" content="We&#x27;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#x27;ve also introduced our first-ever DFS Rewards campaign. But today, we&#x27;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.">
+    <meta property="og:url" content="https://blog.defisaver.com/mastering-hyperliquid-a-hands-on-guide-2/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg">
+    <meta property="article:published_time" content="2026-06-29T13:16:23.000Z">
+    <meta property="article:modified_time" content="2026-06-29T13:25:10.000Z">
+    <meta property="article:tag" content="Guides">
+    <meta property="article:tag" content="Product">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mastering Hyperliquid on DeFi Saver">
+    <meta name="twitter:description" content="We&#x27;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#x27;ve also introduced our first-ever DFS Rewards campaign. But today, we&#x27;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/mastering-hyperliquid-a-hands-on-guide-2/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="defi_milos">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides, Product">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "defi_milos",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2026/04/J58A1659-1.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/milos/",
+        "sameAs": []
+    },
+    "headline": "Mastering Hyperliquid on DeFi Saver",
+    "url": "https://blog.defisaver.com/mastering-hyperliquid-a-hands-on-guide-2/",
+    "datePublished": "2026-06-29T13:16:23.000Z",
+    "dateModified": "2026-06-29T13:25:10.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg",
+        "width": 1200,
+        "height": 676
+    },
+    "keywords": "Guides, Product",
+    "description": "We've already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We've also introduced our first-ever DFS Rewards campaign. But today, we're walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.",
+    "mainEntityOfPage": "https://blog.defisaver.com/mastering-hyperliquid-a-hands-on-guide-2/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-product is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-product">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">Mastering Hyperliquid on DeFi Saver</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/milos/">
+                        <img src="https://blog.defisaver.com/content/images/2026/04/J58A1659-1.jpg" alt="defi_milos">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/milos/">defi_milos</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-06-29">Jun 29, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">7 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">We&#x27;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#x27;ve also introduced our first-ever DFS Rewards campaign. But today, we&#x27;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                    /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                    /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                    /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                    /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg"
+            alt="Mastering Hyperliquid on DeFi Saver"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>If you've spent any time in crypto over the past year, you've probably heard of Hyperliquid. The platform has quickly become one of the most popular perpetual futures exchanges in crypto, offering deep liquidity, low fees, and a trading experience that feels much closer to a centralized exchange than most on-chain alternatives.</p><p>At the same time, opening the Hyperliquid dashboard for the first time can feel overwhelming.</p><p>Between leverage, funding rates, order books, margin modes, TWAP orders, and advanced execution tools, a lot is going on.</p><p>In this guide, we'll walk through the entire Hyperliquid trading experience step by step using DeFi Saver's Hyperliquid integration. By the end, you'll understand how to:</p><ul><li>Bridge funds to Hyperliquid</li><li>Move assets between Spot and Perp balances</li><li>Navigate the trading dashboard</li><li>Understand leverage and margin</li><li>Open your first position</li><li>Use advanced order types</li><li>Manage and close trades</li></ul><p>There's a lot to cover, so let's get started.</p><h2 id="funding-your-hyperliquid-account"><strong>Funding Your Hyperliquid Account</strong></h2><p>Although you'll access Hyperliquid through DeFi Saver, it's important to understand that Hyperliquid runs on its own blockchain.</p><p>That means assets sitting on Ethereum cannot be used for trading until they're bridged to Hyperliquid. To deposit funds, go to the Hyperliquid dashboard and click on the <strong>Funds button</strong>.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-at-15.25.00.png" class="kg-image" alt="" loading="lazy" width="860" height="94" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/Screenshot-2026-06-29-at-15.25.00.png 600w, https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-at-15.25.00.png 860w" sizes="(min-width: 720px) 720px"></figure><p></p><p>Simply select the asset you'd like to bridge and enter the desired amount.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-at-01.24.05.png" class="kg-image" alt="" loading="lazy" width="904" height="704" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/Screenshot-2026-06-29-at-01.24.05.png 600w, https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-at-01.24.05.png 904w" sizes="(min-width: 720px) 720px"></figure><p>One advantage of using Hyperliquid x DeFi Saver is that you can bridge directly from Ethereum. On Hyperliquid itself, users have to bridge to Arbitrum before being able to deposit to Hyperliquid. Once the transaction is complete, your assets will appear in your <strong>Spot Balance</strong>.</p><h3 id="moving-funds-to-your-perp-balance"><strong>Moving Funds to Your Perp Balance</strong></h3><p>Now, having assets on Hyperliquid isn't enough to start trading perpetual futures. Perpetual positions use a separate balance known as your <strong>Perp Balance</strong>.</p><p>To start, navigate to the <strong>Transfer</strong> tab and move funds from Spot into:</p><ul><li>Default DEX (crypto perpetuals)</li><li>XYZ DEX (HIP-3 markets, which include commodities, stocks, FX, indices, altcoins)</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-f5aa3a72-f6aa-41e3-b7ed-27be28c48338.png" class="kg-image" alt="" loading="lazy" width="865" height="666" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/data-src-image-f5aa3a72-f6aa-41e3-b7ed-27be28c48338.png 600w, https://blog.defisaver.com/content/images/2026/06/data-src-image-f5aa3a72-f6aa-41e3-b7ed-27be28c48338.png 865w" sizes="(min-width: 720px) 720px"></figure><p>Once transferred, those funds become available as trading collateral.</p><p>DeFi Saver also offers an option called <strong>Unified Account. </strong>When enabled, your Spot and Perp balances effectively share liquidity. Some traders prefer keeping balances separate for risk management, while others prefer a single pool of collateral available across all trading activity.</p><p>This option can be accessed via the dropdown menu in the top left corner of the dashboard<strong>. </strong>Choose the "Account Management" option, then click on "Enable unified account mode". Keep in mind that, in order to disable this mode, you will have to close all active positions. </p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-124958.png" class="kg-image" alt="" loading="lazy" width="989" height="501" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/Screenshot-2026-06-29-124958.png 600w, https://blog.defisaver.com/content/images/2026/06/Screenshot-2026-06-29-124958.png 989w" sizes="(min-width: 720px) 720px"></figure><h2 id="understanding-the-trading-dashboard"><strong>Understanding the Trading Dashboard</strong></h2><p>Before placing your first trade, it's worth understanding the key parts of the interface. You can switch between these key parts via the dropdown menu located in the top left corner of the dashboard.</p><ul><li>The <strong>Trading view page </strong>is where you'll spend most of your time. This is where you select your target markets, analyze real-time price charts, manage active positions, and configure your execution tools.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-f3ce150f-39a9-4888-813a-c717d450c131.png" class="kg-image" alt="" loading="lazy" width="1834" height="873" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/data-src-image-f3ce150f-39a9-4888-813a-c717d450c131.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/06/data-src-image-f3ce150f-39a9-4888-813a-c717d450c131.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/06/data-src-image-f3ce150f-39a9-4888-813a-c717d450c131.png 1600w, https://blog.defisaver.com/content/images/2026/06/data-src-image-f3ce150f-39a9-4888-813a-c717d450c131.png 1834w" sizes="(min-width: 720px) 720px"></figure><ul><li>The <strong>Portfolio section:</strong> Use this tab to track your net PnL, active trading volume, fees paid, and your complete transaction history.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-a0558c62-2165-4cfc-bf6e-b2f0e3ca2d17.png" class="kg-image" alt="" loading="lazy" width="1830" height="633" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/data-src-image-a0558c62-2165-4cfc-bf6e-b2f0e3ca2d17.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/06/data-src-image-a0558c62-2165-4cfc-bf6e-b2f0e3ca2d17.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/06/data-src-image-a0558c62-2165-4cfc-bf6e-b2f0e3ca2d17.png 1600w, https://blog.defisaver.com/content/images/2026/06/data-src-image-a0558c62-2165-4cfc-bf6e-b2f0e3ca2d17.png 1830w" sizes="(min-width: 720px) 720px"></figure><ul><li>The <strong>Account Management section</strong> is your structural setup. This area allows you to create isolated subaccounts, toggle Unified Account mode, and configure HIP-3 DEX abstraction.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-ac080c4d-6ca1-461f-a0dd-bf14d9237761.png" class="kg-image" alt="" loading="lazy" width="1824" height="496" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/data-src-image-ac080c4d-6ca1-461f-a0dd-bf14d9237761.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/06/data-src-image-ac080c4d-6ca1-461f-a0dd-bf14d9237761.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/06/data-src-image-ac080c4d-6ca1-461f-a0dd-bf14d9237761.png 1600w, https://blog.defisaver.com/content/images/2026/06/data-src-image-ac080c4d-6ca1-461f-a0dd-bf14d9237761.png 1824w" sizes="(min-width: 720px) 720px"></figure><p>Subaccounts are especially useful if you want to separate trading strategies without creating entirely new wallets.</p><h2 id="some-core-perpetual-concepts"><strong>Some core perpetual concepts</strong></h2><p>Before placing your first trade, there are three critical components of the Hyperliquid ecosystem you need to get comfortable with.</p><h3 id="mark-price-vs-oracle-price"><strong>Mark Price vs Oracle Price</strong></h3><p>One of the first things new traders notice is that Hyperliquid shows two different prices. The Oracle Price represents the broader market value of the asset, and it's sourced externally and acts as a reference point.</p><p>The Mark Price is the price Hyperliquid actually uses for:</p><ul><li>PnL calculations</li><li>Liquidations</li><li>Position valuation</li></ul><p>Why? If Hyperliquid relied purely on perp market activity, large trades could temporarily distort pricing and trigger unfair liquidations. By incorporating oracle data, the Mark Price becomes significantly more resistant to manipulation.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-564d24f6-bded-4171-9911-024ebf6fabfd.png" class="kg-image" alt="" loading="lazy" width="701" height="78" srcset="https://blog.defisaver.com/content/images/size/w600/2026/06/data-src-image-564d24f6-bded-4171-9911-024ebf6fabfd.png 600w, https://blog.defisaver.com/content/images/2026/06/data-src-image-564d24f6-bded-4171-9911-024ebf6fabfd.png 701w"></figure><h3 id="funding-rates-and-open-interest"><strong>Funding Rates and Open Interest</strong></h3><p><strong>Open Interest</strong> represents the total value of currently open positions. Higher open interest generally indicates greater liquidity, participation, and trading activity.</p><p>Moreover<strong>, Funding Rates</strong> keep perpetual contracts aligned with the spot market. </p><p>If funding is positive, this means longs pay shorts. If funding is negative, it means shorts pay longs. Checking funding rates before opening a position can help you understand whether you'll be paying or receiving funding.</p><h3 id="cross-vs-isolated-margin"><strong>Cross vs Isolated Margin</strong></h3><p>Margin is the collateral backing your trade. The two available modes are isolated margin and cross margin. </p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-33f9a823-a898-44ee-a0b2-479d88e4c987.png" class="kg-image" alt="" loading="lazy" width="530" height="336"></figure><ol><li><strong>Isolated margin</strong> means only the collateral assigned to that specific trade can be used. The primary benefit here is risk isolation: if the market moves violently against you, your potential losses are strictly capped at the amount you allocated to that specific trade. This is generally regarded as the safest approach for beginners.</li><li><strong>Cross margin</strong>, on the other hand, allows all available collateral in your entire account balance to dynamically back your active positions. The clear advantage is greater liquidation protection, as your trades have a much larger collateral cushion to absorb sudden market dips. However, the risk is significantly higher: a losing trade can consume your entire available account collateral.</li></ol><h2 id="opening-your-first-position"><strong>Opening Your First Position</strong></h2><p>The simplest way to trade is with a <strong>Market Order</strong>.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-5bb815d2-ba31-443a-ad51-6581b2418f80.png" class="kg-image" alt="" loading="lazy" width="381" height="587"></figure><p>You simply:</p><ol><li>Choose Long or Short;</li><li>Set leverage;</li><li>Enter margin amount;</li><li>Review liquidation price;</li><li>Confirm the trade.</li></ol><p>The position immediately opens at the best available market price.</p><h2 id="advanced-order-types"><strong>Advanced Order Types</strong></h2><p>Now, if you are a more experienced trader looking for more sophisticated setups, here are some available options.</p><ul><li><strong>Limit orders: </strong>You can enter the market only when the asset hits a specific, predetermined price target. Perfect for catching pullbacks.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-903a7fd8-1e76-4c83-a787-1fccfc9da172.png" class="kg-image" alt="" loading="lazy" width="380" height="630"></figure><ul><li><strong>Conditional orders:</strong> Similar to limit orders, but they remain completely invisible to the public order book until your specific trigger conditions are met.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-b7d4d6e4-f58d-4d12-8233-d1a796d4f21a.png" class="kg-image" alt="" loading="lazy" width="373" height="606"></figure><ul><li><strong>Scale Orders:</strong> Automatically breaks down a large entry and spreads execution across a specified price range, reducing slippage and market impact.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-89efbb95-b9b4-48d5-8b07-261fe0389b34.png" class="kg-image" alt="" loading="lazy" width="371" height="654"></figure><ul><li><strong>TWAP orders (Time-Weighted Average Price):</strong> Automatically slices a massive order into smaller fragments executed over a set period (minutes or hours). This lowers slippage and front-running risk.</li></ul><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-225db0d4-a8a4-4972-b888-e2935d720a62.png" class="kg-image" alt="" loading="lazy" width="374" height="600"></figure><p><strong>Trailing Orders (DeFi Saver Exclusive):</strong> Allows you to enter the market based on percentage shifts rather than price points.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-1fd7d170-2a73-4a9d-9fb0-78225e9c5b55.png" class="kg-image" alt="" loading="lazy" width="380" height="637"></figure><p>You can enter:</p><ul><li>After a rebound from a local low</li><li>After a pullback from a local high</li></ul><p>This creates more dynamic entry strategies that adapt to market movement.</p><h2 id="trailing-stop-loss"><strong>Trailing Stop Loss</strong></h2><p>One of the most useful DeFi Saver-exclusive features is Trailing Stop Loss. Instead of setting a fixed exit price, the stop moves with the market. </p><p>For example: Imagine you open an ETH long at $2,100 with a 5% trailing stop. If ETH climbs up to $2,300, your stop loss automatically climbs right along with it, locking in a higher exit floor. Your position will only close if ETH drops 5% from its highest achieved level.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-c7d40d58-de8f-4381-855a-b12f12cc42b0.png" class="kg-image" alt="" loading="lazy" width="529" height="175"></figure><p>This prompts traders to stay in winning positions longer while still protecting profits. To use it, simply click on “Trailing stop” in the bottom-right of the position card:</p><p>This will open up the Trailing stop pop-up:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/06/data-src-image-17d179ce-d141-40d5-b713-bba233cf0a5b.png" class="kg-image" alt="" loading="lazy" width="492" height="569"></figure><h2 id="some-final-takeaways"><strong>Some final takeaways</strong></h2><p>Hyperliquid offers a surprisingly advanced trading experience for an on-chain platform, and DeFi Saver expands that experience further with tools like Trailing Orders and Trailing Stop Loss.</p><p>While the interface may look intimidating at first, most traders only need to understand a handful of core concepts (such as margin, leverage, funding rates, order books and order types).</p><p>Once you're comfortable with those fundamentals, the more advanced tools such as TWAPs, Scale Orders, and Trailing automation become much easier to use effectively. And that's when Hyperliquid starts feeling less like a complicated trading platform and more like a flexible toolkit for executing your own trading strategies.</p><p>And, as always, if you need any help or have questions related to Hyperliquid on DFS, our support guys are always around to help out via our <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com" rel="noreferrer">Discord server</a>.</p><p><strong>Stay connected:</strong></p><p>🌍:&nbsp;<a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬:&nbsp;<a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢:&nbsp;<a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p><p></p><h2 id=""></h2><p></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/everything-you-need-to-know-about-on-chain-limit-orders/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg"
+                    alt="Everything you need to know about on-chain limit orders"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Everything you need to know about on-chain limit orders</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-30">Sep 30, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

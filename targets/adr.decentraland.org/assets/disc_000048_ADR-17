@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Wearable Collection Approval And Economics</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-17" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-17" />
+    <meta property="og:title" content="Wearable Collection Approval And Economics" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-17: Wearable Collection Approval And Economics</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-11-16T00:00:00.000Z">2020-11-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-17"
+              >https://adr.decentraland.org/adr/ADR-17</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-17-wearable-collection-approval-and-economics.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-17-wearable-collection-approval-and-economics.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-17-wearable-collection-approval-and-economics.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Decentraland Wearables are a key aspect of the experience. The ability to customize your
+      experience with different wearables and the ability for content creators to come and
+      contribute to the look and feel of Decentraland avatars is key for decentralization.
+    </p>
+    <p>
+      We currently have a need to add an anti-spam mechanism to the flow; given that the previous
+      designs were not intended to run on L2 and the Ethereum Gas Fees was a high enough barrier to
+      entry.
+    </p>
+    <h2>
+      <a
+        id="considered-aspects-for-approvals-burning"
+        class="anchor"
+        aria-hidden="true"
+        href="#considered-aspects-for-approvals-burning"
+      ></a
+      >Considered Aspects for Approvals &amp; Burning
+    </h2>
+    <ul>
+      <li><p>A) Approval by committee members</p></li>
+      <li><p>B) Paying MANA to get reviewed</p></li>
+      <li><p>C) Staking MANA to issue items</p></li>
+      <li><p>D) Economic Incentives</p></li>
+    </ul>
+    <h2>
+      <a
+        id="aspect-a-approval-by-committee-members"
+        class="anchor"
+        aria-hidden="true"
+        href="#aspect-a-approval-by-committee-members"
+      ></a
+      >Aspect A: Approval by committee members
+    </h2>
+    <p>
+      The first aspect considered in this proposal is the establishment of a committee of community
+      members with the technical knowledge required to detect and prevent issues with the wearabless
+      anyone creates. These issues include:
+    </p>
+    <ul>
+      <li><p>Problems with the 3D mesh, bones, textures or coloring</p></li>
+      <li><p>Copyright issues</p></li>
+      <li><p>Incompatibility with other wearables</p></li>
+    </ul>
+    <h3>
+      <a
+        id="details-on-the-committee-mechanics"
+        class="anchor"
+        aria-hidden="true"
+        href="#details-on-the-committee-mechanics"
+      ></a
+      >Details on the Committee mechanics
+    </h3>
+    <ul>
+      <li><p>Committee members can be added or removed by the L1 DAO.</p></li>
+      <li>
+        <p>
+          After a collection is submitted to be reviewed, anyone of the committee members can reject
+          it, or approve it. Before approval, the collection will not be available to be bought on
+          the marketplace.
+        </p>
+      </li>
+      <li>
+        <p>
+          After rejection, the creator might continue to modify the collection and ask for approval
+          again.
+        </p>
+        <ul>
+          <li>There are no extra fees to re-submit.</li>
+        </ul>
+      </li>
+      <li>
+        <p>Automatically Submit collection to be approved upon deployment of the smart contract.</p>
+      </li>
+      <li><p>There is no special timing or automated approval.</p></li>
+      <li>
+        <p>
+          Requirements on Committee members (automated requirements on committee members to
+          approve/reject)
+        </p>
+        <ul>
+          <li>
+            What happens if there is not enough volume? We'll wait and see if this is really a
+            problem.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="questions-from-the-meeting-and-their-answer"
+        class="anchor"
+        aria-hidden="true"
+        href="#questions-from-the-meeting-and-their-answer"
+      ></a
+      >Questions from the meeting (and their answer):
+    </h4>
+    <ul>
+      <li>
+        <p>
+          Do we need a proof of work of the committee in order to keep the &quot;committee
+          member&quot; status?
+        </p>
+        <ul>
+          <li>No, we'll play it by ear (if someone doesn't do the work we can vote them out)</li>
+        </ul>
+      </li>
+      <li>
+        <p>Do the committee members have an incentive to work?</p>
+        <ul>
+          <li>We could think about grants, but out of scope for this discussion</li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          Having a single member of the committee allowed to approve or deny collections, they could
+          be corrupt.
+        </p>
+        <ul>
+          <li>
+            <p>We can think about a multisig-like approaches. <b>Out of scope</b></p>
+          </li>
+          <li><p>If they are corrupt, it would be a governance problem, not software.</p></li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          Approved/rejected is only a boolean in the collection: we can revisit decisions later,
+          approvals or rejections may not be final.
+        </p>
+        <ul>
+          <li>
+            <p>
+              There are mechanisms in place already to freeze models in case we want to prevent
+              future changes to collections.
+            </p>
+          </li>
+          <li>
+            <p>
+              Members of the committee freeze the collections by submitting a valid content hash
+            </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>If we reject a collection we should be able to send feedback.</p>
+        <ul>
+          <li>
+            This should be made on the forum. We should implement automated pings and alerts so the
+            committee has to post.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p>Roles, Contracts, Capabilities (without considering L1/L2 bridges):</p>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="440pt" height="392pt"
+ viewBox="0.00 0.00 439.92 392.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 388)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-388 435.92,-388 435.92,4 -4,4"/>
+<!-- dao -->
+<g id="node1" class="node">
+<title>dao</title>
+<path fill="none" stroke="black" d="M142.3,-384C142.3,-384 112.3,-384 112.3,-384 106.3,-384 100.3,-378 100.3,-372 100.3,-372 100.3,-360 100.3,-360 100.3,-354 106.3,-348 112.3,-348 112.3,-348 142.3,-348 142.3,-348 148.3,-348 154.3,-354 154.3,-360 154.3,-360 154.3,-372 154.3,-372 154.3,-378 148.3,-384 142.3,-384"/>
+<text text-anchor="middle" x="127.3" y="-363" font-family="arial" font-size="10.00">DAO</text>
+</g>
+<!-- group -->
+<g id="node2" class="node">
+<title>group</title>
+<path fill="none" stroke="black" d="M102.41,-300C102.41,-300 12.2,-300 12.2,-300 6.2,-300 0.2,-294 0.2,-288 0.2,-288 0.2,-276 0.2,-276 0.2,-270 6.2,-264 12.2,-264 12.2,-264 102.41,-264 102.41,-264 108.41,-264 114.41,-270 114.41,-276 114.41,-276 114.41,-288 114.41,-288 114.41,-294 108.41,-300 102.41,-300"/>
+<text text-anchor="middle" x="57.3" y="-279" font-family="arial" font-size="10.00">Approver&#39;s Committee</text>
+</g>
+<!-- dao&#45;&gt;group -->
+<g id="edge2" class="edge">
+<title>dao&#45;&gt;group</title>
+<path fill="none" stroke="blue" d="M100.11,-359.4C84.01,-354.54 64.89,-345.71 55.04,-330 51.62,-324.55 50.52,-318 50.64,-311.55"/>
+<polygon fill="blue" stroke="blue" points="54.09,-312.14 51.74,-301.81 47.14,-311.35 54.09,-312.14"/>
+<text text-anchor="middle" x="121.44" y="-321" font-family="arial" font-size="10.00"> Set Members (Add, Remove)</text>
+</g>
+<!-- com_member -->
+<g id="node3" class="node">
+<title>com_member</title>
+<path fill="none" stroke="black" d="M117.6,-216C117.6,-216 33.01,-216 33.01,-216 27.01,-216 21.01,-210 21.01,-204 21.01,-204 21.01,-192 21.01,-192 21.01,-186 27.01,-180 33.01,-180 33.01,-180 117.6,-180 117.6,-180 123.6,-180 129.6,-186 129.6,-192 129.6,-192 129.6,-204 129.6,-204 129.6,-210 123.6,-216 117.6,-216"/>
+<text text-anchor="middle" x="75.3" y="-195" font-family="arial" font-size="10.00">Committee Members</text>
+</g>
+<!-- group&#45;&gt;com_member -->
+<g id="edge1" class="edge">
+<title>group&#45;&gt;com_member</title>
+<path fill="none" stroke="green" d="M61.12,-263.61C63.44,-253.06 66.45,-239.36 69.1,-227.28"/>
+<polygon fill="green" stroke="green" points="72.44,-228.36 71.17,-217.84 65.61,-226.86 72.44,-228.36"/>
+<text text-anchor="middle" x="82.75" y="-237" font-family="arial" font-size="10.00"> has N</text>
+</g>
+<!-- manager -->
+<g id="node4" class="node">
+<title>manager</title>
+<path fill="none" stroke="black" d="M227.19,-120C227.19,-120 111.41,-120 111.41,-120 105.41,-120 99.41,-114 99.41,-108 99.41,-108 99.41,-96 99.41,-96 99.41,-90 105.41,-84 111.41,-84 111.41,-84 227.19,-84 227.19,-84 233.19,-84 239.19,-90 239.19,-96 239.19,-96 239.19,-108 239.19,-108 239.19,-114 233.19,-120 227.19,-120"/>
+<text text-anchor="middle" x="169.3" y="-99" font-family="arial" font-size="10.00">Collections Owner/Manager</text>
+</g>
+<!-- com_member&#45;&gt;manager -->
+<g id="edge4" class="edge">
+<title>com_member&#45;&gt;manager</title>
+<path fill="none" stroke="blue" d="M79.86,-179.76C83.96,-166.96 91.09,-149.76 102.26,-138 106.28,-133.76 110.92,-129.94 115.86,-126.52"/>
+<polygon fill="blue" stroke="blue" points="117.7,-129.49 124.33,-121.23 114,-123.56 117.7,-129.49"/>
+<text text-anchor="middle" x="144.83" y="-153" font-family="arial" font-size="10.00"> can approve/reject</text>
+<text text-anchor="middle" x="144.83" y="-141" font-family="arial" font-size="10.00"> collections</text>
+</g>
+<!-- manager&#45;&gt;dao -->
+<g id="edge3" class="edge">
+<title>manager&#45;&gt;dao</title>
+<path fill="none" stroke="green" d="M180.18,-120.17C183.08,-125.65 185.83,-131.89 187.3,-138 207.38,-220.94 229.81,-256 187.3,-330 182.15,-338.97 173.72,-345.85 164.79,-351.05"/>
+<polygon fill="green" stroke="green" points="163.31,-347.87 155.98,-355.52 166.48,-354.11 163.31,-347.87"/>
+<text text-anchor="middle" x="235.49" y="-237" font-family="arial" font-size="10.00"> &#160;owned by</text>
+</g>
+<!-- new_collection -->
+<g id="node6" class="node">
+<title>new_collection</title>
+<path fill="none" stroke="black" d="M285.79,-36C285.79,-36 208.82,-36 208.82,-36 202.82,-36 196.82,-30 196.82,-24 196.82,-24 196.82,-12 196.82,-12 196.82,-6 202.82,0 208.82,0 208.82,0 285.79,0 285.79,0 291.79,0 297.79,-6 297.79,-12 297.79,-12 297.79,-24 297.79,-24 297.79,-30 291.79,-36 285.79,-36"/>
+<text text-anchor="middle" x="247.3" y="-15" font-family="arial" font-size="10.00">Collection Contract</text>
+</g>
+<!-- manager&#45;&gt;new_collection -->
+<g id="edge8" class="edge">
+<title>manager&#45;&gt;new_collection</title>
+<path fill="none" stroke="blue" d="M157.66,-83.77C152.85,-74.34 149.66,-62.82 155.72,-54 163.04,-43.37 174.05,-35.97 185.93,-30.82"/>
+<polygon fill="blue" stroke="blue" points="186.97,-34.16 195.1,-27.37 184.51,-27.61 186.97,-34.16"/>
+<text text-anchor="middle" x="189.09" y="-57" font-family="arial" font-size="10.00"> can reject &#160;&#160;&#160;&#160;&#160;&#160;</text>
+</g>
+<!-- factory -->
+<g id="node5" class="node">
+<title>factory</title>
+<path fill="none" stroke="black" d="M352.33,-120C352.33,-120 280.27,-120 280.27,-120 274.27,-120 268.27,-114 268.27,-108 268.27,-108 268.27,-96 268.27,-96 268.27,-90 274.27,-84 280.27,-84 280.27,-84 352.33,-84 352.33,-84 358.33,-84 364.33,-90 364.33,-96 364.33,-96 364.33,-108 364.33,-108 364.33,-114 358.33,-120 352.33,-120"/>
+<text text-anchor="middle" x="316.3" y="-99" font-family="arial" font-size="10.00">Collection Factory</text>
+</g>
+<!-- factory&#45;&gt;new_collection -->
+<g id="edge6" class="edge">
+<title>factory&#45;&gt;new_collection</title>
+<path fill="none" stroke="blue" d="M310.6,-83.75C306.92,-74.32 301.48,-62.8 294.3,-54 291.27,-50.28 287.75,-46.73 284.03,-43.43"/>
+<polygon fill="blue" stroke="blue" points="286.27,-40.74 276.3,-37.15 281.86,-46.18 286.27,-40.74"/>
+<text text-anchor="middle" x="333.82" y="-57" font-family="arial" font-size="10.00"> &#160;is deployer of</text>
+</g>
+<!-- new_collection&#45;&gt;manager -->
+<g id="edge7" class="edge">
+<title>new_collection&#45;&gt;manager</title>
+<path fill="none" stroke="green" d="M241.87,-36.48C238.28,-45.98 232.83,-57.5 225.3,-66 221.74,-70.03 217.6,-73.75 213.22,-77.15"/>
+<polygon fill="green" stroke="green" points="211.37,-74.17 205.22,-82.79 215.41,-79.89 211.37,-74.17"/>
+<text text-anchor="middle" x="256.1" y="-57" font-family="arial" font-size="10.00"> owned by</text>
+</g>
+<!-- creator -->
+<g id="node7" class="node">
+<title>creator</title>
+<path fill="none" stroke="black" d="M347.95,-216C347.95,-216 284.66,-216 284.66,-216 278.66,-216 272.66,-210 272.66,-204 272.66,-204 272.66,-192 272.66,-192 272.66,-186 278.66,-180 284.66,-180 284.66,-180 347.95,-180 347.95,-180 353.95,-180 359.95,-186 359.95,-192 359.95,-192 359.95,-204 359.95,-204 359.95,-210 353.95,-216 347.95,-216"/>
+<text text-anchor="middle" x="316.3" y="-195" font-family="arial" font-size="10.00">Content Creator</text>
+</g>
+<!-- creator&#45;&gt;factory -->
+<g id="edge5" class="edge">
+<title>creator&#45;&gt;factory</title>
+<path fill="none" stroke="blue" d="M316.3,-179.76C316.3,-166.33 316.3,-147.39 316.3,-131.68"/>
+<polygon fill="blue" stroke="blue" points="319.8,-131.96 316.3,-121.96 312.8,-131.96 319.8,-131.96"/>
+<text text-anchor="middle" x="374.11" y="-147" font-family="arial" font-size="10.00"> can deploy new contracts</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <p><em>This graph is illustrative and can vary</em></p>
+    <h2>
+      <a
+        id="aspect-b-paying-mana-to-get-reviewed"
+        class="anchor"
+        aria-hidden="true"
+        href="#aspect-b-paying-mana-to-get-reviewed"
+      ></a
+      >Aspect B: Paying MANA to get reviewed
+    </h2>
+    <p>
+      Because the Collection Manager and Factory is going to live in L2, the cost to create a large
+      number of collections and send them for approval might be too cheap relative to the cost of
+      the committee to review and make a decision on approving/rejecting these collections.
+    </p>
+    <p>
+      Thus, we add a demand for content creators to pay the DAO a fee (maybe in the order of
+      magnitude of 1000 MANA) before any committee member can reject it.
+    </p>
+    <p>Characterstics:</p>
+    <ul>
+      <li>
+        <p>Any content creator needs to pay X MANA to submit a collection for consideration.</p>
+      </li>
+      <li>
+        <p>
+          The proceeds go to the DAO (there would need to be a contract that can only send MANA back
+          to L1)
+        </p>
+      </li>
+      <li><p>The value in MANA is proportional to the number of items in the collection</p></li>
+      <li>
+        <p>For the time being, upon rejection, the creator <b>no</b> needs to pay X MANA again</p>
+      </li>
+      <li><p>Committee Members can approve a collection after being rejected</p></li>
+      <li>
+        <p>
+          Re-submission is an off-chain process that can be handled inside the Decentraland forum
+        </p>
+      </li>
+    </ul>
+    <p>
+      <em
+        >The fee is decided in base of the amount of items in the collection. It may not be affected
+        by the rarity.</em
+      >
+    </p>
+    <h4>
+      <a
+        id="sequence-diagram-manual-approval-of-a-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#sequence-diagram-manual-approval-of-a-collection"
+      ></a
+      >Sequence Diagram: Manual approval of a collection
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Content Creator -&gt;&gt; Content Manager: Submit Collection\n(pays X MANA per item)
+  Committee Member -&gt;&gt; Content Manager: Approve
+  Content Manager -&gt;&gt; Marketplace: Enable Collection
+</code></pre>
+    <h4>
+      <a
+        id="sequence-diagram-rejection-and-eventual-approval-of-a-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#sequence-diagram-rejection-and-eventual-approval-of-a-collection"
+      ></a
+      >Sequence diagram: Rejection and eventual approval of a collection
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Content Creator -&gt;&gt; Content Manager: Submit Collection\n(pay X MANA per item)
+  Committee Member -&gt;&gt; Content Manager: Reject
+  Content Creator -&gt;&gt; Content Creator: Modify items
+  Content Creator -&gt;&gt; Content Manager: Re-submit
+  Committee Member -&gt;&gt; Content Manager: Approve
+  Content Manager -&gt;&gt; Marketplace: Enable Collection
+</code></pre>
+    <h2>
+      <a
+        id="aspect-c-staking-mana-to-issue-items"
+        class="anchor"
+        aria-hidden="true"
+        href="#aspect-c-staking-mana-to-issue-items"
+      ></a
+      >Aspect C: Staking MANA to issue items
+    </h2>
+    <p>
+      With the goal of managing items that might become uninteresting over time, or maybe invalid as
+      the platform evolves, this aspect allows owners of an NFT to recover some MANA by burning the
+      items.
+    </p>
+    <ul>
+      <li>
+        <p>
+          The creation of any new item type (<code>addItem</code>) requires a payment in MANA,
+          proportional to its rarity.
+        </p>
+        <ul>
+          <li>
+            <p>This proposal only deals with the mechanics, not the policy for price-setting.</p>
+          </li>
+          <li>
+            <p>
+              Having said that, the cost might be inversely proportional to the rarity -- to
+              incentivize more unique items instead of flooding the market with common, uncommon
+              &amp; rare items
+            </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          Rationale: Creating new wearables have a cost for the overall community (storage cost for
+          the catalysts, performance of download &amp; memory on the client, indexing on TheGraph,
+          etc).
+        </p>
+        <blockquote>
+          <p>
+            Reevaluate: These prices are here to prevent spammy creation of contracts that impose a
+            tax on performance and resources of the other members of the community.
+          </p>
+        </blockquote>
+      </li>
+      <li>
+        <p>
+          After the collection is approved and live, owners of NFTs might burn the token and get a
+          proportinal amount of the staked amount. For example, if I own a Mythic Item that after a
+          couple of years I don't want to use anymore, I might burn it and get 2000 MANA (20,000 /
+          10 items) back.
+        </p>
+      </li>
+      <li>
+        <p>
+          Locking the MANA is already a big financial cost. It would also disincentivize users from
+          creating low-quality items.
+        </p>
+      </li>
+      <li>
+        <p>
+          Creators might be able to get loans against future profits of selling these items on the
+          platform.
+        </p>
+      </li>
+      <li>
+        <p>
+          One drawback of this aspect is that it sets a floor price for items, which might make it
+          too attractive for users to burn their items and get MANA.
+        </p>
+      </li>
+      <li>
+        <p>
+          Another drawback is that these funds need to be kept locked, and they can't be used in the
+          mean time for other things (for example, the DAO could use the funds to provide grants for
+          development of new features)
+        </p>
+      </li>
+      <li>
+        <p>
+          Burning an item might be implemented as just &quot;locking&quot; the NFT in the contract,
+          to technically avoid dealing with indexing problems that might arise
+        </p>
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="questions-of-the-meeting"
+        class="anchor"
+        aria-hidden="true"
+        href="#questions-of-the-meeting"
+      ></a
+      >Questions of the meeting:
+    </h4>
+    <ul>
+      <li>
+        <p>
+          What happens if you burn an item to recover mana and by doing so, it changes its rarity?
+        </p>
+        <ul>
+          <li>
+            <p>
+              &quot;Burned&quot; items may be reissued. The items are locked in the contract and it
+              <em>may</em> be possible to re-issue the item by staking MANA.
+            </p>
+          </li>
+          <li>
+            <p>
+              Nacho: You can mint 10 legendary items to yourself. &quot;Burn&quot; 9 of them, and
+              then keep the remaining one, affecting its value.
+            </p>
+            <ul>
+              <li>
+                In that case the rarity won't change, because &quot;burn&quot; doesn't acctualy
+                destroys the tokens.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Can we parametrize this initiative?</p>
+        <ul>
+          <li>
+            Most of the values may change with time and depending on the state of the creators.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="aspect-d-economic-incentives"
+        class="anchor"
+        aria-hidden="true"
+        href="#aspect-d-economic-incentives"
+      ></a
+      >Aspect D: Economic Incentives
+    </h2>
+    <p>
+      This proposal has some bad incentives for creators that might not be able to meet the
+      financial requirements to submit a collection. Given that they already have skin in the game
+      because of their dedication and technical work provided, we need some way to re-encourage
+      participation for the issuance of items.
+    </p>
+    <h3>
+      <a id="alternative-grants" class="anchor" aria-hidden="true" href="#alternative-grants"></a
+      >Alternative: Grants
+    </h3>
+    <p>
+      Content creators might submit a proposal to the DAO/Forum requesting for a &quot;Grant to
+      create a collection&quot;. Thus, the creator can receive an amount of MANA as a grant that
+      allows them to create a collection, add items to it, and go through the approval process
+      without the financial burden imposed by the submission fees and staking required.
+    </p>
+    <h3>
+      <a
+        id="alternative-licenses"
+        class="anchor"
+        aria-hidden="true"
+        href="#alternative-licenses"
+      ></a
+      >Alternative: Licenses
+    </h3>
+    <ul>
+      <li>
+        The creators submit proposals to the DAO/Forum requesting for licences to create a
+        collection. Licences are
+      </li>
+    </ul>
+    <p>
+      allowances on-chain for Ethereum addresses to deploy a collection (1 licence = 1 collection).
+    </p>
+    <p>This way, the community or the committe will decide beforehand.</p>
+    <ul>
+      <li>
+        <p>
+          Drawback: We still need a committee to pause/resume collections because there is no way
+          on-chain to prevent the creator/collaborator of a collection to submit a broken model.
+        </p>
+      </li>
+      <li>
+        <p>Drawback: Increase the friction even before using the collection creators tool.</p>
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="decision-outcome-per-aspect"
+        class="anchor"
+        aria-hidden="true"
+        href="#decision-outcome-per-aspect"
+      ></a
+      >Decision Outcome Per Aspect
+    </h2>
+    <ul>
+      <li>
+        <p>Approval by committee members: <b>approved</b> ✅</p>
+      </li>
+      <li>
+        <p>Paying MANA to get reviewed: <b>approved</b> ✅</p>
+        <ul>
+          <li>Every rarity has its own price (DAO can vote price): <b>approved</b> ✅</li>
+        </ul>
+      </li>
+      <li>
+        <p>Staking MANA to issue items: <b>rejected/deferred</b> 🛑</p>
+        <ul>
+          <li>
+            We should have a mechanism to stop the current collection deployment to switch to new
+            ones ✅
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Economic Incentives: <b>rejected/deferred</b> 🛑</p>
+      </li>
+    </ul>
+    <h2>
+      <a id="open-questions" class="anchor" aria-hidden="true" href="#open-questions"></a>Open
+      Questions
+    </h2>
+    <ul>
+      <li>
+        <p>What is the economic incentive of the committee?</p>
+        <ul>
+          <li>
+            We can manage it off-chain, we may not be ready to decide on it to encode it in a smart
+            contract.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Can the propsal happens on L2 or off-chain for the Alternative D?</p>
+        <ul>
+          <li>
+            We are not going to have a voting system en L2, but we can check further implementation
+            of Snapshots with on-chain execution.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Deployment roadmap</p>
+        <ul>
+          <li>How can we deploy this in gradual steps to reduce deployment risks</li>
+        </ul>
+      </li>
+      <li>
+        <p>How will this look like from an UX standpoint?</p>
+        <ul>
+          <li>Marketplace UI to show which items are burn-able</li>
+        </ul>
+      </li>
+    </ul>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li><p>Agustin Mendez</p></li>
+      <li><p>Ignacio Mazzara</p></li>
+      <li><p>Agustin Ferreira</p></li>
+      <li><p>Esteban Ordano</p></li>
+      <li><p>Federico Molina</p></li>
+      <li><p>Nicolas Santangelo</p></li>
+      <li><p>Martin Shibuya</p></li>
+      <li><p>Marcelo Alaniz</p></li>
+      <li><p>Juan Cazala</p></li>
+    </ul>
+    <hr />
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

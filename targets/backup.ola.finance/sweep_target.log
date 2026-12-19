@@ -1,0 +1,62 @@
+2026-10-13T00:40:01Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T00:40:01Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T00:40:01Z [INFO] Crawl scope anchored to authorized scope: backup.ola.finance
+2026-10-13T00:40:02Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T00:40:05Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/assets/services.txt
+2026-10-13T00:40:06Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T00:40:19Z [INFO] Seed https://backup.ola.finance resolved to https://backup.ola.finance/
+2026-10-13T00:40:19Z [INFO] Crawl scope (registered domains): backup.ola.finance
+2026-10-13T00:40:19Z [INFO] Crawling with katana (depth 5)
+2026-10-13T00:40:19Z [INFO] Verbose crawl of: https://backup.ola.finance/
+2026-10-13T00:40:47Z [INFO] Crawler saw 15 total URLs before asset filtering
+  crawled: https://backup.ola.finance/
+  crawled: https://backup.ola.finance/static/css/main.9615ca89.chunk.css
+  crawled: https://backup.ola.finance/manifest.json
+  crawled: https://backup.ola.finance/static/css/2.52fadc81.chunk.css
+  crawled: https://backup.ola.finance/static/js/main.43fb2375.chunk.js
+  crawled: https://backup.ola.finance/static/js/2.9cbfd79a.chunk.js
+  crawled: https://ola.finance/terms-of-service
+  crawled: https://ola.finance
+  crawled: https://backup.ola.finance/rainSpirit
+  crawled: https://backup.ola.finance/spiritSwap
+  crawled: https://backup.ola.finance/boosted
+  crawled: https://backup.ola.finance/agola
+  crawled: https://ola.finance/static/css/main.c9dda130.chunk.css
+  crawled: https://ola.finance/static/js/2.8432368b.chunk.js
+  crawled: https://ola.finance/static/js/main.419744cd.chunk.js
+2026-10-13T00:40:47Z [INFO] Crawler discovered 8 candidate assets
+2026-10-13T00:40:47Z [INFO] Classified 10 assets
+2026-10-13T00:40:49Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T00:41:43Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports
+2026-10-13T00:41:54Z [INFO] Discovery round 1: fetched 9 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T00:42:33Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports
+2026-10-13T00:42:34Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-13T00:42:34Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T00:42:34Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T00:42:38Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: backup.ola.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance [scope=['backup.ola.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 342 finding(s); 12 in-scope path(s); 16895 candidate(s); 16895 request(s); 8 interesting; 132 error(s).
+INFO   api        5993 candidate(s)
+INFO   directory  1934 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports/fuzz.json
+2026-10-13T01:16:56Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports/fuzz.json
+2026-10-13T01:16:56Z [INFO] Active form stage (fill + trigger JS/XHR; scope: backup.ola.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "backup.ola.finance", "top_score": 397}
+2026-10-13T01:16:59Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/backup.ola.finance/reports (see triage.html)

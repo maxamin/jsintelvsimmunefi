@@ -1,0 +1,228 @@
+2026-10-12T12:48:47Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T12:48:47Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T12:48:47Z [INFO] Crawl scope anchored to authorized scope: assurino.com
+2026-10-12T12:48:47Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T12:48:51Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/assurino.com/assets/services.txt
+2026-10-12T12:48:51Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T12:49:21Z [INFO] Seed https://assurino.com resolved to https://assurino.com/
+2026-10-12T12:49:21Z [INFO] Crawl scope (registered domains): assurino.com
+2026-10-12T12:49:21Z [INFO] Crawling with katana (depth 5)
+2026-10-12T12:49:21Z [INFO] Verbose crawl of: https://assurino.com/
+2026-10-12T12:49:48Z [INFO] Crawler saw 190 total URLs before asset filtering
+  crawled: https://assurino.com/
+  crawled: https://assurino.com/wp-includes/css/wp-block-template-skip-link.min.css
+  crawled: https://assurino.com/wp-includes/blocks/post-date/style.min.css
+  crawled: https://assurino.com/wp-includes/css/dist/block-library/common.min.css
+  crawled: https://assurino.com/wp-includes/js/wp-emoji-loader.min.js
+  crawled: https://assurino.com/wp-includes/blocks/post-content/style.min.css
+  crawled: https://assurino.com/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb
+  crawled: https://assurino.com/wp-includes/blocks/post-title/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/post-template/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/group/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/columns/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/navigation-link/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/spacer/style.min.css
+  crawled: https://assurino.com/wp-content/themes/twentytwentyfive/style.css?ver=1.2
+  crawled: https://assurino.com/wp-content/plugins/*
+  crawled: https://assurino.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1
+  crawled: https://assurino.com/index.php/comments/feed/
+  crawled: https://assurino.com/index.php/feed/
+  crawled: https://assurino.com/xmlrpc.php?rsd
+  crawled: https://assurino.com/wp-includes/blocks/navigation/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/paragraph/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/site-title/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/page-list/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/heading/style.min.css
+  crawled: https://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: https://assurino.com/index.php/sample-page/
+  crawled: https://assurino.com/index.php/2026/01/16/hello-world/
+  crawled: https://assurino.com/index.php/wp-json/
+  crawled: https://assurino.com/xmlrpc.php
+  crawled: https://assurino.com/index.php/2026/01/16/hello-world/feed/
+  crawled: http://assurino.com/?p=1
+  crawled: http://assurino.com/wp-comments-post.php
+  crawled: http://assurino.com/wp-includes/blocks/button/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/comment-content/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/comment-template/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/comment-reply-link/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/post-comments-form/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/post-navigation-link/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/buttons/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/avatar/style.min.css
+  crawled: http://assurino.com/wp-includes/js/comment-reply.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/blocks/comment-author-name/style.min.css
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F&format=xml
+  crawled: http://assurino.com/xmlrpc.php?rsd
+  crawled: http://assurino.com/wp-includes/blocks/comments/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/post-author-name/style.min.css
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F&
+  crawled: http://assurino.com/wp-includes/blocks/comment-date/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/post-terms/style.min.css
+  crawled: http://assurino.com/index.php/comments/feed/
+  crawled: http://assurino.com/index.php/2026/01/16/hello-world/feed/
+  crawled: http://assurino.com/index.php/wp-json/wp/v2/posts/1
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F
+  crawled: http://assurino.com/index.php/author/admin8751/
+  crawled: https://assurino.com/wp-includes/blocks/quote/style.min.css
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com/index.php/category/uncategorized/
+  crawled: http://assurino.com/wp-includes/js/wp-embed.min.js
+  crawled: http://assurino.com/index.php/feed/
+  crawled: http://assurino.com/index.php
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F&
+  crawled: http://assurino.com/index.php/2026/01/16/hello-world/embed/
+  crawled: http://assurino.com/index.php/2026/01/16/hello-world/?replytocom=1
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F&format=xml
+  crawled: https://assurino.com/index.php/wp-json/wp/v2/pages/2
+  crawled: https://assurino.com/index.php/sample-page/feed/
+  crawled: http://assurino.com/wp-admin/
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F&
+  crawled: http://assurino.com/index.php/wp-json/
+  crawled: https://assurino.com/index.php/wp-json/wp/v2/posts/1
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F&format=xml
+  crawled: https://assurino.com/index.php/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fassurino.com%2Findex.php%2F2026%2F01%2F16%2Fhello-world%2F
+  crawled: https://assurino.com/index.php/2026/01/16/hello-world/?replytocom=1
+  crawled: https://assurino.com/index.php/author/admin8751/
+  crawled: https://assurino.com/index.php/category/uncategorized/
+  crawled: https://assurino.com/index.php/sample-page/embed/
+  crawled: https://assurino.com/index.php/2026/01/16/hello-world/embed/
+  crawled: http://assurino.com/wp-includes/js/wp-embed-template.min.js
+  crawled: https://assurino.com/wp-includes/blocks/query-title/style.min.css
+  crawled: http://assurino.com/wp-includes/js/underscore.min.js?ver=1.13.8
+  crawled: http://assurino.com/wp-admin/js/password-strength-meter.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-admin/load-styles.php?c=0&dir=ltr&load%5Bchunk_0%5D=dashicons,buttons,forms,l10n,wp-base-styles,wp-tooltip,login&ver=7.1.3
+  crawled: http://assurino.com/wp-admin/js/user-profile.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d
+  crawled: https://assurino.com/index.php/wp-json/wp/v2/categories/1
+  crawled: http://assurino.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23
+  crawled: http://assurino.com/index.php/category/uncategorized/feed/
+  crawled: https://assurino.com/index.php/category/uncategorized/feed/
+  crawled: http://assurino.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216
+  crawled: http://assurino.com/wp-admin/admin-ajax.php
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F&
+  crawled: http://assurino.com/wp-includes/js/wp-tooltip.js?ver=7.1.3
+  crawled: http://assurino.com/index.php/2026/01/16/hello-world/&quot
+  crawled: http://assurino.com/wp-includes/js/wp-util.min.js?ver=7.1.3
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F&format=xml
+  crawled: http://assurino.com/index.php/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fassurino.com%2Findex.php%2Fsample-page%2F
+  crawled: http://assurino.com/index.php/wp-json/wp/v2/categories/1
+  crawled: http://assurino.com/index.php/sample-page/feed/
+  crawled: http://assurino.com/wp-login.php?action=lostpassword
+  crawled: http://assurino.com/index.php/wp-json/wp/v2/pages/2
+  crawled: http://assurino.com/index.php/author/admin8751/feed/
+  crawled: https://assurino.com/index.php/author/admin8751/feed/
+  crawled: http://assurino.com/index.php/wp-json/wp/v2/users/1
+  crawled: https://assurino.com/index.php/2026/01/16/hello-world/&quot
+  crawled: https://assurino.com/index.php/wp-json/wp/v2/users/1
+  crawled: http://assurino.com/wp-admin/load-scripts.php?c=0&load%5Bchunk_0%5D=clipboard,jquery-core,jquery-migrate,zxcvbn-async,wp-hooks&ver=7.1.3
+  crawled: http://assurino.com/index.php/sample-page/embed/
+  crawled: http://assurino.com/wp-includes/js/zxcvbn.min.js
+  crawled: http://assurino.com/index.php/wp-json/
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com/wp-includes/blocks/paragraph/style.min.css?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/blocks/quote/style.min.css?ver=7.1.3
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com/index.php/sample-page/&quot
+  crawled: http://assurino.com/index.php/sample-page/embed/
+  crawled: http://assurino.com/wp-includes/js/wp-embed.min.js
+  crawled: http://assurino.com/wp-includes/js/wp-embed-template.min.js
+  crawled: http://assurino.com/wp-includes/blocks/paragraph/style.min.css?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/blocks/quote/style.min.css?ver=7.1.3
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-loader.min.js
+  crawled: http://assurino.com/index.php/wp-json/
+  crawled: http://assurino.com
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com
+  crawled: https://wordpress.org
+  crawled: http://assurino.com/index.php/feed/
+  crawled: http://assurino.com/index.php/comments/feed/
+  crawled: http://assurino.com/wp-includes/blocks/navigation/style.min.css?ver=7.1.3
+  crawled: http://assurino.com/wp-content/themes/twentytwentyfive/style.css?ver=1.2
+  crawled: http://assurino.com/index.php/wp-json/
+  crawled: http://assurino.com/xmlrpc.php?rsd
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1
+  crawled: http://assurino.com/wp-*.php
+  crawled: http://assurino.com/wp-admin/*
+  crawled: http://assurino.com/wp-content/uploads/*
+  crawled: http://assurino.com/wp-content/*
+  crawled: http://assurino.com/wp-content/plugins/*
+  crawled: http://assurino.com/wp-content/themes/twentytwentyfive/*
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: http://assurino.com/index.php/feed/
+  crawled: http://assurino.com/index.php/comments/feed/
+  crawled: http://assurino.com/wp-includes/blocks/site-title/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/page-list/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/navigation/style.min.css?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/blocks/group/style.min.css
+  crawled: http://www.w3.org/2000/svg
+  crawled: http://assurino.com/wp-includes/blocks/image/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/heading/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/paragraph/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/search/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/columns/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/spacer/style.min.css
+  crawled: http://assurino.com/wp-includes/blocks/navigation-link/style.min.css
+  crawled: http://assurino.com/wp-includes/css/dist/block-library/common.min.css
+  crawled: http://assurino.com/wp-includes/css/wp-block-template-skip-link.min.css
+  crawled: http://assurino.com/wp-content/themes/twentytwentyfive/style.css?ver=1.2
+  crawled: http://assurino.com/index.php/wp-json/
+  crawled: http://assurino.com/xmlrpc.php?rsd
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1
+  crawled: http://assurino.com/index.php/sample-page/
+  crawled: http://assurino.com/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb
+  crawled: https://s.w.org/images/core/emoji/17.0.2/72x72/
+  crawled: https://s.w.org/images/core/emoji/17.0.2/svg/
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3
+  crawled: http://assurino.com/wp-includes/js/wp-emoji-loader.min.js
+  crawled: https://assurino.com/wp-includes/blocks/image/style.min.css
+  crawled: https://assurino.com/wp-includes/blocks/search/style.min.css
+  crawled: http://www.w3.org/2000/svg
+  crawled: http://www.w3.org/2000/svg
+2026-10-12T12:49:49Z [INFO] Crawler discovered 60 candidate assets
+2026-10-12T12:49:49Z [INFO] Classified 80 assets
+2026-10-12T12:53:00Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T12:53:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports
+2026-10-12T12:55:28Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T12:55:28Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T12:55:29Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T12:55:35Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: assurino.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/assurino.com [scope=['assurino.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Read 8 finding(s); 3 in-scope path(s); 4500 candidate(s); 4500 request(s); 2 interesting; 4460 error(s).
+INFO   directory  1500 candidate(s)
+INFO   file       3000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports/fuzz.json
+2026-10-12T13:52:04Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports/fuzz.json
+2026-10-12T13:52:04Z [INFO] Active form stage (fill + trigger JS/XHR; scope: assurino.com)
+{"pages_probed": 1, "forms_found": 1, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "assurino.com", "top_score": 63}
+2026-10-12T13:52:09Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports (see triage.html)

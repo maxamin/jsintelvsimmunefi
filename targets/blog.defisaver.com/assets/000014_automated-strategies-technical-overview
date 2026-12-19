@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automated DeFi Strategies on DFS - Technical Overview</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Check out the Technical Overview of the Automated Strategies available on DeFi Saver app. How our Recipes work and how you can use them.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/automated-strategies-technical-overview/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Automated DeFi Strategies on DFS - Technical Overview">
+    <meta property="og:description" content="Check out the Technical Overview of the Automated Strategies available on DeFi Saver app. How our Recipes work and how you can use them.">
+    <meta property="og:url" content="https://blog.defisaver.com/automated-strategies-technical-overview/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/03/Cover.png">
+    <meta property="article:published_time" content="2022-03-04T17:32:57.000Z">
+    <meta property="article:modified_time" content="2023-06-08T12:19:19.000Z">
+    <meta property="article:tag" content="Product">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automated DeFi Strategies on DFS - Technical Overview">
+    <meta name="twitter:description" content="Check out the Technical Overview of the Automated Strategies available on DeFi Saver app. How our Recipes work and how you can use them.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/automated-strategies-technical-overview/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/03/Cover.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Nikola Vuković">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Product">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="612">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Nikola Vuković",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2022/03/IMG_7609-2.jpg",
+            "width": 1200,
+            "height": 1177
+        },
+        "url": "https://blog.defisaver.com/author/sterlu/",
+        "sameAs": []
+    },
+    "headline": "Automated DeFi Strategies on DFS - Technical Overview",
+    "url": "https://blog.defisaver.com/automated-strategies-technical-overview/",
+    "datePublished": "2022-03-04T17:32:57.000Z",
+    "dateModified": "2023-06-08T12:19:19.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2022/03/Cover.png",
+        "width": 1200,
+        "height": 612
+    },
+    "keywords": "Product",
+    "description": "Check out the Technical Overview of the Automated Strategies available on DeFi Saver app. How our Recipes work and how you can use them.",
+    "mainEntityOfPage": "https://blog.defisaver.com/automated-strategies-technical-overview/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-product tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-product tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/product/">Product</a>
+
+                <h1 class="gh-article-title">Automated Strategies - Technical Overview</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/sterlu/">
+                        <img src="https://blog.defisaver.com/content/images/2022/03/IMG_7609-2.jpg" alt="Nikola Vuković">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/sterlu/">Nikola Vuković</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-03-04">Mar 4, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">4 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Check out the Technical Overview of the Automated Strategies available on DeFi Saver app. How our Recipes work and how you can use them.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2022/03/Cover.png 300w,
+                    /content/images/size/w720/2022/03/Cover.png 720w,
+                    /content/images/size/w960/2022/03/Cover.png 960w,
+                    /content/images/size/w1200/2022/03/Cover.png 1200w,
+                    /content/images/size/w2000/2022/03/Cover.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2022/03/Cover.png"
+            alt="Automated Strategies - Technical Overview"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <h2 id="quick-recap">Quick recap</h2><p>(Largely adapted from our <a href="https://www.youtube.com/watch?v=nkroqlXCZyw&ref=blog.defisaver.com">EthDenver presentation</a>)</p><ul><li>As you may remember, DeFi Saver started off as CDP Saver back in early 2019. We focused on automating Maker CDPs, providing liquidation protection and automated leveraging. </li><li>As 2019 neared its end, Maker moved to a multi-collateral system. Limited liquidity meant that users couldn't migrate their CDPs whenever they wanted. We deployed another automation service which monitored liquidity, and migrated positions when available. </li><li>Along the way, CDP Saver expanded to other protocols and became DeFi Saver. Through 2020, we expanded our automation options to include Compound and Aave. </li><li>As DeFi Saver expanded the feature set, we were urged by users to automate other protocols as well, such as Liquity and Reflexer. Users also requested other automation strategies, such as <em>stop-loss</em> and <em>take profit </em>position closing<em>. </em>Developing a large, monolith system for each one of these wasn't feasible. We needed to streamline our process by:<br>  - Restructuring and generalizing our backend system. This would allow us to reuse common parts, and make adding new strategies a simpler task.<br>  - Making our contracts system modular. By having a contract system based on small and simple actions, we can create and update complex on-chain operations quicker, easier and cheaper.</li></ul><h2 id="recipes-strategies">Recipes &amp; Strategies</h2><p>If you've ever <em>Boosted</em> your CDP before, you know it has 3 basic steps:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/03/Recipe-2.png" class="kg-image" alt loading="lazy" width="1480" height="414" srcset="https://blog.defisaver.com/content/images/size/w600/2022/03/Recipe-2.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/03/Recipe-2.png 1000w, https://blog.defisaver.com/content/images/2022/03/Recipe-2.png 1480w" sizes="(min-width: 720px) 720px"></figure><p>Furthermore, larger Boosts can also be powered by flash loans, adding additional steps before and after. Most complex transactions, like loan protocol shifts, or creating leveraged positions, can be done by combining these same basic steps, too.</p><p>In order to make development of DeFi Saver's signature features quicker and easier, we developed a system of modular contracts (Actions), that can be easily combined into a single transaction (Recipe). This system is open-source and available for anyone to use via our <a href="https://github.com/defisaver/defisaver-sdk?ref=blog.defisaver.com">JavaScript SDK</a>.</p><p>We also launched the Recipe Creator as the system's proof of concept last year. It lowered the entry barrier for the famous DeFi Legos idea, and brought its power closer to users unfamiliar with Solidity. By dragging and dropping the actions in the Creator, a user can benefit from access to flash loans and create interactions between their wallet and multiple protocols.</p><p>This new smart contracts architecture was a mandatory change to our previous approach on the way to creating a more versatile automation system that could support a vast variety of automated Strategies.</p><p>An automated Strategy consists of a set of triggers, and a Recipe that gets executed when the trigger conditions are met. This is how our solution for a more generalized automation system looks like when broken down to basic elements.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/03/Strategy-4.png" class="kg-image" alt loading="lazy" width="1480" height="458" srcset="https://blog.defisaver.com/content/images/size/w600/2022/03/Strategy-4.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/03/Strategy-4.png 1000w, https://blog.defisaver.com/content/images/2022/03/Strategy-4.png 1480w" sizes="(min-width: 720px) 720px"></figure><h2 id="under-the-hood">Under the hood</h2><p>If you've ever looked into Maker's contract system, you know each position is owned by the user's <code>DsProxy</code> (what we refer to as a Smart Wallet). The situation is similar for other protocols used in DeFi Saver (like Aave &amp; Liquity). It's owned and solely managed by the user. It also provides an execution context, enabling execution of complex transactions. </p><p><code>DsProxy</code> contracts are fairly straightforward. The essence lies in the <code>execute</code> method. It allows the wallet's owner (the end user) to execute an arbitrary transaction, eg. a recipe. </p><p>These smart wallets also integrate an authorization system, allowing the user to allow external contracts to call the <code>execute</code> method. DeFi Saver's automation system uses this mechanism to allow our bots to execute the user's desired recipes. In order to keep this safe and trustless, the permission is given to the <code>ProxyAuth</code> contract, which is immutable, can only be called by the <code>StrategyExecutor</code> and can only call <code>RecipeExecutor.executeRecipeFromStrategy</code>. <code>RecipeExecutor</code> then checks if trigger conditions are met, and executes the recipe. </p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2022/03/Execution-flow-4.png" class="kg-image" alt loading="lazy" width="1480" height="417" srcset="https://blog.defisaver.com/content/images/size/w600/2022/03/Execution-flow-4.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/03/Execution-flow-4.png 1000w, https://blog.defisaver.com/content/images/2022/03/Execution-flow-4.png 1480w" sizes="(min-width: 720px) 720px"><figcaption>Execution flow</figcaption></figure><p>When a recipe is executed as part of a strategy, some parameters need to be variable because they depend on external factors and execution-time state. For example, the boost amount that depends on the current CDP ratio, the optimal exchange order that is calculated off-chain, etc. However, allowing all parameters to be specified by bots would be an important security flaw. For example, it could allow our system to specify a different CDP ID when executing a Repay, effectively providing a way to extract funds. To avoid this, most arguments of a strategy are hardcoded as part of the user's subscription to a strategy, such as CDP ID, wallet addresses, selected assets, etc. </p><p>With gas prices as high as they are on Ethereum L1, we always do our best to optimize gas usage as much as possible. A nice little hack we came up with for the new automation system is to avoid storing the whole subscription data on-chain (which is the most expensive part) and to only store the hash of the data, while logging the whole data in an event as backup. This way we ensure that the data is available and easily fetchable by anyone, while also verifying the full data structure against the hash by the <code>StrategyExecutor</code> whenever bots execute any strategy.</p><p><em>Note: this is a summary of more extensive documentation, available <a href="https://docs.defisaver.com/protocol/?ref=blog.defisaver.com">here</a>.</em></p><hr><p>Overall, this modular system provides a framework to more easily expand the scope of automated strategies available to the end user, while keeping the system as safe and trustless as it's always been. We're slowly rolling out the system, starting with one set of strategies that will protect users' Maker CDPs from liquidation by automatically withdrawing from their savings account (Yearn, mStable and Rari Finance) when needed, and paying back their debt. You'll be able to check these out as soon as <strong>Monday, March 7th</strong>.</p><p>Moving forward, we will slowly add other, long-requested strategies. Eventually, we hope to allow more tech-savvy end-users to create their own automated strategies from scratch. If this sounds like something you'd like to be a part of, drop us a <a href="https://twitter.com/DeFiSaver/?ref=blog.defisaver.com">tweet</a> or a <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">message</a>. As always, we'd love to hear your thoughts!</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/everything-you-need-to-know-about-on-chain-limit-orders/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg"
+                    alt="Everything you need to know about on-chain limit orders"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Everything you need to know about on-chain limit orders</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-30">Sep 30, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Catalyst communication protocol optimizations</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-35" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-35" />
+    <meta property="og:title" content="Catalyst communication protocol optimizations" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-35: Catalyst communication protocol optimizations</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-07-27T00:00:00.000Z">2021-07-27</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-35"
+              >https://adr.decentraland.org/adr/ADR-35</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pablitar">pablitar</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-35-coms-protocol-optimizations.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-35-coms-protocol-optimizations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-35-coms-protocol-optimizations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      We are facing some issues that need to be addressed. We can list a couple of them as
+      important:
+    </p>
+    <ul>
+      <li>
+        The hard limit of 100 people we currently have is not that bad for small events or some
+        games and expositions. But we have it for the whole world. We need to make better use of the
+        100 limit, which is of network size and not of people. We also need to improve this limit
+        for some situations, like big events.
+      </li>
+      <li>
+        New users have a hard time understanding realms. Since we didn’t make them an integral part
+        of UI/UX, the only way a user can know in which realm they are is in URL.
+      </li>
+      <li>
+        We don’t do enough to communicate the status of the realms to the users. A user can be alone
+        in a realm and don’t know why they aren’t seeing anyone, given that there could be a lot of
+        users in another realm.
+      </li>
+    </ul>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      We will start rolling out a series of Protocol optimizations to help Decentraland
+      communications systems to scale in different ways.
+    </p>
+    <p>Planned optimizations topics are:</p>
+    <ul>
+      <li>
+        Reduce complexity of layers for users, removing them completely, and by doing so, optimize
+        &quot;finding people in the world&quot;
+      </li>
+      <li>Enable vertical &amp; horizontal scallability</li>
+      <li>Optimizing connections topologies in P2P networks</li>
+      <li>Reduce latency between users</li>
+      <li>Increase success rate in WebRTC P2P connections</li>
+    </ul>
+    <h3>
+      <a
+        id="rationale-behind-the-removal-of-layers"
+        class="anchor"
+        aria-hidden="true"
+        href="#rationale-behind-the-removal-of-layers"
+      ></a
+      >Rationale behind the removal of &quot;layers&quot;
+    </h3>
+    <p>
+      Layers are logical &quot;connection groups&quot; inside the realms, as of today, realms are
+      mapped 1to1 with a catalyst instance. Inside the catalyst, it would be sub-optimal to connect
+      users all-to-all.
+    </p>
+    <p>
+      By default every catalyst have 28 layers, each one with a different color name. We can infer
+      then, that the maximum amount of concurrent users connected to a catalyst is 2800 users (28 *
+      100).
+    </p>
+    <p>Layers are the color after the name of the realm:</p>
+    <pre><code>artemis-amber
+        ^^^^^ layer
+^^^^^^^       realm
+</code></pre>
+    <p>Layers served some purposes during their existence:</p>
+    <ul>
+      <li>
+        To enable horizontal scallability in catalysts, without the need of DAO approval, each
+        catalyst have layers, which are groups of up to 100 users inside a catalyst.
+      </li>
+      <li>
+        By separating users logically, that gives the renderer some room to render fewer avatars and
+        therefore allocate more resources to the rendering of other assets.
+      </li>
+    </ul>
+    <p>
+      Layers served their purpose in early stages of the project, but the time has come to evolve
+      the protocol. Therefore we introduce <em>connection islands</em>.
+    </p>
+    <h4>
+      <a
+        id="what-are-connection-islands"
+        class="anchor"
+        aria-hidden="true"
+        href="#what-are-connection-islands"
+      ></a
+      >What are connection islands?
+    </h4>
+    <p>
+      Connection islands are groups of connections based on their geographical location, instead of
+      logic layers.
+    </p>
+    <p>
+      The implementation performs real-time clustering, organizing connections in islands (clusters)
+      of close peers, which will connect to each otheer
+    </p>
+    <p>That solves many problems:</p>
+    <ul>
+      <li>
+        Reduces the complexity to find people in the world: Only the realm is required now to find a
+        friend.
+      </li>
+      <li>
+        Optimizes finding people: it was common to join a realm with lots of people, but the
+        connection is assigned to a layer without people in the parcel you are standing. While in
+        other layers you may find people in that layer.
+      </li>
+      <li>
+        Removes the 2800 user limit: there can be virtually infinite islands in a catalyst, as long
+        as the resources of the server allow it.
+      </li>
+    </ul>
+    <p>
+      The implementation of the algorithm can be found at
+      <a href="https://github.com/decentraland/archipelago"
+        >https://github.com/decentraland/archipelago</a
+      >
+    </p>
+    <h2><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h2>
+    <p>Accepted</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <h3>
+      <a
+        id="call-to-action-for-scene-creators"
+        class="anchor"
+        aria-hidden="true"
+        href="#call-to-action-for-scene-creators"
+      ></a
+      >Call to action for scene creators
+    </h3>
+    <p>
+      The first change of those is the removal of layers. This week (July 26, 2021) the
+      <code>peer-testing</code> catalyst will have the new API and it won't have layers. Since
+      layers and realms were always a &quot;packed-string&quot;, the changes in the protocol should
+      not be harmful. But we understand some scenes <em>use the layers</em> from the realms. And
+      that will require adaptation from your end.
+    </p>
+    <h4>
+      <a id="changes-to-sdk-api" class="anchor" aria-hidden="true" href="#changes-to-sdk-api"></a
+      >Changes to SDK API
+    </h4>
+    <p>
+      Scene developers have access to a <code>EnvironmentAPI</code>, which they can use to get
+      information about current realm.
+    </p>
+    <p>
+      No changes to types have been made to maintain code compatibility. But when the player enters
+      a realm that doesn't have a layer (new API), it will now come with an empty string as layer.
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">import</span> { getCurrentRealm } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@decentraland/EnvironmentAPI&quot;</span>
+
+<span class="hljs-keyword">const</span> realm = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getCurrentRealm</span>()
+
+realm.<span class="hljs-property">layer</span> <span class="hljs-comment">// Will be &#x27;&#x27; (empty string) if the realm is &quot;new API&quot;</span>
+</code></pre>
+    <p>
+      This should work well for comparing a realm with another (for instance, if you need to check
+      that two realms are the same, you can use the same logic as before).
+    </p>
+    <p>
+      Will probably result in minor issues when showing the realm. For instance,
+      <code>artemis-</code>.
+    </p>
+    <p>
+      Keep in mind that realms with layers and realms without layers will coexist for some time, so
+      it'd be ideal to support both empty layer and not-empty layer in code.
+    </p>
+    <h4>
+      <a
+        id="changes-to-catalyst-apis"
+        class="anchor"
+        aria-hidden="true"
+        href="#changes-to-catalyst-apis"
+      ></a
+      >Changes to catalyst APIs
+    </h4>
+    <p>New catalysts won't have layers at all. This means:</p>
+    <ul>
+      <li><code>GET /comms/status?includeLayers=true</code> won't include any layer</li>
+      <li>All <code>GET /comms/layers/:layerId</code> endpoints have been removed</li>
+    </ul>
+    <p>
+      There are a couple of use cases for clients that have been considered, and new APIs have been
+      implemented:
+    </p>
+    <ul>
+      <li>
+        <code>GET /comms/status?includeUsersParcels=true</code> now includes a field
+        <code>usersCount</code> which contains the amount of users connected to this server. Also,
+        it contains a field <code>usersParcels</code> which is a list of the parcels of the users,
+        one entry for each user.
+      </li>
+      <li>
+        <code>GET /comms/islands</code> will return information about the islands (clusters)
+        calculated by the lighthouse. This may be disabled during high load because it can grow
+        large.
+      </li>
+      <li>
+        <code>GET /comms/islands/:islandId</code> will return information about a particular island.
+      </li>
+      <li>
+        <code>GET /comms/peers</code> will return information about the peers currently registered
+        by the lighthouse. This may be disabled during high load because it can grow large.
+      </li>
+    </ul>
+    <p>
+      Keep in mind that realms with layers and realms without layers will coexist for some time, so
+      you'll need to check the lighthouse version in order to see if it is old or new.
+    </p>
+    <p>For instance:</p>
+    <ul>
+      <li>
+        <code>GET /comms/status?includeLayers=true&amp;includeUsersParcels=true</code> if it is a
+        new catalyst will return something like this:
+      </li>
+    </ul>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;thor&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currenTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1627409585484</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;secure&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;53c191af95c8969a82d9a80acc58fd809f86ae11&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;catalystVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.2.0&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ready&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;usersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;usersParcels&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      Since it says &quot;version 1.0.0&quot;, and it doesn't include the attribute
+      <code>layers</code>, it doesn't have layers.
+    </p>
+    <p>If it is an old catalyst, will return something like this:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;heimdallr&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currenTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1627410339856</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;secure&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3ce6eff06d4605655fc5b801bfcbca2af9ab7dd9&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;catalystVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.2.0&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ready&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;layers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      You can also assume that if the response of
+      <code>GET /comms/status?includeLayers=true&amp;includeUsersParcels=true</code> includes the
+      attribute <code>layers</code>, then it is an old catalyst. And if it includes the attribute
+      <code>usersParcels</code> then it is a new catalyst.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

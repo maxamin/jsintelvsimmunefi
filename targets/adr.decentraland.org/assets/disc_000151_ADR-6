@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Decentraland&#x27;s git style guide</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-6" />
+    <meta property="og:title" content="Decentraland&#x27;s git style guide" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-6: Decentraland&#x27;s git style guide</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-10-16T00:00:00.000Z">2020-10-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-6"
+              >https://adr.decentraland.org/adr/ADR-6</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/eordano">eordano</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-6-git-style-guide.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-6-git-style-guide.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-6-git-style-guide.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-or-problem-to-solve"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-or-problem-to-solve"
+      ></a
+      >Context or problem to solve
+    </h2>
+    <ul>
+      <li>How should git histories look like?</li>
+      <li>What format should we use to write commit messages?</li>
+    </ul>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      We agreed on normalizing commit messages to master branches to avoid things like
+      <code>Merge pull request #15 from client/menduz-patch-10</code> in persuit of more semantic
+      messages like <code>fix: commit style guide, closes #15</code>. That is particularly helpful
+      in repositories with several contributors and fosters professionalism in open source
+      repositories.
+    </p>
+    <h3><a id="branches" class="anchor" aria-hidden="true" href="#branches"></a>Branches</h3>
+    <p>
+      When you work on a branch on a specific issue, we keep the spirit of
+      <a
+        href="https://medium.com/@hanuman_95739/how-to-integrate-branch-naming-commit-message-and-push-rules-in-gitlab-fe9cd642cc1a"
+        >semantic branch naming</a
+      >. Think of this as writing what is and what you are doing in a three word sentence The first
+      one must be oune of the list. For instance:
+    </p>
+    <pre><code>fix/wrong_host
+^  ^^------------^
+|  ||
+|  |+----&gt; Summary in present tense.
+|  +-----&gt; Slash
++--------&gt; Type: chore, docs, feat, fix, refactor, style, or test.
+</code></pre>
+    <p>Other examples are:</p>
+    <pre><code>docs/update_readme
+refactor/new_welcome_message
+</code></pre>
+    <p>
+      Look for the <em>Examples</em> in section <em>Commit messages</em> for a description of the
+      allowed branch types. It's OK to use hyphens (<code>-</code>) or underscores (<code>_</code>)
+      to replace spaces. Avoid any other special characters, like <code>#</code> or <code>$</code>,
+      as they might lead to problems, for example, when deploying the content using the branch name
+      as part of the URL. The branch name should match this regexp:
+      <code>(chore|docs|feat|fix|refactor|style|test)/[0-9a-zA-Z_-]+</code>
+    </p>
+    <h4><a id="exceptions" class="anchor" aria-hidden="true" href="#exceptions"></a>Exceptions:</h4>
+    <p>
+      This rules are ignored when you work on <em>environment</em> branches like
+      <code>master</code>, <code>development</code>, <code>staging</code> and so on.
+    </p>
+    <h2>
+      <a id="commit-messages" class="anchor" aria-hidden="true" href="#commit-messages"></a>Commit
+      messages
+    </h2>
+    <p>
+      In master branches and pull requests, we do
+      <a href="https://seesparkbox.com/foundry/semantic_commit_messages">semantic commits</a>.
+    </p>
+    <pre><code>feat: add hat wobble
+^--^  ^------------^
+|     |
+|     +-&gt; Summary in present tense.
+|
++-------&gt; Type: chore, docs, feat, fix, refactor, style, or test.
+</code></pre>
+    <p>Examples:</p>
+    <pre><code class="language-yaml"><span class="hljs-attr">chore:</span> <span class="hljs-string">add</span> <span class="hljs-string">Oyster</span> <span class="hljs-string">build</span> <span class="hljs-string">script</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">docs:</span> <span class="hljs-string">explain</span> <span class="hljs-string">hat</span> <span class="hljs-string">wobble</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">feat:</span> <span class="hljs-string">add</span> <span class="hljs-string">beta</span> <span class="hljs-string">sequence,</span> <span class="hljs-string">implements</span> <span class="hljs-comment">#332</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">fix:</span> <span class="hljs-string">remove</span> <span class="hljs-string">broken</span> <span class="hljs-string">confirmation</span> <span class="hljs-string">message,</span> <span class="hljs-string">closes</span> <span class="hljs-comment">#123</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">refactor:</span> <span class="hljs-string">share</span> <span class="hljs-string">logic</span> <span class="hljs-string">between</span> <span class="hljs-string">4d3d3d3</span> <span class="hljs-string">and</span> <span class="hljs-string">flarhgunnstow</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">style:</span> <span class="hljs-string">convert</span> <span class="hljs-string">tabs</span> <span class="hljs-string">to</span> <span class="hljs-string">spaces</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">test:</span> <span class="hljs-string">ensure</span> <span class="hljs-string">Tayne</span> <span class="hljs-string">retains</span> <span class="hljs-string">clothing</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">revert:</span> <span class="hljs-string">reverts</span> <span class="hljs-string">commit</span> <span class="hljs-string">4d3d3d3</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">break:</span> <span class="hljs-string">property</span> <span class="hljs-literal">no</span> <span class="hljs-string">longer</span> <span class="hljs-string">accepts</span> <span class="hljs-string">the</span> <span class="hljs-string">previous</span> <span class="hljs-string">data,</span> <span class="hljs-string">closes</span> <span class="hljs-comment">#289</span>
+</code></pre>
+    <h3>
+      <a id="allowed" class="anchor" aria-hidden="true" href="#allowed"></a>Allowed
+      <code>&lt;type&gt;</code> values:
+    </h3>
+    <ul>
+      <li><code>feat</code> new feature</li>
+      <li><code>fix</code> bug fix</li>
+      <li><code>docs</code> changes to the documentation</li>
+      <li><code>style</code> formatting, linting, etc; no production code change</li>
+      <li><code>refactor</code> refactoring production code, eg. renaming a variable</li>
+      <li><code>test</code> adding missing tests, refactoring tests; no production code change</li>
+      <li><code>chore</code> updating build tasks etc; no production code change</li>
+      <li><code>revert</code> a commit is being reverted</li>
+      <li>
+        <code>break</code> any change that could potentially cause failures in the applications that
+        consumes it
+      </li>
+    </ul>
+    <h2>
+      <a id="merge-pull-requests" class="anchor" aria-hidden="true" href="#merge-pull-requests"></a
+      >Merge pull requests
+    </h2>
+    <p>
+      We do squash and merge for pull requests. The squashed commit message must follow the
+      <a href="https://seesparkbox.com/foundry/semantic_commit_messages">semantic commits</a> rules.
+    </p>
+    <p>
+      Since we are squashing all the commits, inside a pull request's commits it is RECOMMENDED to
+      follow this same convention. It is a team/contributor decision, as long as the title of the PR
+      (and therefore the commit message to be merged) follows this reference.
+    </p>
+    <h2>
+      <a
+        id="referencing-issues-or-jira-tasks"
+        class="anchor"
+        aria-hidden="true"
+        href="#referencing-issues-or-jira-tasks"
+      ></a
+      >Referencing issues or JIRA tasks
+    </h2>
+    <p>Please refer to the issue so we can track the progress like this:</p>
+    <pre><code class="language-yaml"><span class="hljs-attr">fix:</span> <span class="hljs-string">some</span> <span class="hljs-string">bug,</span> <span class="hljs-string">closes</span> <span class="hljs-comment">#14</span>
+</code></pre>
+    <h2>
+      <a id="merge-commits" class="anchor" aria-hidden="true" href="#merge-commits"></a>Merge
+      commits
+    </h2>
+    <p>Avoid <code>Merge branch 'a' into 'master'</code> commit messages. Rebase when possible.</p>
+    <h2>
+      <a
+        id="merging-pull-requests"
+        class="anchor"
+        aria-hidden="true"
+        href="#merging-pull-requests"
+      ></a
+      >Merging pull requests
+    </h2>
+    <p>
+      To keep a good trace of all the changes in the repositories,
+      <b>&quot;Squash and merge&quot;</b> is the best option. All repositories should be configured
+      to accept only squash merges to <code>master</code> or environment branches.
+    </p>
+    <h1><a id="security" class="anchor" aria-hidden="true" href="#security"></a>Security</h1>
+    <p>
+      Sign all your commits with GPG. If you have a physical key, use that key. Otherwise set up a
+      GPG key in your computer. In the future we will add a CI process to verify commit signatures.
+    </p>
+    <ul>
+      <li>
+        <a href="https://github.com/blog/2144-gpg-signature-verification"
+          >https://github.com/blog/2144-gpg-signature-verification</a
+        >
+      </li>
+      <li>
+        <a href="https://help.github.com/articles/generating-a-new-gpg-key/"
+          >https://help.github.com/articles/generating-a-new-gpg-key/</a
+        >
+      </li>
+      <li>
+        <a href="https://help.github.com/articles/signing-commits-using-gpg/"
+          >https://help.github.com/articles/signing-commits-using-gpg/</a
+        >
+      </li>
+    </ul>
+    <p>
+      <em
+        >This definition was migrated from the archived
+        <a href="https://github.com/decentraland/standards/blob/master/standards/git-usage.md"
+          >standards</a
+        >
+        repository.</em
+      >
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

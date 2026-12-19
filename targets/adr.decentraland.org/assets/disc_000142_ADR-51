@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Catalyst Content validations</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-51" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-51" />
+    <meta property="og:title" content="Catalyst Content validations" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-51: Catalyst Content validations</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-02-02T00:00:00.000Z">2022-02-02</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-51"
+              >https://adr.decentraland.org/adr/ADR-51</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-51-catalyst-content-validations.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-51-catalyst-content-validations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-51-catalyst-content-validations.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Catalysts receive entity deployments that will be stored and distributed among them. Some
+      validations are executed for each entity deployment, depending on the context and entity type.
+    </p>
+    <p>
+      Most validations need information about the Catalyst content state and external dependencies
+      like The Graph, which makes them very hard to predict, i.e. we can't ensure an entity
+      deployment will be correct without validating it in a given context.
+    </p>
+    <p>
+      On the other hand, we have some stateless validations that may be useful to run before
+      actually doing a deployment, like metadata schema and hashes validations.
+    </p>
+    <p>
+      Adding an entity type to a Catalyst requires a tedious effort which envolves defining schemas,
+      relations and validations in different repositories.
+    </p>
+    <p>
+      For instance, adding a validation to the Catalyst can be overwhelming for a developer from
+      outside the Platform team.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      Validations will be moved to a library that will not depend on any other than definitions like
+      schemas and types.
+    </p>
+    <p>
+      The library will require a set of functions, defined in an interface, to perform validations
+      of the entities. Such functions will be needed to interact with the outside world i.e. The
+      Graph.
+    </p>
+    <p>
+      Needless to say, the content servers and potentially other tools (like the builder or the cli)
+      will provide these functions to run validations anywhere.
+    </p>
+    <p>
+      All validations will know this context and will decide if must do something different, but no
+      validation list per context will exist, i.e. all validations will run on each deployment.
+    </p>
+    <p>
+      Also, the concept of &quot;entity version&quot; will be removed, instead, timestamps will be
+      used to perform protocol change validations. That is so, to avoid duplicated/deprecation
+      logic. An example of this timestamp mechanism is defined in (ADR-45)<a href="/adr/ADR-45">1</a
+      >.
+    </p>
+    <h3>
+      <a id="validations" class="anchor" aria-hidden="true" href="#validations"></a>Validations
+    </h3>
+    <p>The following (named) validations MUST be executed in every entity:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/signature.md">SIGNATURE</a></li>
+      <li><a href="./resources/ADR-51/ipfs-hashing.md">IPFS HASHING</a></li>
+      <li><a href="./resources/ADR-51/structure.md">STRUCTURE</a></li>
+      <li><a href="./resources/ADR-51/metadata-schema.md">METADATA SCHEMA</a></li>
+      <li><a href="./resources/ADR-51/content.md">CONTENT</a></li>
+      <li><a href="./resources/ADR-51/size.md">SIZE</a></li>
+      <li><a href="./resources/ADR-51/access.md">ACCESS</a></li>
+    </ul>
+    <p>PROFILE entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/profile-access.md">PROFILE ACCESS</a></li>
+      <li><a href="./resources/ADR-51/profile-thumbnail.md">PROFILE THUMBNAIL</a></li>
+      <li><a href="./resources/ADR-51/profile-files.md">PROFILE FILES</a></li>
+    </ul>
+    <p>SCENE entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/scene-access.md">SCENE ACCESS</a></li>
+    </ul>
+    <p>STORE entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/store-access.md">STORE ACCESS</a></li>
+    </ul>
+    <p>WEARABLE entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/wearable-access.md">WEARABLE ACCESS</a></li>
+      <li><a href="./resources/ADR-51/item-thumbnail.md">ITEM THUMBNAIL</a></li>
+      <li><a href="./resources/ADR-51/item-size.md">ITEM SIZE</a></li>
+    </ul>
+    <p>EMOTE entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/emote-access.md">EMOTE ACCESS</a></li>
+      <li><a href="./resources/ADR-51/item-thumbnail.md">ITEM THUMBNAIL</a></li>
+      <li>
+        <a href="./resources/ADR-51/item-size.md">ITEM SIZE</a> (<a href="/adr/ADR-246"
+          >see updates</a
+        >)
+      </li>
+    </ul>
+    <p>OUTFITS entities will have following validations:</p>
+    <ul>
+      <li><a href="./resources/ADR-51/outfits-access.md">OUTFITS ACCESS</a></li>
+      <li><a href="./resources/ADR-51/outfits-static.md">OUTFITS STATIC</a></li>
+    </ul>
+    <h2><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h2>
+    <p>Accepted.</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <p>Will create a starting point to track entities changes.</p>
+    <p>
+      An ADR will be created to change any of these statements or add a new entity type, describing
+      which validations will run.
+    </p>
+    <p>Adding validations will be easier any developer.</p>
+    <p>Catalysts will need to provide external calls that may introduce some complexity.</p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

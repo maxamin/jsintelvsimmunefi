@@ -1,0 +1,80 @@
+[
+  {
+    "host": "assets.borogove.app",
+    "risk_score": 2182,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 2166,
+      "endpoints": 16,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 1,
+      "medium": 202,
+      "low": 2
+    },
+    "finding_count": 206,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval... 116 (len 16)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "goog..._V-A (len 27)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 10 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 15 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 19 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 27 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 28 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 32 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 34 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 36 (len 36)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 14,
+    "sensitive_endpoints": [
+      "/AuthTokenProvider",
+      "/__/firebase/6.6.2/firebase-auth.js",
+      "/authwrapper",
+      "/v1/token"
+    ]
+  }
+]

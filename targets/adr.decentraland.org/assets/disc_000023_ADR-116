@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Content-Server Fast Bootstrapping</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-116" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-116" />
+    <meta property="og:title" content="Content-Server Fast Bootstrapping" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-116: Content-Server Fast Bootstrapping</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-02T00:00:00.000Z">2022-09-02</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-116"
+              >https://adr.decentraland.org/adr/ADR-116</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pedrotambo">pedrotambo</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-116-fast-bootstrapping.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-116-fast-bootstrapping.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-116-fast-bootstrapping.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      Every time a Catalyst is restarted, the content server processes a snapshot containing all the
+      active entities for each server. It reads all the entities in these snapshots and deploys the
+      ones that it does not already have locally. This process takes up to ~half an hour. This
+      mechanism is defined in the <a href="/adr/ADR-52">ADR-52</a>, please read the document for
+      more context. This document discusses and proposes solutions to improve this situation.
+    </p>
+    <h1><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h1>
+    <p>
+      Every time a Catalyst is started a Catalyst takes up to half an hour to be ready. It's a
+      necessary process to be synchronized with the rest of the catalysts. But this brings many
+      complexities:
+    </p>
+    <ol>
+      <li>The catalyst being restarted has a downtime of ~30 min.</li>
+      <li>
+        The network consumption is high. The rest of the catalysts have to serve the snapshot files
+        that are really big (~1GB).
+      </li>
+      <li>
+        Most of the entities are re-processed each restart. They were already processed in previous
+        restarts.
+      </li>
+    </ol>
+    <p>
+      With this work, we estimate to delete or reduce as much as possible the job of re-processing
+      entities that were already processed. We estimate to reduce the bootstrapping time to less
+      than 5 minutes.
+    </p>
+    <h1>
+      <a id="technical-details" class="anchor" aria-hidden="true" href="#technical-details"></a
+      >Technical details
+    </h1>
+    <p>
+      Every 6 hours a Catalyst runs a job that re-creates a snapshot file that contains all its
+      active entity hashes and also the timestamp of the latest entity included. When a Catalyst
+      starts, it asks each of the rest of the nodes for this snapshot file and processes all of
+      them. A snapshot is at most ~6 hs outdated. Then using the timestamp of the last entity
+      included in it, asks for the &quot;newest&quot; active entities using an expensive endpoint
+      /pointer-changes. Before the snapshots mechanism, the /pointer-changes was used to synchronize
+      the whole catalyst and there were performance issues. It is a huge improvement for starting a
+      catalyst from scratch and it works relatively fine for a synchronization not from scratch
+      (i.e. normal restart). But we want to continue improving that by solving the problem where for
+      each restart it needs to process the whole snapshot in order to be up to date
+      <b>even though the downtime is very little</b>.
+    </p>
+    <figure>
+      <img alt="Old snapshot" src="resources/RFC-16/old_snapshot.png" />
+    </figure>
+    <h1><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h1>
+    <p>
+      Leverage the snapshots mechanism by partitioning the snapshots by time range. The snapshot
+      structure and how it is processed will remain the same. A Catalyst will serve the content of
+      all its active entities in multiple snapshots separated by its entity timestamp. Any time a
+      snapshot is processed, a Catalyst remembers this and won't process it again anymore.
+    </p>
+    <h3>
+      <a id="snapshot-generation" class="anchor" aria-hidden="true" href="#snapshot-generation"></a
+      >Snapshot generation
+    </h3>
+    <p>
+      Instead of generating a complete snapshot every 6 hs, it will generate snapshots as time goes
+      by only for the newest entities. Let's say the snapshot units are daily, weekly, monthly and
+      yearly. It will create daily snapshots until a week has passed, then it will replace the 7
+      daily snapshots with the weekly one and continue generating daily snapshots again. The same
+      logic goes for weekly, monthly and yearly snapshots.
+    </p>
+    <figure>
+      <img alt="Multiple snapshots" src="resources/RFC-16/multiple_snapshots.png" />
+    </figure>
+    <p>
+      All the Catalysts will have the same initial timestamp
+      <em
+        ><b>t<sub>initial</sub></b></em
+      >
+      from which they will generate the same time ranges for the snapshots:
+      <em
+        >[t<sub>initial</sub>, t<sub>1</sub>], [t<sub>1</sub>, t<sub>2</sub>], ...,[t<sub>n-1</sub>,
+        t<sub>n</sub>]</em
+      >.
+    </p>
+    <p>
+      Given a time range <em>[t<sub>1</sub>, t<sub>2</sub>]</em>, a snapshot would contain &quot;<em
+        >all the entities with <code>entityTimestamp</code> within [t<sub>1</sub>,t<sub>2</sub>]
+        that are <b>active at the time of generation</b></em
+      >&quot;. The information associated to an entity in a snapshot is constant data across all
+      Catalysts: <em>entityId, entityType, scene, pointers, authChain</em> and
+      <em>entityTimestamp</em>. This is really useful because it implies eventual convergence of the
+      snapshot in the different Catalysts. It is eventual because it depends on the
+      <em>generation time</em> of the snapshot.
+    </p>
+    <h3>
+      <a
+        id="snapshot-process-at-bootstrap"
+        class="anchor"
+        aria-hidden="true"
+        href="#snapshot-process-at-bootstrap"
+      ></a
+      >Snapshot process at bootstrap
+    </h3>
+    <p>
+      A Catalyst asks the other Catalysts in the network for one for the snapshots, then it will
+      process it by deploying all the entities within it, but will save in the database the snapshot
+      hash. Next time a Catalyst sees these hashes, it won't process the same snapshot again. Note:
+      if one deployment of a snapshot fails, it is persisted as a failed deployment in the database,
+      so the snapshot can be considered as processed. It'll be retried in the future.
+    </p>
+    <p>This way we avoid reprocessing snapshots but two complexities arise:</p>
+    <ol>
+      <li>
+        When replacing a set of snapshots by another bigger one, the hash of the bigger one is not
+        known by a Catalyst that already processed the smaller replaced ones.
+      </li>
+      <li>
+        When a snapshot gets too old, it could contain many entities that were active in the
+        snapshot generation time but no longer are. To solve this, from time to time a new snapshot
+        generation for the same time range can be re-generated. It would contain a subset of the
+        active entities in the previous snapshot.
+      </li>
+    </ol>
+    <p>
+      To address this situation, it is proposed that the Catalyst serving the active entities,
+      provides: a. The hash of the snapshot b. A list of hashes that it replaces. Now a Catalyst
+      processing the snapshots would process the snapshot only if it hasn't processed its hash or
+      one hash of the list of replaced ones.
+    </p>
+    <figure>
+      <img alt="snapshot_replacement" src="resources/RFC-16/snapshot_replacement.png" />
+    </figure>
+    <p>The returned objects from the endpoint <code>/snapshots</code> will change to:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-attr">snapshots</span>: <span class="hljs-title class_">SnapshotMetadata</span>[] = <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&quot;/snapshots&quot;</span>)
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">SnapshotMetadata</span> = {
+  <span class="hljs-attr">hash</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">timeRange</span>: {
+    <span class="hljs-attr">initTimestamp</span>: <span class="hljs-built_in">number</span>
+    <span class="hljs-attr">endTimestamp</span>: <span class="hljs-built_in">number</span>
+  }
+  <span class="hljs-attr">numberOfEntities</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">replacedSnapshotHashes</span>?: <span class="hljs-built_in">string</span>[]
+}
+</code></pre>
+    <h1><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h1>
+    <p>
+      There will be important performance improvements in the Catalyst bootstrap when a synced
+      Catalyst is restarted:
+    </p>
+    <ol>
+      <li>Reduce the Catalyst downtime from ~30 min to less than 5 min.</li>
+      <li>Reduce the network traffic of 1 GB per node to something way smaller.</li>
+      <li>Process an active entity from a snapshot only once.</li>
+      <li>
+        Don't generate a big snapshot file making an expensive db query call that scans the huge db
+        table and avoids making high I/O tasks writing the file each time a Catalyst is restarted.
+      </li>
+    </ol>
+    <h1>
+      <a
+        id="competition-alternatives"
+        class="anchor"
+        aria-hidden="true"
+        href="#competition-alternatives"
+      ></a
+      >Competition (alternatives)
+    </h1>
+    <ul>
+      <li>Do the same but separated by entity type.</li>
+      <li>
+        Apply this mechanism only to profiles. The rest of the entities continue as full snapshots.
+      </li>
+    </ul>
+    <h1><a id="faq" class="anchor" aria-hidden="true" href="#faq"></a>FAQ</h1>
+    <ul>
+      <li>
+        How will the transition be where multiple Catalysts have a different behavior in
+        <code>/snapshots</code>? In the first version of the Fast Boostrapping code, the big
+        snapshot will be still generated and served in the <code>/snapshot</code> endpoint. If a
+        Catalyst fails to read the snapshots in <code>/snapshots</code> it'll make a fallback to the
+        old <code>/snapshot</code> endpoint.
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

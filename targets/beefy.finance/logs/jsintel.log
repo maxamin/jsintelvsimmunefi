@@ -1,0 +1,29 @@
+2026-10-13T04:54:16Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T04:54:16Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T04:54:16Z [INFO] Crawl scope anchored to authorized scope: beefy.finance
+2026-10-13T04:54:16Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T04:54:19Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/beefy.finance/assets/services.txt
+2026-10-13T04:54:19Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T04:54:20Z [INFO] Seed https://beefy.finance resolved to https://beefy.finance/
+2026-10-13T04:54:20Z [INFO] Crawl scope (registered domains): beefy.finance
+2026-10-13T04:54:20Z [INFO] Crawling with katana (depth 5)
+2026-10-13T04:54:20Z [INFO] Verbose crawl of: https://beefy.finance/
+2026-10-13T04:57:48Z [INFO] Crawler saw 880 total URLs before asset filtering
+2026-10-13T04:57:49Z [INFO] Crawler discovered 88 candidate assets
+2026-10-13T04:57:49Z [INFO] Classified 100 assets
+2026-10-13T04:57:56Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports/assets.json
+2026-10-13T04:58:10Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports
+2026-10-13T05:04:45Z [INFO] Discovery round 1: fetched 152 new in-scope asset(s)
+2026-10-13T05:05:11Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports
+2026-10-13T05:12:43Z [INFO] Discovery round 2: fetched 139 new in-scope asset(s)
+2026-10-13T05:12:58Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports
+2026-10-13T05:21:48Z [INFO] Discovery round 3: fetched 156 new in-scope asset(s)
+2026-10-13T05:22:22Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports
+2026-10-13T05:22:22Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T05:22:23Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T05:22:32Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: beefy.finance)
+2026-10-13T06:05:35Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports/fuzz.json
+2026-10-13T06:05:35Z [INFO] Active form stage (fill + trigger JS/XHR; scope: beefy.finance)
+{"pages_probed": 1, "forms_found": 1, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T06:05:40Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/beefy.finance/reports (see triage.html)

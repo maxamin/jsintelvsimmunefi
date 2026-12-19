@@ -1,0 +1,348 @@
+2026-10-11T21:36:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T21:36:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T21:36:31Z [INFO] Crawl scope anchored to authorized scope: app.mux.network
+2026-10-11T21:36:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T21:36:34Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.mux.network/assets/services.txt
+2026-10-11T21:36:34Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T21:36:36Z [INFO] Seed https://app.mux.network resolved to https://app.mux.network/
+2026-10-11T21:36:36Z [INFO] Crawl scope (registered domains): app.mux.network
+2026-10-11T21:36:36Z [INFO] Crawling with katana (depth 5)
+2026-10-11T21:36:36Z [INFO] Verbose crawl of: https://app.mux.network/
+/root/jsintel/modules/crawler.sh: line 170: 899615 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-11T21:40:25Z [INFO] Crawler saw 302 total URLs before asset filtering
+  crawled: https://app.mux.network/
+  crawled: https://app.mux.network/iconfont/fonts/svgxuse.min.js
+  crawled: https://app.mux.network/iconfont/index.css?v=1.0.2
+  crawled: https://app.mux.network/iconfont/iconfont.css?v=1.0.2
+  crawled: https://app.mux.network/manifest.json
+  crawled: https://app.mux.network/data.json
+  crawled: https://app.mux.network/css/mux~app.b5f2ce7b.css
+  crawled: https://app.mux.network/js/mux~app.fb061f18.js
+  crawled: https://app.mux.network/js/mux~chunk-vendors.21b13f38.js
+  crawled: https://app.mux.network/api/data/wallet_data
+  crawled: https://app.mux.network/api/blocked
+  crawled: https://app.mux.network/api/data
+  crawled: https://forum.mux.network/t/add-30-minute-minimum-position-holding-time-to-arb-usd-positions-under-the-muxlp-pool/107%5C%5C
+  crawled: https://docs.mux.network/protocol/online-issues%5C%5C
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/
+  crawled: https://app.mux.network/api/oracle
+  crawled: https://app.mux.network/service-worker.js
+  crawled: https://app.mux.network/share
+  crawled: https://forum.mux.network/plugins/discourse-client-performance/javascripts/discourse-client-performance.js?v=a7b922e8787e07682fc55636ddbe93c4307c315489def4c7a44d5d46bf814e3c
+  crawled: https://forum.mux.network/opensearch.xml
+  crawled: https://pre-release.mux.network/api
+  crawled: https://forum.mux.network/404
+  crawled: https://pre-release.mux.network/api/blocked
+  crawled: https://forum.mux.network/login
+  crawled: https://forum.mux.network/signup
+  crawled: https://forum.mux.network/t/proposal-allocate-up-to-500k-from-pol-to-the-mcb-usdc-pair-liquidity-on-uniswap-arbitrum/208
+  crawled: https://forum.mux.network/search?q=
+  crawled: https://forum.mux.network/t/proposal-amendment-to-the-protocol-income-distribution-temporarily-allocate-15-of-protocol-income-from-vemux-to-muxlp/204
+  crawled: https://forum.mux.network/t/request-for-update-on-the-incubated-project-mentioned-in-may-2026/339
+  crawled: https://forum.mux.network/t/proposal-move-up-to-1m-from-the-mux-v2-pol-to-mux-v3-pol/317
+  crawled: https://forum.mux.network/t/proposal-reserve-1-55m-from-pol-for-sept-2024-sept-2025-development-marketing-budget/211
+  crawled: https://forum.mux.network/t/proposal-start-another-round-of-discussions-to-change-mux-tokenomics/197
+  crawled: https://forum.mux.network/c/proposal/7
+  crawled: https://forum.mux.network/t/proposal-use-pol-to-maintain-mcb-liquidity-and-price-pegged-to-pol-value/333
+  crawled: https://forum.mux.network/t/proposal-reserve-1-25m-from-pol-for-sept-2025-aug-2026-development-marketing-budget/329
+  crawled: https://forum.mux.network/latest
+  crawled: https://forum.mux.network/t/proposal-purchase-the-ftx-and-alameda-mcb-holdings-from-third-party-resellers/203
+  crawled: https://forum.mux.network/
+  crawled: https://forum.mux.network
+  crawled: https://forum.mux.network/t/proposal-orderly-wind-down-of-mux-protocol-with-pro-rata-redemption-of-pol-and-an-alternative-lean-mode-path/332
+  crawled: https://forum.mux.network/client-performance/report.json
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/package.json
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/datafeed-api.d.ts
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/charting_library.standalone.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/charting_library.esm.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/charting_library.cjs.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/charting_library.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/symbol-search-dialog.4e741ef8a94e2a1cdf8c.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/chart.v4.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/vendors.3197279804dd7477f3fb.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/take-chart-image-impl.013638618dfc6d4c1eaa.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/symbol-info-dialog-impl.6aa56a0ae77115394b2f.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/study-template-dialog.fd30d0463b77c8858d31.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/charting_library.d.ts
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/study-property-pages-with-definitions.72083d0a0868166ca2b7.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/study-pane-views.d9686c973fa1f1a93ff4.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/study-market.aaf59e23fa593dd538bc.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/study-inputs-pane-views.1763111669ad2eaa2f52.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/source-properties-editor.6854af2788acfa4ef4d4.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/simple-dialog.4965864a1f87b628af01.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/show-theme-save-dialog.b99932982e0d8e47d562.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/share-chart-to-social-utils.830f7e41690ac8285de5.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/series-pane-views.d49b8ec162ba0c43260c.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/series-icons-map.9d92dfe755e0c94c0c8d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/runtime.f1210af3518e525e94d7.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/restricted-toolset.8f58ab2a275c8e1f72b1.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/redux.e48a9c831cd697f8a38d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/react.13567dea1b1173009d35.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/new-edit-object-dialog.e069889125138e0cf97a.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/object-tree-dialog.ec325666665d14d13dd5.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/new-confirm-inputs-dialog.88813711209cf273d882.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/manage-drawings-dialog.ce43d4b42ea019cc5518.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/lt-property-pages-with-definitions.ced0df22c184338b3396.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/load-chart-dialog.418fa6c99a7803f5cc10.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/lollipop-tooltip-renderer.76349a508c9e9d8b8af2.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/line-tools-icons.2ebfde56d4ef0139cc64.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/header-toolbar.d302e948bcd970bc1897.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/get-error-card.dfe1662b6e974e519b68.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/hammerjs.c69dac2431e462e3fc71.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/lt-pane-views.a54c6c59d86ab4d390bf.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/go-to-date-dialog-impl.dadfac644efdcd254d91.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/general-property-page.86f95ff011c77a44071d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/general-chart-properties-dialog.742b577b84c6f9fdb26f.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/full-tooltips-popup.c97f4f88ba2959dd66bb.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/export-data.429732b8c4ae52bcac7d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/ed68e83c16f77203e73dbc4c3a7c7fa1.cur
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/floating-toolbars.913e12fe2b73959f49ca.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/drawing-toolbar.8399395e7103ba30e756.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/custom-intervals-add-dialog.3506afd973a0a43dc42a.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/currency-label-menu.6dde8a17826b1fb3712c.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/context-menu-renderer.9a0385060e4241baf12d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/compare-model.08356f64fbfcdcdc3776.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/chart-widget-gui.9891573a47b469e91df5.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/chart-screenshot-hint.6d0f2e7ac3cebd7b650c.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/chart-event-hint.cb517ed06ee9725b8a76.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/chart-bottom-toolbar.05a57b6389d7ddc2a351.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/change-interval-dialog.15fea722d205fbdde7d1.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/add-compare-dialog.0e0f4b81cf8178378c14.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9917.f67e7443dbbc7357fda3.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9843.9822f0a3a15262042b3e.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9917.f67e7443dbbc7357fda3.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9843.9822f0a3a15262042b3e.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9772.0967c8fb7beae0056cf7.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9602.a0fc3bf3e40760a87f74.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9628.8f8514eafeb1da3bbdee.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9602.a0fc3bf3e40760a87f74.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9448.cd38beceb14c87b723f6.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9448.cd38beceb14c87b723f6.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9423.0ad3a6d06b6bac488bb0.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9305.009b7d4c21c45de9ca48.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9423.0ad3a6d06b6bac488bb0.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9354.a21ae4055d6f7729f892.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9354.a21ae4055d6f7729f892.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9256.c6fbca120598828685f3.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8969.d72c3357aff6000fd03e.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/9256.c6fbca120598828685f3.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8969.d72c3357aff6000fd03e.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8933.9d36818107c1f276f948.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8858.535457f61e1b51d9add2.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8933.9d36818107c1f276f948.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8858.535457f61e1b51d9add2.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8856.15adfc3af04a9cdeadc5.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8856.15adfc3af04a9cdeadc5.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8680.a98f949c3d71bf32d2c7.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8625.2718a9cf5d44ca766c9d.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8604.9200d240b82687bc2a27.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8445.e3ed5f183ca7539d37f0.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/847.0e2ec220427667ac4afb.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8434.99d7135551ebc9e84366.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/83.46ce2798763a3d5c2748.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8445.e3ed5f183ca7539d37f0.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/83.46ce2798763a3d5c2748.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8193.01090d4d9384825040ad.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/8193.01090d4d9384825040ad.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7962.eed46026b7fd77b57cb3.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7936.1e4e780ffda134d965f5.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7936.1e4e780ffda134d965f5.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7799.681df0cf83dba8ef3cc5.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7757.6d2b490c3cc2ed78d4dd.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7703.be823882173b57ef030c.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7610.9e79032a52ca259701ef.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7610.9e79032a52ca259701ef.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7607.99350c6a482907066b03.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7607.99350c6a482907066b03.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7591.cea4aee1089cbf340ee7.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7400.30502d5397989951046f.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7400.30502d5397989951046f.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/739.ac9682232ee125adb331.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7371.81bb2bc38b8ec23308e1.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7365.fb40181a46db7cf2d8b0.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7353.9bb4f9381a2ee34bec3c.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7353.9bb4f9381a2ee34bec3c.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/708.7f4b99c8dfd3f4cda1d1.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/706.af12d57a740fb6b1ba5b.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/706.af12d57a740fb6b1ba5b.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7039.873153a7278857ebfcd1.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/7039.873153a7278857ebfcd1.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6637.b9569ad7b9c1ffb59c7c.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6612.6ea4b89e354fef333be4.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6612.6ea4b89e354fef333be4.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6548.bda2305976fecdd6ca1a.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6473.e5bfe6a8cd8097cebb56.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6548.bda2305976fecdd6ca1a.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6333.75d8cc7be7c14f60fb3b.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6333.75d8cc7be7c14f60fb3b.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6253.8ddff4c976b3edf9f34c.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6253.8ddff4c976b3edf9f34c.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6143.1f43f1c13a5153841646.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6062.56b57d0c5c641ee6c503.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6143.1f43f1c13a5153841646.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/6062.56b57d0c5c641ee6c503.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5984.fce1e6b0306b3072be07.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/587.144039f5c693ee079edb.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5984.fce1e6b0306b3072be07.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/587.144039f5c693ee079edb.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5698.9f7ef23e439b8f550541.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5698.9f7ef23e439b8f550541.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5637.a1b98549b1c9f19a01cf.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5551.407668886ab3145df3b5.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5527.b19a3c2c68b0d873fe2b.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5453.142c8996edfadb5669ae.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5453.142c8996edfadb5669ae.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5410.21bcd4914bfb1cf880be.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5410.21bcd4914bfb1cf880be.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5383.22c502e2ba80f4b4fc32.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5254.776db7a6898f96fdd81f.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5019.5e7f23f81809b4af9b28.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/5030.3f535fc5b94422bc913a.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4985.6abfd9453389325f7436.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4985.6abfd9453389325f7436.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4940.6aeb4a6f298568a71905.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4882.acb0c10fdfd40a912b89.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4882.acb0c10fdfd40a912b89.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4834.07c319579bda11b57fc3.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4834.07c319579bda11b57fc3.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4736.2eccdb294faa8c6685ac.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4652.c4c887154b57ce62bd2d.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4652.c4c887154b57ce62bd2d.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4595.6423e4f6860a7dd905ff.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/439.cf0a8c77353b34e465e2.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/439.cf0a8c77353b34e465e2.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4336.1228643b9325cd73ea59.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4336.1228643b9325cd73ea59.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4093.8b84af355871cc700cb8.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4078.43552fd4fee41d29f435.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/4078.43552fd4fee41d29f435.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3996.3cdbd2dcf744b8239723.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3996.3cdbd2dcf744b8239723.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3894.6c50d72ee9e079af3dab.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3894.6c50d72ee9e079af3dab.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3708.b21be6dee862262304cf.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3708.b21be6dee862262304cf.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3590.9ba8c934cf8289ea708f.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3537.273ebe86a4260eff8e80.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3537.273ebe86a4260eff8e80.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3463.65423ae1c1f3301a6bc0.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/339.79f004acba5fa5c1b85f.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/339.79f004acba5fa5c1b85f.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3223.783979b0683ba0a325de.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/3223.783979b0683ba0a325de.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/306.547d2bcc2b4af2c3a922.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2850.8a920beb86b4e0f023f2.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2850.8a920beb86b4e0f023f2.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2778.22f147dbe677a02ae3db.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2778.22f147dbe677a02ae3db.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2614.9b290389192f690dd33c.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2614.9b290389192f690dd33c.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2444.89916595bdde00535f06.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2402.4ce4e3425dce9bceed85.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2391.07217bcacc2a0c3b5526.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2359.18a49f656f3259463f4f.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2321.4f5fec7d39b99277caa5.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2321.4f5fec7d39b99277caa5.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2273.c8e768dcdd52b58e948e.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2269.e35db23226edaf77f36d.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2269.e35db23226edaf77f36d.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2162.da7cb9d498f064a9ef84.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2162.da7cb9d498f064a9ef84.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/2091.b5cd26b120d8f015a5f6.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1941.ae71d13122bc90f281f2.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1829.1d41207f53b42b7a2cba.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1778.3dcfedd5fc468612cdc9.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/167.4a7b6d5ac49e0365fb9f.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/167.4a7b6d5ac49e0365fb9f.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1529.30943dc0c4f6a9ddaaa6.js
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1413.0beb5c102530e80c962f.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1413.0beb5c102530e80c962f.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1403.5c193407bf9023ec51df.rtl.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/1403.5c193407bf9023ec51df.css
+  crawled: https://app.mux.network/vendor/charting_library/charting_library/bundles/0579d40b812fa2c3ffe72e5803a6e14c.cur
+  crawled: https://app.mux.network/json/user-recall.json
+  crawled: https://app.mux.network/js/mux~trader-analytics.2a7627ee.js
+  crawled: https://app.mux.network/js/mux~stake.f6f21fd7.js
+  crawled: https://app.mux.network/js/mux~redeem.36851485.js
+  crawled: https://app.mux.network/js/mux~referral.0d4726f7.js
+  crawled: https://app.mux.network/js/mux~r.6e5f44df.js
+  crawled: https://stats.mux.network/api/public/dashboard/50950d8e-e8da-4a44-91f1-f667d4ee425a/dashcard/466/card/374
+  crawled: https://app.mux.network/js/mux~mux-v3-neutral-vaults.8494df74.js
+  crawled: https://app.mux.network/js/mux~mux-v3-liquidity.ff683afa.js
+  crawled: https://app.mux.network/js/mux~mux-v3-leveraged-mining.4b75989d.js
+  crawled: https://app.mux.network/js/mux~mux-v3-elemental-pool.862e7804.js
+  crawled: https://app.mux.network/js/mux~mux-v3-leveraged-mining-details.247314a7.js
+  crawled: https://app.mux.network/js/mux~liquidity.66b0f3e2.js
+  crawled: https://docs.mux.network/protocol/liquidity
+  crawled: https://app.mux.network/js/mux~leaderboard.cf437bf3.js
+  crawled: https://app.mux.network/js/mux~ecosystem.c7608ff2.js
+  crawled: https://docs.mux.network/protocol/referral-program
+  crawled: https://app.mux.network/js/mux~degen-pool-liquidity.f11f63d3.js
+  crawled: https://app.mux.network/js/mux~community-sale.687394e1.js
+  crawled: https://app.mux.network/js/mux~9697.785e9473.js
+  crawled: https://app.mux.network/js/mux~9492.a1bdd990.js
+  crawled: https://app.mux.network/js/mux~940.cd94a098.js
+  crawled: https://app.mux.network/js/mux~9363.ba9f12ae.js
+  crawled: https://app.mux.network/js/mux~8715.ebb7f4f8.js
+  crawled: https://app.mux.network/js/mux~8627.a86cfa3b.js
+  crawled: https://app.mux.network/js/mux~7756.3f9de544.js
+  crawled: https://app.mux.network/js/mux~7512.a5cddd8b.js
+  crawled: https://app.mux.network/js/mux~8129.51768b7d.js
+  crawled: https://app.mux.network/js/mux~68.821a582c.js
+  crawled: https://app.mux.network/js/mux~7271.65364f56.js
+  crawled: https://app.mux.network/js/mux~6888.13864100.js
+  crawled: https://app.mux.network/js/mux~6647.b90690b6.js
+  crawled: https://app.mux.network/js/mux~66.ed30a1da.js
+  crawled: https://app.mux.network/js/mux~6127.592f6fca.js
+  crawled: https://app.mux.network/js/mux~5809.49595d16.js
+  crawled: https://app.mux.network/js/mux~5746.505e8ec5.js
+  crawled: https://app.mux.network/js/mux~5424.d0157241.js
+  crawled: https://docs.mux.network/protocol/tokenomics
+  crawled: https://app.mux.network/js/mux~494.3903fdeb.js
+  crawled: https://app.mux.network/js/mux~4742.f77fa607.js
+  crawled: https://app.mux.network/js/mux~438.56d628d2.js
+  crawled: https://app.mux.network/js/mux~4883.63d162f9.js
+  crawled: https://app.mux.network/js/mux~4325.79d34aec.js
+  crawled: https://app.mux.network/js/mux~4293.19a75c14.js
+  crawled: https://app.mux.network/js/mux~3971.4e9ea5d7.js
+  crawled: https://app.mux.network/js/mux~3936.1a87bf1f.js
+  crawled: https://app.mux.network/js/mux~3783.e01986b6.js
+  crawled: https://app.mux.network/js/mux~3422.4aee28a9.js
+  crawled: https://app.mux.network/js/mux~355.8d5329d7.js
+  crawled: https://docs.mux.network/~gitbook/image?url=https%3A%2F%2F3289796435-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FFyqrULLUPIDii7c0bK6m%252Ficon%252FFS6pjdrIF9ACpIdxLRWi%252F2022.5.11%2520MUX.png%3Falt%3Dmedia%26token%3Df9028f16-cb53-4c44-93d5-5c9b43a3b0f2&width=48&height=48&sign=10d1b2d64bb6656db67483e492d881be&sv=3
+  crawled: https://docs.mux.network/protocol/multiplexing-layer
+  crawled: https://docs.mux.network/protocol/static/chunks/5275-43750636697a8806.js
+2026-10-11T21:40:25Z [INFO] Crawler discovered 135 candidate assets
+2026-10-11T21:40:26Z [INFO] Classified 263 assets
+2026-10-11T21:40:50Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T21:41:16Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports
+2026-10-11T21:43:23Z [INFO] Discovery round 1: fetched 54 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T21:43:50Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports
+2026-10-11T21:43:51Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T21:43:51Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T21:43:51Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T21:44:01Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.mux.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.mux.network [scope=['app.mux.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 1287 finding(s); 64 in-scope path(s); 20000 candidate(s); 20000 request(s); 1511 interesting; 6 error(s).
+INFO   api        20000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports/fuzz.json
+2026-10-11T22:21:38Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports/fuzz.json
+2026-10-11T22:21:38Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.mux.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.mux.network", "top_score": 1907}
+2026-10-11T22:21:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.mux.network/reports (see triage.html)

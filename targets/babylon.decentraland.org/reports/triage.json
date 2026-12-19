@@ -1,0 +1,74 @@
+[
+  {
+    "host": "babylon.decentraland.org",
+    "risk_score": 5430,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 5430,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 3,
+      "high": 6,
+      "medium": 489
+    },
+    "finding_count": 498,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...3777 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...6335 (len 18)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "critical",
+        "value": "prom...3777 (len 31)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...hYWF (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...v41S (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "prom...9543 (len 32)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "prom...5249 (len 33)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "prom...5250 (len 33)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "prom...6332 (len 33)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 1,
+    "sensitive_endpoints": []
+  }
+]

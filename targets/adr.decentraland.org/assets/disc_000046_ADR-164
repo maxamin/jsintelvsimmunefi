@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Quests PoC</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-164" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-164" />
+    <meta property="og:title" content="Quests PoC" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-164: Quests PoC</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-12-28T00:00:00.000Z">2022-12-28</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-164"
+              >https://adr.decentraland.org/adr/ADR-164</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-164-quests.poc.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-164-quests.poc.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-164-quests.poc.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The Quests System is an important feature that facilitates users to explore the world, unlock
+      achievements and potentially receive rewards. A quest is a series of steps or tasks that a
+      user has to complete. Each step or task has an acceptance criteria to consider it as done. A
+      quest designer has to define the steps and the order or the path to the end, so the quest is
+      finished when those steps are completed.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Users usually to complain that when they enter the world and after a certain time, they don't
+      know what to do, or where to go and feel lost. This problem impacts directly on user retention
+      because of a possible bad first impressions on the platform.
+    </p>
+    <p>
+      Having a Quests System can solve part of the problem, giving users a reason to stay and have a
+      nice time. This feature would also allow content creators to creatively increase engagement.
+    </p>
+    <p>
+      The last sentence is important to remark on since it makes it different to any other Quest
+      System you may know from video games, where the quests are defined by the owners or internal
+      teams. In this case, we're opening the doors to creators to design their own quests and to
+      developers to create tools to improve quests ecosystem.
+    </p>
+    <p>
+      On the other side, the system (backend) should be in charge of tracking and validating the
+      progress and accepting new quest deployments.
+    </p>
+    <p>Having said that, there are three well-known actors with corresponding components:</p>
+    <ul>
+      <li>Users: Explorer and Kernel</li>
+      <li>Designers: Visual tool and/or CLI</li>
+      <li>The System: Backend</li>
+    </ul>
+    <p>
+      For the sake of fast iteration and discovery, this document will explore the boundaries and
+      scope of a Proof of Concept for the described Quests System.
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>
+      The following sections will describe what would be necessary, including some alternatives, for
+      a Proof of Concept where designers can submit quests and users can experience them while the
+      system exposes some metrics.
+    </p>
+    <h3>
+      <a id="quest-definition" class="anchor" aria-hidden="true" href="#quest-definition"></a>Quest
+      definition
+    </h3>
+    <p>
+      A Quest definition will include steps/tasks required for completion. It would be defined
+      technically speaking as a graph, since it may have a non-linear complexity.
+    </p>
+    <p>
+      Defining a valid quest definition in the form of a graph requires the following conditions:
+    </p>
+    <ul>
+      <li>it should have only one start node.</li>
+      <li>it should have at least one end node.</li>
+      <li>it may have cycles but not endless loops.</li>
+      <li>it may have conditional nodes.</li>
+    </ul>
+    <h3><a id="explorer" class="anchor" aria-hidden="true" href="#explorer"></a>Explorer</h3>
+    <p>
+      A minimal global UI for quest tracking and receiving real-time notifications about the
+      progress requires the following:
+    </p>
+    <ul>
+      <li>
+        Users should have a UI where to see their current quests (in progress) with their status.
+      </li>
+      <li>Users should be able to cancel/drop a quest.</li>
+      <li>Users should be able to discover public quests in World. (NPC Givers)</li>
+    </ul>
+    <p>
+      This UI may be developed using the SDK to build reusable UI components to be used in any
+      Explorer implementation.
+    </p>
+    <h3><a id="kernel" class="anchor" aria-hidden="true" href="#kernel"></a>Kernel</h3>
+    <p>
+      A communication channel with the system, built in the Kernel, notifying events that happen in
+      world and receiving updates is required to keep the Explorer up to date. The responsibilities
+      of this Kernel module are the following:
+    </p>
+    <ul>
+      <li>The Kernel should be responsible of receiving and notifying updates to the Explorer.</li>
+      <li>
+        The Kernel should be able to receive requests from the Explorer to start a quest and ask for
+        it to the System.
+      </li>
+      <li>
+        Kernel should be able to notify in world events to the System, in order to make progress.
+      </li>
+    </ul>
+    <h3><a id="actions" class="anchor" aria-hidden="true" href="#actions"></a>Actions</h3>
+    <p>
+      A set of predefined actions may be provided to the designers and users, in order to define the
+      Quests steps and make progress.
+    </p>
+    <ul>
+      <li>Location</li>
+      <li>NPC Interaction</li>
+      <li>Play Emote</li>
+      <li>TBD</li>
+    </ul>
+    <h3>
+      <a id="quest-designer" class="anchor" aria-hidden="true" href="#quest-designer"></a>Quest
+      Designer
+    </h3>
+    <p>Build a tool/CLI to easily design Quests, without conflicting with existing definitions.</p>
+    <p>
+      Using the predefined actions, the designer should be able to create a Quest definition with
+      steps and requirements. The output of a quest definition is a graph which will be persisted in
+      a convenient form.
+    </p>
+    <h4><a id="personas" class="anchor" aria-hidden="true" href="#personas"></a>Personas</h4>
+    <p>
+      Content creator is the user who would be applicable to create, edit or delete quests. This
+      user would typically manage scenes somehow in order to add logic associated with the quests to
+      them, but this might not be a mandatory trait in the future.
+    </p>
+    <h3><a id="backend" class="anchor" aria-hidden="true" href="#backend"></a>Backend</h3>
+    <p>The Quests System will expose an API with convenient endpoints for Designers and Users.</p>
+    <p>
+      It also will process all events received from Explorer/Kernel sessions and make progress to
+      corresponding Quest instances.
+    </p>
+    <p>
+      Users may ask for quests state and metrics, but completed Quests may be stored for a certain
+      time if the system needs space or it may grow indefinitely.
+    </p>
+    <p>The system will have the following requirements:</p>
+    <ul>
+      <li>
+        The system should be able to process all events in parallel, in order to make progress in
+        corresponding Quests.
+      </li>
+      <li>The system should be able to accept connections and subscriptions to Quest instances.</li>
+      <li>The system should be able to send updates to subscribed users.</li>
+      <li>The system should be able to respond to Quests state requests.</li>
+      <li>The system should expose metrics related to the Quests.</li>
+      <li>
+        The system should have a whitelist of external services it can call, for instance: Rewards.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="workflows-user-and-quests-interaction"
+        class="anchor"
+        aria-hidden="true"
+        href="#workflows-user-and-quests-interaction"
+      ></a
+      >Workflows: User and quests interaction
+    </h3>
+    <h4>
+      <a id="start-quest" class="anchor" aria-hidden="true" href="#start-quest"></a>Start Quest
+    </h4>
+    <p>
+      There would be several ways to discover a Quest. The user may be interested to start any of
+      them.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    Quest Discovery--&gt;&gt;Explorer/Kernel: New quest available
+    Explorer/Kernel-&gt;&gt;Quest Server: Send start quest request 
+    Quest Server -&gt;&gt; Explorer/Kernel: Send start quest response
+    loop
+        Quest Server --&gt;&gt; Explorer/Kernel: Send quest updates
+    end
+</code></pre>
+    <h4>
+      <a id="track-progress" class="anchor" aria-hidden="true" href="#track-progress"></a>Track
+      Progress
+    </h4>
+    <p>Client should make progress by sending verified events</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    Explorer/Kernel -&gt;&gt; Catalyst: Ask for signed event 
+    Explorer/Kernel -&gt;&gt; Quest Server: Send signed event
+    loop
+        Quest Server --&gt;&gt; Explorer/Kernel: Send quest updates
+    end
+</code></pre>
+    <h4>
+      <a id="real-time-updates" class="anchor" aria-hidden="true" href="#real-time-updates"></a>Real
+      time updates
+    </h4>
+    <p>
+      Once the API is defined, the system may expose different ways to query quest states, one of
+      them is to use some long living channel (let's say WebSockets).
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    Explorer/Kernel -&gt;&gt; Quest Server: Send subscription request
+    loop
+        Quest Server --&gt;&gt; Explorer/Kernel: Send quest updates
+    end
+</code></pre>
+    <h3>
+      <a
+        id="workflows-quest-designer"
+        class="anchor"
+        aria-hidden="true"
+        href="#workflows-quest-designer"
+      ></a
+      >Workflows: Quest Designer
+    </h3>
+    <h5>
+      <a
+        id="deploy-new-quest-or-modify-existing-quest"
+        class="anchor"
+        aria-hidden="true"
+        href="#deploy-new-quest-or-modify-existing-quest"
+      ></a
+      >Deploy new quest or modify existing quest
+    </h5>
+    <p>
+      When the quest definition is ready, the Quest Designer tool would be able to send the new or
+      modified version to the Quest Server. The request should include the author signature.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    Quest Designer -&gt;&gt; Quest Designer: Quest Definition 
+    Quest Designer -&gt;&gt; Quest Server: Send Quest definition and signature
+    Quest Server -&gt;&gt; Quest Designer: Send Quest submission response 
+</code></pre>
+    <p>When a quest is modified, one of the following options should happen:</p>
+    <ul>
+      <li>Accept some user progress loss when they already started it.</li>
+      <li>
+        Treat the modified quest as a new one so every user that already started it should continue
+        the 'old' version.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="retrieve-quest-stats"
+        class="anchor"
+        aria-hidden="true"
+        href="#retrieve-quest-stats"
+      ></a
+      >Retrieve quest stats
+    </h4>
+    <p>
+      The quest author may be interested in their quest stats, how many users started or completed
+      them and other information like starting and ending times.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    Quest Designer -&gt;&gt; Quest Server: Query Quest state (include signature to validate authorship)
+    Quest Server -&gt;&gt; Quest Designer: Send Quest state 
+</code></pre>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <p>
+      This section describes the technical details on how the Quests systems should be implemented.
+      Each part of the quests system has alternatives to discuss and choose from.
+    </p>
+    <h3>
+      <a
+        id="communication-between-the-system-and-kernel"
+        class="anchor"
+        aria-hidden="true"
+        href="#communication-between-the-system-and-kernel"
+      ></a
+      >Communication between the System and Kernel
+    </h3>
+    <p>
+      In order to receive real time updates to keep the user updated on the quests they're
+      interested, there are two options to handle the communication:
+    </p>
+    <ul>
+      <li>Use a socket (peek any protocol like WebSocket, WebRTC, WebTransport, QUIC, etc).</li>
+      <li>Use a HTTP polling mechanism.</li>
+    </ul>
+    <p>Having a bidirectional stream connection would allow users to receive updates async.</p>
+    <h3>
+      <a
+        id="quest-model-persistence"
+        class="anchor"
+        aria-hidden="true"
+        href="#quest-model-persistence"
+      ></a
+      >Quest Model persistence
+    </h3>
+    <p>
+      When a Quest definition is deployed to the System, it should be persisted in some form, the
+      alternatives are:
+    </p>
+    <ul>
+      <li>Human Readable (JSON, toml, etc)</li>
+      <li>
+        Binary No matter which format is, serialization/deserialization should be easy and fast and
+        possible in any language.
+      </li>
+    </ul>
+    <p>Also, the location of the persisted quests is important, for example:</p>
+    <ul>
+      <li>Store in DB</li>
+      <li>Store as a File (S3 or any shared instance)</li>
+    </ul>
+    <h3>
+      <a id="quest-designer" class="anchor" aria-hidden="true" href="#quest-designer"></a>Quest
+      Designer
+    </h3>
+    <p>Designing a quest should be a good experience, without friction and intuitive.</p>
+    <p>
+      The solution should take into account the possibility of editing the quests visually,
+      deployment them easily and having an easy to use and accessibile interface. To fulfill these
+      requirements, the following can be done:
+    </p>
+    <ul>
+      <li>Create a hosted service where designers can access as a WebApp.</li>
+      <li>Provide executables or guidelines to run the application.</li>
+    </ul>
+    <p>Authenticating designers may be required, so the alternatives are:</p>
+    <ul>
+      <li>
+        Use Decentraland Login and potentially add wallet validations to restrict deployments to
+        land-owners or other conditions.
+      </li>
+      <li>Use Service custom authentication and API tokens.</li>
+    </ul>
+    <h3><a id="backend" class="anchor" aria-hidden="true" href="#backend"></a>Backend</h3>
+    <p>
+      To provide a robust system, the services should be scalable, easy to deploy and provide
+      metrics.
+    </p>
+    <p>Scalability must be thought from the beginning:</p>
+    <ul>
+      <li>
+        Horizontal scaling: the services must be able to escale horizontally and communicate between
+        their instances.
+      </li>
+      <li>
+        Vertical scaling: may consider the possibility of service redeployment without down-time.
+      </li>
+    </ul>
+    <p>It should be easy to deploy:</p>
+    <ul>
+      <li>CI/CD</li>
+      <li>Easy to follow and clear pipelines</li>
+    </ul>
+    <p>It should provide observability:</p>
+    <ul>
+      <li>Instrument application to collect logs, traces and metrics</li>
+      <li>Domain related metrics</li>
+      <li>Performance metrics</li>
+    </ul>
+    <h4>
+      <a id="decentralization" class="anchor" aria-hidden="true" href="#decentralization"></a
+      >Decentralization
+    </h4>
+    <p>The system should be decentralized in one way or another:</p>
+    <ul>
+      <li>Content: quest designers can have their own quests server.</li>
+      <li>Architecture: sync of the whole quests system across multiple instances.</li>
+    </ul>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+2026-10-16T02:39:27Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T02:39:27Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T02:39:28Z [INFO] Crawl scope anchored to authorized scope: community.bean.money
+2026-10-16T02:39:28Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-16T02:39:30Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/community.bean.money/assets/services.txt
+2026-10-16T02:39:30Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T02:39:33Z [INFO] Seed https://community.bean.money resolved to https://community.bean.money/
+2026-10-16T02:39:33Z [INFO] Crawl scope (registered domains): community.bean.money
+2026-10-16T02:39:33Z [INFO] Crawling with katana (depth 5)
+2026-10-16T02:39:33Z [INFO] Verbose crawl of: https://community.bean.money/
+2026-10-16T02:39:58Z [INFO] Crawler saw 1 total URLs before asset filtering
+  crawled: https://community.bean.money/
+2026-10-16T02:39:58Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T02:39:58Z [INFO] Classified 1 assets
+2026-10-16T02:40:07Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T02:40:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports
+2026-10-16T02:40:42Z [INFO] Discovery round 1: fetched 28 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T02:41:09Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports
+2026-10-16T02:48:22Z [INFO] Discovery round 2: fetched 200 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T02:50:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports
+2026-10-16T02:53:53Z [INFO] Discovery round 3: fetched 146 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T02:55:16Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports
+2026-10-16T02:55:16Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T02:55:17Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-16T02:55:21Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: community.bean.money)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/community.bean.money [scope=['community.bean.money']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Suppressing 343 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 162 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 165 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 170 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 170 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 171 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 171 repeated 307 responses (~15 bytes) on community.bean.money
+INFO Suppressing 1119 repeated 403 responses (~59 bytes) on community.bean.money
+INFO Suppressing 1515 repeated 403 responses (~34237 bytes) on community.bean.money
+INFO Read 26832 finding(s); 397 in-scope path(s); 20000 candidate(s); 20000 request(s); 10 interesting; 136 error(s).
+INFO   directory  10500 candidate(s)
+INFO   generic    4903 candidate(s)
+INFO   js         3000 candidate(s)
+INFO   parameter  1597 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports/fuzz.json
+2026-10-16T03:38:58Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports/fuzz.json
+2026-10-16T03:38:58Z [INFO] Active form stage (fill + trigger JS/XHR; scope: community.bean.money)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "community.bean.money", "top_score": 175}
+2026-10-16T03:39:09Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/community.bean.money/reports (see triage.html)

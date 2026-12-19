@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>Ethereum Needs A Perp DEX</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/ethereum-needs-a-perp-dex/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ethereum Needs A Perp DEX">
+    <meta property="og:description" content="Perps are Ethereum&#x27;s missing foundation.
+
+A critical gap in Ethereum&#x27;s DeFi stack is about to be filled, unlocking massive institutional capital, improving capital efficiency and reunifying years&#x27; worth of fragmented liquidity. 
+
+
+The Trillion-Dollar Market Hiding in Plain Sight
+
+Picture the following: You&#x27;re looking at the world&#x27;">
+    <meta property="og:url" content="https://blog.synthetix.io/ethereum-needs-a-perp-dex/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2025/09/Trading-Competition---6.png">
+    <meta property="article:published_time" content="2025-09-11T06:29:05.000Z">
+    <meta property="article:modified_time" content="2025-10-24T10:52:00.000Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ethereum Needs A Perp DEX">
+    <meta name="twitter:description" content="Perps are Ethereum&#x27;s missing foundation.
+
+A critical gap in Ethereum&#x27;s DeFi stack is about to be filled, unlocking massive institutional capital, improving capital efficiency and reunifying years&#x27; worth of fragmented liquidity. 
+
+
+The Trillion-Dollar Market Hiding in Plain Sight
+
+Picture the following: You&#x27;re looking at the world&#x27;">
+    <meta name="twitter:url" content="https://blog.synthetix.io/ethereum-needs-a-perp-dex/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2025/09/Trading-Competition---6.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "Ethereum Needs A Perp DEX",
+    "url": "https://blog.synthetix.io/ethereum-needs-a-perp-dex/",
+    "datePublished": "2025-09-11T06:29:05.000Z",
+    "dateModified": "2025-10-24T10:52:00.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2025/09/Trading-Competition---6.png",
+        "width": 1200,
+        "height": 675
+    },
+    "description": "Perps are Ethereum's missing foundation.\n\nA critical gap in Ethereum's DeFi stack is about to be filled, unlocking massive institutional capital, improving capital efficiency and reunifying years' worth of fragmented liquidity. \n\n\nThe Trillion-Dollar Market Hiding in Plain Sight\n\nPicture the following: You're looking at the world's most sophisticated financial ecosystem. It has lending protocols that boast $14.6 billion in liquidity, decentralized exchanges processing billions in weekly volume, ",
+    "mainEntityOfPage": "https://blog.synthetix.io/ethereum-needs-a-perp-dex/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="829392f0-6371-4073-9a7e-d03df073a21a" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+        </div>
+
+        <h1 class="article-title">Ethereum Needs A Perp DEX</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2025-09-11">11 Sep 2025</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 6 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2025/09/Trading-Competition---6.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2025/09/Trading-Competition---6.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2025/09/Trading-Competition---6.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2025/09/Trading-Competition---6.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2025/09/Trading-Competition---6.png"
+                    alt="Ethereum Needs A Perp DEX"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p><em>Perps are Ethereum's missing foundation. </em></p><p>A critical gap in Ethereum's DeFi stack is about to be filled, unlocking massive institutional capital, improving capital efficiency and reunifying years' worth of fragmented liquidity.&nbsp;</p><h2 id="the-trillion-dollar-market-hiding-in-plain-sight">The Trillion-Dollar Market Hiding in Plain Sight</h2><p>Picture the following: You're looking at the world's most sophisticated financial ecosystem. It has lending protocols that boast $14.6 billion in liquidity, decentralized exchanges processing billions in weekly volume, and yield strategies that automatically optimize across multiple protocols. It has everything a modern trader needs.</p><p>Everything except the one primitive that generates 78% of all crypto trading volume.</p><p>Welcome to Ethereum DeFi's missing foundation: <strong>perpetual futures</strong>.</p><p>While traditional finance has built a $600+ trillion derivatives market, with interest rate derivatives alone commanding $530 trillion in notional outstanding — Ethereum's Layer 1 has been running a sophisticated financial system with one hand tied behind its back.</p><p>The numbers tell a startling story:</p><ul><li><strong>Traditional derivatives:</strong> $600+ trillion notional outstanding.</li><li><strong>Crypto derivatives:</strong> $2-5 trillion monthly volume (during active periods).</li></ul><p><strong>And Ethereum's share?</strong> Nearly zero, despite hosting a staggering 63% of all DeFi's TVL.</p><p>This isn't just a missing feature. It's the missing foundation that everything else is built upon.&nbsp;</p><h3 id="the-great-defi-exodus-follow-the-volume">The Great DeFi Exodus: Follow the Volume</h3><p>Remember when Ethereum was supposed to be the settlement layer for all of DeFi? That vision started cracking when users needed what L1 couldn't provide: efficient leverage, low-latency systems, and shorting.</p><p>The migration was swift and brutal:</p><p>GMX on Arbitrum racked up $300 billion in cumulative volume, 800,000+ traders. Not a single trade was posted on Ethereum Mainnet.</p><p>Hyperliquid has generated $1.57 trillion in cumulative volume on its dedicated L1, which was purpose-built from scratch because existing chains couldn't handle the demand.</p><p>dYdX began on Ethereum but migrated to StarkEx L2 and then built its own Cosmos chain. To this day, dYdX processes roughly $4 billion in weekly volume with 1.3 million monthly users - all outside Ethereum's ecosystem.</p><p>Here's the kicker: These platforms didn't just steal users. They stole the entire economic model that was supposed to power DeFi's next phase.</p><p>Analysts predict that funding yields from perpetuals will partly cannibalize lending protocols' businesses as they offer leverage with dramatically lower capital requirements. While Aave requires 150%+ collateralization for leverage, perpetuals can offer 5x exposure with just 20% margin.</p><h3 id="untapped-liquidity-ethereums-153-billion-advantage">Untapped Liquidity: Ethereum's $153 Billion Advantage</h3><p>Here's where the numbers get really interesting.</p><p>Ethereum Mainnet currently hosts over $153 billion in stablecoin market cap - the deepest, most liquid pool of trading capital in crypto. But this massive liquidity pool has been sitting almost completely idle when it comes to derivatives trading.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/Screenshot-2025-09-11-at-10.26.09---AM.png" class="kg-image" alt="" loading="lazy" width="1091" height="453" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2025/09/Screenshot-2025-09-11-at-10.26.09---AM.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2025/09/Screenshot-2025-09-11-at-10.26.09---AM.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/Screenshot-2025-09-11-at-10.26.09---AM.png 1091w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Ethereum Mainnet Total Stablecoin Market Cap</span></figcaption></figure><p>Compare this to today’s fragmented alternatives. Arbitrum's entire DeFi ecosystem commands a ~$3 billion TVL, while all of the <em>73 total L2s</em> combined amount to a small fraction of Mainnet's stablecoin depth.&nbsp;</p><p>When Synthetix launches Mainnet, it will have immediate and direct access to more than 40x the available liquidity of any L2 alternative. This enables the following:</p><ul><li><strong>Multi-collateral liquidations: </strong>with deep liquidity across multiple high-quality assets.</li><li><strong>Instant settlement to Mainnet</strong>: for complex strategies without bridge delays.</li><li><strong>Atomic composability:</strong> between lending, trading, and derivatives.</li><li><strong>Institutional-grade infrastructure:</strong> with Ethereum's security guarantees</li></ul><h3 id="the-composability-cambrian-explosion">The Composability Cambrian Explosion</h3><p>Every DeFi primitive becomes exponentially more powerful when it can compose with derivatives. Without Mainnet perps, Ethereum has been running a financial system where you can lend, borrow, and trade - but not efficiently hedge.</p><p>So what becomes possible with native L1 perps?&nbsp;</p><ul><li><strong>Hedged Liquidity Provision:</strong> Earn Uniswap trading fees without price exposure by shorting your LP position.</li><li><strong>Delta-Neutral Vaults:</strong> Combine yield farming with derivative hedging for stablecoin-like returns.</li><li><strong>Cross-Protocol Strategies:</strong> Use diverse collateral (including yield-bearing assets like wstETH) as margin for perpetual positions, with instant liquidation into deep DEX liquidity.</li><li><strong>Institutional-Grade Risk Management:</strong> Professional hedging and leverage strategies on the most secure chain.</li></ul><p>The fragmentation forced by L1's perpetuals gap meant these strategies were either impossible or required complex cross-chain coordination.&nbsp;</p><h3 id="why-previous-l1-attempts-failed">Why Previous L1 Attempts Failed</h3><p>Early attempts at Ethereum perpetuals trading faced crippling infrastructure constraints and a brutal economic reality.&nbsp;</p><p>dYdX started on Mainnet but couldn't scale order-book trading. Futureswap’s token plummeted&nbsp; 99.99% in 9 months after failing to scale operations. MCDEX attempted to build on the L1 but quickly migrated to Arbitrum for V3.</p><p>The technical constraints were real: high gas costs, slow block times, and MEV exploitation made derivatives trading uneconomical.</p><p>Fast-forward to September 2025, and Ethereum’s infrastructure has evolved dramatically:</p><p>EIP-4844 has massively reduced data availability costs. Higher gas limits have improved transaction throughput. Hybrid architectures enable off-chain matching with on-chain settlement and a ~90% overall improvement in MEV protection through sophisticated order handling.</p><p>Most importantly, the market has proven the demand exists and validated multiple technical approaches.</p><h3 id="the-synthetix-catalyst-built-for-ethereums-strengths">The Synthetix Catalyst: Built for Ethereum's Strengths</h3><p>Synthetix Mainnet isn't just another perp platform. It's the first protocol architected specifically to leverage Ethereum L1's unique advantages while solving its historical constraints.</p><p>There are two primary avenues on the Synthetix Mainnet approach, consisting of a suite of technical breakthroughs and pure timing advantage.&nbsp;</p><p><strong>The Technical Breakthroughs</strong></p><ul><li>Off-chain matching for competitive price discovery, private trading functionality, and meeting high-frequency trading system performance requirements.&nbsp;</li><li>On-chain settlement: preserving composability and security.</li><li>USDT as base settlement asset with unified multi-collateral margining.</li><li>Five premium collateral types: USDT, sUSDe, cbBTC, WETH, and wstETH.</li><li>SNX staking rewards with streamlined tokenomics.</li></ul><p><strong>The Timing Advantage</strong></p><ul><li>First serious L1 perps platform since Mainnet infrastructure improvements</li><li>Well-funded team with extensive derivatives experience</li><li>Institutional demand for L1-secured trading infrastructure</li><li>Market validation from L2 successes proves demand exists</li></ul><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/snxlight.png" class="kg-image" alt="" loading="lazy" width="1000" height="667" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2025/09/snxlight.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/snxlight.png 1000w" sizes="(min-width: 720px) 720px"></figure><h3 id="the-institutional-inflection-point">The Institutional Inflection Point</h3><p>Mainnet is no longer just crypto-natives and prop shops trading amongst one another. Here's what changes the equation for institutions:</p><p>Traditional Finance sees a $600+ trillion derivatives market with professional infrastructure, established risk management frameworks, and comprehensive regulatory oversight</p><p>Today’s host of crypto derivatives products currently offer relatively fragmented liquidity across dozens of chains, extreme leverage with minimal safeguards, and, despite the warm reception of crypto assets with the new US administration, many protocols are still staring down the barrel of an uncertain regulatory future.&nbsp;</p><p>Ethereum Mainnet offers a distinct and immediate solution to most of these concerns: boasting unrivaled network security, the most battle-tested blockchain infrastructure, the deepest liquidity of stablecoin pools in crypto, high composability with direct integration with established DeFi protocols, and regulatory clarity with clear, existing frameworks emerging for Ethereum-based assets.</p><p>The convergence is already happening. CME overtook Binance in Bitcoin futures open interest, and BlackRock's IBIT ETF options reached $11 billion notional within two months.</p><p>Ethereum's resurgence in 2025 has been driven by its focus on technical clarity with upgrades, new leadership, and growing institutional interest in its secure, composable DeFi ecosystem.</p><p>The timing for launching a perp DEX on Mainnet could not be better.</p><h2 id="the-network-effect-multiplier">The Network Effect Multiplier</h2><p><em>Success creates momentum. </em></p><p>If Synthetix Mainnet captures even 10% of current crypto derivatives volume, it would kickstart a virtuous flywheel for Ethereum, generating:</p><ul><li>$200-500 billion in monthly volume on Ethereum Mainnet</li><li>Increased fee revenue for validators and protocols</li><li>Liquidity magnetism that draws capital away from L2s and funnels it back to the L1</li><li>Innovation catalyst for new composable strategies on the L1</li></ul><p>But the real prize is bigger: reunifying DeFi around Ethereum's secure foundation.&nbsp;</p><p>Every protocol benefits when the ecosystem is complete. The entire Ethereum DeFi stack becomes exponentially more valuable.</p><h3 id="your-front-row-seat-to-history">Your Front-Row Seat to History</h3><p>We're witnessing a potential watershed moment in DeFi evolution. The largest, most sophisticated financial ecosystem in crypto is about to become complete.</p><p>The next few months will determine whether Ethereum reclaims its position as the comprehensive home for decentralized finance or whether the fragmented, multi-chain reality becomes permanent.</p><p>Either way, you'll want a front-row seat.</p><p>Synthetix Mainnet isn't just about derivatives. It's about completing the vision of Ethereum as the world's financial infrastructure.</p><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/pepe_run.webp" class="kg-image" alt="" loading="lazy" width="1000" height="667" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2025/09/pepe_run.webp 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/09/pepe_run.webp 1000w" sizes="(min-width: 720px) 720px"></figure><h2 id="join-the-community">Join the Community</h2><p>Follow Synthetix as we speedrun to mainnet.</p><p>Join the conversation:<u> </u><a href="https://discord.gg/synthetix?ref=blog.synthetix.io"><u>discord.gg/synthetix</u></a><br>Subscribe to Telegram:<u> </u><a href="https://t.me/+v80TVt0BJN80Y2Yx?ref=blog.synthetix.io"><u>t.me/+v80TVt0BJN80Y2Yx</u></a><br>Follow on X:<u> </u><a href="https://x.com/synthetix?ref=blog.synthetix.io" rel="noreferrer"><u>x.com/synthetix</u></a></p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

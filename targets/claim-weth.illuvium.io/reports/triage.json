@@ -1,0 +1,99 @@
+[
+  {
+    "host": "claim-weth.illuvium.io",
+    "risk_score": 523,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 483,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 6,
+      "medium": 4,
+      "low": 1
+    },
+    "finding_count": 13,
+    "top_findings": [
+      {
+        "type": "taint_to_sink",
+        "severity": "critical",
+        "value": "loca...ne 2 (len 42)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...2NTe (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...AwOA (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ureL (len 101)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ureL (len 60)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 55,
+    "sensitive_endpoints": [
+      "/account",
+      "/api?module=account&action=balance&address=",
+      "/api?module=account&action=txlist&address=",
+      "/authCipher",
+      "/internal",
+      "/internal/breakLoop",
+      "/internal/doLimit",
+      "/internal/doParallel",
+      "/internal/eachOfLimit",
+      "/internal/initialParams",
+      "/internal/map",
+      "/internal/once",
+      "/internal/onlyOnce",
+      "/internal/setImmediate",
+      "/internal/streams/BufferList",
+      "/internal/streams/async_iterator",
+      "/internal/streams/buffer_list",
+      "/internal/streams/destroy",
+      "/internal/streams/from",
+      "/internal/streams/state",
+      "/internal/streams/stream",
+      "/internal/withoutIndex",
+      "/internal/wrapAsync"
+    ]
+  }
+]

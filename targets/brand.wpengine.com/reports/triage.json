@@ -1,0 +1,115 @@
+[
+  {
+    "host": "brand.wpengine.com",
+    "risk_score": 219,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 179,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "medium": 1,
+      "low": 23
+    },
+    "finding_count": 25,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...ne 1 (len 14)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "form_without_csrf_token",
+        "severity": "low",
+        "value": "POST...ield (len 66)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...port (len 85)"
+      },
+      {
+        "type": "form_without_csrf_token",
+        "severity": "low",
+        "value": "POST...ield (len 59)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...D975 (len 32)"
+      },
+      {
+        "type": "form_without_csrf_token",
+        "severity": "low",
+        "value": "POST...ield (len 66)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...port (len 85)"
+      },
+      {
+        "type": "form_without_csrf_token",
+        "severity": "low",
+        "value": "POST...ield (len 59)"
+      },
+      {
+        "type": "form_without_csrf_token",
+        "severity": "low",
+        "value": "POST...ield (len 66)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 68,
+    "sensitive_endpoints": [
+      "/?redirectToken=",
+      "/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B",
+      "/?redirectToken=app.js",
+      "/?redirectToken=manifest",
+      "/?redirectToken=resource.css",
+      "/api/internal/brand/theme/style-sheet?touch-point=SIGN_IN_PAGE&v=997742bb529b9249ce89ab69944861e10ca90dfb72f5ec481739d7ac49d31bd0da2f133a613b51be4b7e4927b97b0156",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=0fuBsisXeOvfOQHKx1SkOxtpxZnEttVjvfN0j6vFA6jdLuwcJ6LeysfpFTwinz2zliefcpPpeJsnbSipkqzzBA%3D%3D&expiry=1792550848259",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=3kKbEzq1nOReqhApqFlB%2BofHvzs1Kcz1kDI409kTlJXlwIPLMJ%2FjvUI9VfOW%2FHjnRjGgKqKGwAXRcdIl52ELDA%3D%3D&expiry=1792550847579",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=40P0F6HSRsnPFe5UQKkwdLtb68cY%2B8y8n8HLMP9FSjeu97HUdBlMtN6KjGBjTDqh4mbogCLKg%2BGF%2B0tEvRNgDQ%3D%3D&expiry=1792550848407",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=9X4Xbh482mqXzmZfrrtG%2Bi1Ujoz4HLu17ADTjkgNxGZB%2F8y2ZM5lMrMiYaM01H5qvr2qOp%2BAxnJvmAOQ69RRBA%3D%3D&expiry=1792550847570",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=DkTn3rY%2FlP%2FC7jex61lhL%2BJNuU9EnGgMYDYTR8GVbuFjKnILn5F5J6udLbR6tcUHmlTqKVHVyX7VVA4oQgILBg%3D%3D&expiry=1792550847577",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=E6CwVf61mpMxAMhiBM8upFSlK2pF1QWkv1tInpzOYCuPHKcIf1stVUDVUzMExEVsrpctxIiu1ZMw0CMgdV4NCg%3D%3D&expiry=1792550854620",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=GW6VNOz%2BY1ow8r1Zvkb0x7wtWyAbV3vT6wBAl8Nt4uYmseRvNizIdkGbIRuVvoSW1HR0bgWyWwIojPB8IEq0Ag%3D%3D&expiry=1792550847672",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=HDpcJdwJqpHkht0K01U9ChPHDDFMQwSLqDM9mMgmvVX9wyV%2FsX3GXzDXNU7G%2FaqHsgqmqHkm8MCKxZptt98JCg%3D%3D&expiry=1792550848306",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=KIaT6HMMGxCogLY4QMpkzfKb8EvN9gIHbzs19VA7P98HkbsUy4Ol0sUN68aPPE%2BW57DZOjzgb%2F7J%2B%2FsNgoI3Dg%3D%3D&expiry=1792550848271",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=MQcPIFYA1ktONiIsVqvKG3MbI1BjseK7sGhXY%2BMU4QeDcyCAmPylPfCRI9wktuV7D%2BeoO%2FM%2F7pj4Fe0aUW8FCA%3D%3D&expiry=1792550848460",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=NJgLOTdTBnQwM9KU9dA4rTJJbyyL2vfjVTMsL5NRtPFTrb7j%2FofOu0OlLj%2FDo8b5bqpKRdkUeMV0%2B71SFYb9DA%3D%3D&expiry=1792550878583",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=OJQGsVCwKULYHRytC1TEg1odh%2BRmbGwMXtVecqoNBngSHyahooXyYgkRiZJQ2p8cmYh08bcOH1yH%2FaB5fA8RCw%3D%3D&expiry=1792550848359",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=PejdnCy0pG1xUBvVwijaWcfbgFuM4JivN8hv7oB1zH1EMgpBxH267hykhCurTKpAXgaN9LIwiWfqzOO4cAGYDw%3D%3D&expiry=1792550848434",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=Qxdk%2BBORLtqsVIy9vuUCXvLsfEv6bIJgq8FcMDUyGCbzZwHo%2By1B92grYl5oVqK4IEThmEPG10kTdKGbkSyRDA%3D%3D&expiry=1792550847599",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=SLyB1sqkTuC81u4yJo8odwszF5RyqKGN3aqM5R%2BfVQoXxMfd8Xfl3goQj3rYgi5Yh93MUTOP%2FHrQ6X7gIgH%2FDQ%3D%3D&expiry=1792550848505",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=WnZSMwiOqMsBMknxKQpKQTykauQLszlffx0mToM0LcPTfcxNd1xDile5w3XxL7inLN888mGaxU%2FlTnjgmrJvBA%3D%3D&expiry=1792550848408",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=d1FUDdlakqKJVhuJz8bTD%2FENrAmPx0Ltnq4E3uri9i2V5uK2YUmmHr%2BOWMqvzc2ARfU%2FIlLKPTNIotQJz%2F4bCg%3D%3D&expiry=1792550847769",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=f2%2B%2BsC3%2Bj1U%2Fz2N6AJ8UYgmQ%2B4Ew7z7rejYDxTG8TYDSRmDnFnAF3748w9hSMzeJYuq7rLELOiF9RhfIm%2FHWAw%3D%3D&expiry=1792550848501",
+      "/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=jcGcPOMHIMfC8rI718EqEZkyjveOFyccWlN7sD4EQx071vKQdXl2HdD%2FetwvozuVoFAIuZIAdB6Rq5aruAIWDw%3D%3D&expiry=1792550848304",
+      "/login/",
+      "/login/?redirectToken=",
+      "/login/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B",
+      "/login/?redirectToken=app.js",
+      "/login/?redirectToken=manifest",
+      "/login/?redirectToken=resource.css",
+      "/login/cert",
+      "/user/forgotPassword/?redirectToken=",
+      "/user/forgotPassword/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B",
+      "/user/forgotPassword/?redirectToken=app.js",
+      "/user/forgotPassword/?redirectToken=manifest",
+      "/user/forgotPassword/?redirectToken=resource.css",
+      "/user/sendPassword/",
+      "/v7/header/css/header-admin.css",
+      "/v7/idp/sessions/login"
+    ]
+  }
+]

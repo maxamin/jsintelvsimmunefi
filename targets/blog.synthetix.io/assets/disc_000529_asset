@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>A dive into the Synthetix Ecosystem on Optimism</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <meta name="description" content="This blog dives into the Synthetix Ecosystem on Optimism with protocols such Lyra, Kwenta, Dhedge, Aelin, Polynomial, and more!">
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/a-dive-into-the-synthetix-ecosystem-on-optimism/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A dive into the Synthetix Ecosystem on Optimism">
+    <meta property="og:description" content="This blog dives into the Synthetix Ecosystem on Optimism with protocols such Lyra, Kwenta, Dhedge, Aelin, Polynomial, and more!">
+    <meta property="og:url" content="https://blog.synthetix.io/a-dive-into-the-synthetix-ecosystem-on-optimism/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/08/projects-building-on-SNX-Jd.png">
+    <meta property="article:published_time" content="2022-08-30T02:32:00.000Z">
+    <meta property="article:modified_time" content="2023-07-07T17:55:58.000Z">
+    <meta property="article:tag" content="community">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A dive into the Synthetix Ecosystem on Optimism">
+    <meta name="twitter:description" content="This blog dives into the Synthetix Ecosystem on Optimism with protocols such Lyra, Kwenta, Dhedge, Aelin, Polynomial, and more!">
+    <meta name="twitter:url" content="https://blog.synthetix.io/a-dive-into-the-synthetix-ecosystem-on-optimism/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/08/projects-building-on-SNX-Jd.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="MasterMojo">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="community">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="911">
+    <meta property="og:image:height" content="510">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "MasterMojo",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/08/file.png",
+            "width": 495,
+            "height": 495
+        },
+        "url": "https://blog.synthetix.io/author/mastermojo/",
+        "sameAs": []
+    },
+    "headline": "A dive into the Synthetix Ecosystem on Optimism",
+    "url": "https://blog.synthetix.io/a-dive-into-the-synthetix-ecosystem-on-optimism/",
+    "datePublished": "2022-08-30T02:32:00.000Z",
+    "dateModified": "2023-07-07T17:55:58.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/08/projects-building-on-SNX-Jd.png",
+        "width": 911,
+        "height": 510
+    },
+    "keywords": "community",
+    "description": "This blog dives into the Synthetix Ecosystem on Optimism with protocols such Lyra, Kwenta, Dhedge, Aelin, Polynomial, and more! ",
+    "mainEntityOfPage": "https://blog.synthetix.io/a-dive-into-the-synthetix-ecosystem-on-optimism/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="5a5af95b-1e14-45ce-b7c5-1508577bdca0" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-community is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-community image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/community/">community</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">A dive into the Synthetix Ecosystem on Optimism</h1>
+
+            <p class="article-excerpt">This blog dives into the Synthetix Ecosystem on Optimism with protocols such Lyra, Kwenta, Dhedge, Aelin, Polynomial, and more! </p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/mastermojo/" class="author-avatar" aria-label="Read more of MasterMojo">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2022/08/file.png" alt="MasterMojo" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/mastermojo/">MasterMojo</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2022-08-29">29 Aug 2022</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 21 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2022/08/projects-building-on-SNX-Jd.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/08/projects-building-on-SNX-Jd.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/08/projects-building-on-SNX-Jd.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2022/08/projects-building-on-SNX-Jd.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2022/08/projects-building-on-SNX-Jd.png"
+                    alt="A dive into the Synthetix Ecosystem on Optimism"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <div class="kg-card kg-callout-card kg-callout-card-grey"><div class="kg-callout-emoji">💡</div><div class="kg-callout-text">This report was provided by a community member. While Synthetix has reviewed the content for veracity, these views are not necessarily endorsed by the Synthetix DAO and/or community.</div></div><p>Alright Spartans (and future Spartans) alot has been happening at Synthetix this year. If you want to play catch up then you need to checkout this blog Synthetix recently released:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Synthetix 2022 Release Milestones - Halfway Review and Deep Dive</div><div class="kg-bookmark-description">We’ve reached the year’s halfway point, so it’s a good time to revisit key milestones for 2022. It’s been an exciting six months thus far with several highly anticipated features hitting mainnet and driving $100-200m in daily trading volume through the Synthetix protocol. As Kain mentioned on Twitte…</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2020/08/SNX-copy-1.png" alt=""><span class="kg-bookmark-author">Synthetix Blog</span><span class="kg-bookmark-publisher">Matt Losquadro</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Release_Milestones_2022.png" alt=""></div></a></figure><p>You now understand that <strong>Perps V2</strong> and <strong>Synthetix V3 is coming!</strong> These new updates are going to kick protocol fee generation into OVERDRIVE while improving the code and user experience! Making Synthetix the GOLD standard for revenue sharing tokens!</p><p>Lets slow down for a minute, and learn about why Synthetix chose Optimism in the first place. Ethereum’s high gas fees make trading synths on Synthetix expensive and compress $SNX staking returns. Creating, redeeming, and trading synths are all complex transactions, so Synthetix is a gas guzzler. This is why Synthetix chose to deploy its staking code on Optimism January 2021.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.synthetix.io/the-optimistic-ethereum-transition/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">The Optimistic Ethereum Transition</div><div class="kg-bookmark-description">With the launch of Optimistic Ethereum (OΞ) mainnet in a few days we areentering a new era for the project, OΞ presents an opportunity to scale theprotocol but it also presents a number of challenges. One of the most criticalis how to gracefully transition from L1 to</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2020/08/SNX-copy-1.png" alt=""><span class="kg-bookmark-author">Synthetix Blog</span><span class="kg-bookmark-publisher">Kain Warwick</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2021/01/The-OET.png" alt=""></div></a></figure><p><strong>The reduction in gas fees on Optimism has created a huge flywheel effect for Synthetix and its stakers.</strong> Many articles have been put out for how to stake $SNX, and its benefits to stakers, but this is the best one:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.synthetix.io/basics-of-staking-snx-2022/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Basics of Staking SNX - 2022</div><div class="kg-bookmark-description">💡Staking variables change regularly based on governance action. This guide has been updated as of 7/28/22. Current Target C-Ratio: 400% For more updated information, monitor Synthetix governance votes and the SIP/SCCP repo. Synthetix staking is vastly different from other DeFi protocols; it allo…</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2020/08/SNX-copy-1.png" alt=""><span class="kg-bookmark-author">Synthetix Blog</span><span class="kg-bookmark-publisher">Matt Losquadro</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/03/Staking-SNX-Basics.png" alt=""></div></a></figure><p>In Summary <strong>if you stake SNX you get two kinds of rewards you can claim each week:</strong> sUSD fees generated from traders (fees collected from Kwenta Futures, Lyra, Kwenta Spot, atomic swaps, Polynomial, etc) and SNX inflationary rewards - current APY is 75%</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/CAxZmgoCbb4MCZRvQq4Tl.png?height=449&amp;width=1022" class="kg-image" alt loading="lazy"></figure><p><a href="https://app.optimism.io/announcement?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">With Optimism incentivizing new users</a> to come to the ecosystem, massive onboarding is occurring.  Synthetix and its ecosystem is looking ripe for <strong>huge growth and revenue generation!</strong></p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/G-jMydTYg-xM26JQix3WC.png?height=250&amp;width=686" class="kg-image" alt loading="lazy"></figure><p>OPtimism recently passed Arbitrum and sits at 1.1 Billion TVL.  In 30 days TVL is up 282%. Follow the money…</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/xWv-QQE6ITkK53B6B-Wqt.png?height=528&amp;width=1130" class="kg-image" alt="Optimism sits at #8 currently with 1.1 Billion TVL" loading="lazy"></figure><p>Current protocols on Optimism are showing huge increases in TVL in the past 30 days. Synthetix is up 77% TVL in one month!</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/izAfoMAE2hvoVxeUTAO-h.png?height=589&amp;width=1154" class="kg-image" alt="The Synthetix ecosystem is rapidly increasing in TVL in the past 30 days" loading="lazy"></figure><p>Analysts at Messari speculate OP will be a 9 billion marketcap so let that sink in on protocol TVL and revenue. <a href="https://messari.io/report/the-value-of-optimism?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">This article can be found here:</a></p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/tu2e30rxU1RJt6fItnQYt.png?height=476&amp;width=819" class="kg-image" alt loading="lazy"></figure><p>Checkout this twitter thread to get the TLDR on what Synthetix is up to, and why protocol revenue is going to explode (<strong>Perps V2 and V3</strong> baby!) for Synthetix over the coming months:</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Want to know why <a href="https://twitter.com/search?q=%24SNX&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$SNX</a> <a href="https://twitter.com/synthetix_io?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@synthetix_io</a>  is surviving this bear market, and will come out stronger than the other <a href="https://twitter.com/hashtag/DEFI?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#DEFI</a> projects? <br><br>They been BUILDING<br><br> 🧵👇</p>&mdash; Mr. Mojo (@mastermojo83) <a href="https://twitter.com/mastermojo83/status/1548675424091357189?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">July 17, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>9,000,000 $OP tokens have been sent to Synthetix’s Treasury Council. They have just started distributing them out, with current incentives on <a href="https://optimism.curve.fi/?ref=blog.synthetix.io">Curve </a>and <a href="https://twitter.com/VelodromeFi/status/1562145915078676483?ref=blog.synthetix.io">Velodrome</a>! </p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">The Synthetix Optimism Phase 0 Distribution continues with incentives on <a href="https://twitter.com/CurveFinance?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@CurveFinance</a> <br><br>10k <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> for sUSD/3CRV <br>10k <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> for sETH/ETH<a href="https://t.co/EjWgmTSA3c?ref=blog.synthetix.io">https://t.co/EjWgmTSA3c</a><br><br>Current APY&#39;s 👇 <a href="https://t.co/aaQpJJUNst?ref=blog.synthetix.io">pic.twitter.com/aaQpJJUNst</a></p>&mdash; Synthetix ⚔️ (@synthetix_io) <a href="https://twitter.com/synthetix_io/status/1562800507084607489?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 25, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><a href="https://sips.synthetix.io/sips/sip-242/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">SIP-242 spells out</a> a rough framework on what they plan to do with all the $OP!</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/g3lB6l-KfR19vVPxfTaRy.png?height=271&amp;width=777" class="kg-image" alt loading="lazy"></figure><p>Lets explore the current <strong>Synthetix ecosystem in Optimism</strong>, and a few other protocols that are great to have here:</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/18wN5fJ-SHZt113h-OXBQ.png?height=510&amp;width=911" class="kg-image" alt loading="lazy"></figure><p><strong>Kwenta:</strong></p><p><a href="https://kwenta.io/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Kwenta</a> is a decentralized derivatives trading platform, live on Optimism, offering real-world and on-chain synthetic assets using the power of the Synthetix protocol.</p><p>Kwenta has two products it offers; <a href="https://kwenta.io/exchange/sETH-sUSD?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Swaps</a> and <a href="https://kwenta.io/market/sETH?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Futures</a> (up to x25x leverage). Although Futures will be the flagship offering of Kwenta. Kwenta will support easy swaps of Synthetic assets similar to the likes of 1inch and uniswap. With the passage of KIP-21, Kwenta’s Synthswap can enable the exchange of any ERC20 tokens for any synths (and vice versa).</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/59nUwEJ2qN6vszu7Hid1W.png?height=744&amp;width=1586" class="kg-image" alt="Current interface of Futures on Kwenta" loading="lazy"></figure><p>Despite being a Beta platform, Kwenta has reached $3.85 billion USD in trading volume through Organic use with no trading incentives.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Congratulations to <a href="https://twitter.com/kwenta_io?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@kwenta_io</a> and <a href="https://twitter.com/synthetix_io?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@synthetix_io</a> on reaching 3 Billions USD in trading volume on <a href="https://twitter.com/hashtag/Kwenta?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#Kwenta</a> decentralized futures trading platform.<br><br>No KYC, no geofencing, fully permissionless. <br>13 stakers making bank...<a href="https://twitter.com/hashtag/SNX?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#SNX</a> <a href="https://twitter.com/hashtag/Synthetix?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#Synthetix</a> <a href="https://twitter.com/hashtag/Kwenta?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#Kwenta</a> <a href="https://t.co/JHJHtCDodd?ref=blog.synthetix.io">pic.twitter.com/JHJHtCDodd</a></p>&mdash; SynthaMan (@SNXified) <a href="https://twitter.com/SNXified/status/1550213482196488193?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">July 21, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>$SNX Stakers have received $13.5 million in trading fees from Kwenta this year; checkout all the latest Futures analytics here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://dune.com/drethereum/Synthetix-Futures:-Overview?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Dune</div><div class="kg-bookmark-description">Blockchain ecosystem analytics by and for the community. Explore and share data from Ethereum, xDai, Polygon, Optimism, BSC and Solana for free.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://dune.com/assets/glyph-1024w.png" alt=""><span class="kg-bookmark-author">Dune</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://dune.com/api/screenshot?url&#x3D;https://dune.com/drethereum/Synthetix-Futures:-Overview" alt=""></div></a></figure><p>What is coming to Kwenta? When Synthetix comes out with <strong>Perps V2</strong> here soon it will significantly improve user experience with lower fees and more predictable funding rates, and increase open interest limits and support more markets! This will benefit anyone building ontop of Synthetix Perps - including Kwenta.</p><p>Kwenta has alot on the roadmap for 2nd half 2022:</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/CfUG08Tl70SWqEp2dYYVe.png?height=453&amp;width=586" class="kg-image" alt loading="lazy"></figure><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/MWeoXnqyZYQVKg2CfhFIz.png?height=453&amp;width=586" class="kg-image" alt="2nd half 2022 Kwenta Roadmap" loading="lazy"></figure><p>What alot of traders have been waiting for is <strong>Advance Orders</strong> (stop loss, limit orders, etc) and <strong>Cross Margin!</strong> They are on the roadmap and will be delivered <strong>soon! </strong></p><p>Kwenta is receiving 900,000 $OP tokens to <strong>onramp new users</strong> and <strong>incentivize trading.</strong> Here is a review of what they plan to do with them:</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">The Kwenta <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> Proposal is now officially live in the <a href="https://twitter.com/optimismPBC?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismPBC</a> Governance Forum.<br><br>The 900k <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> breakdown is as follows: <br><br> 🔸 Migration Incentives 66%<br> 🔸 Competition Prizes 14%<br> 🔸 DAO Contributor Incentives 20%<br><br>For the full proposal visit: <a href="https://t.co/N3SsCcG8Co?ref=blog.synthetix.io">https://t.co/N3SsCcG8Co</a></p>&mdash; Kwenta (@kwenta_io) <a href="https://twitter.com/kwenta_io/status/1529530345070243842?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">May 25, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong>Lyra:</strong></p><p>Lyra is an options automated market maker (AMM) that allows <a href="https://app.lyra.finance/trade/eth?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">traders to buy and sell options</a> on cryptocurrencies (currently $ETH and $BTC) against a pool of liquidity. The Lyra protocol has two key user groups, liquidity providers and options traders. Liquidity providers (LPs) deposit sUSD (a stablecoin) into one of the asset-specific Lyra Market Maker Vaults (MMVs). This liquidity is used to make two-sided (buy and sell) options markets for the asset that the vault specifies (e.g. ETH Market Maker Vault LPs quote options on ETH). LPs deposit liquidity to the vault to earn the fees paid when options are traded. Traders use Lyra to trade options. They can either buy options from or sell options to the MMV. Traders pay fees (in the form of the market-making spread) to LPs, as compensation for their liquidity.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/6rGTPM6AShbvtRANCH8Wh.png?height=748&amp;width=1590" class="kg-image" alt="Current trading interface at Lyra" loading="lazy"></figure><p>Lyra uses the Synthetix Protocol in three different ways:</p><ol><li>As a settlement currency (All options are quoted, paid for, and settled with Synthetic USD or sUSD.)</li><li>As collateral for calls (The AMM collateralizes the calls it sells with the relevant synth. For example, when the AMM sells an sETH call it will purchase 1 sETH from Synthetix. On expiry (or when the option is sold) the AMM will sell the sETH for sUSD and allow the option holder to settle.)</li><li>For delta hedging (The protocol aims to keep the exposure of liquidity providers close to delta-neutral. It does this either by longing or short selling the underlying asset on Synthetix. For example, if the AMM is long 500 sETH deltas, it may short sell 500 sETH using Synthetix's short-selling functionality. )</li></ol><p><a href="https://blog.lyra.finance/avalon-upgrade-primer/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Lyra upgraded the protocol recently to Avalon</a>. Traders will now have access to:</p><ul><li>100 strike/expiry combinations</li><li>Partially collateralized options selling (3-4x improvements in yield)</li></ul><p><a href="https://app.lyra.finance/vaults?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Liquidity providers will:</a></p><ul><li>Be able to enter/exit the market maker vaults at any time</li><li>Generate more fees thanks to partial collateralization</li><li>Collect the lion’s share of liquidation fees generated on the protocol</li></ul><p>Avalon centers around three big breakthroughs in the protocol:</p><ul><li>Anytime market-maker vault (MMV) entry/exit (LPs will now be able to deposit and withdraw funds from the market maker vault at any time)</li><li>Rolling expiries out to 3 months</li><li>Partial collateralization for options selling</li></ul><p>Since the Avalon upgrade the AMM is performing beautifully even when $Eth was falling or rising.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/BKd5ho3LjP29rt1vX8SLI.png?height=384&amp;width=794" class="kg-image" alt loading="lazy"></figure><p>What’s to come?</p><p>Lyra recently received their 3,000,000 $OP and now plans to <strong>SUPERCHARGE</strong> the protocol and <strong>RAMP up growth.</strong> Leap-26 was passed recently which spells out the framework on how Lyra plans to do this.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://leaps.lyra.finance/leaps/leap-26/?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">LEAP-26: Bridging Tokenomics until xLYRA</div><div class="kg-bookmark-description"></div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://leaps.lyra.finance/favicon.ico" alt=""><span class="kg-bookmark-publisher">LEAPs</span></div></div></a></figure><p>Currently you can take your Lyra and single stake it and receive $Lyra and $OP. Staking Lyra will also give you a <strong>boosting effect (up to 2x)</strong> to Market-Maker Vault <strong>rewards.</strong> MMV rewards are $Lyra and $OP tokens. For more info:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.lyra.finance/incentives-launch/?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Avalon Incentives are live!</div><div class="kg-bookmark-description">After a month of unincentivized activity on the new Avalon release of the Lyra protocol: LPs have generated 2.8% returns on capital deposited on day 1$20m+ notional volume and $1m+ premiums have been tradedMarket-Maker Vault utilization has been consistently maxed out It’s time to add some fuel</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://blog.lyra.finance/favicon.png" alt=""><span class="kg-bookmark-author">Lyra Blog</span><span class="kg-bookmark-publisher">Michael Spain</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://blog.lyra.finance/content/images/2022/08/feature.png" alt=""></div></a></figure><p><strong>Traders will now be eligible</strong> for a <strong>rebate on fees paid</strong> for opening and closing trades in a blend of both LYRA and OP rewards. The fee rebate percentage will grow logarithmically up to a maximum of 50% based on how much LYRA the trader has staked. For the specifics check out <a href="https://leaps.lyra.finance/leaps/leap-26/?ref=blog.synthetix.io#trading-rewards" rel="noopener noreferrer nofollow">LEAP-26</a> and if you’ve been waiting on the sidelines to <a href="https://app.lyra.finance/rewards?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">stake</a> or <a href="https://app.lyra.finance/trade/eth?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">trade</a> now is the time!</p><p>Make sure you stay up to date with Lyra with their community ran newsletter:</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">It’s time to share our 8th edition of The Short Put.<br><br>In this loaded issue we cover post Avalon launch, how <a href="https://twitter.com/lyrafinance?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@lyrafinance</a>  plans to SUPERCHARGE the protocol &amp; RAMP up growth,  ecosystem news, &amp; much more ! <br><br>Stay up to date 👇<a href="https://t.co/JVDDlm0Mna?ref=blog.synthetix.io">https://t.co/JVDDlm0Mna</a></p>&mdash; The Lyra Short Put (@lyrashortput) <a href="https://twitter.com/lyrashortput/status/1553953784015081472?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 1, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong>Polynomial:</strong></p><p><a href="https://earn.polynomial.fi/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Polynomial</a> automates financial derivative strategies to create products that deliver passive yield on various assets, and is built on top of Lyra. Currently, Polynomial has covered calls, put sell strategies on the platform. Through the use of a weekly automated covered call strategy, the vault generates a return on its deposits. In order to effectively compound the returns for depositors over time, the vault reinvests the yield gained back into the strategy. Vaults only accept synthetic assets (sUSD for put/call-selling vaults, sUSD for Gamma vault, and sETH for call selling Eth vault).</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/muhSoe5bxE4QdfvczMRD8.png?height=1684&amp;width=3084" class="kg-image" alt loading="lazy"></figure><p>Polynomial recently upgraded the protocol to V2, where all vaults upgraded to the Lyra Avalon upgrade. This gives Polynomial instant deposits (within 1 hour), multiple strikes will be sold to reduce risk, partially collateralized vault, a short vol vault collateralized by sUSD, a basis trading vault using Synthetix Futures, and a gamma vault.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">🎉 Today, we’re excited to launch the next generation of Earn Vaults on <a href="https://twitter.com/optimismFND?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismFND</a> <br><br>💚 Built on top of <a href="https://twitter.com/lyrafinance?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@lyrafinance</a> and <a href="https://twitter.com/synthetix_io?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@synthetix_io</a><br><br>👉 <a href="https://t.co/RBsbg01ATI?ref=blog.synthetix.io">https://t.co/RBsbg01ATI</a> <a href="https://t.co/qXRmfjKbzr?ref=blog.synthetix.io">pic.twitter.com/qXRmfjKbzr</a></p>&mdash; Polynomial Protocol (@PolynomialFi) <a href="https://twitter.com/PolynomialFi/status/1557359461378826240?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 10, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>Polynomial recently had a community call where they gave an update on their OP token distribution, V2 launch, and updates on Gamma and Basis vault!</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/8tDKYG8EnPIUzdKR5-qOd.png?height=453&amp;width=733" class="kg-image" alt loading="lazy"></figure><p>You can listen to this awesome call here:</p><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/Vdyme48ERAY?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Polynomial: Community Call 6 -  v2 vaults going live in 48 hours."></iframe></figure><p><strong>The Gamma Vault</strong> runs a fully on-chain <strong>delta neutral strategy</strong> combing options and futures <strong>powered by Synthetix Futures and Lyra!</strong></p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Today we’re excited to announce the Gamma Vault, first of its kind in DeFi. <br><br>Gamma Vault runs a fully on-chain delta-neutral strategy combining options and futures powered by <a href="https://twitter.com/lyrafinance?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@lyrafinance</a>  and <a href="https://twitter.com/synthetix_io?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@synthetix_io</a>.<br>👇 <a href="https://t.co/44CFG3WmRc?ref=blog.synthetix.io">pic.twitter.com/44CFG3WmRc</a></p>&mdash; Polynomial Protocol (@PolynomialFi) <a href="https://twitter.com/PolynomialFi/status/1560623973641375746?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 19, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong>Thales:</strong></p><p><a href="https://thalesmarket.io/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454&ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Thales is a decentralized protocol</a> that allows users to take part in peer-to-peer Parimutuel Markets on Optimism and Polygon. The simple but powerful smart contracts at the foundation of Thales Market allow you to participate in markets for different crypto assets. Thales protocol continues to innovate by offering community based games like Thales Royale and more advanced trading products like <a href="https://thalesmarket.io/ranged-markets?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Ranged Markets.</a> Traders can take part in custom markets and speculate on real-world events (like timing "The flippening") in an uncensorable and fully permissionless way using the <a href="https://exoticmarkets.xyz/?ref=blog.synthetix.io#/" rel="noopener noreferrer nofollow">Exotic Markets platform</a>.</p><p>What is unique about the positional tokens (UP, DOWN, IN or OUT) there are no liquidations involved, you can only lose what you risk on each market and no more!</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/yH2tainr3RLUlxXf51cJp.png?height=758&amp;width=1586" class="kg-image" alt="Current Thales interface" loading="lazy"></figure><p>If you never used Thales, checkout this awesome market walk through (my favorite market is the $SNX UP):</p><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/e8EKlUeQGLA?start=34&feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Thales Market Walk through - Video Tutorial"></iframe></figure><p>Unlike Synthetix where fees are distributed to stakers, Thales is implementing a buyback and burn feature (every 24 hours)  using a portion of the fees generated from their protocol and products (Overtime and Exotic Markets). This is outlined in TIP-50</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/thales-markets/thales-improvement-proposals/blob/main/TIPs/TIP-50.md?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">thales-improvement-proposals/TIP-50.md at main · thales-markets/thales-improvement-proposals</div><div class="kg-bookmark-description">Contribute to thales-markets/thales-improvement-proposals development by creating an account on GitHub.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.com/fluidicon.png" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">thales-markets</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/5f2ed715df71ffb6164d53f0d83d32f275a11cd19406641a2032628594abc84a/thales-markets/thales-improvement-proposals" alt=""></div></a></figure><p>Right now Thales is distributing their 900,000 $OP tokens for using their protocol and products.</p><p>This includes UP and DOWN token buyers, Ranged IN or OUT token buyers, Staking, LPing, using <a href="https://overtimemarkets.xyz/?ref=blog.synthetix.io#/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454" rel="noopener noreferrer nofollow">Overtime Markets</a> and <a href="https://exoticmarkets.xyz/?ref=blog.synthetix.io#/markets" rel="noopener noreferrer nofollow">Exotic Markets!</a> This tweet sums it up</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">All you need to know about Thales <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> distribution:<br><br>First of all, we are very thankful to receive the initial 900,000 OP by <a href="https://twitter.com/optimismFND?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismFND</a> for being an early supporter 🙏<br><br>We believe in the Optimism&#39; vision and we commit to fairly distribute OP tokens <a href="https://t.co/QugeRDz1MI?ref=blog.synthetix.io">https://t.co/QugeRDz1MI</a><br><br>1/</p>&mdash; Thales (@thalesmarket) <a href="https://twitter.com/thalesmarket/status/1553008143529086976?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">July 29, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>Dune dashboard: </p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://dune.com/leifu/Thales-Key-Metrics-(OE)?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Dune</div><div class="kg-bookmark-description">Blockchain ecosystem analytics by and for the community. Explore and share data from Ethereum, xDai, Polygon, Optimism, BSC and Solana for free.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://dune.com/assets/glyph-1024w.png" alt=""><span class="kg-bookmark-author">Dune</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://dune.com/api/screenshot?url&#x3D;https://dune.com/leifu/Thales-Key-Metrics-(OE)" alt=""></div></a></figure><p>An incredible writeup about Thales can be found here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://thedefiant.io/thales-positional-markets?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">[SPONSORED] Thales: Unleashing the power of positional markets - The Defiant</div><div class="kg-bookmark-description">Thales market is both a protocol and a platform where you can participate in different positional markets with easy to understand derivatives.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://thedefiant.io/favicon.png" alt=""><span class="kg-bookmark-author">The Defiant</span><span class="kg-bookmark-publisher">Thales</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://the-defiant-web.s3.amazonaws.com/img/2022/08/15102513/Thales-Unleashing-the-power-of-positional-markets.jpg" alt=""></div></a></figure><p><strong>Overtime Markets:</strong> <a href="https://overtimemarkets.xyz/?ref=blog.synthetix.io#/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454" rel="noopener noreferrer nofollow">Overtime</a> is the first fully decentralized sports markets platform! Thales AMM model allows Overtime to create instant liquidity around sports markets.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/4sV5PSoELJ7pJNH99mjD2.png?height=735&amp;width=1437" class="kg-image" alt loading="lazy"></figure><p>They recently announced a FPL league with 10,000 Thales in prizes. If you are into sports betting then <a href="https://overtimemarkets.xyz/?ref=blog.synthetix.io#/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454" rel="noopener noreferrer nofollow">Overtime</a> is your platform to use, who needs draftkings when there is Overtime Markets! <strong>Earn $OP while betting</strong> on your favorite sports team!</p><p>Currently Overtime has <strong>MLB, MLS, NFL,</strong> and the <strong>MMA.</strong> Many more leagues are to come, including the much anticipated <strong>NBA and NHL</strong>.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://overtimemarkets.xyz/?ref=blog.synthetix.io#/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Sport Positional Markets built on Thales</div><div class="kg-bookmark-description">Sports Markets AMM</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://overtimemarkets.xyz/favicon.ico" alt=""></div></div></a></figure><p><strong>Exotic Markets:</strong> Exotic Markets was built by community members on top of Thales smart contracts, allowing anyone to create custom markets in a decentralized way.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/7eFtwKAkxNmzyEP4X8QgP.png?height=759&amp;width=1073" class="kg-image" alt="Current Exotic Markets interface" loading="lazy"></figure><p>Want to bet on current politics, sports, crypto, finance, or popculture ? Then you need to check this out! My favorite market is if Optimism will have more than 1 billion TVL on November 1st, 2022 - all you have to do is choose Yes or No, and wait for the time to pass.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://exoticmarkets.xyz/?ref=blog.synthetix.io#/markets"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Exotic markets built on Thales protocol</div><div class="kg-bookmark-description">Permisionless on-chain positional markets built on top of Thales</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://exoticmarkets.xyz/favicon.ico" alt=""></div></div><div class="kg-bookmark-thumbnail"><img src="https://exoticmarkets.xyz/home-exotic.png" alt=""></div></a></figure><p><strong>Dhedge/Toros</strong>: ​<a href="https://app.dhedge.org/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">dHEDGE</a> is a platform for managing investment activities on the Ethereum blockchain where you can put your capital to work in different strategies based on a transparent track record. <a href="https://app.dhedge.org/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">On dHEDGE</a>, managers can trade synthetic crypto, fx, commodities, and even equities - both long and short.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/YxZjyV9mjD-ZYG_RQDPDP.png?height=515&amp;width=1541" class="kg-image" alt loading="lazy"></figure><p>dHEDGE leverages the Synthetix protocol and their zero-slippage model. They have risk-adjusted ranking of managers which makes it easy for investors to find really the really good managers. As with most DeFi protocols, dHEDGE is non-custodial in nature, meaning that investors remain in control at all time and choose to enter or exit a pool at any time.</p><p><a href="https://app.dhedge.org/dht?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">The dHEDGE token, $DHT</a>, serves multiple functions:</p><ol><li>Facilitate decentralized governance</li><li>Incentivize investors to pool assets with top-performing managers</li><li>Incentivize managers to earn greater return</li></ol><p>DHT distributed via staking and performance mining is done by increasing the circulating supply of DHT (inflation). Tokens distributed via the Protocol Treasury are done by liquidating a portion of the fees the protocol captures (protocol revenue).</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://docs.dhedge.org/dht/rewards?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Rewards - dHEDGE Docs</div><div class="kg-bookmark-description">Breakdown of rewards distributed to DHT stakers</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://2418522124-files.gitbook.io/~/files/v0/b/gitbook-legacy-files/o/spaces%2F-MJGAlQ4eztAjmM5Y3IV%2Favatar-1602312503620.png?generation&#x3D;1602312503906529&amp;alt&#x3D;media" alt=""><span class="kg-bookmark-author">dHEDGE Docs</span></div></div></a></figure><p>Want to see what Dhedge has this year and what their current roadmap is, then check this out!</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.dhedge.org/dhedge-q2-2022-update/?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">dHEDGE Q2 2022 Update</div><div class="kg-bookmark-description">Q2 2022 was unfortunately notable for some hugely significant DeFi catastrophes;such as Terra/Luna imploding, the insolvency of Three Arrows Capital, Celsiuslocking investor funds, increasing FUD around the stability of Tether, andknock-on effects to the rest of the ecosystem caused by any or all…</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://blog.dhedge.org/content/images/size/w256h256/2021/11/1_-PnaSeqW8mDQ-uxS2Y-F2Q@2x.png" alt=""><span class="kg-bookmark-author">dHEDGE</span><span class="kg-bookmark-publisher">Jake Richards</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://blog.dhedge.org/content/images/2022/07/Group-5.png" alt=""></div></a></figure><p><strong>Dhedge</strong> has been l<strong>eaking all kinds of Alpha</strong> on their twitter. It appears managers may soon be able to use Lyra and Kwenta !</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Very soon<br><br>cc: <a href="https://twitter.com/lyrafinance?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@lyrafinance</a> <a href="https://t.co/EBZdSkzSiu?ref=blog.synthetix.io">pic.twitter.com/EBZdSkzSiu</a></p>&mdash; dHEDGE (@dHedgeOrg) <a href="https://twitter.com/dHedgeOrg/status/1562361420594888705?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 24, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><a href="https://toros.finance/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Toros Finance</a> is a dHEDGE incubated protocol integrating Aave and 1inch. Toros Finance aims to simplify access to complex derivative strategies, safely, via offering these strategies through a single token. Toros Finance offers a suite of on-chain tokenized derivatives products. Currently Toros is deployed on Polygon and Optimism.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/bcFnNhgi3ax9WyfI1_4WE.png?height=747&amp;width=1558" class="kg-image" alt="Current interface for Toros" loading="lazy"></figure><p>Toros volume exploded when they released the <a href="https://toros.finance/pool/0x59babc14dd73761e38e5bda171b2298dc14da92d?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Synthetix Debt Hedge token on Optimism.</a></p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://blog.synthetix.io/dhedge-debt-mirror-index-token-2/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">dHEDGE Debt Mirror Index Token - Live on Optimism</div><div class="kg-bookmark-description">Synthetix has partnered with dHEDGE to deploy a one-click debt mirror index for SNX stakers on Optimism. Initially, this tool was launched onto mainnet, but it is now live on Optimism. With this tool, each staker can hedge their exposure to the debt pool. Main article points: * dHEDGE &amp; Toros Fi…</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2020/08/SNX-copy-1.png" alt=""><span class="kg-bookmark-author">Synthetix Blog</span><span class="kg-bookmark-publisher">Matt Losquadro</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/06/dHEDGE-Debt-Mirror-Index.png" alt=""></div></a></figure><p>Starting soon you can earn $OP while you hedge your debt! This is amazing for any Synthetix Staker who wants to properly manage their debt!</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Coming soon: Increased capital efficiency on <a href="https://twitter.com/search?q=%24dSNX&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$dSNX</a><br><br>➡️ accurately hedge your sUSD debt<br>➡️ earn Stablecoin Yield on the cash component of the debt pool (currently about 85%)<br><br>AND earn <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> on top as strategy is entirely deposited in <a href="https://twitter.com/AaveAave?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@AaveAave</a> <br><br>Why are you not hedging anon? <a href="https://t.co/3P0CT7EbAJ?ref=blog.synthetix.io">https://t.co/3P0CT7EbAJ</a> <a href="https://t.co/gp7JiPbVwv?ref=blog.synthetix.io">pic.twitter.com/gp7JiPbVwv</a></p>&mdash; Torŏs (@torosfinance) <a href="https://twitter.com/torosfinance/status/1556532725560930306?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 8, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong><a href="https://aelin.xyz/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Aelin:</a></strong></p><p>Most VCs get a bad rep in crypto, and for a good reason. <a href="https://app.aelin.xyz/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Aelin plans to fix that</a>, as raises on Aelin tend to help the community and give organic growths to protocols. If you didn’t know already Aelin is a protocol that enables the decentralization of the fundraising process.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/HqPPQX6ZqJSuqVZRIgvoG.png?height=1248&amp;width=2218" class="kg-image" alt loading="lazy"></figure><p>Instead of having to rely on a VC to fund your project and potentially not align with your community and goals, you can sell directly to your community and still see your protocol goals comes to fruition.</p><p>A raise with <a href="https://aelin.xyz/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Aelin</a> can be done in four steps:</p><ol><li>Create a Pool and present deal terms</li><li>Investors deposit capital</li><li>Exchange investment tokens for deal tokens</li><li>Done!</li></ol><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/Y5Fpw7jWsTdArDCdjMvZV.png?height=700&amp;width=1494" class="kg-image" alt="Current Aelin interface" loading="lazy"></figure><p>Currently Aelin received 900,000 $OP tokens and is partnering with Velodrome on Optimism to help distribute these $OP tokens.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">After feedback from the Aelin Community, Optimism, &amp; others the AELIN <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> Distribution has been altered to utilize these tokens to increase the number of Aelin pools. <br><br>40% to LP Stakers (AELIN/ETH)<br><br>60% to a Pool Incentive Program <br><br>Read more 👇<a href="https://t.co/0mUgFCSDmE?ref=blog.synthetix.io">https://t.co/0mUgFCSDmE</a></p>&mdash; Aelin 👾 (@aelinprotocol) <a href="https://twitter.com/aelinprotocol/status/1529877050772832257?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">May 26, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>Aelin is distributing voting rewards (also called "bribes") in OP in order to maximize the VELO rewards emitted to the AELIN/WETH pool. This means LPs will be earning VELO instead of AELIN. It is important to note that the Velodrome DAO will be matching rewards with Aelin treasury making emissions of VELO larger than the previous token incentive program.</p><p>As described in <a href="https://aelips.aelin.xyz/aelips/aelip-22?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">AELIP-22</a>, the current distribution of OP will follow the plan below: 40% to LP stakers (AELIN/ETH), or equivalent program to maintain liquidity on the AELIN/ETH pair 60% to a pool incentive program OP tokens will be taken from the 40% kept to reward LPs. A total of $16,000 USD in OP will be taken from this allocation to run this trial. If results are satisfying at the end of the 4 weeks, another AELIP might be presented to extend this program. This is spelled out here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://mirror.xyz/aelinnews.eth/0tttX4Liu0rK_1om-oyS9dnPSjO-p09DVZDpkcR9B2Y?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Velodrome Aelin/WETH Pool 2 Incentives - Trial Program</div><div class="kg-bookmark-description">With the implementation of AELIP 28 - The Aelin Treasury has just begun incentivizing AELIN/WETH liquidity providers on Velodrome with a trial program of $4,000 USD (paid in Optimism tokens) per week. Please read more if you’re interested in earning LP rewards with your Aelin.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://mirror.xyz/icon/favicon-32x32.png" alt=""><span class="kg-bookmark-author">Trial Program — Aelin News</span></div></div><div class="kg-bookmark-thumbnail"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div></a></figure><p>A recent project using Aelin for a raise is Muse Group:</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">We&#39;re beyond excited to have <a href="https://twitter.com/MuseGroupDao?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@MuseGroupDao</a> backed by <a href="https://twitter.com/kaiynne?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@kaiynne</a> raising on Aelin.<br><br>Want to learn more about their pool?<br><br>Check it out --&gt; <a href="https://t.co/AAvqIHBwYk?ref=blog.synthetix.io">https://t.co/AAvqIHBwYk</a> <a href="https://t.co/k5Gs0gedyu?ref=blog.synthetix.io">https://t.co/k5Gs0gedyu</a></p>&mdash; Aelin 👾 (@aelinprotocol) <a href="https://twitter.com/aelinprotocol/status/1550948087606267905?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">July 23, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong><em>That ends the Synthetix ecosystem</em></strong> on Optimism for now, so lets explore some other protocols are becoming symbiotic in the OP ecosystem.</p><p><strong>Velodrome:</strong></p><p><a href="https://app.velodrome.finance/swap?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Velodrome is a decentralized exchange</a> and <a href="https://app.velodrome.finance/liquidity?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">liquidity marketplace</a> on  Optimism. Their mission is to be the liquidity base layer of Optimism, allowing users to trade digital assets in a secure way, with very low fees and low slippage.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/qRZRxXZG_hRhnQGXcypW_.png?height=653&amp;width=1485" class="kg-image" alt="Current Velodrome interface" loading="lazy"></figure><p>As an AMM adapted from Solidly, Velodrome shares certain features with AMMs like Uniswap, with certain modifications:</p><ul><li>trading fee of 0.02%</li><li>near-zero slippage on uncorrelated or tightly correlated digital assets</li><li>route trades through stable and volatile asset pairs</li><li>no-upkeep, flashloan-proof, 30 minute time-weighted average price (TWAP) with direct quoting support</li></ul><p>It incorporates elements of Curve, Solidly and Votium with ve(3,3) tokenomoics.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/VwNFiRycCMZlxrk1yvCWG.png?height=491&amp;width=680" class="kg-image" alt loading="lazy"></figure><p>The project has been described as a combo between leading stable liquidity protocol Curve, Andre Cronje’s infamous Solidy, and Votium (a protocol for earning bribes on Curve/Convex).</p><ol><li>Velodrome liquidity providers earn VELO emissions</li><li>veVELO holders vote on which liquidity pools receive these VELO rewards, and pools earn in proportion to the voting power they accrue per epoch, i.e. each week</li><li>veVELO holders then earn from the trading fees generated by the pools they voted for in proportion to their voting power</li></ol><p>Finally, veVELO holders also earn from the bribes paid out to the pools they voted for, as well as from veVELO rebases which are non-dilutive, meaning veVELO holders receive veVELO from them rather than VELO</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Velodrome is an AMM designed as the central trading and liquidity marketplace on <a href="https://twitter.com/optimismPBC?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismPBC</a>.<br><br>It is the next evolution of the <a href="https://twitter.com/solidlyexchange?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@solidlyexchange</a> model introduced by Andew Cronje. <br><br>Launching on May 31st with 10+ partners, it will kick start <a href="https://twitter.com/hashtag/OPSummer?src=hash&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">#OPSummer</a>.<br><br>Need a 101?👇🧵 <a href="https://t.co/0xgZUedNMN?ref=blog.synthetix.io">pic.twitter.com/0xgZUedNMN</a></p>&mdash; Velodrome (🚴,🚴) (@VelodromeFi) <a href="https://twitter.com/VelodromeFi/status/1530959699708870657?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">May 29, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>There are two kinds of pools on Velodrome:</p><ol><li>“Variable Pools” for uncorrelated assets, like its SNX/sUSD pair.</li><li>“Stable Pools” for correlated assets, like its USDC/sUSD stablecoin pair or its WETH/sETH stable asset pair.</li></ol><p>Velodrome has a sweet $OP distribution plan to their $veVELO lockers!</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">We&#39;ve just airdropped a record breaking $90,000 in bribes to <a href="https://twitter.com/search?q=%24veVELO&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$veVELO</a> lockers. <br><br>We&#39;ve also just airdropped over $460,000 in <a href="https://twitter.com/search?q=%24OP&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$OP</a> locking incentives to <a href="https://twitter.com/search?q=%24veVELO&src=ctag&ref_src=twsrc%5Etfw&ref=blog.synthetix.io">$veVELO</a> lockers.<br><br>Thank you to all the lockers making a long term bet on <a href="https://twitter.com/VelodromeFi?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@VelodromeFi</a> and <a href="https://twitter.com/optimismFND?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismFND</a> ecosystem! <a href="https://t.co/p8lU3CFnJT?ref=blog.synthetix.io">pic.twitter.com/p8lU3CFnJT</a></p>&mdash; Velodrome (🚴,🚴) (@VelodromeFi) <a href="https://twitter.com/VelodromeFi/status/1552744124490698754?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">July 28, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>Checkout their dune dashboard to follow along on stats:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://dune.com/sixdegree/velodrome-finance-on-optimism?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Dune</div><div class="kg-bookmark-description">Blockchain ecosystem analytics by and for the community. Explore and share data from Ethereum, xDai, Polygon, Optimism, BSC and Solana for free.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://dune.com/assets/glyph-1024w.png" alt=""><span class="kg-bookmark-author">Dune</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://dune.com/api/screenshot?url&#x3D;https://dune.com/sixdegree/velodrome-finance-on-optimism" alt=""></div></a></figure><p><strong>Aave:</strong></p><p><a href="https://app.aave.com/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Aave V3</a> needs no introduction, but having them finally on Optimism is a blessing! They recently received 5 million $OP tokens from the OP Foundation.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">The <a href="https://twitter.com/optimismFND?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@OptimismFND</a> Liquidity Mining program is live on Aave V3 <br><br>The program will run for 90 days with a distribution of 5M OP to the Aave Protocol’s Optimism Market users<br><br>Claiming support for rewards will be active soon! <br><br>Feeling Optimistic 👻</p>&mdash; Aave (@AaveAave) <a href="https://twitter.com/AaveAave/status/1555230478394966018?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 4, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>Once they kicked on incentives the TVL skyrocketed 5000% in 30 days, and now sits at 552 million on Optimism.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/pK0vuaFUhF9Ct9Lwb3AQT.png?height=329&amp;width=638" class="kg-image" alt="Aave TVL Skyrocketing once they started OP incentives" loading="lazy"></figure><p><strong>Granary:</strong> <a href="https://granary.finance/markets?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">The Granary</a> is a decentralized, user-driven borrowing and lending liquidity market inspired by AAVE V2. What is not listed on Aave gives Granary their niche for lending on Optimism! Currently you can <a href="https://granary.finance/reserve-overview/0x4200000000000000000000000000000000000042-0x42000000000000000000000000000000000000420xdde5dc81e40799750b92079723da2acaf9e1c6d6?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">deposit your $OP tokens</a> and earn 3-25%APY, and then <a href="https://granary.finance/borrow/0x7f5c764cbc14f9669b88837ca1490cca17c31607-0x7f5c764cbc14f9669b88837ca1490cca17c316070xdde5dc81e40799750b92079723da2acaf9e1c6d6?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">borrow $USDC from 1-3% APY</a></p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/3P2sasWGIJvmD_8msuAh5.png?height=694&amp;width=1595" class="kg-image" alt loading="lazy"></figure><p>Granary plans to Launch sUSD and SNX deposits here soon. The roadmap for Granary can be found here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://docs.granary.finance/granary/roadmap?ref=blog.synthetix.io#stage-2"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Roadmap - The Granary</div><div class="kg-bookmark-description"></div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://2470844999-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FdXk784r2T6u8G3515pNw%2Ficon%2F1lcMtwxI3ttggoqn5oGR%2FGranary_Logo.png?alt&#x3D;media&amp;token&#x3D;aa17a9f6-bb5b-4c8c-9347-00c46c77ec2b" alt=""><span class="kg-bookmark-author">The Granary</span></div></div></a></figure><p>Hint: Their token airdrop on Optimism has not happened yet, and will go to protocol users with more geared towards folks who borrow.</p><p><strong>Pickle Finance:</strong></p><p><a href="https://app.pickle.finance/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Pickle Finance</a> is a yield aggregator. They aggregate and compound yields from other protocols. It saves you time and money compared to doing it yourself. Yield Aggregators exist for yield farmers (like you) who want to invest money and maximize profits by leveraging different DeFi protocols and strategies for elevated returns.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/ST2WYvqBReLFkO0D0_hGA.png?height=736&amp;width=1391" class="kg-image" alt loading="lazy"></figure><p>Pickle Finance makes it easy for you to earn great compounding yields on your deposits, when you don’t have the time to compound it daily or the gas fee is too high for frequent compounding to be done.</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/maskpLrYRs51mVQICEfXy.png?height=1288&amp;width=1600" class="kg-image" alt loading="lazy"></figure><p>They came to Optimism around early February 2022, and recently received 200,000 in $OP tokens to distribute to protocol users!</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">And we&#39;re off to the races!🚴🚴<br><br>We have launched 9️⃣ new Jars, auto-compounding <a href="https://twitter.com/VelodromeFi?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@VelodromeFi</a> LP Pairs on <a href="https://twitter.com/optimismFND?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">@optimismFND</a><br><br>These new Jars will be eligible to receive duel rewards in the coming weeks off the back of our approved Optimism Governance Fund proposal.<br><br>Check out the Jars👇 <a href="https://t.co/p0JrppCRfm?ref=blog.synthetix.io">pic.twitter.com/p0JrppCRfm</a></p>&mdash; Pickle Finance (🔄,🥒) (@picklefinance) <a href="https://twitter.com/picklefinance/status/1556283348632231937?ref_src=twsrc%5Etfw&ref=blog.synthetix.io">August 7, 2022</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p><strong>Pool Together:</strong></p><p><a href="https://app.pooltogether.com/deposit?network=optimism&ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Pooltogether</a> is a crypto-powered savings protocol based on Premium bonds. Save money and have a chance to win every week!</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://docs.pooltogether.com/pooltogether/pooltogether-on-optimism?ref=blog.synthetix.io"><div class="kg-bookmark-content"><div class="kg-bookmark-title">PoolTogether on Optimism - PoolTogether User Guide</div><div class="kg-bookmark-description">Optimism offers fast transactions, low fees, and leverages the security the Ethereum network provides.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://32394911-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/collections%2F-MjVmQloS14HsmiACMUz%2Ficon%2F9RALNLmWs9zB5XQlE6pN%2Fpooltogether-token--purple-gradient.png?alt&#x3D;media&amp;token&#x3D;777dbe7a-1805-436f-98e0-9076d128a231" alt=""><span class="kg-bookmark-author">PoolTogether User Guide</span></div></div></a></figure><p>This is a great place to deposit $USDC you want to save on Optimism. Current yields for $USDC are 10% APR (3% for USDC and 7% OP tokens), with a chance to win daily prizes:</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/rIlQQcqCJh0wtGx7coqZJ.png?height=473&amp;width=450" class="kg-image" alt loading="lazy"></figure><p><a href="https://pooltogether.com/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Pool together</a> received 450,000 $OP tokens to distribute to users.</p><p><a href="https://medium.com/pooltogether/optimism-rewards-soon-%EF%B8%8F-8b06d6c8bcc8?ref=blog.synthetix.io">https://medium.com/pooltogether/optimism-rewards-soon-️-8b06d6c8bcc8</a></p><p>Pooltogether recently came out with a new feature that allows users to delegate their yield to other wallets. This means you're giving another wallet additional chances to win prizes without losing custody of the underlying deposit. You share your odds with others but keep the funds.</p><p>This is super powerful and can give DAOs the ability to deposit treasury funds and delegate to their users or token-holders, or an individual could delegate to friends and family to effectively onboard them to Defi!</p><figure class="kg-card kg-image-card"><img src="https://images.mirror-media.xyz/publication-images/ikIdgf3JmGv3xPyuf2BAh.png?height=1260&amp;width=2400" class="kg-image" alt loading="lazy"></figure><p>Protocols not mentioned in detail but deserve a <strong>HUGE</strong> shoutout: <a href="https://app.uniswap.org/?ref=blog.synthetix.io#/swap?chain=optimism" rel="noopener noreferrer nofollow">Uniswap</a>, <a href="https://app.1inch.io/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">1inch</a>, <a href="https://optimism.curve.fi/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Curve</a> Without them Synthetix would not be where it is!</p><p>All good things must come to an end. I hope you gained something from this!</p><p><strong>Fellow Spartans</strong>, this is not financial advice, but I leave you with some highly risky (degen) strategies I have heard mentioned in various discords:</p><ul><li>Some Spartans are taking their $OP airdrop, and <a href="https://granary.finance/reserve-overview/0x4200000000000000000000000000000000000042-0x42000000000000000000000000000000000000420xdde5dc81e40799750b92079723da2acaf9e1c6d6?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">depositing on Granary</a>, then borrowing <a href="https://app.pooltogether.com/deposit?network=optimism&ref=blog.synthetix.io" rel="noopener noreferrer nofollow">$USDC to take to Pooltogether</a>, depositing on <a href="https://app.velodrome.finance/liquidity?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Velodrome (farm some high APR pools)</a>, or depositing on a pool at <a href="https://app.pickle.finance/?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">Pickle finance (farm high APR pools)</a></li><li>Some Spartans are taking their $sUSD they claim each week from Synthetix, and then immediately trade on Kwenta (some like to x10 short/long to hedge, and some like to <a href="https://kwenta.io/market/sETH?ref=blog.synthetix.io" rel="noopener noreferrer nofollow">x5 $Eth</a> to keep up with their debt pool), are buying $Eth Puts/Calls on Lyra (<a href="https://app.lyra.finance/trade/eth?board=13&ref=blog.synthetix.io" rel="noopener noreferrer nofollow">September $2,500 buy calls look delicious</a>), or trade the <a href="https://thalesmarket.io/markets?referralId=0xf68d2bfcecd7895bba05a7451dd09a1749026454&ref=blog.synthetix.io" rel="noopener noreferrer nofollow">SNX UP market on Thales!</a></li></ul><p>Cheers!</p><h3></h3>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

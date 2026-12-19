@@ -1,0 +1,24 @@
+2026-10-12T12:48:47Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T12:48:47Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T12:48:47Z [INFO] Crawl scope anchored to authorized scope: assurino.com
+2026-10-12T12:48:47Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T12:48:51Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/assurino.com/assets/services.txt
+2026-10-12T12:48:51Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T12:49:21Z [INFO] Seed https://assurino.com resolved to https://assurino.com/
+2026-10-12T12:49:21Z [INFO] Crawl scope (registered domains): assurino.com
+2026-10-12T12:49:21Z [INFO] Crawling with katana (depth 5)
+2026-10-12T12:49:21Z [INFO] Verbose crawl of: https://assurino.com/
+2026-10-12T12:49:48Z [INFO] Crawler saw 190 total URLs before asset filtering
+2026-10-12T12:49:49Z [INFO] Crawler discovered 60 candidate assets
+2026-10-12T12:49:49Z [INFO] Classified 80 assets
+2026-10-12T12:53:00Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports/assets.json
+2026-10-12T12:53:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports
+2026-10-12T12:55:28Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T12:55:28Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T12:55:29Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T12:55:35Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: assurino.com)
+2026-10-12T13:52:04Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports/fuzz.json
+2026-10-12T13:52:04Z [INFO] Active form stage (fill + trigger JS/XHR; scope: assurino.com)
+{"pages_probed": 1, "forms_found": 1, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T13:52:09Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/assurino.com/reports (see triage.html)

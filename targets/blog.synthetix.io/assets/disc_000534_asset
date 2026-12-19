@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>Calculating Profit and Loss as a Synthetix Staker</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/calculating-profit-and-loss-as-a-synthetix-staker/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculating Profit and Loss as a Synthetix Staker">
+    <meta property="og:description" content="A beginner’s (and a degen’s) guide to navigating tax season
+
+It’s no secret that tax reporting is a challenging problem for crypto investors. The speed of the space, high technical complexity and lack of guidance often leaves many struggling to calculate their obligations (or avoiding them entirely!">
+    <meta property="og:url" content="https://blog.synthetix.io/calculating-profit-and-loss-as-a-synthetix-staker/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png">
+    <meta property="article:published_time" content="2023-04-05T06:58:09.000Z">
+    <meta property="article:modified_time" content="2023-07-07T13:40:05.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculating Profit and Loss as a Synthetix Staker">
+    <meta name="twitter:description" content="A beginner’s (and a degen’s) guide to navigating tax season
+
+It’s no secret that tax reporting is a challenging problem for crypto investors. The speed of the space, high technical complexity and lack of guidance often leaves many struggling to calculate their obligations (or avoiding them entirely!">
+    <meta name="twitter:url" content="https://blog.synthetix.io/calculating-profit-and-loss-as-a-synthetix-staker/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "Calculating Profit and Loss as a Synthetix Staker",
+    "url": "https://blog.synthetix.io/calculating-profit-and-loss-as-a-synthetix-staker/",
+    "datePublished": "2023-04-05T06:58:09.000Z",
+    "dateModified": "2023-07-07T13:40:05.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png",
+        "width": 1200,
+        "height": 675
+    },
+    "description": "A beginner’s (and a degen’s) guide to navigating tax season\n\nIt’s no secret that tax reporting is a challenging problem for crypto investors. The speed of the space, high technical complexity and lack of guidance often leaves many struggling to calculate their obligations (or avoiding them entirely!) come new year. As a CC and Synthetix staker, I have yet to find any “tax calculation” services that correctly categorize transactions with Synthetix or any of its partner protocols.\n\nTypically, the ",
+    "mainEntityOfPage": "https://blog.synthetix.io/calculating-profit-and-loss-as-a-synthetix-staker/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="3ccf2632-4b0c-477d-aac3-85f7bc82be0a" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-hash-daniel is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-hash-daniel image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+        </div>
+
+        <h1 class="article-title">Calculating Profit and Loss as a Synthetix Staker</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2023-04-05">05 Apr 2023</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 6 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/07/Calculating-Profit-and-Loss-as-a-Synthetix-Staker.png"
+                    alt="Calculating Profit and Loss as a Synthetix Staker"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p></p><p><strong>A beginner’s (and a degen’s) guide to navigating tax season</strong></p><p>It’s no secret that tax reporting is a challenging problem for crypto investors. The speed of the space, high technical complexity and lack of guidance often leaves many struggling to calculate their obligations (or avoiding them entirely!) come new year. As a CC and Synthetix staker, I have yet to find any “tax calculation” services that correctly categorize transactions with Synthetix or any of its partner protocols. </p><p>Typically, the services just report all transactions as simply “income” or “loss,” when the true tax reporting should be more specific to the actual services of the protocol. I’ve recently been grappling with this issue myself, so I thought it would be helpful to go through the exercise of really attempting to understand what tax reporting as a Synthetix staker should look like, and hopefully save others in the community the effort as well. This article will mostly approach reporting from a US Tax perspective, but it’s likely the process should be similar for other countries. Moreover, with the staged landing of Synthetix V3 aligning with the publication of this article - some aspects of this content may change.</p><p>NOTE: I am a Core Contributor at Synthetix, not a tax advisor nor a representative of any tax agency or accountant. The contents of this guide are provided in the hopes that it will be useful, however there is no claim of accuracy or applicability. You assume full responsibility for your own tax reporting and therefore it is advised that you do your own research. <u>This is not tax advice</u>.</p><p><strong><strong>A review</strong></strong></p><p>So what does an appropriate tax report for a Synthetix staker look like? To understand that, it’s useful to review what is actually happening when a user stakes with Synthetix.</p><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2023/04/Tax-article-image.png" class="kg-image" alt loading="lazy" width="692" height="652" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/04/Tax-article-image.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2023/04/Tax-article-image.png 692w"></figure><p></p><p>A staker starts by locking an amount of SNX by interacting with the web UI. As part of this process, the staker receives sUSD in return. The sUSD can be spent elsewhere, but it must be paid back in the future to unlock your SNX collateral. Some stakers may choose to trade on the products Synthetix liquidity helps to power (ex. Spot markets, perpetual futures, Lyra, etc.), others may choose to simply hold it in their account. Other bold folks will sell it for ETH or USDC and perhaps buy real world products with it! Interestingly, the way that the sUSD is used is not important, as I will explain later. Next, every week, the user will be required to maintain their <em>collaterization-ratio</em> by minting/burning sUSD to ensure that their collateral is healthy, sufficiently utilized, and at the target collateralization ratio to receive rewards. In return, the user receives rewards, both in the form of SNX from protocol inflation and sUSD trading fees collected from users.</p><p>Finally, a staker’s position ends when they ultimately repay their sUSD debt, thereby burning all the sUSD that they minted (the exact amount required to burn depends on how the Synthetix debt pool performed at the time) and unlocking the SNX that they originally deposited. Alternatively, the account could be liquidated if it fails to maintain its c-ratio, and in this case, the user has a portion or all of its debt repaid in return for its collateral to be collected. Although there are additional ways a staker can interact with Synthetix, this article focuses on exploring the tax reporting that may be done for a staker, as per the aforementioned process.</p><p><strong><strong>Categorizing Synthetix Transactions</strong></strong></p><p>One of the first tasks of tax preparation is categorizing the transactions that need to be reported, and with these categorizations, a tax liability can be determined for each transaction. There are a lot of transaction <em>types</em> discussed above, and if we categorize them, we can assemble into a table:</p><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2023/04/Tax-image-two.png" class="kg-image" alt loading="lazy" width="1278" height="368" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/04/Tax-image-two.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/04/Tax-image-two.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2023/04/Tax-image-two.png 1278w" sizes="(min-width: 720px) 720px"></figure><p>Minting sUSD with locked SNX is effectively taking out a loan, since the sUSD needs to be returned in the future. This means that no taxes are technically incurred by simply minting or burning sUSD, since it’s not really (in and of itself) a profit and a loss. There are some complexities when it comes to this due to the fluctuation of the debt pool, but we will get to that shortly 🙂. SNX rewards are income because they are compensation for you locking collateral and minting sUSD to the pool. sUSD rewards play a similar role. If your account gets liquidated, however, you have essentially divested all the SNX which you lost as a result of the liquidation, and therefore, you must report your capital gains (or losses) of the SNX. You also have to pay taxes on however much sUSD you didn’t have to repay.</p><p>In this article I have yet to acknowledge the fluctuation of the debt pool. While the fluctuation tends to be relatively insignificant compared to most tax liabilities, it is still required to determine how much taxes are due as a result of the debt pool fluctuation. Moreover, the debt pool tends to slowly increase, so there is actually incentive to report debt pool responsibility for debt as a <em>loss</em> to ensure that your taxes are complete. When combining this with sUSD rewards, there is actually a really easy formula which can be utilized to calculate your income due to debt pool fluctuation in a given year:</p><p><br><strong><em>totalSnxIncome </em>= <em>startDebt </em>− <em>endDebt </em>+ <em>sUSDminted </em>− <em>sUSDburned</em></strong></p><p>Note that, in the equation above, startingDebt is either the amount of debt you had at Jan 1st of that year, or, if you started staking during the tax year in question, 0. And endDebt is the amount of debt you had on Dec 31st, or if you exited your position during the tax year in question, 0. The startDebt - endDebt part of the equation effectively covers any amount of debt “left over” from either a prior year, or remaining at the end of the year, and sUSDMinted - sUSDBurned is fundamentally the obligations that you have paid/have outstanding. If you complete this calculation every year, and add it as part of your income tax for any given year, you end up with your tax liability/loss due to debt pool fluctuation for that year. You could also do similar calculations for a quarterly/monthly basis, as your tax requirements allow. In 2022, a staker who was staking on the debt pool from the beginning of the year to the end of the year would have incurred a significant net loss, so it is definitely worthwhile to do this calculation to make sure you are getting the deduction you deserve from losses, due to fluctuation of the debt pool!</p><p><strong><strong>Collecting Data</strong></strong></p><p>So, you now know that you have a certain amount of income to report for your sUSD and SNX earnings taking into account the debt pool fluctuations. But the question still remains, how would one gather this data? Many active stakers have hundreds of transactions per year from simply participating in the SNX staking process - claiming, minting and burning every week, etc. If the automatic tax calculation softwares don’t compute it correctly, then where is the best place to get the data? Over the years, I have found <a href="https://zerion.io/?ref=blog.synthetix.io">Zerion</a> to be an excellent resource for this. If you visit their website and plug in your wallet address (you don’t need to “connect” your wallet, just paste it in the search bar), and then switch to the “history” tab, you will see an overview of all of your account transactions for all networks. You can then click “Export CSV” on the top right to get this enriched and formatted multiyear overview of your account transactions with data extracted for transfers/trades/income/etc. While it also provides its own tax calculation services, it’s not necessary to use them if you simply export a CSV and apply your own adjustments as needed.</p><p>In order to simplify the problem of computing these values for myself, I developed a small script which pulls data directly from on-chain and assembles data in the equation shared above. The script can be found on a <a href="https://gist.github.com/dbeal-eth/8ffbd992fa9a16319ca7bce0d9eda41a?ref=blog.synthetix.io">Github Gist</a>. You will likely still need to do some manual calculations, but this script can help you get 90% of the way.</p><p><strong><strong>Co</strong>nclusion</strong></p><p>If you have made it this far, then hopefully you should have some ideas and tools to help you manage your taxes for Synthetix. Despite the daunting task, with the right tools and a few hours of bookkeeping, it is possible to gain a complete picture of your income, expenses and capital gains with the protocol. Doing the extra effort to calculate your probable losses on the debt pool will allow for greater savings, while also increasing the completeness of your report at the same time. This is typically enough to report your taxes and move on to next year to do it all again (wohoo!). Your accountant will thank you, and perhaps your wallet too.</p><p>I would like to thank fellow Core Contributors Bex and Matt for helping to review and provide improvements for this article.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

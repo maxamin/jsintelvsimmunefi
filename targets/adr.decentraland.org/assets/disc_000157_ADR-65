@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Avatar System for Renderer (Unity)</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-65" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-65" />
+    <meta property="og:title" content="Avatar System for Renderer (Unity)" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-65: Avatar System for Renderer (Unity)</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-04-07T00:00:00.000Z">2022-04-07</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-65"
+              >https://adr.decentraland.org/adr/ADR-65</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/AjimenezDCL">AjimenezDCL</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-65-avatar-system-for-renderer.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-65-avatar-system-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-65-avatar-system-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a id="problem-statement" class="anchor" aria-hidden="true" href="#problem-statement"></a
+      >Problem Statement
+    </h2>
+    <p>
+      Avatars are a key part of Decentraland, the system behind the curtains in charge of loading
+      and rendering them must be resilient, scalable and performant. This ADR's goal is to give an
+      introduction to the system itself as well as serving as documentation for new contributors.
+    </p>
+    <h2><a id="needs" class="anchor" aria-hidden="true" href="#needs"></a>Needs</h2>
+    <p>For an avatar model (a set of wearable ids with color settings)</p>
+    <ul>
+      <li>
+        Curate the ids. Filter non-valid IDs, resolve ids&lt;&gt;metadata, process hides/replaces
+        lists, validate representations, fallback to default wearables...
+      </li>
+      <li>
+        Load the assets for each wearable in an avatar. Cache and reuse them to avoid unnecessary
+        requests and optimize memory usage.
+      </li>
+      <li>Fallback to default wearables in case of errors on loading.</li>
+      <li>Merge everything into a single more performant mesh.</li>
+      <li>Prepare the animator: GPU Skinning and Emotes.</li>
+      <li>Prepare the LOD system.</li>
+      <li>
+        Handle the visibility in a simple way to avoid race conditions or multiple sources trying to
+        show/hide the avatar.
+      </li>
+    </ul>
+    <h2><a id="glossary" class="anchor" aria-hidden="true" href="#glossary"></a>Glossary</h2>
+    <ul>
+      <li>
+        <em>Wearable</em>: A collectable item that can be carried by an avatar such as cosmetics or
+        emotes.
+      </li>
+      <li>
+        <em>DataStore:</em> Containers for Data, accessible project-wide without business logic.
+      </li>
+      <li>
+        <em>Required Part:</em> Parts of the avatar that must be rendered (unless hidden by a
+        wearable): <em>Upper body, lower body, feet...</em>
+      </li>
+      <li>
+        <em>BodyShape:</em> Any of the base skeletons available, at the moment we have ShapeA and
+        ShapeB but it’s expected to be extended in the future with new types of bodies.
+      </li>
+      <li>
+        <em>Representation:</em> Representation of the wearable for a specific <em>BodyShape</em>.
+      </li>
+      <li>
+        <em>Facial Feature:</em> Wearables attached to the face such as <em>eyes, eyebrows</em> or
+        <em>mouth</em>.
+      </li>
+      <li>
+        <em>SSAO:</em> Super Sampling Ambient Occlusion, a postprocessing effect to simulate shadows
+        due to occlusion.
+      </li>
+      <li><em>Impostor:</em> 2D billboard simulating the player.</li>
+    </ul>
+    <h2>
+      <a id="existent-solution" class="anchor" aria-hidden="true" href="#existent-solution"></a
+      >Existent solution
+    </h2>
+    <p>
+      Although it falls out of the scope of the ADR, it’s interesting to state the problems
+      associated with our previous implementation to explicitly take them into consideration in the
+      proposal. It consisted in a monolithic multipurpose class with few downsides:
+    </p>
+    <ul>
+      <li>High maintenance cost.</li>
+      <li>Prone to regressions.</li>
+      <li>Hard to extend with new features.</li>
+      <li>Highest tech-debt of the whole project.</li>
+      <li>Performance pit-fall.</li>
+      <li>Untestable.</li>
+    </ul>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>
+      DCL Avatar is an on-going system in constant evolution and needs to be as modular and clear as
+      possible. The first step is to split the loading of an Avatar into different modules:
+    </p>
+    <h3><a id="flow" class="anchor" aria-hidden="true" href="#flow"></a>Flow</h3>
+    <p>
+      Our starting point is an avatar profile, just a collection of <em>ids</em> without metadata
+      and some color settings for skin and hair.
+    </p>
+    <ul>
+      <li>
+        Curating the profile: Transform <em>ids</em> into a readable avatar profile with metadata.
+        <ul>
+          <li>
+            Resolve the set of <em>ids</em> into <em>Wearables</em> with metadata aka
+            <em>WearableItem</em>.
+          </li>
+          <li>Process the hides/replaces lists to avoid conflicts.</li>
+          <li>Remove wearables with no <em>representation</em> for the selected bodyshape.</li>
+          <li>Fallback to default wearables for not filled <em>required parts.</em></li>
+        </ul>
+      </li>
+      <li>
+        Loader: Retrieves the assets for the avatar
+        <ul>
+          <li>Download the bodyshape and wearables.</li>
+          <li>Set the skin/hair color</li>
+          <li>Download textures for <em>facial features</em>.</li>
+          <li>Set <em>facial features</em> colors (eyebrows/mouth/eyes tint).</li>
+          <li>A failure downloading a <em>bodyshape</em> abort the process</li>
+          <li>
+            A failure downloading a <em>wearable</em> for a <em>required part</em>, will be
+            defaulted.
+            <ul>
+              <li>Failure downloading a default wearable will abort the process.</li>
+            </ul>
+          </li>
+          <li>
+            Merge everything into a single mesh and output its rendereable (rather than a
+            performance tweak, meringg all the wearables into a single mesh is now at the core of
+            our avatar system due to incompatibilities with the shader).
+          </li>
+        </ul>
+      </li>
+      <li>
+        Animator: Set up and run animations/emotes
+        <ul>
+          <li>Prepare locomotion anims</li>
+          <li>Play emotes.</li>
+        </ul>
+      </li>
+      <li>
+        Animation Equipper: Equips animations (emotes) and track their lifecycle.
+        <ul>
+          <li>Requests emotes to be downloaded.</li>
+          <li>Add them to the Animator</li>
+        </ul>
+      </li>
+      <li>
+        Optimization Tweaks: Each tweak can a be a separated module, but for readability’s sake they
+        will be gathered here.
+        <ul>
+          <li>GPU Skinning: Forward the skinning of an animation to a shader</li>
+        </ul>
+      </li>
+      <li>
+        LOD: Define the state of the renderer based on the distance to the camera
+        <ul>
+          <li>Enable/disable specifics such as: <em>SSAO</em> or <em>facial features</em></li>
+          <li>Enable/disable the <em>impostors</em>.</li>
+        </ul>
+      </li>
+      <li>
+        Visibility: Set the visibility for the avatar.
+        <ul>
+          <li>
+            Compound the final visibility.
+            <ul>
+              <li>
+                Lot of systems modify the visibility of an avatar: being behind the camera,
+                <em>AvatarModifierArea</em>, max avatars cap... this module avoid situations such as
+                an avatar in a modifier area is set visible because it’s no longer behind the
+                camera.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p><img src="resources/ADR-65/avatar-diagram.png" alt="" /></p>
+    <h3><a id="curator" class="anchor" aria-hidden="true" href="#curator"></a>Curator</h3>
+    <p>Transform <em>ids</em> into a readable avatar profile with metadata.</p>
+    <aside>
+      💡 All asynchronous methods are described as synchronous to reduce boilerplate and increase
+      readability.
+    </aside>
+    <ul>
+      <li><em>IAvatarCurator</em></li>
+    </ul>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IAvatarCurator</span> : <span class="hljs-title">IDisposable</span>
+{
+    (
+        WearableItem bodyshape,
+        WearableItem eyes,
+        WearableItem eyebrows,
+        WearableItem mouth,
+        List&lt;WearableItem&gt; wearables,
+        List&lt;WearableItem&gt; emotes
+    ) Curate(AvatarSettings settings, IEnumerable&lt;<span class="hljs-built_in">string</span>&gt; wearablesId);
+}
+</code></pre>
+    <p>
+      Internally uses <code>IWearableItemResolver</code> to bring the metadata of a wearable based
+      on its <em>id</em>.
+    </p>
+    <ul>
+      <li><em>IWearableItemResolver</em></li>
+    </ul>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IWearableItemResolver</span> : <span class="hljs-title">IDisposable</span>
+{
+    (
+        List&lt;WearableItem&gt; wearables,
+        List&lt;WearableItem&gt; emotes
+    ) ResolveAndSplit(IEnumerable&lt;<span class="hljs-built_in">string</span>&gt; wearableIds);
+
+    <span class="hljs-function">WearableItem[] <span class="hljs-title">Resolve</span>(<span class="hljs-params">IEnumerable&lt;<span class="hljs-built_in">string</span>&gt; wearableId</span>)</span>;
+    <span class="hljs-function">WearableItem <span class="hljs-title">Resolve</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> wearableId</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Forget</span>(<span class="hljs-params">List&lt;<span class="hljs-built_in">string</span>&gt; wearableIds</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Forget</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> wearableId</span>)</span>;
+}
+</code></pre>
+    <h3><a id="loader" class="anchor" aria-hidden="true" href="#loader"></a>Loader</h3>
+    <p>
+      Receives a set of wearables with metadata and output a single
+      <em>SkinnedMeshRenderer</em> with the combination of wearables and bodyshapes. At the moment
+      <em>FacialFeatures</em> are handled separatedly.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ILoader</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">enum</span> Status
+    {
+        Idle,
+        Loading,
+        Succeeded,
+        Failed_Minor,
+        Failed_Major
+    }
+
+    GameObject bodyshapeContainer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer combinedRenderer { <span class="hljs-keyword">get</span>; }
+    List&lt;Renderer&gt; facialFeaturesRenderers { <span class="hljs-keyword">get</span>; }
+    Status status { <span class="hljs-keyword">get</span>; }
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Load</span>(<span class="hljs-params">WearableItem bodyshape, WearableItem eyes, WearableItem eyebrows, WearableItem mouth, List&lt;WearableItem&gt; wearables, AvatarSettings settings</span>)</span>;
+    <span class="hljs-function">Transform[] <span class="hljs-title">GetBones</span>()</span>;
+}
+</code></pre>
+    <p>
+      Loader makes usage of <code>IWearableLoader</code>, <code>IBodyshapeLoader</code> to download
+      and prepare each wearable (included the bodyshape).
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IWearableLoader</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">enum</span> Status
+    {
+        Idle,
+        Succeeded,
+        Defaulted,
+        Failed
+    }
+
+    WearableItem wearable { <span class="hljs-keyword">get</span>; }
+    Rendereable rendereable { <span class="hljs-keyword">get</span>; }
+    Status status { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Load</span>(<span class="hljs-params">GameObject container, AvatarSettings avatarSettings</span>)</span>;
+}
+</code></pre>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IBodyshapeLoader</span> : <span class="hljs-title">IWearableLoader</span>
+{
+    WearableItem eyes { <span class="hljs-keyword">get</span>; }
+    WearableItem eyebrows { <span class="hljs-keyword">get</span>; }
+    WearableItem mouth { <span class="hljs-keyword">get</span>; }
+
+    SkinnedMeshRenderer eyesRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer eyebrowsRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer mouthRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer headRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer feetRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer upperBodyRenderer { <span class="hljs-keyword">get</span>; }
+    SkinnedMeshRenderer lowerBodyRenderer { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">IsValid</span>(<span class="hljs-params">WearableItem bodyshape, WearableItem eyebrows, WearableItem eyes, WearableItem mouth</span>)</span>;
+}
+</code></pre>
+    <p>
+      Internally both rely the heavy-lifting of downloading and retrieving the assets to
+      <code>IWearableRetriever</code>.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IWearableRetriever</span> : <span class="hljs-title">IDisposable</span>
+{
+    Rendereable rendereable { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-function">Rendereable <span class="hljs-title">Retrieve</span>(<span class="hljs-params">GameObject container, ContentProvider contentProvider, <span class="hljs-built_in">string</span> baseUrl, <span class="hljs-built_in">string</span> mainFile</span>)</span>;
+}
+</code></pre>
+    <p>
+      In the case of the <code>BodyshapeLoader</code> we also have to get the facial features using
+      <code>IFacialFeatureRetriever</code>.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IFacialFeatureRetriever</span> : <span class="hljs-title">IDisposable</span>
+{
+    (Texture main, Texture mask) Retrieve(WearableItem facialFeature, <span class="hljs-built_in">string</span> bodyshapeId);
+}
+</code></pre>
+    <p>
+      Once every the bodyshape and every wearable is downloaded and the colors for hair and skin are
+      set, we merge them into a single multimaterial mesh. There’s an in-depth post about that herer
+      <a href="https://decentraland.org/blog/project-updates/100-avatars-in-a-browser-tab/"
+        ><a href="https://decentraland.org/blog/project-updates/100-avatars-in-a-browser-tab/"
+          >https://decentraland.org/blog/project-updates/100-avatars-in-a-browser-tab/</a
+        ></a
+      >.
+    </p>
+    <p>The merge of the avatar is done by an <code>IAvatarMeshCombinerHelper</code>.</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IAvatarMeshCombinerHelper</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> useCullOpaqueHeuristic { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> prepareMeshForGpuSkinning { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> uploadMeshToGpu { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> enableCombinedMesh { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+
+    <span class="hljs-keyword">public</span> GameObject container { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-keyword">public</span> SkinnedMeshRenderer renderer { <span class="hljs-keyword">get</span>; }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">Combine</span>(<span class="hljs-params">SkinnedMeshRenderer bonesContainer, SkinnedMeshRenderer[] renderersToCombine</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">Combine</span>(<span class="hljs-params">SkinnedMeshRenderer bonesContainer, SkinnedMeshRenderer[] renderersToCombine, Material materialAsset</span>)</span>;
+}
+</code></pre>
+    <h3><a id="animator" class="anchor" aria-hidden="true" href="#animator"></a>Animator</h3>
+    <p>
+      At this point we have a fully loaded avatar combined in a single mesh. The next step is to
+      prepare it for animations. <code>IAnimator</code> takes care of that:
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IAnimator</span>
+{
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">Prepare</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> bodyshapeId, GameObject container</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">PlayEmote</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> emoteId, <span class="hljs-built_in">long</span> timestamps</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">EquipEmote</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> emoteId, AnimationClip clip</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnequipEmote</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> emoteId</span>)</span>;
+}
+</code></pre>
+    <p>
+      <code>IAnimator.Prepare</code> will set up the locomotion animations and create the needed
+      components by Unity in the root of the avatar hierarchy.
+    </p>
+    <h3>
+      <a id="emotesequipper" class="anchor" aria-hidden="true" href="#emotesequipper"></a
+      >EmotesEquipper
+    </h3>
+    <p>
+      The equipped emotes will be received with the rest of wearables in the user profile. Once they
+      are identified (by the <code>AvataCurator</code>) a whole process to download and process the
+      animations is required.
+    </p>
+    <p>
+      Requesting, retrieving, caching and processing animations is not trivial and it's explained on
+      its own <a href="/adr/ADR-66">ADR</a>.
+    </p>
+    <p>
+      To summarize it: <code>IEmoteAnimationEquipper</code> will take care of requesting an emote
+      animation and wait until it’s ready to equip it in the <code>IAnimator</code>.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IEmoteAnimationEquipper</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetEquippedEmotes</span>(<span class="hljs-params"> <span class="hljs-built_in">string</span> bodyShapeId, IEnumerable&lt;WearableItem&gt; emotes</span>)</span>;
+}
+</code></pre>
+    <h3>
+      <a id="gpu-skinning" class="anchor" aria-hidden="true" href="#gpu-skinning"></a>GPU Skinning
+    </h3>
+    <p>
+      GPU Skinning is part of our optimization tweaks. It composes the transformation matrix for
+      each bone in an animation and forward them to the shader to relocate every pixel.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IGPUSkinning</span>
+{
+    Renderer renderer { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Prepare</span>(<span class="hljs-params">SkinnedMeshRenderer skr, <span class="hljs-built_in">bool</span> encodeBindPoses = <span class="hljs-literal">false</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Update</span>()</span>;
+}
+</code></pre>
+    <p>
+      It also contains a throttler which spread the update between frames for avatars further away:
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IGPUSkinningThrottler</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Bind</span>(<span class="hljs-params">IGPUSkinning gpuSkinning</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetThrottling</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> framesBetweenUpdates</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Start</span>()</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Stop</span>()</span>;
+}
+</code></pre>
+    <h3><a id="lod" class="anchor" aria-hidden="true" href="#lod"></a>LOD</h3>
+    <p>
+      The LOD system allows disabling expensive rendering features based on distance. At the moment
+      three levels have been implemented:
+    </p>
+    <p><em>LOD0</em>: Fully 3D Avatar.</p>
+    <p><em>LOD1</em>: Fully 3D Avatar without <em>SSAO</em> and <em>FacialFeatures</em>.</p>
+    <p>LOD2: A billboard <em>impostor</em> with a texture of the body on top.</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ILOD</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-built_in">int</span> lodIndex { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Bind</span>(<span class="hljs-params">Renderer combinedAvatar</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetLodIndex</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> lodIndex, <span class="hljs-built_in">bool</span> inmediate = <span class="hljs-literal">false</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetImpostorTexture</span>(<span class="hljs-params">Texture2D texture</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetImpostorTint</span>(<span class="hljs-params">Color color</span>)</span>;
+}
+</code></pre>
+    <p>
+      <code>LOD</code> will also make use of the visibility handler (see below) to hide different
+      parts of the avatar.
+    </p>
+    <h3><a id="visibility" class="anchor" aria-hidden="true" href="#visibility"></a>Visibility</h3>
+    <p>
+      The final step of the loading process is to visibility handler, it’s not as easy as just
+      turning on/off the avatar. Multiple systems have different reasons to hide or show an avatar
+      and usually conflict with one another. An avatar can be hidden because it’s behind the camera,
+      inside an <code>AvatarModifierArea</code> or because the max budget for avatars has been
+      reached...
+    </p>
+    <p>To avoid these conflicts a visibility constrains system has been implemented.</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IVisibility</span> : <span class="hljs-title">IDisposable</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Bind</span>(<span class="hljs-params">Renderer combinedRenderer, List&lt;Renderer&gt; facialFeatures</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">AddGlobalConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RemoveGlobalConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">AddCombinedRendererConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RemoveCombinedRendererConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">AddFacialFeaturesConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RemoveFacialFeaturesConstrain</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+}
+</code></pre>
+    <p>
+      The Avatar itself wont be rendered if any <em>global</em> or
+      <em>CombinedRenderer</em> constrain exists.
+    </p>
+    <p>
+      The <em>FacialFeatures</em> wont be rendered if any <em>global</em> or
+      <em>FacialFeature</em> constrain exists.
+    </p>
+    <p>
+      i.e. A constrain <code>own_player_invisible</code> will be added when toggling between 1st and
+      3rd person camera.
+    </p>
+    <h2>
+      <a id="tests-suite" class="anchor" aria-hidden="true" href="#tests-suite"></a>Tests suite
+    </h2>
+    <p>
+      The test suite is fairly simple compared to the complexity of the avatar system. Every
+      dependency is injected in the constructor and based on an interface. This pattern called
+      <code>DependencyInjection</code> allow isolation of every subsystem by mocking its
+      dependencies using any of the mocking frameworks available (in our case
+      <code>NSubstitute</code>).
+    </p>
+    <p>i.e.</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">EmoteAnimationEquipperShould</span>
+{
+    <span class="hljs-keyword">private</span> EmoteAnimationEquipper equipper;
+    <span class="hljs-keyword">private</span> IAnimator animator;
+
+    [<span class="hljs-meta">SetUp</span>]
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">SetUp</span>()</span>
+    {
+        animator = Substitute.For&lt;IAnimator&gt;();
+        equipper = <span class="hljs-keyword">new</span> EmoteAnimationEquipper(animator);
+    }
+
+    [<span class="hljs-meta">Test</span>]
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">AssignReferencesOnConstruction</span>()</span>
+    {
+        Assert.AreEqual(animator, equipper.animator);
+        Assert.AreEqual(<span class="hljs-number">0</span>, equipper.emotes.Count);
+    }
+}
+</code></pre>
+    <h2><a id="benefits" class="anchor" aria-hidden="true" href="#benefits"></a>Benefits</h2>
+    <ul>
+      <li>
+        Modularized: Every responsibility of the loading process is a separated module completly
+        decoupled from the rest. It directly impact in the time required to find and fix bugs,
+        maintain and scale each module.
+      </li>
+      <li>
+        Mockable: Test suite is more reliable, every aspect of the process can be tested without
+        requiring visual tests.
+      </li>
+      <li>
+        Adaptability: Implementing new ways of loading and rendering avatars it’s easier. i.e. a LOD
+        system with more than 3 levels can be implemented in Desktop without altering any other
+        module.
+      </li>
+    </ul>
+    <h2>
+      <a id="competition" class="anchor" aria-hidden="true" href="#competition"></a>Competition
+    </h2>
+    <p>
+      The system competes directly against its previous implementation. The whole system was a
+      single class in a god object anti-pattern (refer to &quot;Existent Solution&quot; above). The
+      new avatar system, while sticking to best practices in the industry, improves the design flaws
+      from the previous implementation (refer to &quot;Benefits&quot;).
+    </p>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The avatar system architecture described here has
+      been replaced by a GPU skinning pipeline using compute shaders, AvatarCelShading, and a Global
+      Vertex Buffer (GVB) in the new explorer client (decentraland/unity-explorer). Refer to
+      <a href="/adr/ADR-292">ADR-292: Explorer avatar rendering pipeline</a> for the current
+      architecture.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

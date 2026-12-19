@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Realm description</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-110" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-110" />
+    <meta property="og:title" content="Realm description" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-110: Realm description</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-10-04T00:00:00.000Z">2022-10-04</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-110"
+              >https://adr.decentraland.org/adr/ADR-110</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/hugoarregui">hugoarregui</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-110-realm-description.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-110-realm-description.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-110-realm-description.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>This document defines the protocol to describe a realm.</p>
+    <h2><a id="realm" class="anchor" aria-hidden="true" href="#realm"></a>Realm</h2>
+    <p>
+      A <code>realm</code> is a set of services needed for the client to work: current there is
+      comms, content and lambdas. A valid realm is pointed by a URL defining
+      <code>/about</code> endpoint in the proper format, which describes the realm and its status.
+    </p>
+    <h3><a id="usage" class="anchor" aria-hidden="true" href="#usage"></a>Usage</h3>
+    <p>
+      Realms are used by the Explorer <a href="/adr/ADR-102">ADR-102</a> to set up and configure
+      each browsing session.
+    </p>
+    <p>
+      Canonically, a realm can be selected by executing the
+      <code>/changerealm &lt;baseUrl&gt;</code> command in the chat.
+    </p>
+    <p>Examples:</p>
+    <ul>
+      <li><code>/changerealm peer.decentraland.org</code></li>
+      <li>
+        <code
+          >/changerealm https://worlds-content-server.decentraland.org/world/menduz.dcl.eth</code
+        >
+      </li>
+    </ul>
+    <p>
+      Other mechanisms may be available to resolve realm baseUrl out of a string, like the ENS
+      resolution defined at <a href="/ard/ADR-144">ADR-144</a>
+    </p>
+    <h2><a id="about" class="anchor" aria-hidden="true" href="#about"></a>/about</h2>
+    <p>
+      This endpoint must return the well-known schema defined
+      <a
+        href="https://github.com/decentraland/protocol/blob/main/proto/decentraland/bff/http_endpoints.proto"
+        >in the protocol repository</a
+      >:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">About</span> = {
+  <span class="hljs-attr">healthy</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-attr">acceptingUsers</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-attr">configurations</span>: {
+    <span class="hljs-attr">networkId</span>: <span class="hljs-built_in">number</span>
+    <span class="hljs-attr">realmName</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">scenesUrn</span>: <span class="hljs-built_in">string</span>[]
+    <span class="hljs-attr">globalScenesUrn</span>: <span class="hljs-built_in">string</span>[]
+    <span class="hljs-attr">cityLoaderContentServer</span>?: <span class="hljs-built_in">string</span>
+  }
+  <span class="hljs-attr">content</span>: {
+    <span class="hljs-attr">healthy</span>: <span class="hljs-built_in">boolean</span>
+    <span class="hljs-attr">version</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">commitHash</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">publicUrl</span>: <span class="hljs-built_in">string</span>
+  }
+  <span class="hljs-attr">comms</span>: {
+    <span class="hljs-attr">healthy</span>: <span class="hljs-built_in">boolean</span>
+    <span class="hljs-attr">protocol</span>: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">fixedAdapter</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">usersCount</span>?: <span class="hljs-built_in">number</span>
+  }
+  <span class="hljs-attr">lambdas</span>: {
+    <span class="hljs-attr">healthy</span>: <span class="hljs-built_in">boolean</span>
+    <span class="hljs-attr">version</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">commitHash</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">publicUrl</span>: <span class="hljs-built_in">string</span>
+  }
+  <span class="hljs-attr">bff</span>?: {
+    <span class="hljs-attr">healthy</span>: <span class="hljs-built_in">boolean</span>
+    <span class="hljs-attr">userCount</span>: <span class="hljs-built_in">number</span>
+    <span class="hljs-attr">commitHash</span>?: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">publicUrl</span>: <span class="hljs-built_in">string</span>
+  }
+}
+</code></pre>
+    <p>
+      Example <a href="https://peer.decentraland.org/about">https://peer.decentraland.org/about</a>:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;6.0.6&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;d2eeccaffe2a9c22ac963348851c7791b63fc517&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer-ec2.decentraland.org/content/&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;lambdas&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;6.0.6&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;d2eeccaffe2a9c22ac963348851c7791b63fc517&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer-ec2.decentraland.org/lambdas/&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;configurations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;networkId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;globalScenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;scenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;realmName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hela&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;comms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v3&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;b3ec3327ceef53473853068dcdad8ea08d7a0f9c&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bff&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1a2ff915a216191ecc6ef85f3822f0809fe16f3c&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;userCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;protocolVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0_0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/bff&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;acceptingUsers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      Example
+      <a href="https://worlds-content-server.decentraland.org/world/menduz.dcl.eth/about"
+        >https://worlds-content-server.decentraland.org/world/menduz.dcl.eth/about</a
+      >:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;configurations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;networkId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;globalScenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;scenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;urn:decentraland:entity:bafkreihiv5zkzjui46gvxtsnk5pfogmq7kyzijxpf3gjqlb2ivydcuwgxq?baseUrl=https://worlds-content-server.decentraland.org/contents/&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;minimap&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;enabled&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;skybox&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;realmName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;menduz.dcl.eth&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer.decentraland.org/content&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;lambdas&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer.decentraland.org/lambdas&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;comms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v3&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;fixedAdapter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;signed-login:https://worlds-content-server.decentraland.org/get-comms-adapter/world-prd-menduz.dcl.eth&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;acceptingUsers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h2>
+      <a id="health-property" class="anchor" aria-hidden="true" href="#health-property"></a>Health
+      property
+    </h2>
+    <p>
+      <code>healthy: boolean</code> is used to inform whether the realm is in a healthy state, the
+      endpoint must return an HTTP status of 200, otherwise it should return 503. This way just by
+      checking the response HTTP status, a client looking for a realm to connect may decide whether
+      to join or not the realm.
+    </p>
+    <p>
+      The <code>healthy</code> field in the root of the structure) will be true only if all the
+      referenced services are <code>healthy</code>.
+    </p>
+    <h2>
+      <a
+        id="accepting-users-property"
+        class="anchor"
+        aria-hidden="true"
+        href="#accepting-users-property"
+      ></a
+      >Accepting users property
+    </h2>
+    <p>
+      <code>acceptingUsers: boolean</code> is used to inform whether is accepting new users. It
+      differs from <code>healthy</code> in conditions like &quot;maximum communications
+      capacity&quot; or &quot;high server load&quot;.
+    </p>
+    <h2>
+      <a
+        id="configurations-section"
+        class="anchor"
+        aria-hidden="true"
+        href="#configurations-section"
+      ></a
+      >Configurations section
+    </h2>
+    <p>Describes explorer-specific configurations.</p>
+    <ul>
+      <li><code>realmName?: string</code> is used to set a human-readable name for the realm</li>
+      <li>
+        <code>networkId?: uint</code> defines the EVM network id in which this realm is configured,
+        defaults to <code>1</code>
+      </li>
+      <li>
+        <code>globalScenesUrn?: string[]</code> declares which global scenes should be loaded by
+        default on the realm. This is used for showing custom &quot;in-world&quot; UIs or for
+        enabling cross-scene mechanics.
+      </li>
+      <li>
+        <code>scenesUrn?: string[]</code> declares the list of scenes to be loaded. This feature
+        enables World realms <a href="/adr/ADR-111">ADR-111</a>
+      </li>
+      <li>
+        <code>minimap?: {enabled: boolean, dataImage: string, estateImage: string}</code> configures
+        the minimap of the explorer
+      </li>
+      <li><code>skybox?: {fixedHour: float}</code> configures the skybox hour</li>
+      <li>
+        <code>cityLoaderContentServer?: string</code> defines the baseUrl to enable
+        genesis-city-like scene loading. It uses the endpoint /entities/active to fetch the scenes
+        around the user. Defaults to <code>https://peer.decentraland.org/content</code>. If null and
+        <code>scenesUrn</code> are provided, then city-loading behaviors will be disabled.
+        <todo>City loading ADR is pending</todo>
+      </li>
+    </ul>
+    <h2>
+      <a id="comms-section" class="anchor" aria-hidden="true" href="#comms-section"></a>Comms
+      section
+    </h2>
+    <p>Describes the communications services parameters and connection information.</p>
+    <p>
+      When <code>protocol: &quot;v3&quot;</code> is currently the only valid and implemented version
+      of comms.
+    </p>
+    <ul>
+      <li>
+        <p>
+          Providing <code>fixedAdapter</code> means the client will connect to the given adapter,
+          and no clustering process is involved. The available adapters can be found at
+          <a href="/adr/ADR-180">ADR-180</a>
+        </p>
+        <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;comms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v3&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;fixedAdapter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ws-room:mini-comms.decentraland.org/rooms/test-room&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+      </li>
+      <li>
+        <p>
+          If no <code>fixedAdapter</code> is provided, the client will negotiate through the BFF to
+          join a cluster. For details about this check <a href="adr/ADR-70">ADR-70</a>
+        </p>
+      </li>
+    </ul>
+    <details>
+      <summary>
+        <code>protocol: v2</code> was deprecated. Expand this view to see an example
+      </summary>
+      - If `protocol` is `v2` it will present an structure like:
+      <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;comms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v2&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;commitHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;43d2173cf5e2078b32bddab5adb90e4778170c44&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;usersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">152</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </details>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ropsten To Goerli Migration</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-78" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-78" />
+    <meta property="og:title" content="Ropsten To Goerli Migration" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-78: Ropsten To Goerli Migration</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-08-18T00:00:00.000Z">2022-08-18</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-78"
+              >https://adr.decentraland.org/adr/ADR-78</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/aixaCode">aixaCode</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/AjimenezDCL">AjimenezDCL</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/gonpombo8">gonpombo8</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/fzavalia">fzavalia</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/marianogoldman"
+              >marianogoldman</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-78-ropsten-to-goerli-migration.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-78-ropsten-to-goerli-migration.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-78-ropsten-to-goerli-migration.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      <a href="https://blog.ethereum.org/2022/05/30/ropsten-merge-announcement/"
+        >Based on the upcoming deprecation of Ropsten testnet</a
+      >, we started moving our smart contracts to <b>Goerli</b> testnet which is the official
+      Ethereum Foundation testnet.
+    </p>
+    <p>
+      Every dApps, catalyst, server, and the Explorer must need to use <b>Goerli</b> as the primary
+      testnet for <code>.io</code>/<code>.zone</code> sites. The RPC calls must be changed from
+      <code>rpc.decentraland.org/ropsten</code> to <code>rpc.decentraland.org/goerli</code>
+    </p>
+    <h2>
+      <a id="action-plan" class="anchor" aria-hidden="true" href="#action-plan"></a>Action Plan
+    </h2>
+    <h3>
+      <a
+        id="smart-contracts-to-migrate-ropsten"
+        class="anchor"
+        aria-hidden="true"
+        href="#smart-contracts-to-migrate-ropsten"
+      ></a
+      >Smart Contracts To Migrate (Ropsten)
+    </h3>
+    <p>The following Smart contracts will be deployed to Goerli:</p>
+    <ul>
+      <li>MANA: <code>0x2a8fd99c19271f4f04b1b7b9c4f7cf264b626edb</code></li>
+      <li>LAND: <code>0x7a73483784ab79257bb11b96fd62a2c3ae4fb75b</code></li>
+      <li>ESTATE: <code>0x124bf28a423b2ca80b3846c3aa0eb944fe7ebb95</code></li>
+      <li>Marketplace: <code>0x5424912699dabaa5f2998750c1c66e73d67ad219</code></li>
+      <li>Bid: <code>0x250fa138c0a994799c7a49df3097dc71e37b3d6f</code></li>
+      <li>Dummy Mask Collection: <code>0x30ae57840b0e9b8ea55334083d53d80b2cfe80e0</code></li>
+      <li>DCL Name Registrar: <code>0xeb6f5d94d79f0750781cc962908b161b95192f53</code></li>
+      <li>DCL Name Controller: <code>0xd4e92f6ea18412dbae8b2d2b69e498a2d1064fa2</code></li>
+      <li>NameDenyList: <code>0x20c6f1e86eba703a14414a0cbc1b55c89dba7a0f</code></li>
+      <li>Catalyst: <code>0xadd085f2318e9678bbb18b3e0711328f902b374b</code></li>
+      <li>POIAllowlist: <code>0x5DC4a5C214f2161F0D5595a6dDd9352409aE3Ab4</code></li>
+    </ul>
+    <h3>
+      <a
+        id="migrated-contracts-goerli"
+        class="anchor"
+        aria-hidden="true"
+        href="#migrated-contracts-goerli"
+      ></a
+      >Migrated Contracts (Goerli)
+    </h3>
+    <ul>
+      <li>MANA: <code>0xe7fDae84ACaba2A5Ba817B6E6D8A2d415DBFEdbe</code></li>
+      <li>LAND: <code>0x25b6B4bac4aDB582a0ABd475439dA6730777Fbf7</code></li>
+      <li>ESTATE: <code>0xC9A46712E6913c24d15b46fF12221a79c4e251DC</code></li>
+      <li>Marketplace: <code>0x5d01fbD3E22892be40F69bdAE7Ad921C8cdA2085</code></li>
+      <li>Bid: <code>0xd7dC1C183B8fFaED6b7f30fFC616Ff81B66812e5</code></li>
+      <li>Dummy Mask Collection: <code>0x1f0880E0b4514DC58e68B9BE91693bFA8C067ac1</code></li>
+      <li>DCL Name Registrar: <code>0x6b8da2752827cf926215b43bb8E46Fd7b9dDac35</code></li>
+      <li>DCL Name Controller: <code>0x6fF05B6271BBEd8F16a46e6073d27aD94224E0Ac</code></li>
+      <li>NameDenyList: <code>0x71c84760Df0537f7Db286274817462Dc2E6C1366</code></li>
+      <li>Catalyst: <code>0x380e46851c47B73B6aA9Bea50Cf3B50E2Cf637Cf</code></li>
+      <li>POIAllowlist: <code>0xb8c7a7AFd42675ab61F0a3732F8D0491825A933b</code></li>
+    </ul>
+    <h3>
+      <a
+        id="subgraph-to-migrate-ropsten"
+        class="anchor"
+        aria-hidden="true"
+        href="#subgraph-to-migrate-ropsten"
+      ></a
+      >Subgraph To Migrate (Ropsten)
+    </h3>
+    <p>The following subgraphs will be deprecated soon in favor of the Goerli pair:</p>
+    <ul>
+      <li>
+        <a href="https://thegraph.com/explorer/subgraph/decentraland/collections-ethereum-ropsten"
+          ><a
+            href="https://thegraph.com/explorer/subgraph/decentraland/collections-ethereum-ropsten"
+            >https://thegraph.com/explorer/subgraph/decentraland/collections-ethereum-ropsten</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-ropsten"
+          ><a href="https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-ropsten"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-ropsten</a
+          ></a
+        >
+      </li>
+      <li>
+        <a
+          href="https://thegraph.com/explorer/subgraph/decentraland/mana-ethereum-ropsten?selected=logs"
+          ><a href="https://thegraph.com/explorer/subgraph/decentraland/mana-ethereum-ropsten"
+            >https://thegraph.com/explorer/subgraph/decentraland/mana-ethereum-ropsten</a
+          ></a
+        >
+      </li>
+      <li>
+        <a
+          href="https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-ropsten"
+          ><a
+            href="https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-ropsten"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-ropsten</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-ropsten"
+          ><a
+            href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-ropsten"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-ropsten</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-ropsten"
+          ><a href="https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-ropsten"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-ropsten</a
+          ></a
+        >
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="migrated-subgraphs-goerli"
+        class="anchor"
+        aria-hidden="true"
+        href="#migrated-subgraphs-goerli"
+      ></a
+      >Migrated Subgraphs (Goerli)
+    </h3>
+    <ul>
+      <li>
+        <a
+          href="https://thegraph.com/hosted-service/subgraph/decentraland/collections-ethereum-goerli"
+          ><a
+            href="https://thegraph.com/hosted-service/subgraph/decentraland/collections-ethereum-goerli"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/collections-ethereum-goerli</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-goerli"
+          ><a href="https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-goerli"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/marketplace-goerli</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/mana-ethereum-goerli"
+          ><a href="https://thegraph.com/explorer/subgraph/decentraland/mana-ethereum-goerli"
+            >https://thegraph.com/explorer/subgraph/decentraland/mana-ethereum-goerli</a
+          ></a
+        >
+      </li>
+      <li>
+        <a
+          href="https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-goerli"
+          ><a
+            href="https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-goerli"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/decentraland-lists-ethereum-goerli</a
+          ></a
+        >
+        (Catalysts)
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-goerli"
+          ><a
+            href="https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-goerli"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/blocks-ethereum-goerli</a
+          ></a
+        >
+      </li>
+      <li>
+        <a href="https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-goerli"
+          ><a href="https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-goerli"
+            >https://thegraph.com/hosted-service/subgraph/decentraland/land-manager-goerli</a
+          ></a
+        >
+      </li>
+    </ul>
+    <p>
+      Also, the servers, the catalyst, and the exlporer have been using the new subgraph and
+      supporting Goerli.
+    </p>
+    <h4><a id="prs" class="anchor" aria-hidden="true" href="#prs"></a>PRS</h4>
+    <h2><a id="dapps" class="anchor" aria-hidden="true" href="#dapps"></a>Dapps</h2>
+    <p>PRs to start using Goerli in the different dapps:</p>
+    <ol>
+      <li>
+        Builder (Requires 2 &amp; 3)
+        <ol>
+          <li>
+            <a href="https://github.com/decentraland/builder/pull/2195"
+              >https://github.com/decentraland/builder/pull/2195</a
+            >
+          </li>
+          <li>
+            <a href="https://github.com/decentraland/builder/pull/2237"
+              >https://github.com/decentraland/builder/pull/2237</a
+            >
+          </li>
+        </ol>
+      </li>
+      <li>
+        Builder Server -
+        <a href="https://github.com/decentraland/builder-server/pull/570"
+          >https://github.com/decentraland/builder-server/pull/570</a
+        >
+      </li>
+      <li>
+        Atlas Server -
+        <a href="https://github.com/decentraland/atlas-server/pull/63"
+          >https://github.com/decentraland/atlas-server/pull/63</a
+        >
+      </li>
+      <li>
+        Definitions -
+        <a href="https://github.com/decentraland/definitions/pull/65"
+          >https://github.com/decentraland/definitions/pull/65</a
+        >
+      </li>
+      <li>
+        Marketplace (Requires 6 &amp; 3) -
+        <a href="https://github.com/decentraland/marketplace/pull/759"
+          >https://github.com/decentraland/marketplace/pull/759</a
+        >
+      </li>
+      <li>
+        NFT Server (Requires 4) -
+        <a href="https://github.com/decentraland/nft-server/pull/121"
+          >https://github.com/decentraland/nft-server/pull/121</a
+        >
+      </li>
+      <li>
+        Explorer-Website -
+        <a href="https://github.com/decentraland/explorer-website/pull/260"
+          >https://github.com/decentraland/explorer-website/pull/260</a
+        >
+        <ol>
+          <li>
+            Requires
+            <a href="https://github.com/decentraland/kernel/pull/382"
+              >https://github.com/decentraland/kernel/pull/382</a
+            >
+          </li>
+          <li>
+            Requires
+            <a href="https://github.com/decentraland/unity-renderer/pull/2451"
+              >https://github.com/decentraland/unity-renderer/pull/2451</a
+            >
+          </li>
+        </ol>
+      </li>
+    </ol>
+    <h2><a id="catalysts" class="anchor" aria-hidden="true" href="#catalysts"></a>Catalysts</h2>
+    <ul>
+      <li class="task-list-item"><input type="checkbox" disabled checked />catalyst</li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />catalyst-api-specs (no changes required)
+      </li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/catalyst-contracts
+      </li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/content-validator
+      </li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />@dcl/crypto</li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/hashing (no changes required)
+      </li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />@dcl/schemas</li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/snapshots-fetcher
+      </li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />@dcl/urn-resolver</li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />eth-connect (no changes required)
+      </li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/content-hash-tree (no changes required)
+      </li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />@dcl/catalyst-storage (no changes required)
+      </li>
+      <li class="task-list-item">
+        <input type="checkbox" disabled checked />lighthouse (not worth doing the changes)
+      </li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />explorer-bff</li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />catalyst-owner</li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />catalyst-monitor</li>
+      <li class="task-list-item"><input type="checkbox" disabled checked />catalyst-client</li>
+    </ul>
+    <p>PRs for adding support for Goerli:</p>
+    <p>
+      <code>@dcl/catalyst-contracts</code>
+      <a href="https://github.com/decentraland/catalyst-contracts/pull/5"
+        >https://github.com/decentraland/catalyst-contracts/pull/5</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/explorer-bff</code>
+      <a href="https://github.com/decentraland/explorer-bff/pull/129"
+        >https://github.com/decentraland/explorer-bff/pull/129</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/urn-resolver</code>
+      <a href="https://github.com/decentraland/urn-resolver/pull/155"
+        >https://github.com/decentraland/urn-resolver/pull/155</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/common-schemas</code>
+      <a href="https://github.com/decentraland/common-schemas/pull/110"
+        >https://github.com/decentraland/common-schemas/pull/110</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/catalyst-api-specs</code>
+      <a href="https://github.com/decentraland/catalyst-api-specs/pull/47"
+        >https://github.com/decentraland/catalyst-api-specs/pull/47</a
+      >
+      [CLOSED]
+    </p>
+    <p>
+      <code>@dcl/content-validator</code>
+      <a href="https://github.com/decentraland/content-validator/pull/105"
+        >https://github.com/decentraland/content-validator/pull/105</a
+      >
+      [CLOSED]
+    </p>
+    <p>
+      <code>catalyst</code>
+      <a href="https://github.com/decentraland/catalyst/pull/1203"
+        >https://github.com/decentraland/catalyst/pull/1203</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>lighthouse</code>
+      <a href="https://github.com/decentraland/lighthouse/pull/33"
+        >https://github.com/decentraland/lighthouse/pull/33</a
+      >
+      [CLOSED]
+    </p>
+    <p>
+      <code>catalyst-owner</code>
+      <a href="https://github.com/decentraland/catalyst-owner/pull/157"
+        >https://github.com/decentraland/catalyst-owner/pull/157</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>catalyst-monitor</code>
+      <a href="https://github.com/decentraland/catalyst-monitor/pull/27"
+        >https://github.com/decentraland/catalyst-monitor/pull/27</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>catalyst-client</code>
+      <a href="https://github.com/decentraland/catalyst-client/pull/258"
+        >https://github.com/decentraland/catalyst-client/pull/258</a
+      >
+      [MERGED]
+    </p>
+    <p>Catalyst network migration</p>
+    <p>The following PRs will remove Ropsten support:</p>
+    <p>
+      <code>@dcl/common-schemas</code>
+      <a href="https://github.com/decentraland/common-schemas/pull/120"
+        >https://github.com/decentraland/common-schemas/pull/120</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/catalyst-contracts</code>
+      <a href="https://github.com/decentraland/catalyst-contracts/pull/8"
+        >https://github.com/decentraland/catalyst-contracts/pull/8</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/catalyst-client</code>
+      <a href="https://github.com/decentraland/catalyst-client/pull/265"
+        >https://github.com/decentraland/catalyst-client/pull/265</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/urn-resolver</code>
+      <a href="https://github.com/decentraland/urn-resolver/pull/159"
+        >https://github.com/decentraland/urn-resolver/pull/159</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/catalyst-contracts</code>
+      <a href="https://github.com/decentraland/catalyst-contracts/pull/8"
+        >https://github.com/decentraland/catalyst-contracts/pull/8</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/catalyst-api-specs</code>
+      <a href="https://github.com/decentraland/catalyst-api-specs/pull/55"
+        >https://github.com/decentraland/catalyst-api-specs/pull/55</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>@dcl/content-validator</code>
+      <a href="https://github.com/decentraland/content-validator/pull/114"
+        >https://github.com/decentraland/content-validator/pull/114</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>catalyst</code>
+      <a href="https://github.com/decentraland/catalyst/pull/1232"
+        >https://github.com/decentraland/catalyst/pull/1232</a
+      >
+      [MERGED]
+    </p>
+    <p>
+      <code>catalyst-client</code>
+      <a href="https://github.com/decentraland/catalyst-client/pull/265"
+        >https://github.com/decentraland/catalyst-client/pull/265</a
+      >
+      [MERGED]
+    </p>
+    <h2><a id="kernel" class="anchor" aria-hidden="true" href="#kernel"></a>Kernel</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/kernel/pull/382"
+          >https://github.com/decentraland/kernel/pull/382</a
+        >
+      </li>
+    </ul>
+    <h2><a id="sdk" class="anchor" aria-hidden="true" href="#sdk"></a>SDK</h2>
+    <p>CLI &amp; Linker Dapp</p>
+    <p>
+      <a href="https://github.com/decentraland/cli/pull/772"
+        ><a href="https://github.com/decentraland/cli/pull/772"
+          >https://github.com/decentraland/cli/pull/772</a
+        ></a
+      >
+    </p>
+    <p>
+      <a href="https://github.com/decentraland/linker-dapp/pull/11/files"
+        ><a href="https://github.com/decentraland/linker-dapp/pull/11/files"
+          >https://github.com/decentraland/linker-dapp/pull/11/files</a
+        ></a
+      >
+      [MERGED]
+    </p>
+    <h2><a id="explorer" class="anchor" aria-hidden="true" href="#explorer"></a>Explorer</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/unity-renderer"
+          >https://github.com/decentraland/unity-renderer</a
+        >
+        <ul>
+          <li>
+            <a href="https://github.com/decentraland/unity-renderer/search?q=ropsten"
+              ><a href="https://github.com/decentraland/unity-renderer/search?q=ropsten"
+                >https://github.com/decentraland/unity-renderer/search?q=ropsten</a
+              ></a
+            >
+            <ul>
+              <li>Modify network selector and drop ropsten ✅</li>
+              <li>Update subgraphs URLs ✅</li>
+              <li>
+                <a href="https://github.com/decentraland/unity-renderer/pull/2451"
+                  >https://github.com/decentraland/unity-renderer/pull/2451</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li>
+            We have important test-scenes deployed in ropsten
+            <ul>
+              <li>
+                We use them for testing several client features manually before every release we
+                publish in production
+              </li>
+              <li>
+                Before finishing the migration let’s make sure we can keep accessing those scenes,
+                from <code>NETWORK=goerli</code>
+              </li>
+              <li>
+                Coords of every important test scene deployed in ropsten to be migrated
+                <ul>
+                  <li>64, -65 ✅</li>
+                  <li>66,-64 ✅</li>
+                  <li>67, -65 ✅</li>
+                  <li>65, -60 ✅</li>
+                  <li>63, -69 ✅</li>
+                  <li>61, -69 ✅</li>
+                  <li>61, -67 ✅</li>
+                  <li>61, -68 ✅</li>
+                  <li>59, -67 ✅</li>
+                  <li>59, -69 ✅</li>
+                  <li>60, -71 ✅</li>
+                  <li>58, -71 ✅</li>
+                  <li>58, -70 ✅</li>
+                  <li>56, -71 ✅</li>
+                  <li>55, -71 ✅</li>
+                  <li>55, -70 ✅</li>
+                  <li>54, -71 ✅</li>
+                  <li>53, -71 ✅</li>
+                  <li>53, -70 ✅</li>
+                  <li>55, -69 ✅</li>
+                  <li>55, -68 ✅</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2><a id="deadline" class="anchor" aria-hidden="true" href="#deadline"></a>Deadline</h2>
+    <pre><code>ADR76_DEADLINE: 2022-10-05T00:00:00Z
+Unix Timestamp: 1664928000
+</code></pre>
+    <h2><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h2>
+    <p>Final</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <p>
+      Scenes deployed to ropsten has been migrated to Goerli and no data/scenes has been lost. The
+      new testnet is Goerli.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

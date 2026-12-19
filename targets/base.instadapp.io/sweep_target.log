@@ -1,0 +1,57 @@
+2026-10-13T02:34:11Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T02:34:11Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T02:34:11Z [INFO] Crawl scope anchored to authorized scope: base.instadapp.io
+2026-10-13T02:34:11Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T02:34:13Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/assets/services.txt
+2026-10-13T02:34:13Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T02:34:14Z [INFO] Seed https://base.instadapp.io resolved to https://base.instadapp.io/
+2026-10-13T02:34:14Z [INFO] Crawl scope (registered domains): base.instadapp.io
+2026-10-13T02:34:14Z [INFO] Crawling with katana (depth 5)
+2026-10-13T02:34:14Z [INFO] Verbose crawl of: https://base.instadapp.io/
+2026-10-13T02:34:36Z [INFO] Crawler saw 8 total URLs before asset filtering
+  crawled: https://base.instadapp.io/
+  crawled: https://base.instadapp.io/_nuxt/fccc3f0.js
+  crawled: https://base.instadapp.io/_nuxt/6e3a0f6.js
+  crawled: https://base.instadapp.io/_nuxt/73575a9.js
+  crawled: https://base.instadapp.io/_nuxt/
+  crawled: https://base.instadapp.io/_nuxt/04703af.js
+  crawled: https://base.instadapp.io/_nuxt/dist/axios.min.js
+  crawled: https://base.instadapp.io/_nuxt/bower.json
+2026-10-13T02:34:36Z [INFO] Crawler discovered 8 candidate assets
+2026-10-13T02:34:36Z [INFO] Classified 13 assets
+2026-10-13T02:34:48Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T02:35:56Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports
+2026-10-13T02:36:53Z [INFO] Discovery round 1: fetched 72 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T02:37:53Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports
+2026-10-13T02:37:53Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-13T02:37:53Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T02:37:54Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T02:38:02Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: base.instadapp.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io [scope=['base.instadapp.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/graphql.txt for graphql
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 1065 finding(s); 99 in-scope path(s); 20000 candidate(s); 20000 request(s); 26 interesting; 132 error(s).
+INFO   api        14169 candidate(s)
+INFO   generic    1331 candidate(s)
+INFO   js         3000 candidate(s)
+INFO   parameter  1500 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports/fuzz.json
+2026-10-13T03:16:38Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports/fuzz.json
+2026-10-13T03:16:38Z [INFO] Active form stage (fill + trigger JS/XHR; scope: base.instadapp.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "base.instadapp.io", "top_score": 925}
+2026-10-13T03:16:42Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/base.instadapp.io/reports (see triage.html)

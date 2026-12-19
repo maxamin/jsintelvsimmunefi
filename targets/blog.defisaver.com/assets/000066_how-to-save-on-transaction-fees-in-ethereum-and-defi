@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to save on transaction fees in Ethereum and DeFi</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="A comprehensive guide on how to save on transaction fees in Ethereum and the Decentralized Finance ecosystem.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://medium.com/@nikola-j/how-to-save-on-transaction-fees-in-ethereum-and-defi-2e67b4389ddf">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to save on transaction fees in Ethereum and DeFi">
+    <meta property="og:description" content="Tips and tricks for reducing your gas spendings.⛽">
+    <meta property="og:url" content="https://medium.com/@nikola-j/how-to-save-on-transaction-fees-in-ethereum-and-defi-2e67b4389ddf">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png">
+    <meta property="article:published_time" content="2020-10-31T00:00:00.000Z">
+    <meta property="article:modified_time" content="2025-12-26T13:09:30.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to save on transaction fees in Ethereum and DeFi">
+    <meta name="twitter:description" content="Tips and tricks for reducing your gas spendings.⛽">
+    <meta name="twitter:url" content="https://medium.com/@nikola-j/how-to-save-on-transaction-fees-in-ethereum-and-defi-2e67b4389ddf">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "How to save on transaction fees in Ethereum and DeFi",
+    "url": "https://blog.defisaver.com/how-to-save-on-transaction-fees-in-ethereum-and-defi/",
+    "datePublished": "2020-10-31T00:00:00.000Z",
+    "dateModified": "2025-12-26T13:09:30.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Guides",
+    "description": "Tips and tricks for reducing your gas spendings.⛽\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/how-to-save-on-transaction-fees-in-ethereum-and-defi/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">How to save on transaction fees in Ethereum and DeFi</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2020-10-31">Oct 31, 2020</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">8 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Tips and tricks for reducing your gas spendings.⛽
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png 300w,
+                    /content/images/size/w720/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png 720w,
+                    /content/images/size/w960/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png 960w,
+                    /content/images/size/w1200/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png 1200w,
+                    /content/images/size/w2000/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2021/09/1_FDD92YccJ3ZjAepJ-yfg8g.png"
+            alt="How to save on transaction fees in Ethereum and DeFi"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>Historically, there have been a few memorable events of network congestion and spiking gas prices, such as the Great Cryptokitties Congestion of December 2017, the Black Thursday market crash of March 2020 and, most recently, the DeFi Summer Farming Season of 2020.</p><p>The implications of Black Thursday specifically sort of made it clear that the rapidly growing number of participants in Ethereum and specifically the decentralized finance ecosystem will translate into permanently higher gas prices compared to what we were previously used to. And we quickly learned that Black Thursday was indeed merely the icebreaker for the change that was coming. Later on, the yield farming craze showed us just how bad it can get. Where 200 Gwei was sort of the highest we got to on March 12, having consecutive days of constant 200+ Gwei became the reality during August, and we even saw days with 500+ being needed to get any transactions through.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-XM6ys-FmGhrG8lXI-6OOUA.png" class="kg-image" alt="" loading="lazy" width="800" height="382" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-XM6ys-FmGhrG8lXI-6OOUA.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-XM6ys-FmGhrG8lXI-6OOUA.png 800w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">https://blockchair.com/ethereum/charts/median-gas-price</span></figcaption></figure><p>These days, any major project launch or market activity pretty much instantly causes spikes to 100 Gwei or above. Overall it’s fairly clear that this is not a trend that will reverse — the days of waiting for gas prices to drop below 2 Gwei to make your transactions are likely behind us for good.</p><p>Now, before we continue with tips on having a better experience with Ethereum transactions and some tricks on how you could reduce your expenses, we need to briefly cover this one question.</p><h3 id="what-even-is-gas">What even is&nbsp;gas?</h3><p>Gas is a unit of processing time on the Ethereum Virtual Machine (EVM). Each transaction requires a specific amount of gas to be executed <em>(processed, mined)</em> and when paying your transaction fee you are actually paying for the number of gas units that your transaction needed to be processed.</p><p>The other important variable in Ethereum transaction fees is the gas price, which is denominated in Gwei (where 1 Gwei = 10-⁹ ETH). Gas price is the amount of Ether that you are willing to pay per unit of gas for your transaction.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-6S0lOZRAsmn8H6g9f5f-pw.png" class="kg-image" alt="" loading="lazy" width="1200" height="478" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-6S0lOZRAsmn8H6g9f5f-pw.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-6S0lOZRAsmn8H6g9f5f-pw.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-6S0lOZRAsmn8H6g9f5f-pw.png 1200w" sizes="(min-width: 1200px) 1200px"></figure><p>Since there is a limited number of transactions that can be processed within a block, your set gas price is basically your bid for getting picked up in the next block, where the highest paying transactions will be executed first.</p><p>As we are in the Proof of Work era of Ethereum right now, the paid transaction fees go to Ethereum miners. In Proof of Stake, which is planned to roll out gradually over the next few years, the fees will be going to stakers (with some of it also being permanently burned once EIP1559 is introduced).</p><p>With some basic gas concepts cleared up, let’s move on to the actual tips.</p><h2 id="1-don%E2%80%99t-overpay-for-your-transactions">#1: Don’t overpay for your transactions</h2><p>The most basic advice in terms of gas prices is to always check what the current gas prices are and go with that.</p><p>Don’t just blindly trust MetaMask or whichever wallet management app you’re using, as their estimate can be quite a bit off at times, either too high or too low.</p><p>If you’re using DeFi Saver, you probably noticed the recently added gas price selection screen. Gas prices are checked and refreshed the moment you select the action you want to execute, exactly for this reason — to ensure you always have the correct, current gas price data. And then once you confirm there, the selected gas price is also forwarded to your wallet app, instead of letting it decide for you.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-mTEve1aU4rpRRqJMBTXBrA.png" class="kg-image" alt="" loading="lazy" width="372" height="410"></figure><p>For times when you’re interacting with other apps, I would personally suggest using <a href="https://gasnow.org/?ref=blog.defisaver.com">GAS Now</a> for checking, as it seems they update their shown estimates the quickest of all tools out there right now. And if I’m checking GAS Now, I would usually go with something between Fast and Standard, though the recommendation also depends on the type of transaction you’re running (more on that a few tips below).</p><h2 id="2-time-your-transactions">#2: Time your transactions</h2><p>While the yield farming season was in full swing it became very obvious that there are times of day when network congestion is noticeably lower. Roughly speaking, that was most often around midnight EU (UTC or UTC+1).</p><p>While we’re currently somewhat regularly enjoying &lt;20 Gwei gas prices, this is still true and planning your transactions for this specific time of day could help you save a noticeable amount in transaction fees.</p><p>You can check these trends using our newly added gas widget in DeFi Saver that also conveniently includes a full 7-day history of gas prices (with the time zone automatically localized for you).</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-9fmBwP1SBnSXIuPd23PmhQ.png" class="kg-image" alt="" loading="lazy" width="650" height="380" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-9fmBwP1SBnSXIuPd23PmhQ.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-9fmBwP1SBnSXIuPd23PmhQ.png 650w"></figure><p>Alternatively, you can also find this data packed in a heatmap over at <a href="https://ethereumprice.org/gas/?ref=blog.defisaver.com">EthereumPrice.org</a> if this format works better for you — just make sure to load the page to see the data in your timezone.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-WiRzeCC0-UR9dJIPmwR_qQ.png" class="kg-image" alt="" loading="lazy" width="800" height="321" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-WiRzeCC0-UR9dJIPmwR_qQ.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-WiRzeCC0-UR9dJIPmwR_qQ.png 800w" sizes="(min-width: 720px) 720px"></figure><h2 id="3-knowing-when-you-can-use-cheap-gas">#3 Knowing when you can use cheap&nbsp;gas</h2><p>There are a number of transactions that aren’t intrinsically time sensitive (more on those in the next tip) and where it simply doesn’t matter if it’s processed within two minutes or within 24 hours (except if it matters to you, of course).</p><p>This could be any token transfer transaction, but it could also be a number of different actions. For example, if we’re talking about DeFi, this could be generating DAI from a MakerDAO Vault, or withdrawing some amount of funds you were lending via Aave or Compound — as long as your position allows for these actions, there’s nothing about these specific transactions that would cause them to fail if they were mined 12 hours after being sent out.</p><p>One specifically expensive transaction is creating a DSProxy, or Smart Wallet as we also call it in our UI. Deploying one for your account is something that’s needed if it’s your first time creating a MakerDAO Vault or if you want to use Compound or Aave at DeFi Saver.</p><p>If it’s not urgent and you just want to be ready to open a Vault at some point in the future, then you can check out gas prices from the past week, pick a safe low based on that data and let it stay pending for a.</p><p>Of course, the downside of using cheap gas for transactions is that it could potentially keep your account blocked until it goes through, so please exercise caution.</p><p>In case you decide to follow this tip in some cases, make sure you know how to accelerate or cancel a transaction if needed. You can find guides explaining this <a href="https://help.defisaver.com/general/troubleshooting/my-transaction-is-pending-not-going-through-what-should-i-do?ref=blog.defisaver.com" rel="noreferrer">linked here</a>.</p><h2 id="4-knowing-when-you-should-use-fast-gas">#4 Knowing when you should use fast&nbsp;gas</h2><p>On the other hand, there are time-sensitive transactions where using fast gas is always recommended.</p><p>While using fast gas sounds counterproductive in terms of reducing transaction costs, here’s the important thing about Ethereum that makes this a good tip: <strong>failed transactions are also paid for</strong>, since they <em>were</em> mined, even though there was effectively no outcome.</p><p>Most notably, these would be token swapping transactions. If you’re interacting with a decentralized exchange, it’s always recommended to use fast gas, to ensure the swap goes through smoothly, as the ever-changing DEX conditions could otherwise cause it to fail. Most often this would be due to changing prices and slippage limits hit.</p><p>In terms of DeFi Saver, fast gas is recommended for all actions that include token swaps: Boost, Repay, creating leveraged positions, closing leveraged positions and <a href="https://medium.com/defi-saver/introducing-loan-shifter-change-your-collateral-or-debt-asset-and-shift-between-protocols-using-cf03ec3c225f?ref=blog.defisaver.com">loan shifts</a>.</p><p>P.S. Messing with the gas limit provided by the app is also not recommended, as it can cause your transaction to run out of gas before being executed fully, which again results in lost fees.</p><p>Overall, sending out one transaction at fast gas will most likely always be cheaper than having 2–3 transactions fail for trying to save a few %%s on gas.</p><h2 id="5-don%E2%80%99t-send-out-transactions-destined-to-fail">#5 Don’t send out transactions destined to&nbsp;fail</h2><p>In some cases, the app you are using or your wallet may be able to recognize that there is something wrong with the logic of the transaction that would cause it to fail if executed. If you ever see such warnings, it would probably best to not continue with the transaction.</p><p>What’s more, these bugged-out transactions can often use up a lot more gas than that specific transaction should if everything was in order, too.</p><p>DeFi Saver has built-in detection of these issues, and so does MetaMask. If you ever see warnings such as these below, don’t continue. You will most certainly lose out on fees.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-J-OtHbFmHGHbjaVIVcnASg.png" class="kg-image" alt="" loading="lazy" width="800" height="564" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-J-OtHbFmHGHbjaVIVcnASg.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-J-OtHbFmHGHbjaVIVcnASg.png 800w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Don’t ignore these warnings when you see&nbsp;them.</span></figcaption></figure><p>If you can’t figure out what’s causing the irregularity, definitely try connecting with the developers of the app you’re using. We hate seeing users experience failed transactions and would much rather resolve any unexpected issues before any ETH was wasted on fees.</p><h2 id="6-use-gas-tokens">#6 Use Gas&nbsp;tokens</h2><p>If anyone hasn’t heard of Gas tokens previously, they almost certainly have during this summer. They are a clever use of an Ethereum feature introduced to incentivize removal of previously stored data on the blockchain, which would otherwise have to be stored there forever.</p><p>Gas tokens, somewhat simply put, are tokenized data stored on the Ethereum blockchain that receives a refund when deleted. The refund received is in gas units, which means that burning gas tokens during a transaction effectively reduces the overall gas used by the said transaction.</p><p>If you want to read more about how it works, feel free to head on over to the <a href="https://gastoken.io/?ref=blog.defisaver.com">GasToken.io</a> website, though note that a potential removal of this mechanism was also <a href="https://github.com/ethereum/EIPs/pull/2751?ref=blog.defisaver.com">discussed by Ethereum developers recently</a>.</p><p>The one tricky part with gas tokens is that you can’t really put them on your MetaMask account and transact away— the option to burn GST needs to be implemented in the smart contract code of the transaction you’re running.</p><p>Luckily, this has become pretty promininet throughout the ecosystem recently, and you’ll for example see dex aggregators such as Matcha and 1inch using or allowing you to use gas tokens for your swaps with them.</p><p>At DeFi Saver, we’ve been using GST2 for all Automation transactions almost since Day #1, but as of recently you can also use gas tokens for all your manual executed actions (Boosts, Repays, leveraged open and close options, and Loan shifts).</p><p>To do this, you just need to send some GST2 to your Smart Wallet (DSProxy) — you can start with 1 or 2 tokens to see how it works, as about a quarter of a token is burned per transaction</p><p>The simplest way to get some GST2 on there would probably be by adding a “Send” option to your Uniswap swap, which you’ll see available after enabling advanced settings.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-hkrtccjEsdp_6QMIjWv1DQ.png" class="kg-image" alt="" loading="lazy" width="800" height="482" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-hkrtccjEsdp_6QMIjWv1DQ.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-hkrtccjEsdp_6QMIjWv1DQ.png 800w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">address is your Smart Wallet (DSProxy) address.</span></figcaption></figure><p>Note that this is currently available for Compound and Aave only, but support should be expanded to Maker features in the future, too.</p><p>You’ll recognize the gas token being utilized by the “self destruct” events showing up in your transaction details on Etherscan, like so:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-bGhQbdmzrOiaVsAVpJj8_Q.png" class="kg-image" alt="" loading="lazy" width="800" height="90" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-bGhQbdmzrOiaVsAVpJj8_Q.png 600w, https://blog.defisaver.com/content/images/downloaded_images/How-to-save-on-transaction-fees-in-Ethereum-and-DeFi/1-bGhQbdmzrOiaVsAVpJj8_Q.png 800w" sizes="(min-width: 720px) 720px"></figure><p>Have you got any additional tips that help you reduce gas spendings? Please do share, we’d love to hear all about them in comments below or in the DeFi Saver Discord server!</p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a>
+
+</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

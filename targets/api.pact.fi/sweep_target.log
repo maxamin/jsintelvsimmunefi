@@ -1,0 +1,290 @@
+2026-10-11T14:18:21Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T14:18:21Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T14:18:21Z [INFO] Crawl scope anchored to authorized scope: api.pact.fi
+2026-10-11T14:18:21Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T14:18:23Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/assets/services.txt
+2026-10-11T14:18:23Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T14:18:43Z [INFO] Seed https://api.pact.fi resolved to https://api.pact.fi/
+2026-10-11T14:18:44Z [INFO] Crawl scope (registered domains): api.pact.fi
+2026-10-11T14:18:44Z [INFO] Crawling with katana (depth 5)
+2026-10-11T14:18:44Z [INFO] Verbose crawl of: https://api.pact.fi/
+/root/jsintel/modules/crawler.sh: line 170: 703430 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-11T14:23:11Z [INFO] Crawler saw 242 total URLs before asset filtering
+  crawled: https://api.pact.fi/
+  crawled: https://api.pact.fi/blog
+  crawled: https://api.pact.fi/farms
+  crawled: https://api.pact.fi/_app/immutable/chunks/03ZmBp17.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/C1pUtv_y.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/B23OpUbw.js
+  crawled: https://api.pact.fi/migrate
+  crawled: https://api.pact.fi/_app/immutable/chunks/oZX7_jof.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/TktdIdPW2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D63UndtL.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Bq1VwDvA.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D_tzy8zz.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/5.Clpohr1z.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Cz8G8nkj.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/WT61vfpy.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BWEH9feD.js
+  crawled: https://api.pact.fi/analytics
+  crawled: https://api.pact.fi/_app/immutable/chunks/CX4uJGNO.js
+  crawled: https://api.pact.fi/pools
+  crawled: https://api.pact.fi/_app/immutable/chunks/Bg_40fUW.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BA22-OGU.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/C6ducGgs.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D19HVRNa.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/LBdqV2HD.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/beeu3Ptv2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Rj_xMExr.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/wQGTTwnv.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/bVlfC2Y9.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/JTUDTABq.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/B22RNpp4.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/C9MHXOMy2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D9VSpR8T.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D7YB2Egp.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/VO_wPwya.js
+  crawled: https://api.pact.fi/blog/pact-is-live
+  crawled: https://api.pact.fi/_app/immutable/chunks/D60lgbyc.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/19.B-RISxZX.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CsrIFkXs.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DT_ohsqb.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CioWG5m5.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DxL18Omw.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/30KQTcg0.js
+  crawled: https://api.pact.fi/blog/september-2026-update
+  crawled: https://api.pact.fi/_app/immutable/chunks/DFOIDOky.js
+  crawled: https://api.pact.fi/pool/1013730551
+  crawled: https://api.pact.fi/pool/2161681928
+  crawled: https://api.pact.fi/pool/1205810547
+  crawled: https://api.pact.fi/pool/3692558822
+  crawled: https://api.pact.fi/swap
+  crawled: https://api.pact.fi/pool/1074982809
+  crawled: https://api.pact.fi/pool/3670143394
+  crawled: https://api.pact.fi/pool/2757646117
+  crawled: https://api.pact.fi/pool/2757544466
+  crawled: https://api.pact.fi/pool/1075409914
+  crawled: https://api.pact.fi/_app/immutable/chunks/C4sjrlV7.js
+  crawled: https://api.pact.fi/pool/2757532390
+  crawled: https://api.pact.fi/pool/2757488616
+  crawled: https://api.pact.fi/_app/immutable/chunks/september-2026-update.md
+  crawled: https://api.pact.fi/pool/1116363704
+  crawled: https://api.pact.fi/pool/3670031730
+  crawled: https://api.pact.fi/_app/immutable/chunks/_olR8ncz.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/20.8cK-6w-i.js
+  crawled: https://api.pact.fi/pool/985089418
+  crawled: https://api.pact.fi/_app/immutable/chunks/BK3xPsJP.js
+  crawled: https://api.pact.fi/pool/3687212711
+  crawled: https://api.pact.fi/pool/1073557308
+  crawled: https://api.pact.fi/_app/immutable/chunks/CMlqF2jD.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/MqH41uSC.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/18.Bz__1q1P.js
+  crawled: https://api.pact.fi/pool/3662410374
+  crawled: https://api.pact.fi/_app/immutable/nodes/24.B-JrXy1v.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CJOL2LkH.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Dgh7HAkB.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DwID98o-.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/23.CSJ-2jmJ.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CXOwhzZj.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/xihTtKlq.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/0.C1pqPgmE.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CwEMU0ia.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/2.CVaVEAt-.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Sfv_Ygqy.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/kNaey6uv.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CymRgjIC.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Cmmamapw.js
+  crawled: https://api.pact.fi/_app/immutable/entry/app.Bpkl1kub.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D5btB3Ue.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BZZ4irpz.js
+  crawled: https://api.pact.fi/%5C.html
+  crawled: https://api.pact.fi/__data.json
+  crawled: https://api.pact.fi/_app/version.json
+  crawled: https://api.pact.fi/_app/immutable/nodes/29.DEKJECWC.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/28.Doq4SXyD.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/27.CseTs3Xf.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BylQj8gH.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/30.BdeFAs8L.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/26.KPQXQQxD.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/dOGEno0N.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/25.Bc4BFroa.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/22.ywbeANlb.js
+  crawled: https://api.pact.fi/_app/immutable/assets/21.D44TPjH1.css
+  crawled: https://api.pact.fi/_app/immutable/chunks/X7Z2Xjn-.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Cq-0EqYi.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/MiTPrnFT.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DlQvyCMQ2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DFxksGHw2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CsjEx2Yg2.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/21.P2g3kcP6.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/17.Q6FqT97s.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/15.CitZFwvJ.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/16.DGnXx28B.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/sbvxH3aY.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/C0mIxZNA.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/14.Mij8ukeP.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/13.c3oyMKiD.js
+  crawled: https://api.pact.fi/admin
+  crawled: https://api.pact.fi/_app/immutable/chunks/B0j4LSXi.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CPUiKAlj2.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/12.CLH7UN-s.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/11.QcnWzATP.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/10.ov5tEDXa.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/9.s8bp5EMa.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/8.a1Enr0nl.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/7.D5haRGLk.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/cmSU95zY.js
+  crawled: https://forum.pact.fi/t/proposal-007
+  crawled: https://api.pact.fi/_app/immutable/chunks/CFLTQzQ_.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/6.TpqWqK9A.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/4.D5SHnUAf.js
+  crawled: https://api.pact.fi/_app/immutable/assets/3.wVnKuon-.css
+  crawled: https://api.pact.fi/_app/immutable/nodes/3.BZ4FS8Ic.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DTSB5mpl.js
+  crawled: https://api.pact.fi/_app/immutable/entry/start.ClDBtmuf.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/1.Buf2RKLK.js
+  crawled: https://api.pact.fi/docs
+  crawled: https://api.pact.fi/_app/immutable/assets/Select.CV-KWLNP.css
+  crawled: https://api.pact.fi/_app/immutable/assets/2.0K2631SU.css
+  crawled: https://api.pact.fi/_app/immutable/assets/0.IXHl8lxV.css
+  crawled: https://api.pact.fi/docs/arc56/PoolFactory.arc56.json
+  crawled: https://api.pact.fi/docs/references/arc-56-specs
+  crawled: https://api.pact.fi/docs/references/fees
+  crawled: https://api.pact.fi/docs/arc56/ManagedWeightedPool.arc56.json
+  crawled: https://api.pact.fi/docs/references/glossary
+  crawled: https://api.pact.fi/docs/arc56/Vault.arc56.json
+  crawled: https://api.pact.fi/pool/3689975802
+  crawled: https://api.pact.fi/pool/3689461778
+  crawled: https://api.pact.fi/pool/3733127886
+  crawled: https://api.pact.fi/pool/3661371688
+  crawled: https://api.pact.fi/pool/3734015872
+  crawled: https://api.pact.fi/pool/3685657934
+  crawled: https://api.pact.fi/pool/3724095116
+  crawled: https://api.pact.fi/pool/3689973907
+  crawled: https://api.pact.fi/pool/3681852402
+  crawled: https://api.pact.fi/pool/3684799376
+  crawled: https://api.pact.fi/pool/3727144223
+  crawled: https://api.pact.fi/pool/3689975004
+  crawled: https://api.pact.fi/pool/3681870845
+  crawled: https://api.pact.fi/pool/3681865135
+  crawled: https://api.pact.fi/pool/3681859773
+  crawled: https://api.pact.fi/pool/3670850526
+  crawled: https://api.pact.fi/pool/3688250268
+  crawled: https://api.pact.fi/pool/3670140966
+  crawled: https://api.pact.fi/pool/3705352850
+  crawled: https://api.pact.fi/pool/3670138935
+  crawled: https://api.pact.fi/pool/3670817822
+  crawled: https://api.pact.fi/pool/3671345374
+  crawled: https://api.pact.fi/pool/3704396192
+  crawled: https://api.pact.fi/pool/3670830054
+  crawled: https://api.pact.fi/pool/3692640639
+  crawled: https://api.pact.fi/pool/3681863748
+  crawled: https://api.pact.fi/pool/3681861752
+  crawled: https://api.pact.fi/pool/3687635557
+  crawled: https://api.pact.fi/pool/3734973475
+  crawled: https://api.pact.fi/pool/3669494177
+  crawled: https://api.pact.fi/pool/3670849361
+  crawled: https://api.pact.fi/pool/3685157200
+  crawled: https://api.pact.fi/pool/3689981855
+  crawled: https://api.pact.fi/pool/3688252483
+  crawled: https://api.pact.fi/pool/3729022823
+  crawled: https://api.pact.fi/pool/3670825514
+  crawled: https://api.pact.fi/pool/3689550006
+  crawled: https://api.pact.fi/pool/3687221360
+  crawled: https://api.pact.fi/pool/3689981273
+  crawled: https://api.pact.fi/pool/3693600164
+  crawled: https://api.pact.fi/pool/3684485528
+  crawled: https://api.pact.fi/pool/3693574268
+  crawled: https://api.pact.fi/docs/products/concentrated-liquidity
+  crawled: https://api.pact.fi/docs/developers/weighted-pools
+  crawled: https://api.pact.fi/docs/products/weighted-pools
+  crawled: https://api.pact.fi/docs/developers/factory
+  crawled: https://api.pact.fi/pool/3704421803
+  crawled: https://api.pact.fi/docs/developers/vault
+  crawled: https://api.pact.fi/pool/3670832002
+  crawled: https://api.pact.fi/pool/3689463330
+  crawled: https://api.pact.fi/docs/products/vault
+  crawled: https://api.pact.fi/docs/products/factory
+  crawled: https://api.pact.fi/docs/developers/Factory/smart_contracts/vault/artifacts/Vault.arc56.json
+  crawled: https://api.pact.fi/_app/immutable/assets/0.IXHl8lxV.css
+  crawled: https://api.pact.fi/_app/immutable/entry/start.ClDBtmuf.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BZZ4irpz.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/D5btB3Ue.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CymRgjIC.js
+  crawled: https://api.pact.fi/_app/immutable/entry/app.Bpkl1kub.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/kNaey6uv.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CwEMU0ia.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/xihTtKlq.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/0.C1pqPgmE.js
+  crawled: https://api.pact.fi/_app/immutable/nodes/1.Buf2RKLK.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DwID98o-.js
+  crawled: https://api.pact.fi/_app/immutable/assets/0.IXHl8lxV.css
+  crawled: https://api.pact.fi/_app/immutable/entry/start.ClDBtmuf.js
+  crawled: https://api.pact.fi/_app/immutable/entry/start.ClDBtmuf.js
+  crawled: https://api.pact.fi/_app/immutable/entry/app.Bpkl1kub.js
+  crawled: https://api.pact.fi/_app/immutable/entry/app.Bpkl1kub.js
+  crawled: https://api.pact.fi/_app/immutable/assets/0.IXHl8lxV.css
+  crawled: https://api.pact.fi/
+  crawled: https://api.pact.fi/_app/immutable/entry/start.ClDBtmuf.js
+  crawled: https://api.pact.fi/_app/immutable/entry/app.Bpkl1kub.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Cbev2Fgp2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/agv32mwF2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/CRkh2TP02.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/B8kRkTNj2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BNDq9jce2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Bp1U-1BK2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BvxbN_R32.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Bd8LP7p_2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/C1VJyJWG2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DkYdrXxj2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DMtpRXSY2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/-FfXx1Uv2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/tgDYUzOk2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DamYFyK12.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/B6gAyHZV2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Bq9ITN-l2.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/wsP3iim32.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/ChnV2yaQ2.js
+  crawled: https://api.testnet.pact.fi/api
+  crawled: https://api.pact.fi/_app/immutable/chunks/NB9exywa.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/B9XPuyk9.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/DP-VpErq.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/zUtQbWZx.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/Cud_qW5l.js
+  crawled: https://api.pact.fi/_app/immutable/chunks/BIxb6cO52.js
+2026-10-11T14:23:11Z [INFO] Crawler discovered 138 candidate assets
+2026-10-11T14:23:11Z [INFO] Classified 261 assets
+2026-10-11T14:23:22Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T14:23:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports
+2026-10-11T14:25:29Z [INFO] Discovery round 1: fetched 83 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T14:25:40Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports
+2026-10-11T14:25:54Z [INFO] Discovery round 2: fetched 4 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T14:26:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports
+2026-10-11T14:26:08Z [INFO] Discovery round 3: fetched 0 new in-scope asset(s)
+2026-10-11T14:26:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T14:26:09Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T14:26:13Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.pact.fi)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/api.pact.fi [scope=['api.pact.fi']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 3888 finding(s); 195 in-scope path(s); 20000 candidate(s); 20000 request(s); 6 interesting; 1536 error(s).
+INFO   directory  5000 candidate(s)
+INFO   generic    15000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports/fuzz.json
+2026-10-11T15:36:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports/fuzz.json
+2026-10-11T15:36:29Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.pact.fi)
+{"pages_probed": 14, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "api.pact.fi", "top_score": 792}
+2026-10-11T15:36:32Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.pact.fi/reports (see triage.html)

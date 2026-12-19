@@ -1,0 +1,53 @@
+2026-10-12T01:15:50Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T01:15:50Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T01:15:50Z [INFO] Crawl scope anchored to authorized scope: app.tidal.finance
+2026-10-12T01:15:50Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T01:15:53Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/assets/services.txt
+2026-10-12T01:15:53Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T01:15:54Z [INFO] Seed https://app.tidal.finance resolved to https://app.tidal.finance/
+2026-10-12T01:15:54Z [INFO] Crawl scope (registered domains): app.tidal.finance
+2026-10-12T01:15:54Z [INFO] Crawling with katana (depth 5)
+2026-10-12T01:15:54Z [INFO] Verbose crawl of: https://app.tidal.finance/
+2026-10-12T01:16:22Z [INFO] Crawler saw 9 total URLs before asset filtering
+  crawled: https://app.tidal.finance/
+  crawled: https://app.tidal.finance/assets/css/style.css
+  crawled: https://app.tidal.finance/runtime.06daa30a2963fa413676.js
+  crawled: https://app.tidal.finance/assets/css/mobile.css
+  crawled: https://app.tidal.finance/polyfills.83da1f8a3c5eb78123ac.js
+  crawled: https://app.tidal.finance/styles.cf57622e98c27943de47.css
+  crawled: https://app.tidal.finance/assets/js/web3.min.js
+  crawled: https://app.tidal.finance/main.473fb581f0fae31399f3.js
+  crawled: https://app.tidal.finance/assets/js/biconomy-mexa.js
+2026-10-12T01:16:22Z [INFO] Crawler discovered 6 candidate assets
+2026-10-12T01:16:22Z [INFO] Classified 11 assets
+2026-10-12T01:16:26Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T01:16:56Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports
+2026-10-12T01:17:17Z [INFO] Discovery round 1: fetched 25 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T01:17:31Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports
+2026-10-12T01:17:31Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-12T01:17:31Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T01:17:31Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T01:17:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.tidal.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance [scope=['app.tidal.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 721 finding(s); 31 in-scope path(s); 20000 candidate(s); 20000 request(s); 1020 interesting; 0 error(s).
+INFO   api        14990 candidate(s)
+INFO   generic    5010 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports/fuzz.json
+2026-10-12T01:52:35Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports/fuzz.json
+2026-10-12T01:52:35Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.tidal.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.tidal.finance", "top_score": 11707}
+2026-10-12T01:52:41Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.tidal.finance/reports (see triage.html)

@@ -1,0 +1,167 @@
+2026-10-11T20:03:32Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T20:03:32Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T20:03:32Z [INFO] Crawl scope anchored to authorized scope: app.goldfinch.finance
+2026-10-11T20:03:32Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T20:03:35Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/assets/services.txt
+2026-10-11T20:03:35Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T20:03:38Z [INFO] Seed https://app.goldfinch.finance resolved to https://app.goldfinch.finance/earn
+2026-10-11T20:03:38Z [INFO] Crawl scope (registered domains): app.goldfinch.finance
+2026-10-11T20:03:38Z [INFO] Crawling with katana (depth 5)
+2026-10-11T20:03:38Z [INFO] Verbose crawl of: https://app.goldfinch.finance/earn
+/root/jsintel/modules/crawler.sh: line 170: 882094 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-11T20:07:01Z [INFO] Crawler saw 120 total URLs before asset filtering
+  crawled: https://app.goldfinch.finance/earn
+  crawled: https://app.goldfinch.finance/_next/static/r8e4EpsEBA5PI7kzkdFZz/_buildManifest.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/3712-d5bbf2fe9828ade9.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/363-b64586a5d7e2cb0e.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/171-808838be311e27ca.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/earn-e0b7a3cddad4e2e2.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js
+  crawled: https://app.goldfinch.finance/privacy
+  crawled: https://app.goldfinch.finance/site.webmanifest
+  crawled: https://app.goldfinch.finance/terms
+  crawled: https://app.goldfinch.finance/_next/static/css/911b82ebaceacccc.css
+  crawled: https://app.goldfinch.finance/_next/static/chunks/framework-da8f2f2aff8ee407.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/webpack-b3ff3e9bb3889a7a.js
+  crawled: https://app.goldfinch.finance/_next/static/r8e4EpsEBA5PI7kzkdFZz/_ssgManifest.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/main-cac7cd7236528801.js
+  crawled: https://goldfinch.finance
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/privacy-c6d96ac15c8d66bc.js
+  crawled: https://app.goldfinch.finance/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/static/chunks/171-808838be311e27ca.js
+  crawled: https://app.goldfinch.finance/cdn-cgi/l/email-protection
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/terms-aa95edea2a70f1a5.js
+  crawled: https://app.goldfinch.finance/stake
+  crawled: https://app.goldfinch.finance/_app
+  crawled: https://app.goldfinch.finance/cdn-cgi/scripts/5c5dd728/cloudflare-static/'+e.replace(/
+  crawled: https://app.goldfinch.finance/verify
+  crawled: https://app.goldfinch.finance/senior-pool-agreement-interstitial
+  crawled: https://app.goldfinch.finance/membership
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/_app-fe2a786c772065ed.js
+  crawled: https://app.goldfinch.finance/pools/senior
+  crawled: https://app.goldfinch.finance/senior-pool-agreement-non-us
+  crawled: https://app.goldfinch.finance/senior-pool-agreement-us
+  crawled: https://app.goldfinch.finance/dashboard
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/senior-pool-agreement-interstitial-f4ecdba42e8f901e.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/404-e02709de0822d370.js
+  crawled: https://app.goldfinch.finance/borrow
+  crawled: https://app.goldfinch.finance/gfi
+  crawled: https://www.goldfinch.finance/static/chunks/384-ef0a5bfc78f1d823.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/app/page-76fd216392a51232.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/8bb4d8db-0486bd0a3150e0cf.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/384-ef0a5bfc78f1d823.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/main-app-2176758bdd58528d.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/webpack-86755b7daf73ac16.js
+  crawled: https://app.goldfinch.finance/terms%5C
+  crawled: https://www.goldfinch.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://www.goldfinch.finance/_next/static/css/275575219765bb1a.css
+  crawled: https://goldfinch.finance/og.png%5C
+  crawled: https://www.goldfinch.finance/_next/static/chunks/87c73c54-dd8d81ac9604067c.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/18-d16d338c0ce6db49.js
+  crawled: https://prime.goldfinch.finance/terms%5C
+  crawled: https://app.goldfinch.finance/privacy%5C
+  crawled: https://www.goldfinch.finance/_next/static/css/0c04ce5eda76c7cb.css
+  crawled: https://www.goldfinch.finance/_next/static/chunks/378-3f7b93d82fe3c75b.js
+  crawled: https://www.goldfinch.finance/_next/static/chunks/953-24be00d4e5dd928f.js
+  crawled: https://prime.goldfinch.finance/privacy%5C
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faccess-ventures.186eab09.png&w=2048&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faccess-ventures.186eab09.png&w=128&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fvariant.56535eb2.png&w=1200&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faccess-ventures.186eab09.png&w=256&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsv-angel.c61acc8a.png&w=2048&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fvariant.56535eb2.png&w=128&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202%5C
+  crawled: https://gov.goldfinch.finance/%5C
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsv-angel.c61acc8a.png&w=128&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsv-angel.c61acc8a.png&w=256&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcoinbase-ventures.948f054c.png&w=1080&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcoinbase-ventures.948f054c.png&w=256&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://gov.goldfinch.finance/plugins/discourse-client-performance/javascripts/discourse-client-performance.js
+  crawled: https://gov.goldfinch.finance/opensearch.xml
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcoinbase-ventures.948f054c.png&w=128&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fkindred-ventures.8c7c7919.png&w=2048&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://gov.goldfinch.finance/404
+  crawled: https://gov.goldfinch.finance/latest
+  crawled: https://gov.goldfinch.finance/search?q=
+  crawled: https://gov.goldfinch.finance/t/gip-81-add-community-management-multisig-back-to-governance-council/2168
+  crawled: https://gov.goldfinch.finance/t/10-000/2151
+  crawled: https://gov.goldfinch.finance/t/gip-84-distribute-gip-67-allocation-as-gfi/2178
+  crawled: https://gov.goldfinch.finance/t/project-progress-tracking-platform-for-goldfinch/2164
+  crawled: https://gov.goldfinch.finance/t/gip-86-legal-reserve-increase/2189
+  crawled: https://gov.goldfinch.finance/t/gip-83-annual-foundation-budget/2170
+  crawled: https://gov.goldfinch.finance/login
+  crawled: https://gov.goldfinch.finance/c/uncategorized/1
+  crawled: https://gov.goldfinch.finance/signup
+  crawled: https://gov.goldfinch.finance/c/proposals/7
+  crawled: https://gov.goldfinch.finance
+  crawled: https://gov.goldfinch.finance/t/gip-85-goldfinch-hack-response/2183
+  crawled: https://gov.goldfinch.finance/t/gip-82-foundation-true-up-legal-reserve/2169
+  crawled: https://gov.goldfinch.finance/t/loan-petition-working-capital-oil-palm-plantations-in-indonesia-a-four-year-period/2226
+  crawled: https://www.goldfinch.finance/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fkindred-ventures.8c7c7919.png&w=128&q=75&dpl=dpl_GtPE1kA41rmPtoBmHoxtWny3zXMT
+  crawled: https://prime.goldfinch.finance/privacy
+  crawled: https://prime.goldfinch.finance/terms
+  crawled: https://prime.goldfinch.finance
+  crawled: https://gov.goldfinch.finance/
+  crawled: https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202
+  crawled: https://docs.goldfinch.finance
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/pools/senior-30d45558b196325b.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/borrow-c750fcf295f8ea2b.js
+  crawled: https://www.goldfinch.finance/_next/image
+  crawled: https://gov.goldfinch.finance/client-performance/report.json
+  crawled: https://app.goldfinch.finance/_next/static/chunks/1822-d9892c8df36cdf8c.js
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/liquidityproviders
+  crawled: https://gov.goldfinch.finance/t/update-on-the-tugende-kenya-facility/1809
+  crawled: https://app.goldfinch.finance/_next/image
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/senior-pool-agreement-us-3f999c058990729e.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/senior-pool-agreement-non-us-20c6f41133ab1f4e.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/gfi-1a9c82c0e612192d.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/dashboard-899680e225e2a335.js
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/investor-incentives/senior-pool-liquidity-mining
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/investor-incentives/backer-incentives
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/membership-c250510abbc44ad7.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/603-6bf6e5c930af9722.js
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/liquidity
+  crawled: https://gov.goldfinch.finance/t/gip-27-proposed-changes-to-membership-vaults-for-initial-release/1231
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/backers
+  crawled: https://docs.goldfinch.finance/goldfinch/protocol-mechanics/leveragemodel
+  crawled: https://app.goldfinch.finance/_next/static/chunks/9392-40abbf562367e41a.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/pages/account-cd985534ab12ec25.js
+  crawled: https://app.goldfinch.finance/_next/static/chunks/5272-42717b72dfe782e3.js
+  crawled: https://app.goldfinch.finance/api/gfi-grants?account=
+  crawled: https://docs.goldfinch.finance/goldfinch/unique-identity-uid
+  crawled: https://docs.goldfinch.finance/goldfinch/guides/getting-started
+2026-10-11T20:07:01Z [INFO] Crawler discovered 44 candidate assets
+2026-10-11T20:07:01Z [INFO] Classified 73 assets
+2026-10-11T20:07:13Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T20:07:28Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports
+2026-10-11T20:08:13Z [INFO] Discovery round 1: fetched 9 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T20:08:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports
+2026-10-11T20:08:29Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T20:08:29Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T20:08:29Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T20:08:34Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.goldfinch.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance [scope=['app.goldfinch.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/graphql.txt for graphql
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 1909 finding(s); 72 in-scope path(s); 20000 candidate(s); 20000 request(s); 5964 interesting; 2 error(s).
+INFO   api        7491 candidate(s)
+INFO   directory  6000 candidate(s)
+INFO   js         6509 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports/fuzz.json
+2026-10-11T20:47:52Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports/fuzz.json
+2026-10-11T20:47:52Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.goldfinch.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.goldfinch.finance", "top_score": 734}
+2026-10-11T20:47:56Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.goldfinch.finance/reports (see triage.html)

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<!-- All three faces render above the fold on every route (Book = body,
+		     Medium = headings/labels, Bold = font-semibold/bold accents); preload
+		     so text paints styled instead of swapping after CSS parse. The
+		     crossorigin attribute is required even same-origin — font requests use
+		     CORS mode, and a mismatch makes the browser fetch each file twice. -->
+		<link rel="preload" href="/fonts/PPNeueMontreal-Book.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<script>
+			// Browser shim for legacy wallet libs (e.g. WalletConnect v1) that
+			// reference Node's `global` at module init. Safer than vite's
+			// `define: { global: 'globalThis' }`, which does AST substitution
+			// that can stomp on local identifiers.
+			if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
+				window.global = window;
+			}
+		</script>
+		<!--12qhfyh--><link rel="icon" type="image/png" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/> <link rel="apple-touch-icon" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/><!----><!--1bpnej--><meta name="robots" content="noindex, nofollow"/><!----><!--5oqt2y--><meta name="description" content="ManagedWeightedPool — a two-asset 50/50 or 80/20 pool, deployed by the factory and settled through the Vault."/><!----><title>Weighted Pools · Developers · Pact Docs</title>
+		<link href="../../_app/immutable/assets/0.IXHl8lxV.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/3.wVnKuon-.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><!--[0--><!--[--><div class="docs-root min-h-screen"><header class="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-[color:var(--color-bg)]/85 backdrop-blur"><div class="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 sm:px-6"><button type="button" class="-ml-1 rounded-md p-1.5 text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)] lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="docs-drawer"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><!--[-1--><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"></path><!--]--></svg></button> <a href="/docs" class="flex shrink-0 items-center gap-3"><img src="/brand/Pact_BrandKit_HorizontalLockup_White.png" alt="Pact" class="h-5 w-auto"/> <span class="h-4 w-px bg-[color:var(--color-border-strong)]" aria-hidden="true"></span> <span class="text-sm font-medium text-[color:var(--color-text-bright)]">Docs</span></a> <div class="ml-auto w-full max-w-xs sm:max-w-sm lg:ml-10 lg:max-w-md"><div class="relative w-full"><label class="sr-only" for="docs-search">Search docs</label> <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[color:var(--color-text-subtle)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="m14 14 4 4" stroke-linecap="round"></path></svg> <input value="" id="docs-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search docs" role="combobox" aria-expanded="false" aria-controls="docs-search-results" class="h-9 w-full rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] pr-12 pl-9 text-sm text-[color:var(--color-text-bright)] placeholder:text-[color:var(--color-text-subtle)] focus:border-[color:var(--color-accent-ring)] focus:ring-0 focus:outline-none"/> <kbd class="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-[color:var(--color-border-strong)] px-1.5 text-[0.65rem] text-[color:var(--color-text-subtle)] sm:block">/</kbd> <!--[-1--><!--]--></div><!----></div> <a href="/" class="ml-auto hidden shrink-0 items-center gap-1 rounded-md border border-[color:var(--color-border-strong)] px-3 py-1.5 text-sm text-[color:var(--color-text-bright)] transition-colors hover:border-[color:var(--color-accent-ring)] hover:text-[color:var(--color-accent)] md:inline-flex">Launch app <span aria-hidden="true">→</span></a></div></header> <div class="mx-auto flex max-w-[90rem]"><aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-[color:var(--color-border)] px-3 py-8 lg:block"><nav aria-label="Documentation" class="flex flex-col gap-6 text-sm"><ul><li><a href="/docs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Introduction</a></li></ul> <!--[--><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Products</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/products/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Factory</a></li><li><a href="/docs/products/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/products/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Weighted Pools</a></li><li><a href="/docs/products/concentrated-liquidity" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Concentrated Liquidity</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Developers</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/developers/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Factory</a></li><li><a href="/docs/developers/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/developers/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors bg-[color:var(--color-accent-soft)] font-medium text-[color:var(--color-accent)]" aria-current="page">Weighted Pools</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">References</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/references/glossary" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Glossary</a></li><li><a href="/docs/references/fees" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Fees</a></li><li><a href="/docs/references/arc-56-specs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">ARC-56 specs</a></li><!--]--></ul></div><!--]--></nav><!----></aside> <!--[-1--><!--]--> <div class="min-w-0 flex-1"><!--[--><div class="flex"><article class="min-w-0 flex-1 px-4 py-10 sm:px-8 lg:px-12"><div class="mx-auto max-w-3xl"><header class="mb-10"><p class="mb-3 text-sm font-medium text-[color:var(--color-accent)]">Developers</p> <h1 class="text-3xl font-semibold tracking-tight text-balance text-[color:var(--color-text-bright)] sm:text-4xl">Weighted Pools</h1> <!--[0--><p class="mt-3 text-lg leading-relaxed text-pretty text-[color:var(--color-text-muted)]">ManagedWeightedPool — a two-asset 50/50 or 80/20 pool, deployed by the factory and settled through the Vault.</p><!--]--></header> <div class="docs-prose"><!----><h2 id="overview">Overview<a class="docs-anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p><code>ManagedWeightedPool</code> is a two-asset AMM in the Balancer weighted-math family, limited to weightings the AVM can price exactly with integer square roots:</p>
+<div class="docs-table"><table><thead><tr><th><code>weight_a</code></th><th>Invariant</th><th>Swap math</th></tr></thead><tbody><tr><td>5000</td><td>constant product</td><td><code>out = r_out × in / (r_in + in)</code></td></tr><tr><td>8000 / 2000</td><td>weighted, exponent 4 or ¼</td><td>repeated squaring, or a fourth root via two <code>bsqrt</code></td></tr></tbody></table></div>
+<p>Weights are fixed at create. Every output is rounded toward the pool. All paths fit the base 700-opcode budget, so no op-up transactions are needed.</p>
+<h2 id="conventions">Conventions<a class="docs-anchor" href="#conventions" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Asset order.</strong> <code>asset_a</code> is always the lower id. ALGO (id 0) is therefore always asset A, and moves as a Payment; ASAs move as asset transfers. Deposit arguments are typed <code>txn</code> so either works.</li>
+<li><strong>Custody.</strong> Deposits go to the <strong>vault address</strong>. LP tokens go back to the <strong>pool address</strong>. The pool holds nothing but its LP supply and any manager fees.</li>
+<li><strong>Reserves.</strong> <code>reserve_a</code> / <code>reserve_b</code> are the pricing source of truth. The vault&#39;s template bucket mirrors them in aggregate.</li>
+</ul>
+<h2 id="resources">Resources<a class="docs-anchor" href="#resources" aria-label="Link to this section">#</a></h2>
+<p>Inner transactions can&#39;t add resources, so every liquidity or swap call must carry, on the <strong>outer</strong> app call:</p>
+<div class="docs-table"><table><thead><tr><th>Reference</th><th>Why</th></tr></thead><tbody><tr><td>Vault app</td><td>Target of the inner custody call</td></tr><tr><td><code>asset_a</code>, <code>asset_b</code></td><td>Transferred by the vault</td></tr><tr><td><code>lp_asset</code> (add / remove)</td><td>Transferred by the pool</td></tr><tr><td>Boxes <code>itob(asset_a)</code>, <code>itob(asset_b)</code> on the vault app</td><td>The vault&#39;s books for each asset</td></tr></tbody></table></div>
+<p>The Pact frontend builds these groups in <code>src/lib/chains/algorand/weightedTxns.ts</code>.</p>
+<h2 id="fees">Fees<a class="docs-anchor" href="#fees" aria-label="Link to this section">#</a></h2>
+<p>For a swap of <code>amount_in</code>:</p>
+<div class="docs-code"><span class="docs-code-lang">text</span><pre><code>fee          = ceil(amount_in × swap_fee_bps / 10_000)
+protocol_cut = floor(fee × protocol_fee_bps / 10_000)      → vault protocol_fees
+net_in       = amount_in − fee                              priced by the curve → out
+manager_cut  = floor(out × floor(swap_fee_bps × manager_fee_bps / 10_000) / 10_000)
+trader gets    out − manager_cut
+reserve_in  += amount_in − protocol_cut                      LP share stays in the pool</code></pre></div>
+<p><code>protocol_fee_bps</code> and <code>manager_fee_bps</code> are both shares <strong>of the swap fee</strong>, and together can&#39;t exceed 10,000. The manager&#39;s share is realised on the output, held in the pool account, and paid out by <code>claim_fees</code>.</p>
+<h2 id="quoting">Quoting<a class="docs-anchor" href="#quoting" aria-label="Link to this section">#</a></h2>
+<p>Call <code>quote_out</code> through simulate for the exact amount <code>swap</code> will deliver, or reproduce the formulas above off-chain from <code>get_reserves</code> and <code>get_config</code>. For 80/20 pools an off-chain port must reproduce the contract&#39;s rounding step for step (the base ratio and each squaring are rounded up, each root gets +1), so treat <code>quote_out</code> as authoritative and set <code>min_out</code> from it.</p>
+<h2 id="deploy-payload">Deploy payload<a class="docs-anchor" href="#deploy-payload" aria-label="Link to this section">#</a></h2>
+<p>The factory forwards a <code>PoolInit</code> tuple to <code>create</code>:</p>
+<div class="docs-code"><span class="docs-code-lang">text</span><pre><code>(uint64 asset_a, uint64 asset_b, uint16 weight_a_bps, uint16 weight_b_bps, uint16 swap_fee_bps, address manager)</code></pre></div>
+<p>A zero <code>manager</code> defaults to the factory&#39;s contract manager. The vault id, the protocol fee and the admin come from the factory, not the payload.</p>
+<!----></div> <!--[0--><div class="mt-12"><div class="docs-prose"><h2 id="methods">Methods<a class="docs-anchor" href="#methods" aria-label="Link to this section">#</a></h2> <p>Rendered from the compiled ARC-56 spec. The selector is the first 4 bytes of SHA-512/256 of the
+		signature and is the first application argument of every call. <!--[0-->1 of the 16 methods is restricted
+			to protocol roles (admin, contract manager and similar) and isn't listed here; it remains in the <a href="#arc-56-spec">ARC-56 spec</a>.<!--]--></p> <!--[--><h3 id="methods-trading">Trading<a class="docs-anchor" href="#methods-trading" aria-label="Link to this section">#</a></h3> <div class="flex flex-col gap-4"><!--[--><section id="method-swap" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-swap" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">swap</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">swap(txn,uint64)uint64</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x035942b0</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Swap one pool asset for the other. Returns the amount the trader receives.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>in_xfer</code></td><td class="docs-mono !text-[0.78rem] break-all">txn</td><td><!--[0--><!---->Payment (ALGO) or asset transfer of the input asset, from the caller, to the vault.<!----><!--]--></td></tr><tr><td><code>min_out</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[0--><!---->Slippage floor on what the trader actually receives (after the manager fee).<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Returns</span> <code>uint64</code> <!--[0-->— <!---->Amount of the output asset delivered to the caller.<!----><!--]--></p><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><div class="docs-code"><span class="docs-code-lang">text</span><pre><code>[0] axfer 0 × asset_out  sender → sender      (only if not opted in yet)
+[1] pay / axfer  amount_in  sender → VAULT address
+[2] appl  pool.swap(txn[1], min_out)</code></pre></div>
+<p>The deposit goes to the <strong>vault</strong>, not the pool. The pool prices the trade from its own reserve counters, then calls <code>vault.swap</code>, which pays the output.</p>
+<p>Fee handling: the swap fee is taken from the input (rounded up). The protocol&#39;s share of that fee goes to the vault&#39;s <code>protocol_fees</code>; the rest stays in reserves for LPs. If a manager fee is set, it is skimmed from the output: the vault pays the pool, which keeps the manager&#39;s cut and forwards the rest.</p>
+<p><strong>Fees:</strong> 3 × min fee, or 4 × when <code>manager_fee_bps &gt; 0</code>. Inner transactions can’t introduce new resources, so the <strong>outer</strong> call must reference the vault app, both pool assets, the LP asset where it moves, and the vault’s asset boxes <code>itob(asset_a)</code> and <code>itob(asset_b)</code> (box refs on the vault app).</p>
+<!----></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Emits</span> <!--[--><!--[-1--><!--]--><a href="#event-Swapped"><code>Swapped</code></a><!--]--></p><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (10)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not bootstrapped</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit sender mismatch</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit to vault</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit must be pay or axfer</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero in</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">unknown asset</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero out</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">insufficient liquidity</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero net out</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">slippage</code></li><!--]--></ul></details><!--]--></div></section><!--]--></div><h3 id="methods-liquidity">Liquidity<a class="docs-anchor" href="#methods-liquidity" aria-label="Link to this section">#</a></h3> <div class="flex flex-col gap-4"><!--[--><section id="method-add_liquidity" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-add_liquidity" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">add_liquidity</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone (allowlisted accounts only while `must_allowlist` is on)</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">add_liquidity(txn,txn)uint64</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x644921bf</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Deposit both assets (or one, on a 50/50 pool) and receive LP tokens.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>a_xfer</code></td><td class="docs-mono !text-[0.78rem] break-all">txn</td><td><!--[0--><!---->Deposit of asset A (the lower asset id) to the vault address.<!----><!--]--></td></tr><tr><td><code>b_xfer</code></td><td class="docs-mono !text-[0.78rem] break-all">txn</td><td><!--[0--><!---->Deposit of asset B to the vault address.<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Returns</span> <code>uint64</code> <!--[0-->— <!---->LP tokens minted to the caller.<!----><!--]--></p><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><div class="docs-code"><span class="docs-code-lang">text</span><pre><code>[0] axfer 0 × LP  sender → sender             (only if not opted in yet)
+[1] pay / axfer  asset_a  sender → VAULT address
+[2] pay / axfer  asset_b  sender → VAULT address
+[3] appl  pool.add_liquidity(txn[1], txn[2])</code></pre></div>
+<ul>
+<li><strong>First deposit</strong> sets the price. Both sides are required; LP minted is <code>sqrt(a × b)</code>, of which 1,000 units are locked in the pool forever.</li>
+<li><strong>50/50 pools</strong> accept any ratio, including single-sided (send a 0-amount transfer for the empty side). The swap fee is charged only on the part that exceeds the pool&#39;s current ratio, because that part is economically a swap. Proportional deposits pay no fee.</li>
+<li><strong>80/20 pools</strong> mint for the smaller of the two deposit ratios. Anything above that ratio is donated to existing LPs, so deposit in the pool&#39;s current proportion.</li>
+</ul>
+<p><strong>Fees:</strong> 4 × min fee (the vault call plus the LP transfer, with headroom). Inner transactions can’t introduce new resources, so the <strong>outer</strong> call must reference the vault app, both pool assets, the LP asset where it moves, and the vault’s asset boxes <code>itob(asset_a)</code> and <code>itob(asset_b)</code> (box refs on the vault app).</p>
+<!----></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Emits</span> <!--[--><!--[-1--><!--]--><a href="#event-LiquidityAdded"><code>LiquidityAdded</code></a><!--]--></p><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (10)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not bootstrapped</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not allowlisted</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit sender mismatch</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit to vault</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">deposit must be pay or axfer</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">wrong asset a</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">wrong asset b</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero deposit</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">insufficient initial liquidity</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero LP minted</code></li><!--]--></ul></details><!--]--></div></section><section id="method-remove_liquidity" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-remove_liquidity" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">remove_liquidity</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">remove_liquidity(axfer,uint64,uint64)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x53a36b24</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Return LP tokens and receive both assets in proportion to the reserves.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>lp_xfer</code></td><td class="docs-mono !text-[0.78rem] break-all">axfer</td><td><!--[0--><!---->LP token transfer from the caller to the pool address.<!----><!--]--></td></tr><tr><td><code>min_a_out</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[0--><!---->Slippage floor for asset A.<!----><!--]--></td></tr><tr><td><code>min_b_out</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[0--><!---->Slippage floor for asset B.<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><div class="docs-code"><span class="docs-code-lang">text</span><pre><code>[0] axfer  LP  sender → POOL address
+[1] appl  pool.remove_liquidity(txn[0], min_a_out, min_b_out)</code></pre></div>
+<p>LP goes back to the <strong>pool</strong> (it holds the unissued supply). Both payouts are rounded down and sent by the vault. The 1,000 LP units locked at the first deposit are never in circulation, so a pool can&#39;t be drained to zero.</p>
+<p><strong>Fees:</strong> 5 × min fee in the Pact frontend (vault call plus two payouts, with headroom). Inner transactions can’t introduce new resources, so the <strong>outer</strong> call must reference the vault app, both pool assets, the LP asset where it moves, and the vault’s asset boxes <code>itob(asset_a)</code> and <code>itob(asset_b)</code> (box refs on the vault app).</p>
+<!----></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Emits</span> <!--[--><!--[-1--><!--]--><a href="#event-LiquidityRemoved"><code>LiquidityRemoved</code></a><!--]--></p><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (8)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not bootstrapped</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">lp to pool</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">wrong lp asset</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">sender mismatch</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">zero lp</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">cannot remove all liquidity</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">a slippage</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">b slippage</code></li><!--]--></ul></details><!--]--></div></section><!--]--></div><h3 id="methods-pool-management">Pool management<a class="docs-anchor" href="#methods-pool-management" aria-label="Link to this section">#</a></h3> <div class="flex flex-col gap-4"><!--[--><section id="method-set_swap_fee" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-set_swap_fee" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">set_swap_fee</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">set_swap_fee(uint16)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xb77c4ecb</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Change the pool’s swap fee, up to 1,000 bps (10%).<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>new_fee_bps</code></td><td class="docs-mono !text-[0.78rem] break-all">uint16</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (2)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">fee too high</code></li><!--]--></ul></details><!--]--></div></section><section id="method-set_manager_fee" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-set_manager_fee" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">set_manager_fee</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">set_manager_fee(uint16)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xbee5e03f</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Set the manager’s share of the swap fee, and opt the pool into both assets so it can hold it.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>new_bps</code></td><td class="docs-mono !text-[0.78rem] break-all">uint16</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>A share <strong>of the swap fee</strong>, like the protocol fee: on a 1% pool, a 2,000 bps manager fee takes 0.2% of each output. Manager and protocol shares together can’t exceed 100%. Each ASA opt-in raises the pool’s minimum balance by 0.1 ALGO, so fund the pool account first, and pay inner-transaction fees for the opt-ins.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (2)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">fees exceed 100%</code></li><!--]--></ul></details><!--]--></div></section><section id="method-claim_fees" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-claim_fees" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">claim_fees</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">claim_fees()void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xfb8ab829</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Send the manager fees the pool has accumulated to the manager.<!----></p><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>Pays the pool’s whole ASA balances (and its ALGO above minimum balance). The manager must be opted into any ASA it claims.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (1)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><!--]--></ul></details><!--]--></div></section><section id="method-set_must_allowlist" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-set_must_allowlist" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">set_must_allowlist</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">set_must_allowlist(bool)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x5c8ffa05</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Turn the LP allowlist on or off. While on, only approved accounts can add liquidity.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>on</code></td><td class="docs-mono !text-[0.78rem] break-all">bool</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>Swaps and withdrawals are never restricted.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (1)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><!--]--></ul></details><!--]--></div></section><section id="method-set_allowed" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-set_allowed" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">set_allowed</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">set_allowed(address,bool)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xe09bf3ea</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Approve or revoke an account on the LP allowlist.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>member</code></td><td class="docs-mono !text-[0.78rem] break-all">address</td><td><!--[-1--><!--]--></td></tr><tr><td><code>allowed</code></td><td class="docs-mono !text-[0.78rem] break-all">bool</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>The account must opt into the pool app first (bare OptIn) so its local <code>allowed</code> flag exists. Pass it in the transaction’s accounts array.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (2)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">member not opted in</code></li><!--]--></ul></details><!--]--></div></section><section id="method-propose_manager" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-propose_manager" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">propose_manager</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">propose_manager(address)void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x6ee3fdb4</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Nominate a new manager.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>new_manager</code></td><td class="docs-mono !text-[0.78rem] break-all">address</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (1)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not manager</code></li><!--]--></ul></details><!--]--></div></section><section id="method-accept_manager" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-accept_manager" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">accept_manager</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Pending manager</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">accept_manager()void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x2ce5f076</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Complete a manager transfer.<!----></p><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (2)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">not pending manager</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">no pending manager</code></li><!--]--></ul></details><!--]--></div></section><!--]--></div><h3 id="methods-read-only">Read-only<a class="docs-anchor" href="#methods-read-only" aria-label="Link to this section">#</a></h3> <div class="flex flex-col gap-4"><!--[--><section id="method-get_reserves" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-get_reserves" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">get_reserves</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone</span><!--]--> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-accent)]/35 text-[color:var(--color-accent)]">read-only</span><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">get_reserves()(uint64,uint64,uint64)</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x2d31d747</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Returns <code>(reserve_a, reserve_b, issued_lp)</code>.<!----></p><!--]--> <!--[-1--><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Returns</span> <code>(uint64,uint64,uint64)</code> <!--[-1--><!--]--></p><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></div></section><section id="method-get_config" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-get_config" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">get_config</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone</span><!--]--> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-accent)]/35 text-[color:var(--color-accent)]">read-only</span><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">get_config()(uint64,uint64,uint64,uint64,uint64,uint64,uint64)</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xee7857c5</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Returns <code>(asset_a, asset_b, lp_asset, weight_a, swap_fee_bps, protocol_fee_bps, manager_fee_bps)</code>.<!----></p><!--]--> <!--[-1--><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Returns</span> <code>(uint64,uint64,uint64,uint64,uint64,uint64,uint64)</code> <!--[-1--><!--]--></p><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></div></section><section id="method-quote_out" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-quote_out" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">quote_out</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-success)]/40 bg-[color:var(--color-success-soft)] text-[#8cc2b9]">Anyone</span><!--]--> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-accent)]/35 text-[color:var(--color-accent)]">read-only</span><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">quote_out(uint64,uint64)uint64</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x0980c84e</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Exact amount <code>swap</code> would deliver for <code>amount_in</code> of <code>in_asset</code>, after every fee.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>in_asset</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[-1--><!--]--></td></tr><tr><td><code>amount_in</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Returns</span> <code>uint64</code> <!--[-1--><!--]--></p><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>Call it with simulate. Uses the same math as <code>swap</code>, so the result matches to the unit.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></div></section><!--]--></div><h3 id="methods-factory-hooks">Factory hooks<a class="docs-anchor" href="#methods-factory-hooks" aria-label="Link to this section">#</a></h3> <div class="flex flex-col gap-4"><!--[--><section id="method-create" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-create" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">create</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Factory (inner transaction)</span><!--]--> <!--[-1--><!--]--> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-border-strong)] text-[color:var(--color-text-muted)]">create</span><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">create(uint64,byte[])void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0x53dfd91b</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Called by the factory during <code>deploy</code>. Decodes the init payload into pool config.<!----></p><!--]--> <!--[0--><div class="docs-table !mt-0"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><!--[--><tr><td><code>template_id</code></td><td class="docs-mono !text-[0.78rem] break-all">uint64</td><td><!--[-1--><!--]--></td></tr><tr><td><code>init</code></td><td class="docs-mono !text-[0.78rem] break-all">byte[]</td><td><!--[-1--><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>The payload is an ARC-4 <code>PoolInit</code> tuple, 54 bytes:</p>
+<div class="docs-code"><span class="docs-code-lang">text</span><pre><code>(uint64 asset_a, uint64 asset_b, uint16 weight_a_bps, uint16 weight_b_bps, uint16 swap_fee_bps, address manager)</code></pre></div>
+<ul>
+<li><code>asset_a</code> must be the <strong>lower</strong> asset id (so ALGO, id 0, is always A).</li>
+<li>Weights must be 5000/5000, 8000/2000 or 2000/8000. They can never change afterwards.</li>
+<li><code>swap_fee_bps</code> ≤ 1000.</li>
+<li><code>manager</code> may be the zero address, in which case it defaults to the factory&#39;s contract manager.</li>
+</ul>
+<p>Trust-critical values are <strong>not</strong> in the payload: the vault id, the default protocol fee and the admin are read from the factory&#39;s global state, so a deployer can&#39;t point a pool at a fake vault or make themselves admin. <code>template_id</code> is stored as <code>i</code>, the pool&#39;s vault bucket.</p>
+<!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (7)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">must be created by the factory</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">factory vault unset</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">factory contract_manager unset</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">asset_a must be the lower id</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">weights must sum to 100%</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">unsupported weight</code></li><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">fee too high</code></li><!--]--></ul></details><!--]--></div></section><section id="method-bootstrap" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)]"><header class="flex flex-wrap items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-3"><a href="#method-bootstrap" class="docs-mono !text-[0.95rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">bootstrap</a> <!--[0--><span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[0.7rem] leading-none border-[color:var(--color-warning)]/35 bg-[color:var(--color-warning-soft)] text-[#e6b877]">Called once, by the factory, during `deploy`</span><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></header> <div class="flex flex-col gap-3 px-4 py-3 text-sm"><div class="flex items-start justify-between gap-2 rounded border border-[color:var(--color-border)] bg-[#0d0f18] py-1.5 pr-1.5 pl-3"><code class="docs-mono !border-0 !bg-transparent !p-0 break-all !text-[color:var(--color-text)]">bootstrap()void</code> <div class="flex shrink-0 items-center gap-1"><span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="ABI method selector">0xbec76d87</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <!--[0--><p class="!mt-0"><!---->Create the LP token (“Managed Weighted Pool Token”, MWPT, 6 decimals).<!----></p><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><div class="docs-prose !text-sm"><!----><p>Runs after the factory has funded the pool account. The pool is the LP asset’s manager and reserve and holds the entire supply; circulating LP is <code>total − pool balance</code>.</p>
+<!----></div><!--]--> <!--[0--><p class="!mt-0"><span class="text-[color:var(--color-text-subtle)]">Emits</span> <!--[--><!--[-1--><!--]--><a href="#event-Bootstrapped"><code>Bootstrapped</code></a><!--]--></p><!--]--> <!--[0--><details class="group !mt-0"><summary class="cursor-pointer text-[color:var(--color-text-subtle)] select-none hover:text-[color:var(--color-text-bright)]">Reverts with (1)</summary> <ul class="!mt-2 flex list-none! flex-wrap gap-1.5 !pl-0"><!--[--><li class="!mt-0"><code class="!text-[color:var(--color-danger)]">already bootstrapped</code></li><!--]--></ul></details><!--]--></div></section><!--]--></div><!--]--> <!--[0--><h2 id="bare-calls">Bare calls<a class="docs-anchor" href="#bare-calls" aria-label="Link to this section">#</a></h2> <p>Calls with no ABI selector, dispatched on the transaction's OnCompletion action alone.</p> <div class="docs-table"><table><thead><tr><th>Action</th><th>Access</th><th>Description</th></tr></thead><tbody><!--[--><tr><td><code>OptIn</code></td><td class="whitespace-nowrap">Anyone</td><td><!--[0--><!---->Allocate the caller’s local <code>allowed</code> flag (starts at 0). Only needed for allowlisted pools.<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--> <!--[0--><h2 id="events">Events<a class="docs-anchor" href="#events" aria-label="Link to this section">#</a></h2> <p>ARC-28 events are logged as the 4-byte selector followed by the ABI-encoded arguments. Match
+			on the selector to decode them from transaction logs.</p> <div class="flex flex-col gap-3"><!--[--><section id="event-Bootstrapped" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm"><div class="flex flex-wrap items-baseline justify-between gap-2"><a href="#event-Bootstrapped" class="docs-mono !text-[0.9rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">Bootstrapped</a> <span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="Log prefix">0x64f4a3a1</span></div> <!--[0--><p class="!mt-1 text-[color:var(--color-text-muted)]"><!---->The pool created its LP token.<!----></p><!--]--> <!--[0--><div class="mt-2 flex flex-wrap gap-1.5"><!--[--><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">lp_asset</span></span><!--]--></div><!--]--></section><section id="event-LiquidityAdded" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm"><div class="flex flex-wrap items-baseline justify-between gap-2"><a href="#event-LiquidityAdded" class="docs-mono !text-[0.9rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">LiquidityAdded</a> <span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="Log prefix">0x4dce6bc5</span></div> <!--[0--><p class="!mt-1 text-[color:var(--color-text-muted)]"><!---->LP tokens were minted for a deposit.<!----></p><!--]--> <!--[0--><div class="mt-2 flex flex-wrap gap-1.5"><!--[--><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">address</span> <span class="text-[color:var(--color-text-bright)]">provider</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">a_in</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">b_in</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">lp_minted</span></span><!--]--></div><!--]--></section><section id="event-LiquidityRemoved" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm"><div class="flex flex-wrap items-baseline justify-between gap-2"><a href="#event-LiquidityRemoved" class="docs-mono !text-[0.9rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">LiquidityRemoved</a> <span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="Log prefix">0x4ece8dfc</span></div> <!--[0--><p class="!mt-1 text-[color:var(--color-text-muted)]"><!---->LP tokens were returned for both assets.<!----></p><!--]--> <!--[0--><div class="mt-2 flex flex-wrap gap-1.5"><!--[--><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">address</span> <span class="text-[color:var(--color-text-bright)]">provider</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">lp_burned</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">a_out</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">b_out</span></span><!--]--></div><!--]--></section><section id="event-Swapped" class="scroll-mt-24 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm"><div class="flex flex-wrap items-baseline justify-between gap-2"><a href="#event-Swapped" class="docs-mono !text-[0.9rem] font-semibold !text-[color:var(--color-text-bright)] !no-underline">Swapped</a> <span class="docs-mono !text-[0.7rem] text-[color:var(--color-text-subtle)]" title="Log prefix">0xadaa71c9</span></div> <!--[0--><p class="!mt-1 text-[color:var(--color-text-muted)]"><!---->A swap completed. <code>amount_out</code> is what the trader received, after the manager fee.<!----></p><!--]--> <!--[0--><div class="mt-2 flex flex-wrap gap-1.5"><!--[--><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">address</span> <span class="text-[color:var(--color-text-bright)]">trader</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">asset_in</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">amount_in</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">asset_out</span></span><span class="docs-mono rounded border border-[color:var(--color-border)] bg-[#0d0f18] px-2 py-0.5 !text-[0.75rem]"><span class="text-[color:var(--color-text-subtle)]">uint64</span> <span class="text-[color:var(--color-text-bright)]">amount_out</span></span><!--]--></div><!--]--></section><!--]--></div><!--]--> <h2 id="state">State<a class="docs-anchor" href="#state" aria-label="Link to this section">#</a></h2> <p>Schema: <strong>15</strong> global uints, <strong>2</strong> global byte slices<!--[0-->, <strong>1</strong> local uints, <strong>0</strong> local byte slices<!--]-->.</p> <!--[--><!--[0--><h4>Global keys</h4> <div class="docs-table"><table><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><!--[--><tr><td><code>asset_a</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Lower asset id of the pair (0 = ALGO).<!----><!--]--></td></tr><tr><td><code>asset_b</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Higher asset id.<!----><!--]--></td></tr><tr><td><code>lp_asset</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->LP token id, set by <code>bootstrap</code>.<!----><!--]--></td></tr><tr><td><code>weight_a</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Weight of asset A in bps (5000, 8000 or 2000). Fixed.<!----><!--]--></td></tr><tr><td><code>swap_fee_bps</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Swap fee charged on the input, in bps of the trade.<!----><!--]--></td></tr><tr><td><code>protocol_fee_bps</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Protocol share of the swap fee, in bps of the fee.<!----><!--]--></td></tr><tr><td><code>manager_fee_bps</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Manager share of the swap fee, in bps of the fee.<!----><!--]--></td></tr><tr><td><code>vault</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Vault app id holding this pool’s assets. Copied from the factory at create.<!----><!--]--></td></tr><tr><td><code>factory</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->App id of the factory that deployed the pool; its contract manager is this pool’s admin.<!----><!--]--></td></tr><tr><td><code>i</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Vault bucket (the template id). The vault reads this key to attribute balances.<!----><!--]--></td></tr><tr><td><code>manager</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">address</td><td><!--[0--><!---->Controls swap fee, manager fee and the allowlist.<!----><!--]--></td></tr><tr><td><code>pending_manager</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">address</td><td><!--[0--><!---->Nominee awaiting <code>accept_manager</code>.<!----><!--]--></td></tr><tr><td><code>reserve_a</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Asset A reserve used for pricing. The coins themselves are in the vault.<!----><!--]--></td></tr><tr><td><code>reserve_b</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Asset B reserve used for pricing.<!----><!--]--></td></tr><tr><td><code>issued_lp</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->LP in circulation, including the 1,000 locked units.<!----><!--]--></td></tr><tr><td><code>bootstrapped</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->1 once the LP token exists.<!----><!--]--></td></tr><tr><td><code>must_allowlist</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->1 while adding liquidity requires allowlisting.<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--><!--[0--><h4>Local keys</h4> <div class="docs-table"><table><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><!--[--><tr><td><code>allowed</code> <!--[-1--><!--]--></td><td class="docs-mono !text-[0.78rem]">AVMUint64</td><td><!--[0--><!---->Local, per account: 1 when the manager has allowlisted it.<!----><!--]--></td></tr><!--]--></tbody></table></div><!--]--><!--[-1--><!--]--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <h2 id="arc-56-spec">ARC-56 spec<a class="docs-anchor" href="#arc-56-spec" aria-label="Link to this section">#</a></h2> <p>The interface below is the compiled spec with bytecode and source maps removed. Download the full
+		artifact to generate a typed client (for example with <code>algokit generate client</code>) or to
+		deploy.</p> <div class="docs-table"><table><tbody><tr><th>Contract</th><td><code>ManagedWeightedPool</code></td></tr><tr><th>ARCs</th><td>22, 28</td></tr><!--[0--><tr><th>Compiler</th><td>puya 5.8.1</td></tr><!--]--><tr><th>Source</th><td><code>Pact Factory/smart_contracts/managed_weighted_pool/artifacts/ManagedWeightedPool.arc56.json</code></td></tr><tr><th>SHA-256</th><td class="docs-mono !text-[0.75rem] break-all">d292e2f84d079c06f9dcedb9cd4c0993d180cb194f00aa6d7872daf5d3bbf1ae</td></tr></tbody></table></div> <p><a href="/docs/arc56/ManagedWeightedPool.arc56.json" download="">Download ManagedWeightedPool.arc56.json</a> <span class="text-[color:var(--color-text-subtle)]">(172 KB)</span></p> <div class="overflow-hidden rounded-md border border-[color:var(--color-border)] bg-[#0d0f18]"><div class="flex items-center justify-between gap-3 border-b border-[color:var(--color-border)] px-3 py-1.5"><span class="docs-mono truncate text-[color:var(--color-text-muted)]">ManagedWeightedPool.arc56.json · interface</span> <div class="flex shrink-0 items-center gap-1"><span class="text-xs text-[color:var(--color-text-faint)]">640 lines</span> <button type="button" class="rounded px-2 py-1 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-live="polite">Copy</button><!----></div></div> <div class="relative"><pre class="docs-mono overflow-auto p-4 text-[0.78rem] leading-relaxed max-h-96"><code><!----><span class="json-punct">{</span>
+  <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"ManagedWeightedPool"</span><span class="json-punct">,</span>
+  <span class="json-key">"structs"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span><span class="json-punct">,</span>
+  <span class="json-key">"methods"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"create"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"template_id"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"byte[]"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"init"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"bootstrap"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"desc"</span><span class="json-punct">:</span> <span class="json-str">"Create the LP ASA (the pool's only held asset - a/b custody lives in the vault).\nThe factory invokes this (bootstrap()void) in the same atomic group as the inner create, after forwarding the deployer's child funding to this account - so the account can afford the ~0.2 ALGO MBR (base + LP ASA). Runs once; underfunding reverts the whole deploy group atomically."</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"Bootstrapped"</span><span class="json-punct">,</span>
+          <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_asset"</span>
+            <span class="json-punct">}</span>
+          <span class="json-punct">]</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"add_liquidity"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"txn"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"a_xfer"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"txn"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"b_xfer"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"LiquidityAdded"</span><span class="json-punct">,</span>
+          <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"provider"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"a_in"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"b_in"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_minted"</span>
+            <span class="json-punct">}</span>
+          <span class="json-punct">]</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"remove_liquidity"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"axfer"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_xfer"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"min_a_out"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"min_b_out"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"LiquidityRemoved"</span><span class="json-punct">,</span>
+          <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"provider"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_burned"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"a_out"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"b_out"</span>
+            <span class="json-punct">}</span>
+          <span class="json-punct">]</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"swap"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"txn"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"in_xfer"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"min_out"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"Swapped"</span><span class="json-punct">,</span>
+          <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"trader"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"asset_in"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"amount_in"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"asset_out"</span>
+            <span class="json-punct">}</span><span class="json-punct">,</span>
+            <span class="json-punct">{</span>
+              <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+              <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"amount_out"</span>
+            <span class="json-punct">}</span>
+          <span class="json-punct">]</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"set_swap_fee"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint16"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"new_fee_bps"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"set_protocol_fee"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint16"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"new_bps"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"set_manager_fee"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint16"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"new_bps"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"claim_fees"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"set_must_allowlist"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"bool"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"on"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"set_allowed"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"member"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"bool"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"allowed"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"propose_manager"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"new_manager"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"accept_manager"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"void"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">false</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"get_reserves"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"(uint64,uint64,uint64)"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">true</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"get_config"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"(uint64,uint64,uint64,uint64,uint64,uint64,uint64)"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">true</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"quote_out"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"in_asset"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"amount_in"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"returns"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"actions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+        <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+          <span class="json-str">"NoOp"</span>
+        <span class="json-punct">]</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"readonly"</span><span class="json-punct">:</span> <span class="json-lit">true</span><span class="json-punct">,</span>
+      <span class="json-key">"desc"</span><span class="json-punct">:</span> <span class="json-str">"Read-only quote of the amount the trader actually RECEIVES for a given amountIn -\ni.e. net of BOTH the swap fee and the manager fee, matching what swap() delivers.\nQuotes for an amount that could not actually be traded (reserve + amount exceeding the asset's total supply) fail rather than returning a fictitious value."</span><span class="json-punct">,</span>
+      <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+      <span class="json-key">"recommendations"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span>
+  <span class="json-punct">]</span><span class="json-punct">,</span>
+  <span class="json-key">"arcs"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+    <span class="json-num">22</span><span class="json-punct">,</span>
+    <span class="json-num">28</span>
+  <span class="json-punct">]</span><span class="json-punct">,</span>
+  <span class="json-key">"networks"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span><span class="json-punct">,</span>
+  <span class="json-key">"state"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+    <span class="json-key">"schema"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+      <span class="json-key">"global"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"ints"</span><span class="json-punct">:</span> <span class="json-num">15</span><span class="json-punct">,</span>
+        <span class="json-key">"bytes"</span><span class="json-punct">:</span> <span class="json-num">2</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"local"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"ints"</span><span class="json-punct">:</span> <span class="json-num">1</span><span class="json-punct">,</span>
+        <span class="json-key">"bytes"</span><span class="json-punct">:</span> <span class="json-num">0</span>
+      <span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-key">"keys"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+      <span class="json-key">"global"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"asset_a"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"YXNzZXRfYQ=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"asset_b"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"YXNzZXRfYg=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"lp_asset"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"bHBfYXNzZXQ="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"weight_a"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"d2VpZ2h0X2E="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"swap_fee_bps"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"c3dhcF9mZWVfYnBz"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"protocol_fee_bps"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"cHJvdG9jb2xfZmVlX2Jwcw=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"manager_fee_bps"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"bWFuYWdlcl9mZWVfYnBz"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"vault"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"dmF1bHQ="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"factory"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"ZmFjdG9yeQ=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"i"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"aQ=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"manager"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"bWFuYWdlcg=="</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"pending_manager"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"cGVuZGluZ19tYW5hZ2Vy"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"reserve_a"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"cmVzZXJ2ZV9h"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"reserve_b"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"cmVzZXJ2ZV9i"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"issued_lp"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"aXNzdWVkX2xw"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"bootstrapped"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"Ym9vdHN0cmFwcGVk"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-key">"must_allowlist"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"bXVzdF9hbGxvd2xpc3Q="</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"local"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+        <span class="json-key">"allowed"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+          <span class="json-key">"keyType"</span><span class="json-punct">:</span> <span class="json-str">"AVMString"</span><span class="json-punct">,</span>
+          <span class="json-key">"valueType"</span><span class="json-punct">:</span> <span class="json-str">"AVMUint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"key"</span><span class="json-punct">:</span> <span class="json-str">"YWxsb3dlZA=="</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"box"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-key">"maps"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+      <span class="json-key">"global"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"local"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span><span class="json-punct">,</span>
+      <span class="json-key">"box"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+    <span class="json-punct">}</span>
+  <span class="json-punct">}</span><span class="json-punct">,</span>
+  <span class="json-key">"bareActions"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+    <span class="json-key">"create"</span><span class="json-punct">:</span> <span class="json-punct">[</span><span class="json-punct">]</span><span class="json-punct">,</span>
+    <span class="json-key">"call"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+      <span class="json-str">"OptIn"</span><span class="json-punct">,</span>
+      <span class="json-str">"UpdateApplication"</span>
+    <span class="json-punct">]</span>
+  <span class="json-punct">}</span><span class="json-punct">,</span>
+  <span class="json-key">"compilerInfo"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+    <span class="json-key">"compiler"</span><span class="json-punct">:</span> <span class="json-str">"puya"</span><span class="json-punct">,</span>
+    <span class="json-key">"compilerVersion"</span><span class="json-punct">:</span> <span class="json-punct">{</span>
+      <span class="json-key">"major"</span><span class="json-punct">:</span> <span class="json-num">5</span><span class="json-punct">,</span>
+      <span class="json-key">"minor"</span><span class="json-punct">:</span> <span class="json-num">8</span><span class="json-punct">,</span>
+      <span class="json-key">"patch"</span><span class="json-punct">:</span> <span class="json-num">1</span>
+    <span class="json-punct">}</span>
+  <span class="json-punct">}</span><span class="json-punct">,</span>
+  <span class="json-key">"events"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"Bootstrapped"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_asset"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"LiquidityAdded"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"provider"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"a_in"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"b_in"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_minted"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"LiquidityRemoved"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"provider"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"lp_burned"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"a_out"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"b_out"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span>
+    <span class="json-punct">}</span><span class="json-punct">,</span>
+    <span class="json-punct">{</span>
+      <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"Swapped"</span><span class="json-punct">,</span>
+      <span class="json-key">"args"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"address"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"trader"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"asset_in"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"amount_in"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"asset_out"</span>
+        <span class="json-punct">}</span><span class="json-punct">,</span>
+        <span class="json-punct">{</span>
+          <span class="json-key">"type"</span><span class="json-punct">:</span> <span class="json-str">"uint64"</span><span class="json-punct">,</span>
+          <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-str">"amount_out"</span>
+        <span class="json-punct">}</span>
+      <span class="json-punct">]</span>
+    <span class="json-punct">}</span>
+  <span class="json-punct">]</span><span class="json-punct">,</span>
+  <span class="json-key">"templateVariables"</span><span class="json-punct">:</span> <span class="json-punct">{</span><span class="json-punct">}</span>
+<span class="json-punct">}</span><!----></code></pre> <!--[0--><div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0d0f18] to-transparent"></div><!--]--></div> <button type="button" class="w-full border-t border-[color:var(--color-border)] py-2 text-xs text-[color:var(--color-text-muted)] transition-colors hover:bg-[color:var(--color-surface-hover)] hover:text-[color:var(--color-text-bright)]" aria-expanded="false">Expand full spec</button></div><!----></div><!----></div><!--]--> <!--[0--><nav aria-label="Pagination" class="mt-16 grid gap-3 border-t border-[color:var(--color-border)] pt-8 sm:grid-cols-2"><!--[0--><a href="/docs/developers/vault" class="group flex flex-col gap-1 rounded-md border border-[color:var(--color-border)] px-4 py-3 transition-colors hover:border-[color:var(--color-accent-ring)]"><span class="text-xs text-[color:var(--color-text-subtle)]">← Previous</span> <span class="text-sm font-medium text-[color:var(--color-text-bright)] group-hover:text-[color:var(--color-accent)]">Vault</span></a><!--]--> <!--[0--><a href="/docs/references/glossary" class="group flex flex-col gap-1 rounded-md border border-[color:var(--color-border)] px-4 py-3 transition-colors hover:border-[color:var(--color-accent-ring)] sm:items-end sm:text-right"><span class="text-xs text-[color:var(--color-text-subtle)]">Next →</span> <span class="text-sm font-medium text-[color:var(--color-text-bright)] group-hover:text-[color:var(--color-accent)]">Glossary</span></a><!--]--></nav><!--]--><!----></div></article> <aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto py-10 pr-6 xl:block"><!--[0--><nav aria-label="On this page" class="text-sm"><p class="mb-3 text-xs font-semibold tracking-wide text-[color:var(--color-text-bright)]">On this page</p> <ul class="flex flex-col border-l border-[color:var(--color-border)]"><!--[--><li><a href="#overview" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Overview</a></li><li><a href="#conventions" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Conventions</a></li><li><a href="#resources" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Resources</a></li><li><a href="#fees" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Fees</a></li><li><a href="#quoting" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Quoting</a></li><li><a href="#deploy-payload" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Deploy payload</a></li><li><a href="#methods" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Methods</a></li><li><a href="#methods-trading" class="-ml-px block border-l py-1 leading-snug transition-colors pl-6 text-[0.8rem] border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Trading</a></li><li><a href="#methods-liquidity" class="-ml-px block border-l py-1 leading-snug transition-colors pl-6 text-[0.8rem] border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Liquidity</a></li><li><a href="#methods-pool-management" class="-ml-px block border-l py-1 leading-snug transition-colors pl-6 text-[0.8rem] border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Pool management</a></li><li><a href="#methods-read-only" class="-ml-px block border-l py-1 leading-snug transition-colors pl-6 text-[0.8rem] border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Read-only</a></li><li><a href="#methods-factory-hooks" class="-ml-px block border-l py-1 leading-snug transition-colors pl-6 text-[0.8rem] border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Factory hooks</a></li><li><a href="#bare-calls" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Bare calls</a></li><li><a href="#events" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Events</a></li><li><a href="#state" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">State</a></li><li><a href="#arc-56-spec" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">ARC-56 spec</a></li><!--]--></ul></nav><!--]--><!----></aside></div><!--]--><!----></div></div></div><!--]--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_9px1au = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						env: {"PUBLIC_HAYSTACK_REFERRER_ADDRESS":"W3Y27TI4AAVNXKMG6ZU4JSY5HW3UUR2HAD7NLFDGK66TZCZXOEINLGTLNU","PUBLIC_HAYSTACK_API_KEY":"400e04fc-1549-40f7-96cb-02c58558735b"}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.ClDBtmuf.js"),
+						import("../../_app/immutable/entry/app.Bpkl1kub.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3, 30],
+							data: [null,null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

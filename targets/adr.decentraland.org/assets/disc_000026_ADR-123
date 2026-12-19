@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Schema and serialization of SDK components</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-123" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-123" />
+    <meta property="og:title" content="Schema and serialization of SDK components" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-123: Schema and serialization of SDK components</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-05-09T00:00:00.000Z">2022-05-09</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-123"
+              >https://adr.decentraland.org/adr/ADR-123</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/leanmendoza">leanmendoza</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-123-schema-and-serialization-of-sdk-components.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-123-schema-and-serialization-of-sdk-components.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-123-schema-and-serialization-of-sdk-components.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document presents the definition and serialization of SDK components for the Decentraland
+      protocol. The schema and serialization to be used are Protocol Buffers and the source of truth
+      for the components live in the
+      <a href="https://github.com/decentraland/protocol">decentraland/protocol</a> repository. This
+      standard is valid from SDK7 onwards, the former <code>DecentralandInterface</code>-based
+      serialization is deprecated with a sunset date TBD.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <!--
+Discuss and go into detail about the subject in question. Make sure you cover:
+- Why is this decision important
+- The urgency of the decision
+- Datapoints and related background information
+- Vocabulary and key terms
+-->
+    <p>
+      As of SDK6 components are serialized using JSON and JSON envelopes (JSON serialized inside
+      JSON strings). That worked well for a small scale with few entities and simple scenes. But the
+      performance limitations of using JSON play against the potential of the platform.
+    </p>
+    <p>
+      The general approach was to use JSON, now there are some components that are known for sure
+      that need a special serialization to optimize speed: Transform is a clear example. Since
+      transform can be mapped 1-1 with a memory struct of floats, it makes sense that the
+      serialization of the component is only a copy of the memory of the struct.
+    </p>
+    <p>
+      That may not be the case for components with complex structures, like Material, which has
+      strings on it and other resources (or sub structs) like textures. The memory mapping is non
+      viable.
+    </p>
+    <p>For this problem, there are some options that need to be considered and evaluated:</p>
+    <ul>
+      <li>
+        Not all components may have the same serialization mechanism, it will enable some components
+        to have their optimizations like the Transform component.
+      </li>
+      <li>
+        If we open the door to custom serialization mechanisms, then the implementation may become
+        too complex and susceptible to segmentation in implementations, which may be a risk in the
+        long run, considering maintenance costs.
+      </li>
+      <li>
+        Scene creators may define their own components. That assumption may lead us to a
+        schema-based serialization and versioning, backwards compatibility MUST be a decision
+        factor.
+      </li>
+      <li>
+        flat/protocol buffers may be used as a schema-based serialization, but it incurs in
+        operative costs and external tooling.
+      </li>
+      <li>
+        Implementation of serializers/deserializers MUST take into consideration performance
+        constraints in C# and TS (speed and memory allocations)
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>
+      This pair, definitions and serialization, can live together from a parent definition, for
+      example, a schema that auto generates both, the serialization and its type. A point to be
+      remembered is each component can have its own serialization, even a JSON one.
+    </p>
+    <p>The proposal option are:</p>
+    <ul>
+      <li>Custom runtime schema-based serialization</li>
+      <li>
+        Protocol Buffer
+        <a href="https://developers.google.com/protocol-buffers"
+          >https://developers.google.com/protocol-buffers</a
+        >
+      </li>
+      <li>
+        Flat Buffer
+        <a href="https://google.github.io/flatbuffers/">https://google.github.io/flatbuffers/</a>
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="custom-runtime-schema-based-serialization"
+        class="anchor"
+        aria-hidden="true"
+        href="#custom-runtime-schema-based-serialization"
+      ></a
+      >Custom runtime schema-based serialization
+    </h3>
+    <p>Using a JSON schema that generate a versionable append only component</p>
+    <h4>
+      <a id="primitive-types" class="anchor" aria-hidden="true" href="#primitive-types"></a
+      >Primitive types
+    </h4>
+    <p>Its representation is a standard and the CPU understands it.</p>
+    <ul>
+      <li>Int8 signed (big or little-endian)</li>
+      <li>Int16 signed (big or little-endian)</li>
+      <li>Int32 signed (big or little-endian)</li>
+      <li>Int64 signed (big or little-endian)</li>
+      <li>Float32 (IEEE-754 single-precision floating-point)</li>
+      <li>Float64 (IEEE-754 double-precision floating point)</li>
+    </ul>
+    <h4>
+      <a
+        id="compound-only-from-primitives-and-fixed-types"
+        class="anchor"
+        aria-hidden="true"
+        href="#compound-only-from-primitives-and-fixed-types"
+      ></a
+      >Compound only from primitives and fixed types
+    </h4>
+    <p>
+      Here we can introduce the recursive condition, all primitives types are fixed in their
+      lengths, but if we have a struct with all fixed length fields, the struct is also a fixed
+      length one.
+    </p>
+    <ul>
+      <li>Fixed struct (by total length)</li>
+      <li>
+        Fixed length array (by total elements * element length)
+        <ul>
+          <li>The type of item can be any type, even an array</li>
+        </ul>
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="other-supported-types-non-fixed-length"
+        class="anchor"
+        aria-hidden="true"
+        href="#other-supported-types-non-fixed-length"
+      ></a
+      >Other supported types (non-fixed-length)
+    </h4>
+    <ul>
+      <li>
+        Non-fixed-length arrays: they write the count of items
+        <ul>
+          <li>The type of item can be any type, even an array</li>
+        </ul>
+      </li>
+      <li>String with UTF8 encode</li>
+    </ul>
+    <p><b>If a component is a fixed-length struct, it can be mapped 1-1 in memory.</b></p>
+    <h4>
+      <a
+        id="approach-and-examples"
+        class="anchor"
+        aria-hidden="true"
+        href="#approach-and-examples"
+      ></a
+      >Approach and examples
+    </h4>
+    <h5>
+      <a id="directory-tree" class="anchor" aria-hidden="true" href="#directory-tree"></a>Directory
+      tree
+    </h5>
+    <p>
+      The components are placed in a directory <code>components</code> and each component has its
+      own directory named in pascal case e.g.<code>BoxShape</code>. In the component directory,
+      there will be the version of the component:
+    </p>
+    <pre><code>components
+├── Transform
+│   └── v1.json
+└── BoxShape
+    ├── v1.json
+    └── v2.json
+</code></pre>
+    <h5>
+      <a
+        id="maintenance-strict-similar"
+        class="anchor"
+        aria-hidden="true"
+        href="#maintenance-strict-similar"
+      ></a
+      >Maintenance (strict similar)
+    </h5>
+    <p>
+      The only maintenance rule is each future version has to contain the previous one. We could add
+      a field at the end of the root struct, but we can not remove one. If we wish to support
+      optional fields, we can create a new type that stores the state of existence of the mentioned
+      field. Optional types break the fixed-length and non-fixed-length components cannot be
+      optimally copied to the struct in the language that be able to do it.
+    </p>
+    <p>We neither can modify a child struct.</p>
+    <blockquote>
+      <p>
+        <em
+          >What about if a fixed-length struct in <code>v1.json</code> mutates to a non-fixed length
+          in <code>v2.json</code>?</em
+        >
+        Well, the first part of <code>v2.json</code> is <code>v1.json</code> and we append fields at
+        the end. With this rule, the first part of <code>v2.json</code> is a fixed-length one.
+      </p>
+    </blockquote>
+    <p><b>Example:</b></p>
+    <ol>
+      <li>
+        We have a flag in a BoxShape called <code>isTriggered</code> that indicates if a BoxShape
+        was clicked.
+      </li>
+      <li>
+        This flag was introduced in <code>components/BoxShape/v1.json</code>, at the begging of its
+        life ECS 7.0.0.
+      </li>
+      <li>In ECS 7.3.0 we want to add the feature that indicates with what button was clicked.</li>
+      <li>
+        It sounds seductive to change the <code>isTriggered</code> from a <code>boolean</code> to a
+        <code>struct</code> that has the flag and the button field. This MUST NOT be allowed.
+      </li>
+      <li>
+        Instead, we add a field at the end with <code>isTriggeredV2</code> or a
+        <code>triggeredButton</code>. In this case, we'll create <code>isTriggeredV2</code> as a
+        struct with two fields: <code>flag: boolean</code> and <code>button: int32</code>.
+      </li>
+    </ol>
+    <p>
+      So far if the Renderer sends a BoxShapeV2 to a scene, the scene will be able to read it, no
+      matter if the scene was compiled with ECS 7.0.0 or ECS 7.3.0. The same occurs on the opposite
+      side if the renderer has the implementation of BoxShapeV2 as the last updated version also can
+      get a BoxShapeV1 from the ECS 7.0.0 scene.
+    </p>
+    <h5>
+      <a id="code-generation" class="anchor" aria-hidden="true" href="#code-generation"></a>Code
+      generation
+    </h5>
+    <p>Transform component:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;struct&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;position&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;struct&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;x&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;z&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;rotation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;struct&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;x&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;z&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;w&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;scale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;struct&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;x&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;z&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;float32&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;componentId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h2>
+      <a
+        id="research-of-existing-solutions"
+        class="anchor"
+        aria-hidden="true"
+        href="#research-of-existing-solutions"
+      ></a
+      >Research of existing solutions
+    </h2>
+    <p>
+      To give a real comparison of these approaches, they were tested two recurrent components:
+      Material and Transform. Material is a full optional field component and Transform is a
+      component that probably never changes and it'll be sent a lot.
+    </p>
+    <p>The scenario was:</p>
+    <ul>
+      <li>
+        Test were running in their typescript version (it'll be where the code of scene is executed)
+      </li>
+      <li>The number chosen was arbitrary and bigger enough for the test.</li>
+      <li>
+        The based code is
+        <a href="https://github.com/decentraland/ecs/tree/1c4bb4c9fbacf9b673790ed3dcaa5b9d66a25fe1"
+          >https://github.com/decentraland/ecs/tree/1c4bb4c9fbacf9b673790ed3dcaa5b9d66a25fe1</a
+        >
+      </li>
+    </ul>
+    <h2><a id="results" class="anchor" aria-hidden="true" href="#results"></a>Results</h2>
+    <p>
+      <a
+        href="https://docs.google.com/spreadsheets/d/1RGFkudVUMlOkNaQZFYAr0qEvVlrULmWp_F1fGBw0pwM/edit?usp=sharing"
+        >https://docs.google.com/spreadsheets/d/1RGFkudVUMlOkNaQZFYAr0qEvVlrULmWp_F1fGBw0pwM/edit?usp=sharing</a
+      >
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Serialization of 12,000 full filled materials</th>
+          <th>Serialization of 12,000 empty materials</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Type of serialization</td>
+          <td>Time [ms]</td>
+          <td>Size [KB]</td>
+        </tr>
+        <tr>
+          <td>EcsType</td>
+          <td>54.63</td>
+          <td>2784</td>
+        </tr>
+        <tr>
+          <td>EcsType with optional</td>
+          <td>92.17</td>
+          <td>2592</td>
+        </tr>
+        <tr>
+          <td>FlatBuffer</td>
+          <td>88.44</td>
+          <td>12288</td>
+        </tr>
+        <tr>
+          <td>Protocol Buffer</td>
+          <td>55.23</td>
+          <td>2988</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Deserialization of 12,000 full-filled materials</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Type of serialization</td>
+          <td>Time [ms]</td>
+        </tr>
+        <tr>
+          <td>EcsType</td>
+          <td>150.26</td>
+        </tr>
+        <tr>
+          <td>EcsType with optional</td>
+          <td>134.78</td>
+        </tr>
+        <tr>
+          <td>FlatBuffer</td>
+          <td>185.66</td>
+        </tr>
+        <tr>
+          <td>Protocol Buffer</td>
+          <td>65.14</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Serialization of 12,000 Transforms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Type of serialization</td>
+          <td>Time [ms]</td>
+        </tr>
+        <tr>
+          <td>EcsType (raw)</td>
+          <td>5.57</td>
+        </tr>
+        <tr>
+          <td>FlatBuffer</td>
+          <td>8552.9</td>
+        </tr>
+        <tr>
+          <td>Protocol Buffer</td>
+          <td>99.52</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>Deserialization of 12,000 Transform</td>
+        </tr>
+        <tr>
+          <td>Type of serialization</td>
+          <td>Time [ms]</td>
+        </tr>
+        <tr>
+          <td>EcsType (raw)</td>
+          <td>14.6</td>
+        </tr>
+        <tr>
+          <td>FlatBuffer</td>
+          <td>37.45</td>
+        </tr>
+        <tr>
+          <td>Protocol Buffer</td>
+          <td>16.49</td>
+        </tr>
+      </tbody>
+    </table>
+    <figure>
+      <img alt="Serialization of materials" src="resources/ADR-123/chart1.png" />
+    </figure>
+    <figure>
+      <img alt="Serialization of transforms" src="resources/ADR-123/chart2.png" />
+    </figure>
+    <figure>
+      <img alt="Serialization size of materials" src="resources/ADR-123/chart3.png" />
+    </figure>
+    <h2>
+      <a id="short-analysis" class="anchor" aria-hidden="true" href="#short-analysis"></a>Short
+      analysis
+    </h2>
+    <p>
+      Flatbuffer will be discarded in this analysis because it seems to be not compatible with
+      having an external byte builder buffer, its optimization is more oriented to a C++
+      implementation and an ecosystem with all Flattbuffer. Another inconvenience is its
+      code-generator for typescript, it uses classes and these would introduce extra retyping work,
+      ECS 7.0.0 is a strictly data-oriented paradigm.
+    </p>
+    <p>
+      Protobuffer demonstrated a powerful performance in complex types, and raw
+      <a
+        href="https://github.com/decentraland/ecs/blob/1c4bb4c9fbacf9b673790ed3dcaa5b9d66a25fe1/src/built-in-types/EcsType.ts"
+        >EcsType</a
+      >
+      is in the same level, but for the Transform case, raw is around 20x faster for serialization.
+    </p>
+    <p>
+      For the maintenance, Protobuffer has a clear advantage. Since all their fields are naturally
+      optional, the messages can be changed completely. EcsType approach doesn't have, and for each
+      version it'd be necessary to send the previous data.
+    </p>
+    <h2><a id="conclusion" class="anchor" aria-hidden="true" href="#conclusion"></a>Conclusion</h2>
+    <ul>
+      <li>
+        For fast serialization and immutable &amp; fixed-length types, the best option is to
+        serialize directly in memory (like the Transform component).
+      </li>
+      <li>For the rest of the components, Protocol Buffer seems to be the best option.</li>
+    </ul>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+    <h2>
+      <a id="external-links" class="anchor" aria-hidden="true" href="#external-links"></a>External
+      links
+    </h2>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/sdk/issues/241"
+          >https://github.com/decentraland/sdk/issues/241</a
+        >
+        initial research
+      </li>
+      <li>
+        <a href="https://github.com/decentraland/sdk/issues/254"
+          >https://github.com/decentraland/sdk/issues/254</a
+        >
+        discussion
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

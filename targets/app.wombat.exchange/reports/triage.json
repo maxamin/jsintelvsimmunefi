@@ -1,0 +1,97 @@
+[
+  {
+    "host": "app.wombat.exchange",
+    "risk_score": 2295,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 2255,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 4,
+      "high": 4,
+      "medium": 159,
+      "low": 35
+    },
+    "finding_count": 202,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...5540 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...5674 (len 21)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...5506 (len 46)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZQOD (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...fQ0C (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4zMz (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 177,
+    "sensitive_endpoints": [
+      "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanalytics.00b68ec8.svg&amp;w=48&amp;q=75",
+      "/_next/image?url=https%3A%2F%2Fraw.githubusercontent.com%2Flifinance%2Ftypes%2Fmain%2Fsrc%2Fassets%2Ficons%2Fchains%2Fbsc.svg&amp;w=96&amp;q=75",
+      "/_next/static/chunks/pages/dashboard-3d70371ada3ea48b.js",
+      "/_next/static/chunks/pages/token-withdrawal-df2470554029f37c.js",
+      "/api/lifi/tokens?chainId={}",
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/accounts",
+      "/v1/accounts/data-types",
+      "/v1/accounts/{address}",
+      "/v1/accounts/{address}/data-settings",
+      "/v1/auth/nonce",
+      "/v1/auth/verify",
+      "/v1/convert/tokens",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/register/notifications",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke"
+    ]
+  }
+]

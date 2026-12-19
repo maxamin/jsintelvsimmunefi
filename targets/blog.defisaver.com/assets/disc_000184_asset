@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver Automation performance analysis</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="An analysis of Automation configurations in different market scenarios in order to help you make the best possible results.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://medium.com/@nikola-j/defi-saver-automation-performance-analysis-setting-up-for-maximum-profits-eb486b5c9ea6">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver Automation performance analysis">
+    <meta property="og:description" content="An analysis of Automation configurations to help you make the best possible results.">
+    <meta property="og:url" content="https://medium.com/@nikola-j/defi-saver-automation-performance-analysis-setting-up-for-maximum-profits-eb486b5c9ea6">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png">
+    <meta property="article:published_time" content="2020-06-24T00:00:00.000Z">
+    <meta property="article:modified_time" content="2025-12-26T13:52:52.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver Automation performance analysis">
+    <meta name="twitter:description" content="An analysis of Automation configurations to help you make the best possible results.">
+    <meta name="twitter:url" content="https://medium.com/@nikola-j/defi-saver-automation-performance-analysis-setting-up-for-maximum-profits-eb486b5c9ea6">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="344">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "DeFi Saver Automation performance analysis",
+    "url": "https://blog.defisaver.com/defi-saver-automation-performance-analysis---setting-up-for-maximum-profits-2/",
+    "datePublished": "2020-06-24T00:00:00.000Z",
+    "dateModified": "2025-12-26T13:52:52.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png",
+        "width": 800,
+        "height": 344
+    },
+    "keywords": "Guides",
+    "description": "An analysis of Automation configurations to help you make the best possible results.\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-automation-performance-analysis---setting-up-for-maximum-profits-2/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">DeFi Saver Automation performance analysis — Setting up for maximum profits</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2020-06-24">Jun 24, 2020</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">12 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">An analysis of Automation configurations to help you make the best possible results.
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png 300w,
+                    /content/images/size/w720/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png 720w,
+                    /content/images/size/w960/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png 960w,
+                    /content/images/size/w1200/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png 1200w,
+                    /content/images/size/w2000/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-W8Dk1ryJyyxr3S4SAht0eA-1.png"
+            alt="DeFi Saver Automation performance analysis — Setting up for maximum profits"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>Automation is a unique system available t DeFi Saver that provides trustless management of collateralized debt positions in MakerDAO, with support for additional decentralized finance protocols coming soon.</p><p>Initially introduced in September 2019, the system has continuously grown and currently manages around 70,000 ETH (with a peak of 85,000 ETH), 26 WBTC and 380,000 BAT in over 360 unique positions. Although it was originally imagined solely as a system for liquidation protection, we quickly realized just how popular it was among users to Boost whenever ETH moved up and so the decision was made — Automation will work both ways.</p><p>For some, however, automatic Boosting is an unwanted feature, with their reasoning being that it buys ETH when it spikes in price, only to potentially sell it off again when it drops back down later — buying high and selling low, in a true ETH trader fashion. But these users seem to be a minority, since only ~18% of automated positions have automatic Boosting disabled.</p><p>Why would anyone want automatic Boosting enabled, what’s the idea behind this? Well, in case of a massive continued appreciation of ETH value (a bull run, if you will), you would be able to obtain additional chunks of ETH for your CDP, which would consequently be worth continuously more as the market kept moving up.</p><p>Let’s take a look at an example of using MakerDAO to leverage ETH. If you have 10 ETH and you open a CDP with ETH at $200, you can generate 1000 DAI and use it to have 5 ETH more added to your CDP. You can do this in a single transaction using Boost. If ETH later reaches $500, you could pay back the 1000 DAI debt with 2 ETH and walk away with 13 ETH where you initially had 10.</p><p>Now, if you set up Automation for that CDP, the system can keep adding more ETH as it goes up towards the suggested $500 price. It would generate more DAI to obtain more ETH at $240, $280, etc, depending on your configuration. But the continued incremental leveraging would allow you to further increase gains.</p><p>Ultimately, then, for most Automation users, the only question is: <strong>How to maximize profits?</strong></p><h2 id="taking-a-look-at-current-automation-configurations">Taking a look at current Automation configurations</h2><p>At the time of writing, there are ~360 positions managed by DeFi Saver Automation. Some 65 of those have automated Boosting disabled and for the sake of the goal of this article we will disregard those.</p><p>If we look at all positions with automated Boosting enabled, the mean average configuration is set to boost if the ratio goes above 4800% and increase leverage down to 450%. Okay, this seems to involve some very optimistic if not impossible ratios, so let’s try some different math.</p><p>Looking at a median average of all automated Boosting configurations, we get a much more meaningful insight — the median config is set to boost if the ratio goes above 240% and increase leverage down to a 220% collateralization ratio.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-blFzmRA-bv_W_BwvHhly7A.png" class="kg-image" alt loading="lazy"><figcaption>A random excerpt from the list of Automated positions as seen in our backend dashboard showing ID, collateral type, current ratio, next ratio, Automation configuration and current debt</figcaption></figure><p>How about if we filter it to just positions with some weight, let’s say over 1k DAI debt? The median average configuration remains the same — boost from 240% to 220%. Filtering to positions with 2k+shows the exact same thing.</p><p>But if we look at positions with 5k+ DAI debt then things change a little: the median average configuration for automated boosting changes to 235% to 215%, meaning slightly more aggressive.</p><p>We should mention that the 240% -&gt; 220% auto-boost has also been the default recommended setting for the past two months (since Black Thursday), where it was previously 220% -&gt; 200%. Is the average setting we’re seeing heavily influenced by this, then?</p><p>Well, the recommended auto-repay setting for the past two months has been 200%-&gt;220%, but both mean and median averages show lower values than this used by users, with the median being 180%-&gt;200%. This indicates that a great number of users does in fact customize their settings.</p><p>Is this configuration (Repay from 180% to 200%; Boost from 240% to 220%) then the ultimate setup, produced by the hive mind of Automation users?</p><p>Let’s test.</p><h2 id="experimenting-with-different-automation-setups">Experimenting with different Automation setups</h2><p>For further analysis of how different settings perform we’ll be using the <a href="https://defiexplore.com/simulation?ref=blog.defisaver.com">Simulation tool available at DeFi Explore</a>. The average automated position size right now is ~200 ETH, so we’ll be using that as the starting point for all simulations.</p><h3 id="the-eth-bull-run-case">The ETH bull run case</h3><p>For starters, we’ll be looking at what we believe would be everyone’s preferred development — a constant and continued appreciation of ETH’s market price, in this case straight to $500.</p><p>We’ll set the benchmark using the currently recommended, default configuration at DeFi Saver: Boost from 240% to 220%. The auto-repay thresholds won’t matter too much in this scenario.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-WJwTgIr3J7wHsrf3wAmDeg.png" class="kg-image" alt loading="lazy"></figure><p>This is already looking great, with Automated Boosting allowing an increase of ETH by+86% to 372 from the starting 200 ETH.</p><p>Remember, if you’re using MakerDAO to leverage ETH and therefore don’t keep DAI for debt payback, you can always use the “Close CDP” option in our MakerDAO dashboard which will <a href="https://medium.com/defi-saver/introducing-1-transaction-cdp-closing-powered-by-flash-loans-8a83456226f4?ref=blog.defisaver.com">close your position in 1 transaction</a>, paying back all debt with the collateral within and withdrawing the remaining collateral to your account.</p><p>Since we noticed that those larger CDPs lean towards a slightly tighter, more aggressive configuration, let’s look at what happens when we apply Automated Boosting at 220% to 200% over the exact same simulated market.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-Nx2oRJmdQmzuLKFsEn1uig.png" class="kg-image" alt loading="lazy"></figure><p>The gains are ~26% greater with the more aggressive settings. Why is that the case? Because this configuration will obtain ETH sooner than the previous, more relaxed one, meaning that ETH will be picked up at cheaper levels and consequently allow for quicker further leveraging as the market keeps moving up.</p><p>But just how far can this be pushed, how tight can we configure the thresholds to achieve maximum performance?</p><p>Let’s look at a 210% to 200% Auto-Boost simulation of the same market environment.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-wvd7c3aRiVDWhwhqfT-xHg.png" class="kg-image" alt loading="lazy"></figure><p>That’s a further increase of almost 10% ETH in the final balance. When does this effect stop, can we push this further?</p><p>Making the settings even more aggressive, with Auto-Boost configured at 190%-&gt;180%, this is what we get:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-uJJ64CCQDMg9QbLYVCHknA.png" class="kg-image" alt loading="lazy"></figure><p>That’s another <em>very </em>significant increase — a 37% increase from the previous tested setting or a 84% greater amount of ETH earned than what the first, default configuration (Boost from 240% to 220%) achieved.</p><p>We have to try and maximize this.</p><p>Next configuration will basically be the most aggressive possible: Boost from 180% to 175% (with Repay configured at 170% to 175% to accomodate for the extremely aggressive Boost).</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-puc-RMct01ueBSY2YDsnbw.png" class="kg-image" alt loading="lazy"></figure><p>It turns out nothing can beat the concept of obtaining ETH sooner (and therefore cheaper) to allow for further leveraging quicker. The cascading effect is simply relentless and the results speak for themselves.</p><p>This configuration increases the amount of ETH earned thanks to Automation by a further 15% compared to the previous configuration, and by as much as +115% if compared to the default (240-&gt;220%) setting.</p><p>Here’s an overview of all tested configurations in this scenario.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-_CzFndclQWv0eb6C1_Sdpw.png" class="kg-image" alt loading="lazy"></figure><p>While this sounds extremely promising, we have to be realistic and realize that this is a highly unlikely scenario.</p><p>Let’s consider and examine other potential developments, too.</p><h3 id="the-choppy-market-case">The choppy market case</h3><p>A straight bull run would be the best case scenario, but it’s unfortunately somewhat unlikely to happen. Chances are there will always be periods of sideways action or even noticeable retraces ahead of us.</p><p>We’ve created a simulation of a market that’s moving up from the current ~$230 level, touching $300, falling back to $250, trying to break $320, diving down to $250 and then ending at $290. Overall, still a positive development, but will the same tight and aggressive configuration perform the best in this case?</p><p>It turns out that yes — it will. Though the differences between configurations are much smaller than in the previous case.</p><p>The Repay from 170% to 175% and Boost from 180% to 175% nets us the greatest profit, as seen below.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-4LGf-z67IYSUF-wFPND2Xg.png" class="kg-image" alt loading="lazy"></figure><p>But the second best performing configuration, one that is only slightly less aggressive, in this scenario is really close.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-j2DLq9RHMUJsw_QjBHYoLg.png" class="kg-image" alt loading="lazy"></figure><p>And even our recommended default configuration, although lowest performing of the five tested settings, still isn’t that far off:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-KziAdqh-Ff5vNpFX4lVGvw.png" class="kg-image" alt loading="lazy"></figure><p>This specific configuration was introduced as default after the <a href="https://medium.com/defi-saver/black-thursday-at-defi-saver-3c35ea6cd0d0?ref=blog.defisaver.com">events of Black Thursday</a> and this is the configuration that would have kept every position safe against liquidation back then, since at that moment Automation couldn’t react to upcoming price updates in MakerDAO before they go live.</p><p>Although we’ve introduced much more robust <a href="https://medium.com/defi-saver/introducing-automation-v2-now-with-flash-loans-and-next-price-support-433040e6d63b?ref=blog.defisaver.com">Automation v2</a> since then, we have decided to keep this as the default configuration, compared to the previous one which had overall lower ratios (Repay from 180% to 200% and Boost from 220% to 200%). Ultimately, <strong>a higher ratio is inherently safer</strong> and one should ask themself if they would prefer a configuration promising a potentially slightly greater profit against one that’s providing a lot more safety against losses in case of a downfall. But we’ll talk more about risk later.</p><p>Here is an overview of all the tested configurations in this scenario, before we move on to the next one:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-ht8JPFhZ0U5Z0HkmzbuU2Q.png" class="kg-image" alt loading="lazy"></figure><h3 id="retaining-gains-in-a-retrace">Retaining gains in a retrace</h3><p>The next scenario we wanted to test is a case of a noticeable retrace. What if ETH were to go back down to $400 after reaching $500, which configuration would allow one to keep most of the gains made on the road to 500?</p><p>As it turns out, even in this case the most aggressive configuration takes the clear win.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-CajKSB-duT7yl6gYsOJZeg.png" class="kg-image" alt loading="lazy"></figure><p>And once again the second best performing setup is the one only slightly less aggressive.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-xmYeh3JuCfkABjP-vceGrw.png" class="kg-image" alt loading="lazy"></figure><p>Our recommended configuration is not the worst performer in this case, but it’s still far behind both of these.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-qWmlvV1N9opr1yp1MLgFYg.png" class="kg-image" alt loading="lazy"></figure><p>Overall, this is how all of the tested configurations compare in this case:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-FYKoora-YRLaNQr_45MyEg.png" class="kg-image" alt loading="lazy"></figure><p>So far, all of the simulations were made with a positive outcome, one that we would all undoubtedly like to see. But we all also know that this doesn’t always happen.</p><h3 id="how-do-these-configurations-perform-in-the-real-world">How do these configurations perform in the real world?</h3><p>These simple simulated market movements are one thing, but real market activity is most often a very different story. Do any of these settings make sense when tested over a period of actual recorded market activity?</p><p>As we currently only have access to historic price data since the launch of Multi-collateral Dai in the Simulation tool, <strong>we decided to experiment with two distinct periods — the full MCD lifetime and post Black Thursday era</strong>.</p><p>MakerDAO initially introduced Multi-collateral Dai on November 18, 2019 and for a few months since then things were looking great for Ether, all the way until the tremendous run up to $280 in February. Alas, we all know what happened soon afterwards. Though we’ve also been on a good recovery path since then.</p><p>When applied to this 8 months period since November 18, our previously winning aggressive Automation configuration suffers immense losses.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-OYNE1__D_wvAQdKoOIUgpA.png" class="kg-image" alt loading="lazy"><figcaption>The losses of a very aggressive configuration over these 8 months are huge.</figcaption></figure><p>An initial starting point of 200 ETH on November 18 would now contain under 72 ETH if left automated over this whole period.</p><p>This case goes to show just how cruel a mistress leverage can be. And, unfortunately, many people have indeed suffered such (if not even greater) losses.</p><p>There is actually no Automation configuration that could have survived Black Thursday and led its owner to profit by this point. Or at least none that we could find — if you have, please do let us know.</p><p>But things aren’t necessarily as bad as this with every configuration. Our current default configuration comes out with a much smaller loss and is actually the best performing of all the tested configurations. And not just those, we actually could not find a configuration that performed better at a more than marginal amount. Here are the exact stats:</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-ZWokT-EZPhGlTprxG0ACKQ.png" class="kg-image" alt loading="lazy"><figcaption>Greatly reduced losses compared to any more aggressive configurations.</figcaption></figure><p>The loss is still great, but it’s <em>much</em> more manageable than with the aggressive setting.</p><p>This is an overview of the performance of all the tested settings across the full MCD market history:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-zykfv8KdAPYAgNnlCAmeMQ.png" class="kg-image" alt loading="lazy"></figure><p>Moving on to tests with the post-Black Thursday period, we’ve set the start date at March 15 for all simulations. Although the atmosphere was still dreary from Black Thursday events, many quickly noticed that the recovery started basically right away. What if one made use of this?</p><p>In these simulations things completely change again and the most aggressive configuration possible takes the cake once more.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-i2hbovSLzQKtIjAg6FIcTA.png" class="kg-image" alt loading="lazy"></figure><p>However, its lead compared to other configurations isn’t drastic, though it is definitely noticeable. If we take it a notch down, the change in results is very small:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-MOVhrQPfRaS4QK0FUro0KQ.png" class="kg-image" alt loading="lazy"></figure><p>But as we loosen the settings further, the profits do keep increasing. Here is our old default configuration:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-tkhZ31xuIhb1wyTwRpBW-g.png" class="kg-image" alt loading="lazy"></figure><p>And our currently default one, too:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-anSDIZjt0YpykLpnRt5GKg.png" class="kg-image" alt loading="lazy"></figure><p>Overall, this is how the performance of different configurations looks when applied to this period:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/DeFi-Saver-Automation-performance-analysis---Setting-up-for-maximum-profits/1-DdfVFQhbZwx4NJyf32Kqug.png" class="kg-image" alt loading="lazy"></figure><p>Ultimately, it seems that a more aggressive configuration will result in higher profits as long as an Automated position is held over a period ending with a positive price movement compared to when the position was open.</p><p>That isn’t to say that we recommend everyone to go out and configure their Automation thresholds as aggressively as possible.</p><h2 id="considering-the-risk-factors">Considering the risk factors</h2><p>Before anyone decides to create a CDP/Vault, sets up Automation and starts to prepare for retirement, there are certain risks everyone should be aware of.</p><p><strong>Primarily, these are liquidation and smart contract risk.</strong></p><p>Liquidation in MakerDAO happens when a position drops below the minimum collateral ratio set for that collateral type. In the case of ETH and WBTC that ratio is 150%. Once your position goes below that, it will be liquidated, which means that your full debt increased by a (minimum) 13% penalty will be paid off with the collateral locked inside, and you’ll be left with the remaining collateral to withdraw later on. We’ve talked about the MakerDAO liquidation process in our <a href="https://medium.com/defi-saver/introducing-a-simple-makerdao-collateral-auctions-dashboard-53f8a1d8ce88?ref=blog.defisaver.com">liquidation auctions GUI post</a>.</p><p>While liquidation is a standard thing one should take into account when using leverage regardless of the platform used, there are issues that could happen to cause the liquidations in MakerDAO to be far more severe than expected. One example were the controversial 0-bids during Black Thursday which resulted in liquidated positions to be 100% liquidated for their owners. This is something we covered briefly in our <a href="https://medium.com/defi-saver/black-thursday-at-defi-saver-3c35ea6cd0d0?ref=blog.defisaver.com">Black Thursday post</a>.</p><p>Black Thursday specifically is a great example of just how complicated things can get during extreme events. Delayed price oracle updates, delayed liquidation bites, Keepers failing to participate in collateral auctions — there was a lot happening on that day.</p><p>On top of all of that, one should also consider the possibility of smart contract issues. Even though neither MakerDAO nor DeFi Saver Automation have a history of technical or security issues, the whole decentralized finance ecosystem is still extremely young.</p><p>Anyone participating in decentralized finance should do their own research and understand the potential risks.</p><h2 id="disclaimer-and-closing-thoughts">Disclaimer and closing thoughts</h2><p>This experiment and analysis were in no way done in a scientific manner and this post should not be considered financial advice in any capacity. We can in no way guarantee any financial gains from using DeFi Saver in any market conditions.</p><p>The tests were conducted with the available data and the Simulation tool in its current state and with its current limitations. We would love to hear your thoughts on how we can improve both the Simulation tool and the overall analysis which we will very likely re-do in a few months.</p><p>Additionally, in its current iteration, the Automation system is fairly limited, even crude if you will. For now it allows automatic leverage increase when collateral goes up and automatic unwinding when it goes down. But it can still allow users to achieve very desirable results, as shown earlier in this post.</p><p><strong>Over the next months we plan to introduce Automation updates that would add more options to reduce the need for user input or even allow for a full hands-off approach.</strong> These would include the option to close one’s CDP at target prices, be it as a stop loss or a take profit function, the option to stop boosting at a certain point or to only boost if a certain signal is actualized and more.</p><p>We also plan to introduce signals support in Automation, allowing a configuration that would Boost only when a certain signal is confirmed, for example “Boost from 220% to 200% when EMA20 is crossed”. It will be very interesting to test how Automation would perform with different signals used and we definitely intend to add those options to the Simulation tool, too.</p><p>If you have any feedback, suggestions or questions regarding Automation, please don’t hesitate to reach out to us and share it, via Twitter, Discord or Reddit.</p><p><em>Talk soon!</em>😉</p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a>
+
+</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

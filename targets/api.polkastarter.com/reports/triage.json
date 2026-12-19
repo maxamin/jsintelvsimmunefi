@@ -1,0 +1,81 @@
+[
+  {
+    "host": "api.polkastarter.com",
+    "risk_score": 265,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 245,
+      "endpoints": 20,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 2,
+      "medium": 5,
+      "low": 5
+    },
+    "finding_count": 13,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "prom...ne 2 (len 29)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "prom...ne 2 (len 25)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "prom...ne 2 (len 24)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...15-1 (len 72)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...15-1 (len 72)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 18,
+    "sensitive_endpoints": [
+      "/api/v3/auth/wallets/",
+      "/auth",
+      "/webauthn/registration",
+      "/webauthn/registration/message",
+      "/webauthn/session"
+    ]
+  }
+]

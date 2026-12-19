@@ -1,0 +1,50 @@
+2026-10-17T08:27:15Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T08:27:15Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T08:27:15Z [INFO] Crawl scope anchored to authorized scope: dapp.p.network
+2026-10-17T08:27:15Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-17T08:27:17Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/assets/services.txt
+2026-10-17T08:27:18Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T08:27:19Z [INFO] Seed https://dapp.p.network resolved to https://dapp.p.network/
+2026-10-17T08:27:19Z [INFO] Crawl scope (registered domains): dapp.p.network
+2026-10-17T08:27:19Z [INFO] Crawling with katana (depth 5)
+2026-10-17T08:27:19Z [INFO] Verbose crawl of: https://dapp.p.network/
+2026-10-17T08:27:31Z [INFO] Crawler saw 4 total URLs before asset filtering
+  crawled: https://dapp.p.network/
+  crawled: https://dapp.p.network/resources/loader.css
+  crawled: https://dapp.p.network/assets/index-e694f9f0.css
+  crawled: https://dapp.p.network/assets/index-b29ec269.js
+2026-10-17T08:27:31Z [INFO] Crawler discovered 2 candidate assets
+2026-10-17T08:27:31Z [INFO] Classified 3 assets
+2026-10-17T08:27:36Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T08:29:15Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports
+2026-10-17T08:31:31Z [INFO] Discovery round 1: fetched 1 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T08:33:24Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports
+2026-10-17T08:33:24Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-17T08:33:24Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T08:33:25Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-17T08:33:31Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: dapp.p.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/dapp.p.network [scope=['dapp.p.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 342 finding(s); 125 in-scope path(s); 20000 candidate(s); 20000 request(s); 20 interesting; 125 error(s).
+INFO   api        9532 candidate(s)
+INFO   directory  3000 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2968 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports/fuzz.json
+2026-10-17T09:18:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports/fuzz.json
+2026-10-17T09:18:29Z [INFO] Active form stage (fill + trigger JS/XHR; scope: dapp.p.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "dapp.p.network", "top_score": 358}
+2026-10-17T09:18:34Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/dapp.p.network/reports (see triage.html)

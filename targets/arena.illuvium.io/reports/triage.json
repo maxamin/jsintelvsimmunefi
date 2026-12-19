@@ -1,0 +1,99 @@
+[
+  {
+    "host": "arena.illuvium.io",
+    "risk_score": 1186,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1146,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 6,
+      "high": 2,
+      "medium": 40,
+      "low": 22
+    },
+    "finding_count": 70,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 14 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1009 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1018 (len 21)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZQOD (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...fQ0C (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 159,
+    "sensitive_endpoints": [
+      "/_next/static/chunks/pages/logout-f7c87f25e1001312.js",
+      "/_next/static/chunks/pages/signup-2786e81a8e562357.js",
+      "/api/v2/addresses/{}/tokens?type={}",
+      "/logout",
+      "/v1/assets/{token_address}/{token_id}",
+      "/v1/chains/{chain_name}/accounts/{account_address}/collections",
+      "/v1/chains/{chain_name}/accounts/{account_address}/nfts",
+      "/v1/chains/{chain_name}/collections/{contract_address}/nfts/{token_id}",
+      "/v1/chains/{chain_name}/collections/{contract_address}/nfts/{token_id}/owners",
+      "/v1/chains/{chain_name}/passport/users/{user_id}/linked-addresses",
+      "/v1/chains/{chain_name}/tokens",
+      "/v1/chains/{chain_name}/tokens/{contract_address}",
+      "/v1/chains/{}/tokens?verification_status=verified&is_canonical=true",
+      "/v1/mintable-token/{token_address}/{token_id}",
+      "/v1/passport/users",
+      "/v1/sdk/session-activity/check",
+      "/v1/tokens",
+      "/v1/tokens/{address}",
+      "/v1/users",
+      "/v1/users/{user}",
+      "/v2/logout",
+      "/v2/nft/primary/register",
+      "/v2/passport/users"
+    ]
+  }
+]

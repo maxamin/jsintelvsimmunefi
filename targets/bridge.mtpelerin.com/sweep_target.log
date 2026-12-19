@@ -1,0 +1,63 @@
+2026-10-14T03:42:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T03:42:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T03:42:34Z [INFO] Crawl scope anchored to authorized scope: bridge.mtpelerin.com
+2026-10-14T03:42:34Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T03:42:37Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/assets/services.txt
+2026-10-14T03:42:37Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T03:42:38Z [INFO] Seed https://bridge.mtpelerin.com resolved to https://bridge.mtpelerin.com/
+2026-10-14T03:42:38Z [INFO] Crawl scope (registered domains): bridge.mtpelerin.com
+2026-10-14T03:42:38Z [INFO] Crawling with katana (depth 5)
+2026-10-14T03:42:38Z [INFO] Verbose crawl of: https://bridge.mtpelerin.com/
+2026-10-14T03:43:56Z [INFO] Crawler saw 29 total URLs before asset filtering
+  crawled: https://bridge.mtpelerin.com/
+  crawled: https://bridge.mtpelerin.com/js/app.1858b05c.js
+  crawled: https://bridge.mtpelerin.com/js/aopp.029746da.js
+  crawled: https://bridge.mtpelerin.com/css/tokenUtils.d11f2e0a.css
+  crawled: https://bridge.mtpelerin.com/js/softTransferManager.0ffa45f7.js
+  crawled: https://bridge.mtpelerin.com/css/aopp.c8927fb6.css
+  crawled: https://bridge.mtpelerin.com/css/dispenserQueue.780bf3ca.css
+  crawled: https://bridge.mtpelerin.com/js/advanced_contract.fbef16a4.js
+  crawled: https://bridge.mtpelerin.com/css/demo.8b964058.css
+  crawled: https://bridge.mtpelerin.com/js/contract.73c2ea02.js
+  crawled: https://bridge.mtpelerin.com/css/shareholder-meeting.66cdced7.css
+  crawled: https://bridge.mtpelerin.com/css/app.0ebaea4a.css
+  crawled: https://bridge.mtpelerin.com/js/tokenUtils.0ca0b853.js
+  crawled: https://bridge.mtpelerin.com/js/dispenserQueue.dd58dfb0.js
+  crawled: https://bridge.mtpelerin.com/js/tokens.abc56a07.js
+  crawled: https://bridge.mtpelerin.com/css/softTransferManager.c5c52c49.css
+  crawled: https://bridge.mtpelerin.com/css/transactions.e08b6e89.css
+  crawled: https://bridge.mtpelerin.com/css/shareholders.31f2972a.css
+  crawled: https://bridge.mtpelerin.com/js/shareholders.dc39e6eb.js
+  crawled: https://bridge.mtpelerin.com/css/contract.206289ea.css
+  crawled: https://bridge.mtpelerin.com/css/advanced_contract.eb5505d7.css
+  crawled: https://bridge.mtpelerin.com/js/transactions.87d4f8e1.js
+  crawled: https://bridge.mtpelerin.com/js/shareholders~transactions.68afccd2.js
+  crawled: https://bridge.mtpelerin.com/js/demo.1601d7a0.js
+  crawled: https://bridge.mtpelerin.com/css/chunk-vendors.06302636.css
+  crawled: https://bridge.mtpelerin.com/js/shareholder-meeting.232c5eab.js
+  crawled: https://bridge.mtpelerin.com/js/chunk-vendors.df28e6ff.js
+  crawled: https://api.mtpelerin.com
+  crawled: https://api.mtpelerin.com/rpc/bsc_mainnet
+2026-10-14T03:43:56Z [INFO] Crawler discovered 15 candidate assets
+2026-10-14T03:43:57Z [INFO] Classified 29 assets
+2026-10-14T03:44:01Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T03:44:04Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/reports
+2026-10-14T03:44:06Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-14T03:44:06Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T03:44:07Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T03:44:22Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bridge.mtpelerin.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com [scope=['bridge.mtpelerin.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/reports/fuzz.json
+2026-10-14T03:44:23Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/reports/fuzz.json
+2026-10-14T03:44:23Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bridge.mtpelerin.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-14T03:44:27Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bridge.mtpelerin.com/reports (see triage.html)

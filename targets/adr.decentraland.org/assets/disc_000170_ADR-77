@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>New endpoints to retrive pointers</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-77" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-77" />
+    <meta property="og:title" content="New endpoints to retrive pointers" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-77: New endpoints to retrive pointers</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-04-04T00:00:00.000Z">2022-04-04</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-77"
+              >https://adr.decentraland.org/adr/ADR-77</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-77-getting-many-pointer-content-server.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-77-getting-many-pointer-content-server.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-77-getting-many-pointer-content-server.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p>
+      The current implementation of content server allows clients to get entitites by entityId or by
+      pointer. When doing that they have to send the filters as query parameters, this results in
+      having a max amount of pointer/entityIds that can be sent in one request limited to the URL
+      length and not by the server itself.
+    </p>
+    <p>This change is necessary for the <a href="/adr/ADR-58">ADR 58</a>.</p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      In this proposal, the idea is to have a new endpoint to retrieve entities that implements the
+      POST method, so all the filters can be sent in the body so the max amount of filters will be
+      increased to 200, as that will be the limit from the server side.
+    </p>
+    <p>
+      The current endpoint <code>/content/entities/{entityType}</code> endpoint is very complex to
+      use and has some UX problems. That endpoint can filter by entityId and by pointer, anyway when
+      using the entityId filter, the entityType is ignored. This endpoint provides the functionality
+      to specify which fields of the entities must be retrieved.
+    </p>
+    <h1><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h1>
+    <p>Accepted.</p>
+    <h1>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h1>
+    <ol>
+      <li>
+        Deprecate <code>/content/entities/{entityType}</code> endpoint, it'll still be accessible
+        for a period of time, but not documented.
+      </li>
+      <li>
+        Create a new endpoint <code>/content/entities/active</code> to get all active entities
+        filtering by <code>entityId</code> or by <code>pointer</code>. As the user may be requesting
+        many ids, then this endpoint will expose a POST method so all the needed ids/pointers will
+        be included in the body of the request and there will be no limit for query parameters.
+        <ul>
+          <li>deprecate fields parameter: always return all fields from the entity.</li>
+          <li>deprecate entityType parameter: it's redundant</li>
+          <li>
+            Allow filtering by ids field XOR pointers, one of them must be present but not both.
+          </li>
+        </ul>
+      </li>
+    </ol>
+    <p>Request</p>
+    <pre><code class="language-yaml"><span class="hljs-attr">post:</span>
+  <span class="hljs-attr">operationId:</span> <span class="hljs-string">getListOfEntities</span>
+  <span class="hljs-attr">summary:</span> <span class="hljs-string">List</span> <span class="hljs-string">of</span> <span class="hljs-string">entities</span> <span class="hljs-string">of</span> <span class="hljs-string">the</span> <span class="hljs-string">specified</span> <span class="hljs-string">Type</span>
+  <span class="hljs-attr">tags:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">Content</span> <span class="hljs-string">Server</span>
+  <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;-
+    Returns the list of entities of the specified type with the specified id or
+    pointers. Only one of these filters must be specified in the body.
+</span>  <span class="hljs-attr">requestBody:</span>
+    <span class="hljs-attr">content:</span>
+      <span class="hljs-attr">application/json:</span>
+        <span class="hljs-attr">schema:</span>
+          <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+          <span class="hljs-attr">properties:</span>
+            <span class="hljs-attr">pointers:</span>
+              <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;-
+                Entities must be filtered by pointer XOR entityId (ids). Use this parameter if
+                you want to retrieve an entity of the specified type with this pointer.
+</span>              <span class="hljs-attr">type:</span> <span class="hljs-string">array</span>
+              <span class="hljs-attr">items:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">example:</span> <span class="hljs-string">urn:decentraland:mumbai:collections-v2:0xf6426e0c70c17509038aba78137e721d187499d6:0</span>
+            <span class="hljs-attr">ids:</span>
+              <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;-
+                Entities must be filtered by pointer (pointers) XOR entityId. Use this parameter if
+                you want to retrieve an entity of the specified type with this entityId.
+</span>              <span class="hljs-attr">type:</span> <span class="hljs-string">array</span>
+              <span class="hljs-attr">items:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">example:</span> <span class="hljs-string">QmeA8RpAtqU6gCebNaWRXtM9nQs3ugzzbeQm3L7uKrP4Jp</span>
+  <span class="hljs-attr">responses:</span>
+    <span class="hljs-attr">&quot;200&quot;:</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;-
+        List of entities corresponding to the matching ids or pointers.
+</span>      <span class="hljs-attr">content:</span>
+        <span class="hljs-string">application/json;</span> <span class="hljs-string">charset=utf-8:</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+          <span class="hljs-attr">example:</span>
+            <span class="hljs-string">$ref:</span> <span class="hljs-string">../../components/examples/content/200-entities-active.json</span>
+    <span class="hljs-attr">&quot;400&quot;:</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;-
+        Bad request: ids or pointers must be present in the request, but not
+        both
+</span></code></pre>
+    <p>Response</p>
+    <pre><code class="language-jsonc">[
+  {
+    <span class="hljs-string">&quot;version&quot;</span>: <span class="hljs-string">&quot;v3&quot;</span>,
+    <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-string">&quot;QmQ9UorFsVTpaVpCwJZAzFyCmaGf7Ksi6aQHYTJVKyzVMh&quot;</span>,
+    <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;scene&quot;</span>,
+    <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1581034082829</span>,
+    <span class="hljs-string">&quot;pointers&quot;</span>: [<span class="hljs-string">&quot;100,0&quot;</span>],
+    <span class="hljs-string">&quot;content&quot;</span>: [
+      {
+        <span class="hljs-string">&quot;file&quot;</span>: <span class="hljs-string">&quot;Fork_0.glb&quot;</span>,
+        <span class="hljs-string">&quot;hash&quot;</span>: <span class="hljs-string">&quot;QmdnkhnMwaFWs5ysAQ4Y8r9CSYMoMvpiAcaLr1PJoQFbZU&quot;</span>
+      },
+      {
+        <span class="hljs-string">&quot;file&quot;</span>: <span class="hljs-string">&quot;game.js&quot;</span>,
+        <span class="hljs-string">&quot;hash&quot;</span>: <span class="hljs-string">&quot;QmXdgLxwgBRr3igNoJAu7Qi6KtMR6WR5kUSRtZVERnQH9A&quot;</span>
+      },
+      {
+        <span class="hljs-string">&quot;file&quot;</span>: <span class="hljs-string">&quot;OpenRoad_0.glb&quot;</span>,
+        <span class="hljs-string">&quot;hash&quot;</span>: <span class="hljs-string">&quot;QmRF2LA6AdTP8ZTsKpf6WGW8iZesfmKqMzYrg7Yx1nbLU9&quot;</span>
+      },
+      {
+        <span class="hljs-string">&quot;file&quot;</span>: <span class="hljs-string">&quot;scene.json&quot;</span>,
+        <span class="hljs-string">&quot;hash&quot;</span>: <span class="hljs-string">&quot;QmPgaz3kzicJKAtagqGHN5LYFvECimz4te5CVU9y4EbPgo&quot;</span>
+      }
+    ],
+    <span class="hljs-string">&quot;metadata&quot;</span>: {
+      <span class="hljs-string">&quot;display&quot;</span>: {
+        <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Road at 100,0 (open road OpenRoad_0)&quot;</span>,
+        <span class="hljs-string">&quot;favicon&quot;</span>: <span class="hljs-string">&quot;favicon_asset&quot;</span>
+      },
+      <span class="hljs-string">&quot;contact&quot;</span>: {
+        <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+        <span class="hljs-string">&quot;email&quot;</span>: <span class="hljs-string">&quot;&quot;</span>
+      },
+      <span class="hljs-string">&quot;owner&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+      <span class="hljs-string">&quot;scene&quot;</span>: {
+        <span class="hljs-string">&quot;parcels&quot;</span>: [<span class="hljs-string">&quot;100,0&quot;</span>],
+        <span class="hljs-string">&quot;base&quot;</span>: <span class="hljs-string">&quot;100,0&quot;</span>
+      },
+      <span class="hljs-string">&quot;communications&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;webrtc&quot;</span>,
+        <span class="hljs-string">&quot;signalling&quot;</span>: <span class="hljs-string">&quot;https://signalling-01.decentraland.org&quot;</span>
+      },
+      <span class="hljs-string">&quot;policy&quot;</span>: {
+        <span class="hljs-string">&quot;contentRating&quot;</span>: <span class="hljs-string">&quot;E&quot;</span>,
+        <span class="hljs-string">&quot;fly&quot;</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&quot;voiceEnabled&quot;</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&quot;blacklist&quot;</span>: [],
+        <span class="hljs-string">&quot;teleportPosition&quot;</span>: <span class="hljs-string">&quot;&quot;</span>
+      },
+      <span class="hljs-string">&quot;main&quot;</span>: <span class="hljs-string">&quot;game.js&quot;</span>,
+      <span class="hljs-string">&quot;tags&quot;</span>: []
+    }
+  }
+]
+</code></pre>
+    <hr />
+    <p>More reading:</p>
+    <ol>
+      <li><a href="https://github.com/decentraland/catalyst-api-specs">Catalyst API spec</a></li>
+      <li><a href="/adr/ADR-58">ADR 58</a></li>
+    </ol>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

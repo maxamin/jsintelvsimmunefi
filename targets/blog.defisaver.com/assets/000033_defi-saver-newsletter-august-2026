@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver Newsletter: August 2026</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="This month, we cover the latest EIP discussion making waves across the DeFi community, our newly launched lost token finder, the Aave v3 to v4 migration tool, and much more.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/defi-saver-newsletter-august-2026/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver Newsletter: August 2026">
+    <meta property="og:description" content="This month, we cover the latest EIP discussion making waves across the DeFi community, our newly launched lost token finder, the Aave v3 to v4 migration tool, and much more.">
+    <meta property="og:url" content="https://blog.defisaver.com/defi-saver-newsletter-august-2026/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/08/1920x1080-newsletter-2026-August.jpg">
+    <meta property="article:published_time" content="2026-08-11T19:10:48.000Z">
+    <meta property="article:modified_time" content="2026-08-16T23:22:44.000Z">
+    <meta property="article:tag" content="Newsletter">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver Newsletter: August 2026">
+    <meta name="twitter:description" content="This month, we cover the latest EIP discussion making waves across the DeFi community, our newly launched lost token finder, the Aave v3 to v4 migration tool, and much more.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/defi-saver-newsletter-august-2026/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/08/1920x1080-newsletter-2026-August.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alex">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Newsletter">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alex",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2025/05/J58A1700.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/alex/",
+        "sameAs": []
+    },
+    "headline": "DeFi Saver Newsletter: August 2026",
+    "url": "https://blog.defisaver.com/defi-saver-newsletter-august-2026/",
+    "datePublished": "2026-08-11T19:10:48.000Z",
+    "dateModified": "2026-08-16T23:22:44.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/08/1920x1080-newsletter-2026-August.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Newsletter",
+    "description": "This month, we cover the latest EIP discussion making waves across the DeFi community, our newly launched lost token finder, the Aave v3 to v4 migration tool, and much more.\n\n\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-newsletter-august-2026/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-newsletter is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-newsletter">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/newsletter/">Newsletter</a>
+
+                <h1 class="gh-article-title">DeFi Saver Newsletter: August 2026</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alex/">
+                        <img src="https://blog.defisaver.com/content/images/2025/05/J58A1700.jpg" alt="Alex">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alex/">Alex</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-08-11">Aug 11, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">7 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">This month, we cover the latest EIP discussion making waves across the DeFi community, our newly launched lost token finder, the Aave v3 to v4 migration tool, and much more.
+
+
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/08/1920x1080-newsletter-2026-August.jpg 300w,
+                    /content/images/size/w720/2026/08/1920x1080-newsletter-2026-August.jpg 720w,
+                    /content/images/size/w960/2026/08/1920x1080-newsletter-2026-August.jpg 960w,
+                    /content/images/size/w1200/2026/08/1920x1080-newsletter-2026-August.jpg 1200w,
+                    /content/images/size/w2000/2026/08/1920x1080-newsletter-2026-August.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/08/1920x1080-newsletter-2026-August.jpg"
+            alt="DeFi Saver Newsletter: August 2026"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>What a month. We’re back again to walk you through everything that made July an interesting one for our team and the wider DeFi community.&nbsp;</p><p>We’ll cover the upcoming Glamsterdam upgrade, the latest Ethereum EIP sparking discussion across crypto socials, as well as the latest (and particularly interesting) DFS launches and feature upgrades. Here’s what we’ve got for you this month.</p><ol><li><strong>Ecosystem news</strong>: Just everything EIP</li><li><strong>DFS news and updates: </strong>Aave v3 to v4 migration tool is live, the launch of our Liquidation Protection and lost token finder, and portfolio monitoring now possible in the DFS Telegram mini-app;</li><li><strong>DeFi Saver Stats for July.</strong></li><li><strong>Position of the month.</strong></li></ol><h2 id="let%E2%80%99s-talk-eips"><strong>Let’s talk EIPs</strong></h2><p>In the continuous effort to increase Ethereum's scalability, the upcoming Glamsterdam<a href="https://ethereum.org/roadmap/glamsterdam/?ref=blog.defisaver.com"><u> upgrade</u></a> is set to introduce <a href="https://eips.ethereum.org/EIPS/eip-7732?ref=blog.defisaver.com"><u>EIP 7732</u></a> and EIP <a href="https://eips.ethereum.org/EIPS/eip-7928?ref=blog.defisaver.com"><u>7928 </u></a>- two proposals aimed at improving the network’s ability to process data and txs more efficiently.</p><p>EIP 7732 (Enshrined Proposer-Builder Separation) will extend the time needed to build blocks and move the process "<a href="https://medium.com/@zakariasaif/ethereum-just-fired-its-middleman-273993cee519?ref=blog.defisaver.com" rel="noreferrer">directly into the protocol, replacing third-party relays</a>".</p><p>EIP 7928, meanwhile, introduces BALs (Block Level Access Lists) to pinpoint tx requirements before the block processes them. This then allows Ethereum to perform more tasks in parallel rather than processing everything sequentially. For example, it can <a href="https://eips.ethereum.org/EIPS/eip-7928?ref=blog.defisaver.com"><u>read data from disk, validate transactions, and calculate state updates at the same time</u></a>.</p><p>Glamsterdam is officially in its final testing phase and set to go live soon, sometime in the midst of Q3.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Ethereum’s next major upgrade, Glamsterdam, is moving into its final testing phase and is expected on mainnet in the second half of 2026 (most likely around September–October).<br><br>Here’s what it actually does for the network:<br><br>- It introduces enshrined Proposer-Builder Separation… <a href="https://t.co/CMs8EJeKB6?ref=blog.defisaver.com">pic.twitter.com/CMs8EJeKB6</a></p>— Ethereum Daily (@ETH_Daily) <a href="https://x.com/ETH_Daily/status/2082293893992005918?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">July 29, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>And while we’re on the topic of EIPs, there is another one sparking quite a lively debate on X, and for good reason.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Unfortunately this proposal doesn't achieve the outcome it tries to achieve and is actually hurtful for Ethereum.<br><br>It caps Ethereum staking rewards to 0% when over 50% of supply staked.<br><br>What this mean is that Ethereum staking yield becomes unpredictable and even fully… <a href="https://t.co/IYUst52Dt3?ref=blog.defisaver.com">https://t.co/IYUst52Dt3</a></p>— Stani (@StaniKulechov) <a href="https://x.com/StaniKulechov/status/2084667208668467574?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">August 4, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>The drafted <a href="https://ethereum-magicians.org/t/eip-8363-tapered-issuance-burn/29263?ref=blog.defisaver.com"><u>EIP-8363</u></a> (aka “Tapered Issuance Burn”) proposes changing Ethereum’s staking reward mechanism by gradually reducing staking incentives as the amount of staked ETH increases.&nbsp;</p><p>Today, as more ETH is staked, the yield paid to each validator gradually decreases, but new ETH issuance should never fall to zero. Critics argue that this leads to non-stakers being exposed to inflation, while stakers are being incentivized to continue locking up ETH.</p><p>And what’s most relevant for our users, the proposal could also have a significant impact on LST loopers, users who deposit assets such as wstETH, weETH, or rETH as collateral, borrow ETH, and loop the position to amplify staking yield. This strategy relies on staking yield remaining higher than the cost of borrowing ETH.&nbsp;</p><p>As a result, EIP-8363 could reduce demand for LST-backed borrowing across Ethereum’s lending markets and potentially reshape one of DeFi’s most established strategies.</p><p>It is worth noting, however, that EIP-8363 is still merely a product of discussion. It will most definitely not be adopted now as part of Glamsterdam, and there is no certainty that it will be adopted for the subsequent upgrade (<a href="https://blog.ethereum.org/2025/12/22/hegota-timeline?ref=blog.defisaver.com" rel="noreferrer">Hegota</a>).</p><h1 id="defi-saver-news-updates"><strong>DeFi Saver news &amp; updates</strong></h1><p>The past month has been especially exciting for our team, as we’ve taken a new approach to tackling some more specific use cases.</p><p>And if you’ve been in the DeFi space for some time (especially if you’ve used DSProxies), there’s a good chance you’ll find this chapter particularly useful.</p><h2 id="defi-saver-launches-lost-token-finder"><strong>DeFi Saver launches lost token finder</strong></h2><p>We launched <a href="https://tokensaver.fyi/?ref=blog.defisaver.com"><u>Token Saver</u></a>, a new tool that helps you find forgotten or unclaimed crypto assets sitting in old smart wallets.</p><p>Over the years, you have probably interacted with different types of smart wallets across lending protocols and other DeFi projects. Some of these wallets are no longer in use, but can still hold leftover token balances.</p><p>After a little digging, we found more than $50 million worth of recoverable assets, ranging from unclaimed airdrops to tokens left behind after closing or unwinding DeFi positions.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">There's $67M+ in unclaimed tokens sitting in 87K smart wallets all across DeFi.<br><br>We're talking blue chip assets, including:<a href="https://x.com/search?q=%24ETH&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$ETH</a> - $3.4M<a href="https://x.com/search?q=%24USDT&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$USDT</a> - $6.9M<a href="https://x.com/search?q=%24sUSDS&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$sUSDS</a> - $10M<a href="https://x.com/search?q=%24WBTC&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$WBTC</a> - $6M<br><br>So we built a tool that lets you claim the tokens you forgot you had:  <a href="https://t.co/W897AaG6mx?ref=blog.defisaver.com">https://t.co/W897AaG6mx</a> <a href="https://t.co/BJwxmKRx7b?ref=blog.defisaver.com">pic.twitter.com/BJwxmKRx7b</a></p>— DeFi Saver (@DeFiSaver) <a href="https://x.com/DeFiSaver/status/2085030216666378279?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">August 5, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p><a href="https://tokensaver.fyi/?ref=blog.defisaver.com"><u>Token Saver</u></a> makes it easy to check whether any of those assets belong to you. Simply enter your wallet address or ENS, and the tool scans associated smart wallets to show any recoverable tokens, their amounts, chains, and current value.</p><p>If you find something, simply hit <em>Recover</em> to move the assets back to your wallet through DeFi Saver.</p><p>It’s worth checking. Even if you haven’t used DeFi in a while, you might find a few bucks hiding in those old pockets. </p><p>For more on what prompted us to create Token Saver and how we uncovered these forgotten assets, check out our previous <a href="https://blog.defisaver.com/we-found-50m-forgotten-on-smart-wallets-and-created-token-saver/"><u>blog post</u></a>.</p><h2 id="defi-saver-launched-liquidation-protection"><strong>DeFi Saver launched Liquidation Protection</strong></h2><p>We’re introducing a new, minimal automation option designed to protect users from liquidation. And yes, liquidation protection has always been part of the DFS toolkit in the form of Auto-Repay.&nbsp;</p><p>However, we’re making things simpler and far more intuitive.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">What if you just don't get liquidated?<br><br>Today we are introducing Liquidation Protection.<br><br>A minimal automation option that we believe every lending protocol user should enable to avoid liquidation penalties at all times.<br><br>Available now across all of the top DeFi protocols. <a href="https://t.co/KzYxSLUaAL?ref=blog.defisaver.com">pic.twitter.com/KzYxSLUaAL</a></p>— DeFi Saver (@DeFiSaver) <a href="https://x.com/DeFiSaver/status/2086863458554028160?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">August 10, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>Liquidation protection monitors your position 24/7. The moment the health of your position drops to critical levels, it will use the minimum amount of collateral needed to repay a part of your debt.</p><p>Available now for Aave, Morpho, Compound, Fluid, Spark and Maker, across Mainnet, Arbitrum, Optimism, and Base.</p><h2 id="the-first-ever-aave-v3-to-v4-migration-tool-is-now-live-at-dfs"><strong>The first-ever Aave v3 to v4 migration tool is now live at DFS</strong></h2><p>We also made it much easier to move your Aave V3 position to V4.&nbsp;</p><p>With DeFi Saver’s new migration tool, you can now migrate an entire position in a single transaction, without manually unwinding your V3 position and rebuilding it on V4.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">First Aave V3 to V4 migrator is live, powered by <a href="https://x.com/DeFiSaver?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@DeFiSaver</a>. Moving positions between Aave V3 and V4 becomes seamless. <a href="https://t.co/Wy3bKD9Euu?ref=blog.defisaver.com">https://t.co/Wy3bKD9Euu</a></p>— Stani (@StaniKulechov) <a href="https://x.com/StaniKulechov/status/2084690221069709707?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">August 4, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>To be fair, users could already migrate from Aave V3 to V4 using DeFi Saver’s Loan Shifter. The new migration tool simply makes the process much more accessible. Now, users can migrate directly from their Aave V3 dashboard with just a few clicks.</p><h2 id="notify-now-lets-you-monitor-your-portfolio-on-the-go"><strong>Notify now lets you monitor your portfolio on the go</strong></h2><p>Notify lets you set up and edit alerts for safety ratios, supply and borrow caps, and automation triggers, all directly through Telegram.&nbsp;</p><p>You’ll receive an alert whenever one of your chosen thresholds is reached, so you can stay on top of your positions without needing to open the app itself.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Want to monitor your portfolio no matter where you are?<br><br>Now you can. 🛟<br><br>You can easily check on your positions through Telegram and set alerts that'll keep you informed whenever the configured thresholds are met.<br><br>Whether it's monitoring your Safety Ratio, tracking supply and… <a href="https://t.co/it8ioDkfnP?ref=blog.defisaver.com">pic.twitter.com/it8ioDkfnP</a></p>— DeFi Saver (@DeFiSaver) <a href="https://x.com/DeFiSaver/status/2085720327859122524?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">August 7, 2026</a></blockquote>
+<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script></figure><p>And now, you can even view your entire portfolio directly from your phone, be it on Mainnet, Arbitrum, Optimism, or Base.</p><h1 id="defi-saver-stats"><strong>DeFi Saver stats</strong></h1><p>From the beginning of July until now, we’ve seen $ETH climb from around $1,569 to nearly the $2,000 mark toward the end of the month.</p><p>During this period, DeFi Saver made around <strong>10,757 tx</strong>. Out of those, <strong>3,358 </strong>&nbsp;involved swaps and account for approximately <strong>$116M in total volume</strong>. Around <strong>$3.9M</strong> of that amount accounts for Aave V3 users, while another <strong>$1.7M</strong> came from Aave V4.&nbsp;</p><p>Meanwhile,<a href="https://stats.defisaver.com/automation?ref=blog.defisaver.com"> <strong><u>DeFi Saver Automation</u></strong></a> currently manages approximately <strong>$263M </strong>in collateralized assets across <strong>873 user positions</strong>.</p><h2 id="position-of-the-month"><strong>Position of the month</strong></h2><p>For this month’s position analysis, we’ll be brushing up on some basics and taking a look at a seemingly simple, yet potentially risky position on the Ethena Ecosystem market within Aave v4.</p><p>On July 7, 2026, a user opened a 9.5x leverage position by depositing approximately 12.425 sUSDe ($15,470) as collateral and borrowing USDT.</p><p>Since opening the position, the user has not made any adjustments or taken any further actions. This raises an interesting question: why would they be comfortable leaving their position with a safety ratio of just 103.09% (health ratio of&nbsp; 1.03), a level that would typically be considered extremely risky?</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/08/data-src-image-00315977-fc37-4cf1-9935-eeeee0017cbf.png" class="kg-image" alt="" loading="lazy" width="1922" height="1020" srcset="https://blog.defisaver.com/content/images/size/w600/2026/08/data-src-image-00315977-fc37-4cf1-9935-eeeee0017cbf.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/08/data-src-image-00315977-fc37-4cf1-9935-eeeee0017cbf.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/08/data-src-image-00315977-fc37-4cf1-9935-eeeee0017cbf.png 1600w, https://blog.defisaver.com/content/images/2026/08/data-src-image-00315977-fc37-4cf1-9935-eeeee0017cbf.png 1922w" sizes="(min-width: 720px) 720px"></figure><p>Both sUSDe and USDT are stablecoins, so there is seemingly little opportunity to profit from price appreciation while maintaining such a thin liquidation buffer.&nbsp;</p><p>Alas, the key distinction is, of course, that sUSDe is not simply a dollar-pegged stablecoin - it is a yield-bearing asset.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/08/data-src-image-e74d20d3-d293-4168-a1df-89b1b53b2b9a.png" class="kg-image" alt="" loading="lazy" width="1764" height="264" srcset="https://blog.defisaver.com/content/images/size/w600/2026/08/data-src-image-e74d20d3-d293-4168-a1df-89b1b53b2b9a.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/08/data-src-image-e74d20d3-d293-4168-a1df-89b1b53b2b9a.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/08/data-src-image-e74d20d3-d293-4168-a1df-89b1b53b2b9a.png 1600w, https://blog.defisaver.com/content/images/2026/08/data-src-image-e74d20d3-d293-4168-a1df-89b1b53b2b9a.png 1764w" sizes="(min-width: 720px) 720px"></figure><p>Because USDT maintains a very tight 1:1 peg with the U.S. dollar, while sUSDe steadily appreciates through accrued yield, the user's collateral naturally grows over time relative to the borrowed asset. As a result, even though the initial health ratio appears dangerously low, the position is safe either way because of the oracles used- provided USDT maintains its peg and Ethena's yield mechanism continues to function as expected.</p><p>This explains why the user may have been comfortable leaving the position untouched despite what initially appears to be an unusually high liquidation risk.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2026/08/data-src-image-8f9a38fd-5a6a-4eba-9eaf-70707c08f2fa.png" class="kg-image" alt="" loading="lazy" width="1444" height="1484" srcset="https://blog.defisaver.com/content/images/size/w600/2026/08/data-src-image-8f9a38fd-5a6a-4eba-9eaf-70707c08f2fa.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/08/data-src-image-8f9a38fd-5a6a-4eba-9eaf-70707c08f2fa.png 1000w, https://blog.defisaver.com/content/images/2026/08/data-src-image-8f9a38fd-5a6a-4eba-9eaf-70707c08f2fa.png 1444w" sizes="(min-width: 720px) 720px"></figure><p>If they were to close today, they would walk out with approximately 12.603 sUSDe (a profit of 178 sUSDe/$220). The user should, however, keep an eye on that USDT borrow rate. When the position was opened, the borrow rate was around 2.29%, while it sits at 3% now.</p><p>This is where <a href="https://app.defisaver.com/discover/borrow?ref=blog.defisaver.com"><u>DFS Discover</u></a> can come in handy. They can monitor rates across all the markets and protocols we support. And if they find that another protocol is offering better rates, they can simply use Loan Shifter to move their position entirely.&nbsp;</p><p>We do hope you found this edition of the DFS Newsletter informative, and if there are any other topics that you would like us to cover in the future, be sure to let us know via DFS Discord.</p><p>Until the next post, stay safe out there!</p><p><strong>Stay connected:</strong></p><p>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-newsletter-september-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/1920x1080-newsletter-2026-September--1-.jpg 300w,
+                            /content/images/size/w720/2026/09/1920x1080-newsletter-2026-September--1-.jpg 720w,
+                            /content/images/size/w960/2026/09/1920x1080-newsletter-2026-September--1-.jpg 960w,
+                            /content/images/size/w1200/2026/09/1920x1080-newsletter-2026-September--1-.jpg 1200w,
+                            /content/images/size/w2000/2026/09/1920x1080-newsletter-2026-September--1-.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/1920x1080-newsletter-2026-September--1-.jpg"
+                    alt="DeFi Saver Newsletter: September 2026"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver Newsletter: September 2026</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">A look at some of August’s ecosystem happenings, the latest DeFi Saver updates, and platform stats.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-10">Sep 10, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-newsletter-july-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/07/1920x1080-newsletter-2026-July.jpg 300w,
+                            /content/images/size/w720/2026/07/1920x1080-newsletter-2026-July.jpg 720w,
+                            /content/images/size/w960/2026/07/1920x1080-newsletter-2026-July.jpg 960w,
+                            /content/images/size/w1200/2026/07/1920x1080-newsletter-2026-July.jpg 1200w,
+                            /content/images/size/w2000/2026/07/1920x1080-newsletter-2026-July.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/07/1920x1080-newsletter-2026-July.jpg"
+                    alt="DeFi Saver Newsletter: July 2026"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver Newsletter: July 2026</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Catch up on the biggest ecosystem developments, the latest DeFi Saver updates, and everything you may have missed over the past month.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-07-10">Jul 10, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-newsletter-june-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/1920x1080-newsletter-2026-June.jpg 300w,
+                            /content/images/size/w720/2026/06/1920x1080-newsletter-2026-June.jpg 720w,
+                            /content/images/size/w960/2026/06/1920x1080-newsletter-2026-June.jpg 960w,
+                            /content/images/size/w1200/2026/06/1920x1080-newsletter-2026-June.jpg 1200w,
+                            /content/images/size/w2000/2026/06/1920x1080-newsletter-2026-June.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/1920x1080-newsletter-2026-June.jpg"
+                    alt="DeFi Saver Newsletter: June 2026"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver Newsletter: June 2026</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Our DFS x Hyperliquid integration takes center stage as we launch our first-ever 50,000 USDC DeFi Saver Rewards campaign. Season 1 is already in full swing, so read on for more details on eligibility, rewards, and how to participate.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-06-10">Jun 10, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

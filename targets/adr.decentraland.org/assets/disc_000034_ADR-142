@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Technical Assessment for the Extended Passport</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-142" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-142" />
+    <meta property="og:title" content="Technical Assessment for the Extended Passport" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-142: Technical Assessment for the Extended Passport</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-25T00:00:00.000Z">2022-11-25</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-142"
+              >https://adr.decentraland.org/adr/ADR-142</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/manumena">manumena</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-142-extended-passport-support.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-142-extended-passport-support.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-142-extended-passport-support.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The Extended Passport view for Decentraland's Explorer requires storing and retrieving data
+      from profiles to display NFT collectibles, blocking users, adding friends, and initiating
+      chats. This document outlines the necessary requirements and performance considerations for
+      the Catalyst, including the introduction of a user through the &quot;description&quot; field
+      in profiles, the use of the &quot;blocked&quot; field to display blocked users, and the
+      creation of new endpoints in lambdas for each type of item. The document also notes that the
+      Explorer team should implement lazy loading and pagination to improve performance and
+      scalability, as some users may have more than 1,000 NFTs. The document also provides details
+      on the various endpoints that will be used to retrieve this data.
+    </p>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <p>A New Passport view is being developed by the Explorer Team.</p>
+    <p>
+      This view requires storing some information in the profile entity and retrieving other data
+      (such as collectibles) to be displayed. It also allows blocking users, adding a user as a
+      friend or initiating a chat.
+    </p>
+    <h2>
+      <a id="requirements" class="anchor" aria-hidden="true" href="#requirements"></a>Requirements
+    </h2>
+    <p>The applicable requirements from the Catalyst point of view:</p>
+    <ol>
+      <li>
+        <p>
+          Intro of a user: use the &quot;description&quot; field from profiles to use in the
+          &quot;Intro&quot; section.
+        </p>
+      </li>
+      <li>
+        <p>
+          Block/Unblock users: use the &quot;blocked&quot; field from profiles to see/report blocked
+          users.
+        </p>
+      </li>
+      <li>
+        <p>
+          Equipped wearables: take the information from the profile. There are the equipped
+          wearables, emotes and DCL name.
+        </p>
+      </li>
+      <li>
+        <p>
+          Items: wearables/emotes/names/lands: new endpoints will be created in
+          <a href="https://github.com/decentraland/lambdos">lambdos</a> for each type of item.
+        </p>
+      </li>
+      <li>
+        <p>
+          Guest: passport for guest users will show only name and description, there is nothing to
+          do for guests from the Catalyst end.
+        </p>
+      </li>
+      <li>
+        <p>
+          Social network links: this information is not currently available. It will be displayed in
+          the profile under <code>socialLinks</code>.
+        </p>
+      </li>
+    </ol>
+    <h2>
+      <a id="performance" class="anchor" aria-hidden="true" href="#performance"></a>Performance
+    </h2>
+    <p>To load a passport, 5 requests to a Catalyst (lambdas) need to be made:</p>
+    <ol>
+      <li><code>lambdos/profiles</code></li>
+      <li><code>lambdos/nfts/wearables/:address</code></li>
+      <li><code>lambdos/nfts/emotes/:address</code></li>
+      <li><code>lambdos/nfts/lands/:address</code></li>
+      <li><code>lambdos/nfts/names/:address</code></li>
+    </ol>
+    <p>
+      Once this information is obtained, to display wearables and emotes a few extra requests will
+      be needed for each emote/wearable to download their image/thumbnail. This does not scale
+      because some users have more than 1k NFTs. So the Explorer should implement a lazy loading
+      mechanism (for image/thumbnail) as the user browses the collectibles.
+    </p>
+    <p>
+      All endpoints except <code>/profiles</code> are expensive requests. Internally, endpoints 2 to
+      5 make queries to TheGraph to check owned NFTs urns and then to the Content Server to get the
+      definitions. Currently, endpoints 2 and 3 are not paginated, so making a query for a user that
+      owns more than 1k wearables would be considerably heavy. Also, sometimes queries to TheGraph
+      are slow. So to improve this situation the endpoints from 2 to 5 should be paginated.
+    </p>
+    <h3><a id="pagination" class="anchor" aria-hidden="true" href="#pagination"></a>Pagination</h3>
+    <p>
+      The page number and size will be dynamic for every endpoint, received as query parameters.
+    </p>
+    <ul>
+      <li><code>pageSize: number</code> (optional)</li>
+      <li><code>pageNum: number</code> (optional)</li>
+    </ul>
+    <p>
+      <b>Pagination will be optional</b>: if any of this parameters is not present, the response
+      won't be paginated.
+    </p>
+    <h3><a id="wearables" class="anchor" aria-hidden="true" href="#wearables"></a>Wearables</h3>
+    <p>
+      The wearables are searched in 2 different collections: <b>ethereum</b> and <b>matic</b>. That
+      involves doing 2 different queries to TheGraph.
+    </p>
+    <p>
+      To be able to return a paginated and sorted response, a full query is made for both, then that
+      results are merged into a single one, then sorted and stored in a LRU cache where the key is
+      the address. Paginated requests are resolved using the cached data.
+    </p>
+    <p>For the rest of the paginated endpoints, queries to TheGraph are being paginated.</p>
+    <h3><a id="order" class="anchor" aria-hidden="true" href="#order"></a>Order</h3>
+    <p>
+      Items displayed in each endpoint's response will be ordered descending by the
+      <code>transferredAt</code> field of the <code>NFT</code> entity (representing the date in
+      which the NFT was received).
+    </p>
+    <p>
+      Wearables can also be ordered descending by the <code>rarity</code> field, adding
+      <code>orderBy=rarity</code> to the query parameters.
+    </p>
+    <h2>
+      <a id="endpoints-details" class="anchor" aria-hidden="true" href="#endpoints-details"></a
+      >Endpoints details
+    </h2>
+    <ul>
+      <li><code> POST lambdos/profiles</code> receives</li>
+    </ul>
+    <pre><code>{
+  ids: [&quot;0x5e5d9d1dfd87e9b8b069b8e5d708db92be5ade99&quot;]
+}
+</code></pre>
+    <p>returns</p>
+    <pre><code>[
+    {
+        &quot;timestamp&quot;: 1668115477142,
+        &quot;avatars&quot;: [
+            {
+                &quot;hasClaimedName&quot;: false,
+                &quot;name&quot;: &quot;cryptonico#e602&quot;,
+                &quot;description&quot;: &quot;&quot;,
+                &quot;tutorialStep&quot;: 256,
+                &quot;userId&quot;: &quot;0xa87d168717538e86d71ac48baccaeb84162de602&quot;,
+                &quot;email&quot;: &quot;&quot;,
+                &quot;ethAddress&quot;: &quot;0xa87d168717538e86d71ac48baccaeb84162de602&quot;,
+                &quot;version&quot;: 40,
+                &quot;socialLinks&quot;: [&quot;https://github.com/username&quot;]
+                &quot;avatar&quot;: {
+                    &quot;bodyShape&quot;: &quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;,
+                    &quot;wearables&quot;: [
+                        &quot;urn:decentraland:matic:collections-v2:0x293d1ae40b28c39d7b013d4a1fe3c5a8c016bf19:1&quot;,
+                        &quot;urn:decentraland:matic:collections-v2:0x74786778c018a683d45ad1bf61e94767dbefbbe7:1&quot;
+                    ],
+                    &quot;emotes&quot;: [
+                        {
+                            &quot;slot&quot;: 0,
+                            &quot;urn&quot;: &quot;handsair&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 1,
+                            &quot;urn&quot;: &quot;urn:decentraland:matic:collections-v2:0xf9d6b233594b56fde782a247b4647a4a689f50fe:0&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 2,
+                            &quot;urn&quot;: &quot;urn:decentraland:matic:collections-v2:0xa25c20f58ac447621a5f854067b857709cbd60eb:7&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 3,
+                            &quot;urn&quot;: &quot;dance&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 4,
+                            &quot;urn&quot;: &quot;urn:decentraland:matic:collections-v2:0x875146d1d26e91c80f25f5966a84b098d3db1fc8:1&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 5,
+                            &quot;urn&quot;: &quot;clap&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 6,
+                            &quot;urn&quot;: &quot;money&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 7,
+                            &quot;urn&quot;: &quot;kiss&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 8,
+                            &quot;urn&quot;: &quot;headexplode&quot;
+                        },
+                        {
+                            &quot;slot&quot;: 9,
+                            &quot;urn&quot;: &quot;shrug&quot;
+                        }
+                    ],
+                    &quot;snapshots&quot;: {
+                        &quot;body&quot;: &quot;https://peer.decentraland.org/content/contents/bafkreidco3karzu2witrs6j5xav4cbq3cceytaa7qgyoz723v2a7n6tjv4&quot;,
+                        &quot;face256&quot;: &quot;https://peer.decentraland.org/content/contents/bafkreib23wme2vvilbipx2nj7vfkcmpodibyqpzqsbqrbpwjox2w7jmqea&quot;
+                    },
+                    &quot;eyes&quot;: {
+                        &quot;color&quot;: {
+                            &quot;r&quot;: 0.37109375,
+                            &quot;g&quot;: 0.22265625,
+                            &quot;b&quot;: 0.1953125,
+                            &quot;a&quot;: 1
+                        }
+                    },
+                    &quot;hair&quot;: {
+                        &quot;color&quot;: {
+                            &quot;r&quot;: 0.234375,
+                            &quot;g&quot;: 0.12890625,
+                            &quot;b&quot;: 0.04296875,
+                            &quot;a&quot;: 1
+                        }
+                    },
+                    &quot;skin&quot;: {
+                        &quot;color&quot;: {
+                            &quot;r&quot;: 0.94921875,
+                            &quot;g&quot;: 0.76171875,
+                            &quot;b&quot;: 0.6484375,
+                            &quot;a&quot;: 1
+                        }
+                    }
+                },
+                &quot;interests&quot;: [],
+                &quot;unclaimedName&quot;: &quot;cryptonico&quot;,
+                &quot;hasConnectedWeb3&quot;: true,
+                &quot;muted&quot;: []
+            }
+        ]
+    }
+]
+</code></pre>
+    <ul>
+      <li>
+        <code>GET lambdos/nfts/wearables/{address}?page_size={size}&amp;page_num={num}</code>
+        returns
+      </li>
+    </ul>
+    <pre><code>{
+    wearables: [
+        {
+            &quot;urn&quot;: &quot;urn:decentraland:matic:collections-v2:0x08d131cfa304c3b47f9c57f95e6c4e5548d25bb4:0&quot;,
+            &quot;contractAddress&quot;: &quot;0x4cd15dcd96362cf85e19039c3c2d661e5e43145e&quot;,
+            &quot;image&quot;: &quot;https://peer-lb.decentraland.org/lambdas/collections/contents/urn:decentraland:matic:collections-v2:0x08d131cfa304c3b47f9c57f95e6c4e5548d25bb4:0/thumbnail&quot;,
+            &quot;name&quot;: &quot; Red Bottom Loafers + Gold Gun &quot;,
+            &quot;description&quot;: &quot;Red Bottom Loafers + Gold Gun by The Gold Guy &quot;,
+            &quot;rarity&quot;: &quot;mythic&quot;,
+            &quot;individualData&quot;: [
+                {
+                    &quot;id&quot;: &quot;0x08d131cfa304c3b47f9c57f95e6c4e5548d25bb4-6&quot;,
+                    &quot;tokenId&quot;: &quot;2316870416708258107354196609040749511015692098812080447594841505820&quot;,
+                    &quot;transferredAt&quot;: &quot;1643329940&quot;,
+                    &quot;price&quot;: &quot;1000000000000000000000&quot;
+                },
+                {
+                    &quot;id&quot;: &quot;0x08d131cfa304c3b47f9c57f95e6c4e5548d25bb4-7&quot;,
+                    &quot;tokenId&quot;: &quot;2316870416708258107354196609040749511015692098812080447594841505820&quot;,
+                    &quot;transferredAt&quot;: &quot;1643329940&quot;,
+                    &quot;price&quot;: &quot;2000000000000000000000&quot;
+                }
+            ]
+        }
+    ],
+    pageNum: 1,
+    pageSize: 1,
+    totalAmount: 1
+}
+</code></pre>
+    <ul>
+      <li>
+        <code>GET lambdos/nfts/emotes/{address}?page_size={size}&amp;page_num={num}</code> returns
+      </li>
+    </ul>
+    <pre><code>{
+    emotes: [
+        {
+            &quot;urn&quot;: &quot;urn:decentraland:matic:collections-v2:0x016a61feb6377239e34425b82e5c4b367e52457f:3&quot;,
+            &quot;id&quot;: &quot;0x016a61feb6377239e34425b82e5c4b367e52457f-315936875005671560093754083051011296956685286201647333762932932609&quot;,
+            &quot;contractAddress&quot;: &quot;0x4cd15dcd96362cf85e19039c3c2d661e5e43145e&quot;,
+            &quot;tokenId&quot;: &quot;35&quot;,
+            &quot;image&quot;: &quot;https://peer-lb.decentraland.org/lambdas/collections/contents/urn:decentraland:matic:collections-v2:0x016a61feb6377239e34425b82e5c4b367e52457f:3/thumbnail&quot;,
+            &quot;createdAt&quot;: &quot;1661362770&quot;,
+            &quot;name&quot;: &quot;The Critic&quot;,
+            &quot;description&quot;: &quot;Metaverse Art Week 2022 emote.&quot;,
+            &quot;rarity&quot;: &quot;rare&quot;,
+            &quot;price&quot;: &quot;0&quot;
+        }
+    ],
+    pageNum: 1,
+    pageSize: 1
+}
+</code></pre>
+    <ul>
+      <li>
+        <code>GET lambdos/nfts/lands/{address}?page_size={size}&amp;page_num={num}</code> returns
+      </li>
+    </ul>
+    <pre><code>{
+    lands: [
+       {
+            &quot;name&quot;: &quot;First Estate Block&quot;,
+            &quot;contractAddress&quot;: &quot;0x959e104e1a4db6317fa58f8295f586e1a978c297&quot;,
+            &quot;tokenId&quot;: &quot;3084&quot;,
+            &quot;category&quot;: &quot;estate&quot;,
+            &quot;description&quot;: &quot;The first estate to be ever created in the Metaverse&quot;,
+            &quot;price&quot;: &quot;2000000000000000000000000&quot;,
+            &quot;image&quot;: &quot;https://api.decentraland.org/v1/estates/1/map.png&quot;
+        },
+        {
+            &quot;name&quot;: &quot;HalfMoonLand&quot;,
+            &quot;contractAddress&quot;: &quot;0xf87e31492faf9a91b02ee0deaad50d51d56d5d4d&quot;,
+            &quot;tokenId&quot;: &quot;207&quot;,
+            &quot;category&quot;: &quot;parcel&quot;,
+            &quot;x&quot;: &quot;-69&quot;,
+            &quot;y&quot;: &quot;-21&quot;,
+            &quot;description&quot;: &quot;&quot;,
+            &quot;price&quot;: &quot;14512000000000000000000&quot;,
+            &quot;image&quot;: &quot;https://api.decentraland.org/v1/parcels/-69/-21/map.png&quot;
+        }
+    ],
+    pageNum: 1,
+    pageSize: 2
+}
+</code></pre>
+    <ul>
+      <li>
+        <code>GET lambdos/nfts/names/{address}?page_size={size}&amp;page_num={num}</code> returns
+      </li>
+    </ul>
+    <pre><code>{
+    names: [
+       {
+            &quot;name&quot;: &quot;DarthSith&quot;,
+            &quot;contractAddress&quot;: &quot;0x2a187453064356c898cae034eaed119e1663acb8&quot;,
+            &quot;tokenId&quot;: &quot;51902908726686475638568304069332550334313854479498974325587989671351389468210&quot;,
+            &quot;price&quot;: &quot;62000000000000000000000&quot;
+        }
+    ],
+    pageNum: 1,
+    pageSize: 1
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

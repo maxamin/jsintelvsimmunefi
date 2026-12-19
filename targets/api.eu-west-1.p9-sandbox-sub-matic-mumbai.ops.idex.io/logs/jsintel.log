@@ -1,0 +1,24 @@
+2026-10-11T13:50:52Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T13:50:52Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T13:50:52Z [INFO] Crawl scope anchored to authorized scope: api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io
+2026-10-11T13:50:52Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T13:50:54Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/assets/services.txt
+2026-10-11T13:50:54Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T13:50:57Z [INFO] Seed https://api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io resolved to https://api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/
+2026-10-11T13:50:57Z [INFO] Crawl scope (registered domains): api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io
+2026-10-11T13:50:57Z [INFO] Crawling with katana (depth 5)
+2026-10-11T13:50:57Z [INFO] Verbose crawl of: https://api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/
+2026-10-11T13:51:08Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-11T13:51:08Z [INFO] Crawler discovered 1 candidate assets
+2026-10-11T13:51:08Z [INFO] Classified 1 assets
+2026-10-11T13:51:17Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/reports/assets.json
+2026-10-11T13:51:18Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/reports
+2026-10-11T13:51:18Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T13:51:18Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T13:51:19Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T13:51:23Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io)
+2026-10-11T13:51:23Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/reports/fuzz.json
+2026-10-11T13:51:23Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T13:51:25Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.eu-west-1.p9-sandbox-sub-matic-mumbai.ops.idex.io/reports (see triage.html)

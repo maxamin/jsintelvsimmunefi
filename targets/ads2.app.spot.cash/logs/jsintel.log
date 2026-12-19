@@ -1,0 +1,24 @@
+2026-10-10T08:48:08Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T08:48:08Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T08:48:08Z [INFO] Crawl scope anchored to authorized scope: ads2.app.spot.cash
+2026-10-10T08:48:08Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-10T08:48:12Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/ads2.app.spot.cash/assets/services.txt
+2026-10-10T08:48:12Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T08:48:13Z [INFO] Seed https://ads2.app.spot.cash resolved to https://ads2.app.spot.cash/
+2026-10-10T08:48:13Z [INFO] Crawl scope (registered domains): ads2.app.spot.cash
+2026-10-10T08:48:13Z [INFO] Crawling with katana (depth 5)
+2026-10-10T08:48:14Z [INFO] Verbose crawl of: https://ads2.app.spot.cash/
+2026-10-10T08:48:25Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-10T08:48:25Z [INFO] Crawler discovered 1 candidate assets
+2026-10-10T08:48:26Z [INFO] Classified 1 assets
+2026-10-10T08:48:31Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/ads2.app.spot.cash/reports/assets.json
+2026-10-10T08:48:32Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/ads2.app.spot.cash/reports
+2026-10-10T08:48:32Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-10T08:48:32Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T08:48:33Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-10T08:48:39Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: ads2.app.spot.cash)
+2026-10-10T08:48:39Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/ads2.app.spot.cash/reports/fuzz.json
+2026-10-10T08:48:39Z [INFO] Active form stage (fill + trigger JS/XHR; scope: ads2.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-10T08:48:44Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/ads2.app.spot.cash/reports (see triage.html)

@@ -1,0 +1,75 @@
+[
+  {
+    "host": "bridge.test.sovryn.app",
+    "risk_score": 620,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 620,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 8,
+      "medium": 7,
+      "low": 10
+    },
+    "finding_count": 27,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "critical",
+        "value": "loca...ne 2 (len 42)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tf+p (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...V213 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZDB0 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...T05D (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...u8io (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tnwK (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 17,
+    "sensitive_endpoints": []
+  }
+]

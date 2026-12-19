@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ideas - Sommelier Finance</title>
+    <link>https://community.sommelier.finance/c/ideas/9</link>
+    <description>Topics in the &#39;Ideas&#39; category Changes to the Sommelier protocol all start with an idea.</description>
+    
+    <atom:link href="https://community.sommelier.finance/c/ideas/9.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.sommelier.finance/c/ideas/9.md" rel="alternate" type="text/markdown" />
+      <lastBuildDate>Thu, 15 Jun 2023 16:32:32 +0000</lastBuildDate>
+        <item>
+          <title>Feeless Cellar Access</title>
+          <dc:creator><![CDATA[JakeW]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <p>The Protocol already covers all trade fees within a cellar.  Does it make sense for the Protocol to cover the fees to enter and exit a cellar?  It seems like this would remove a barrier to entry for users with smaller positions when fees are high on the Eth network.</p>
+<p>Until the Protocol is producing enough revenue to cover the fees, I think this could potentially be a good use of community pool funds to increase users.  Maybe put up a proposal to create a small bank of funds to be used for fees?  It could be voted on to replenish as needed.  Once the Protocol has enough AUM, I think this bank could be allowed to run dry and then switch to using revenue generated from cellar performance fees to cover cellar entry/exit fees.</p>
+<p>Thoughts?</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/feeless-cellar-access/1137">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/feeless-cellar-access/1137</link>
+          <pubDate>Thu, 15 Jun 2023 16:32:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-1137</guid>
+          <source url="https://community.sommelier.finance/t/feeless-cellar-access/1137.rss">Feeless Cellar Access</source>
+        </item>
+        <item>
+          <title>Axelar Powered Sommelier Cellars</title>
+          <dc:creator><![CDATA[Zaki]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <h1><a name="p-2388-axelar-power-sommelier-cellars-1" class="anchor" href="https://community.sommelier.finance#p-2388-axelar-power-sommelier-cellars-1" aria-label="Heading link"></a>Axelar power sommelier cellars</h1>
+<p>Sommelier has completed research and is beginning development into an extension to the protocol that would enable executing strategies over the Axelar bridge protocol.</p>
+<p>This implementation would use the Native Cosmos to EVM generalized message passing system on the Axelar bridge to enable Somm to execute strategies via Axelar.</p>
+<p>Strategies on Ethereum L1 would continue to use the the Gravity Bridge system.</p>
+<p>The Benefits of Axelar</p>
+<ol>
+<li>Axelar allows sommelier strategists to immediately get access to the full set of supported EVM chains via Axelar. This means Arbitrum and Avalanche would be immediately accessible and we get instant support new chains as Axelar launches new integrations.</li>
+<li>Minimizing Sommelier Validator requirements. Using Axelar means that validator requirements would become stable for the foreseeable expansion of the Sommelier protocol to many more strategies.</li>
+<li>IBC driven composability: Axelar powered cellars provide native composability with IBC and create a path towards deeper Cosmos native integrations with Sommelier.</li>
+</ol>
+<p>Disadvantages</p>
+<ol>
+<li>Dependence on security of Axelar: The liveness and security of the Axelar chain and protocol will become a dependency and risk to Cellar users. An attack on the Axelar protocol might make it so that a strategist is unable to rebalance a strategy or even enable a take over of the capabilities of sommelier governance and strategist functionality within the protocol. Sommelier Validators use the steward application to restrict function calls and ensure that their strong checks on important functions within the cellar. This can prevent adding potentially malicious protocols to the strategy or enable strategist to enter into harmful positions. This capability relies on the security of underlying bridge. If Axelar is compromised, the attacker will subvert the protections offered by steward and only defenses in the smart contract of Sommelier will remain.  As a threat to a Cellar user, a corrupted Axelar is the same a corrupting the Sommelier validator set.</li>
+<li>Reduced control over speed and quality of strategy execution: Using a native bridge enables Sommelier protocol developers to tweak and update the performance of Steward to modify execution of transactions. The Axelar Corks will rely much more on the Axelar protocols and general improvements on the GMP system.</li>
+</ol>
+<p>Alternatives</p>
+<ol>
+<li>Deploying a multichain Gravity bridge, Sommelier has done extensive research and prototyping of a multichain gravity bridge but there would be considerably more work and an substantial on going maintainence of the system in production</li>
+<li>Tendermint to EVM light clients. Teams like Polymer have made progress on developing system enable affordable Tendermint light clients to be embedded in EVMs as a building block towards full IBC compatibility. This system is very promising as an alternative to gravity bridge architectures but is still much further from production readiness.</li>
+</ol>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/axelar-powered-sommelier-cellars/1091">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/axelar-powered-sommelier-cellars/1091</link>
+          <pubDate>Mon, 27 Mar 2023 07:39:21 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-1091</guid>
+          <source url="https://community.sommelier.finance/t/axelar-powered-sommelier-cellars/1091.rss">Axelar Powered Sommelier Cellars</source>
+        </item>
+        <item>
+          <title>Discord channel with task for arts</title>
+          <dc:creator><![CDATA[levdeviatkin]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <p>Add channel to Sommelier Discord where team will post what they need to be done. For example design for AMA or some info graphic or translation of some documentation and other stuff.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/discord-channel-with-task-for-arts/1024">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/discord-channel-with-task-for-arts/1024</link>
+          <pubDate>Fri, 18 Nov 2022 20:46:24 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-1024</guid>
+          <source url="https://community.sommelier.finance/t/discord-channel-with-task-for-arts/1024.rss">Discord channel with task for arts</source>
+        </item>
+        <item>
+          <title>Commemorate the first 1000 wallets！</title>
+          <dc:creator><![CDATA[corner354]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <p>Based on the proposal SIPS-002 and taking into account the current progress of the sommelier development, is it possible to airdrop the first 1000 wallets using the sommelier app? It is currently known that there are 881 snapshot addresses of UNI in SIPS-002. Is it possible to airdrop the remaining 119 addresses? The reasons are as follows:</p>
+<ol>
+<li>Commemorate the sommelier event, commemorate the first 1000 wallets, commemorate 2021.</li>
+<li>Considering that the SIPS-002 proposal has been passed, and the time distribution of the interaction of these 119 addresses is not concentrated, we can think that the possibility of airdrop hunters in these 119 addresses is very small, and they are all followers who continue to pay attention to the project. , Deserve to be rewarded.</li>
+<li>The small number of 119 addresses will not affect the token economy system of the sommelier.</li>
+</ol>
+            <p><small>3 posts - 2 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/commemorate-the-first-1000-wallets/516">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/commemorate-the-first-1000-wallets/516</link>
+          <pubDate>Mon, 03 Jan 2022 07:11:58 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-516</guid>
+          <source url="https://community.sommelier.finance/t/commemorate-the-first-1000-wallets/516.rss">Commemorate the first 1000 wallets！</source>
+        </item>
+        <item>
+          <title>Idea to allocate part of treasury for early app users</title>
+          <dc:creator><![CDATA[SpartakBGN]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <p>Hi, Sommeliers🍷<br>
+As many others I used Sommelier app for lping v2 and v3, we gave feedbacks, finding bugs, paid big eth fees.</p>
+<p>Maybe it will be a good idea to allocate part of treasury(OnChain Governance) for early users of Sommelier app?</p>
+<p>This will help to involve early adopters in project, to feel part of it and will start real governace, where more people will have vote power.</p>
+<p>What do you think?</p>
+            <p><small>8 posts - 8 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/idea-to-allocate-part-of-treasury-for-early-app-users/84">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/idea-to-allocate-part-of-treasury-for-early-app-users/84</link>
+          <pubDate>Tue, 12 Oct 2021 21:48:43 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-84</guid>
+          <source url="https://community.sommelier.finance/t/idea-to-allocate-part-of-treasury-for-early-app-users/84.rss">Idea to allocate part of treasury for early app users</source>
+        </item>
+        <item>
+          <title>About the Ideas category</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Ideas</category>
+          <description><![CDATA[
+            <p>Changes to the Sommelier protocol all start with an idea.</p>
+            <p><small>3 posts - 3 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/about-the-ideas-category/21">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/about-the-ideas-category/21</link>
+          <pubDate>Fri, 03 Sep 2021 11:18:45 +0000</pubDate>
+          <discourse:topicPinned>Yes</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-21</guid>
+          <source url="https://community.sommelier.finance/t/about-the-ideas-category/21.rss">About the Ideas category</source>
+        </item>
+  </channel>
+</rss>

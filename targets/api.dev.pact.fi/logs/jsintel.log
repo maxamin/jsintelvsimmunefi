@@ -1,0 +1,24 @@
+2026-10-11T13:48:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T13:48:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T13:48:33Z [INFO] Crawl scope anchored to authorized scope: api.dev.pact.fi
+2026-10-11T13:48:33Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T13:48:36Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.dev.pact.fi/assets/services.txt
+2026-10-11T13:48:36Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T13:48:37Z [INFO] Seed https://api.dev.pact.fi resolved to https://api.dev.pact.fi/
+2026-10-11T13:48:37Z [INFO] Crawl scope (registered domains): api.dev.pact.fi
+2026-10-11T13:48:37Z [INFO] Crawling with katana (depth 5)
+2026-10-11T13:48:37Z [INFO] Verbose crawl of: https://api.dev.pact.fi/
+2026-10-11T13:48:48Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-11T13:48:48Z [INFO] Crawler discovered 1 candidate assets
+2026-10-11T13:48:48Z [INFO] Classified 1 assets
+2026-10-11T13:48:56Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.dev.pact.fi/reports/assets.json
+2026-10-11T13:48:56Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.dev.pact.fi/reports
+2026-10-11T13:48:57Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T13:48:57Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T13:48:57Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T13:49:02Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.dev.pact.fi)
+2026-10-11T13:49:03Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.dev.pact.fi/reports/fuzz.json
+2026-10-11T13:49:03Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.dev.pact.fi)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T13:49:06Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.dev.pact.fi/reports (see triage.html)

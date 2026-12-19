@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ethereum API providers</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-72" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-72" />
+    <meta property="og:title" content="Ethereum API providers" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-72: Ethereum API providers</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-06-06T00:00:00.000Z">2022-06-06</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-72"
+              >https://adr.decentraland.org/adr/ADR-72</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/2fd">2fd</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-72-ethereum-api-provider.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-72-ethereum-api-provider.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-72-ethereum-api-provider.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Some of our services depend on a ethereum/polygon rpc provider, including wallet connect and
+      catalyst, this dependency generates a single point of failure where any downtime of this
+      provider is a downtime in our services. In order to make our system more resilient we need a
+      way to distribute this charge over multiples provider and fallback any request those service
+      that are down to other that is not
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <p>We proposed a Cloudflare worker that ack as a load balancer between any provider we chose</p>
+    <h3><a id="pros" class="anchor" aria-hidden="true" href="#pros"></a>Pros</h3>
+    <ul>
+      <li>Single deploy solution: any change can be deploy to all service at the same time</li>
+      <li>Single implementation solution: preventing bugs from differences between environments</li>
+      <li>Keeps provider's key as secret</li>
+      <li>Allow us to precisely control what can be done with our services</li>
+      <li>Allow us to precisely monitor each provider</li>
+      <li>An estimated non-significative cost increase</li>
+    </ul>
+    <h3><a id="con" class="anchor" aria-hidden="true" href="#con"></a>Con</h3>
+    <ul>
+      <li>Additional infra-structure to maintain</li>
+      <li>We will move our Single point of failure from our providers to Cloudflare</li>
+    </ul>
+    <h2>
+      <a
+        id="load-balancer-algorithm"
+        class="anchor"
+        aria-hidden="true"
+        href="#load-balancer-algorithm"
+      ></a
+      >Load Balancer Algorithm
+    </h2>
+    <ol>
+      <li>Ethereum RPC Request reach the Worker</li>
+      <li>Create a new instance of <code>ProviderHandler</code></li>
+      <li>Validate the Request (if it is invalid returns <code>400</code>)</li>
+      <li>Randomly selected a Provider (if there is no more providers returns <code>503</code>)</li>
+      <li>Check if the Provider supports the network (if not go to step <code>4</code>)</li>
+      <li>
+        Check if the Provider supports the protocol (http or ws, if not go to step <code>4</code>)
+      </li>
+      <li>Forward request to the provider</li>
+      <li>
+        Check response status code (if greater or equalt to <code>500</code> go to step
+        <code>4</code>)
+      </li>
+      <li>Forward response to the user</li>
+    </ol>
+    <pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; ProviderHandler: Ethereum RPC Request
+
+  state check_provider &lt;&lt;choice&gt;&gt;
+  state check_network &lt;&lt;choice&gt;&gt;
+  state check_protocol &lt;&lt;choice&gt;&gt;
+  state check_response &lt;&lt;choice&gt;&gt;
+
+  ProviderList --&gt; ProviderHandler
+  ProviderHandler --&gt; CheckRequest
+  CheckRequest --&gt; [*]: Invalid Request
+
+  CheckRequest --&gt; PopProviderFromList
+  PopProviderFromList --&gt; check_provider
+  check_provider --&gt; CheckNetwork: Provider Selected
+  check_provider --&gt; [*]: No more providers
+
+  CheckNetwork --&gt; check_network
+  check_network --&gt; PopProviderFromList: Network not supported
+  check_network --&gt; CheckProtocol: Network supported
+
+  CheckProtocol --&gt; check_protocol
+  check_protocol --&gt; PopProviderFromList: Protocol not supported
+  check_protocol --&gt; fetch: Protocol supported
+
+  fetch --&gt; check_response
+  check_response --&gt; PopProviderFromList: HTTP Code &gt;= 500
+  check_response --&gt; [*]: HTTP Code &lt; 500
+</code></pre>
+    <h3>
+      <a id="implementation-api" class="anchor" aria-hidden="true" href="#implementation-api"></a
+      >Implementation API
+    </h3>
+    <p>
+      <code>ProtocolUpgrade</code> defines if a request should be done over https or should be
+      upgraded to websocket
+    </p>
+    <pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">ProtocolUpgrade</span> {
+  https = <span class="hljs-string">&quot;https&quot;</span>,
+  websocket = <span class="hljs-string">&quot;websocket&quot;</span>
+}
+</code></pre>
+    <p><code>Network</code> defines the target network</p>
+    <pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Network</span> {
+  mainnet = <span class="hljs-string">&quot;mainnet&quot;</span>,
+  ropsten = <span class="hljs-string">&quot;ropsten&quot;</span>,
+  goerli = <span class="hljs-string">&quot;goerli&quot;</span>,
+  rinkeby = <span class="hljs-string">&quot;rinkeby&quot;</span>,
+  kovan = <span class="hljs-string">&quot;kovan&quot;</span>,
+  polygon = <span class="hljs-string">&quot;polygon&quot;</span>,
+  mumbai = <span class="hljs-string">&quot;mumbai&quot;</span>
+}
+</code></pre>
+    <p>
+      <code>Provider</code> is the interface that needs to be implemented once per ethereum provider
+    </p>
+    <pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ProviderURLOptions</span> = {
+  <span class="hljs-attr">upgrade</span>: <span class="hljs-title class_">ProtocolUpgrade</span>
+  <span class="hljs-attr">network</span>: <span class="hljs-title class_">Network</span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Provider</span> {
+  <span class="hljs-comment">/**
+   * resolves the url to be fetched, if the network
+   * or the protocol is not supported by the provider
+   * should return `null`
+   */</span>
+  <span class="hljs-title function_">getTargetUrl</span>(<span class="hljs-attr">options</span>: <span class="hljs-title class_">ProviderURLOptions</span>): <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span>
+}
+</code></pre>
+    <p>
+      <code>ProviderHandler</code> handle a request and returns the response of the provider if the
+      provider responds with a server error it's retry the request with a different provider if all
+      providers fails responds with and error
+    </p>
+    <pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ProviderHandler</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"><span class="hljs-keyword">private</span> <span class="hljs-attr">providers</span>: <span class="hljs-title class_">Provider</span>[] = []</span>) {}
+
+  <span class="hljs-comment">/**
+   * Add a new provider
+   */</span>
+  <span class="hljs-title function_">add</span>(<span class="hljs-params"><span class="hljs-attr">provider</span>: <span class="hljs-title class_">Provider</span></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">providers</span>.<span class="hljs-title function_">push</span>(provider)
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>
+  }
+
+  <span class="hljs-comment">/**
+   * Check if the a request should be upgraded to websocket
+   */</span>
+  <span class="hljs-title function_">getProtocol</span>(<span class="hljs-attr">request</span>: <span class="hljs-title class_">Request</span>): <span class="hljs-title class_">ProtocolUpgrade</span> | <span class="hljs-literal">null</span>
+
+  <span class="hljs-comment">/**
+   * Check the network at witch the current request is trying to reach
+   */</span>
+  <span class="hljs-title function_">getNetwork</span>(<span class="hljs-attr">request</span>: <span class="hljs-title class_">Request</span>): <span class="hljs-title class_">Network</span> | <span class="hljs-literal">null</span>
+
+  <span class="hljs-comment">/**
+   * Retuers a response with custom CORS
+   */</span>
+  cors = <span class="hljs-title function_">async</span> (<span class="hljs-attr">request</span>: <span class="hljs-title class_">Request</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; =&gt; {
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(<span class="hljs-literal">null</span>, {
+      <span class="hljs-attr">status</span>: <span class="hljs-number">204</span>,
+      <span class="hljs-attr">headers</span>: {
+        <span class="hljs-comment">// ADD CORS HEADERS</span>
+      }
+    })
+  }
+
+  handle = <span class="hljs-title function_">async</span> (<span class="hljs-attr">request</span>: <span class="hljs-title class_">Request</span>, <span class="hljs-attr">event</span>: <span class="hljs-title class_">FetchEvent</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; =&gt; {
+    <span class="hljs-keyword">const</span> method = request.<span class="hljs-property">method</span>.<span class="hljs-title function_">toLowerCase</span>()
+
+    <span class="hljs-keyword">if</span> (method === <span class="hljs-string">&quot;options&quot;</span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">cors</span>(request)
+    }
+
+    <span class="hljs-keyword">const</span> upgrade = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getProtocol</span>(request)
+    <span class="hljs-keyword">if</span> (method === <span class="hljs-string">&quot;get&quot;</span> &amp;&amp; upgrade !== <span class="hljs-title class_">ProtocolUpgrade</span>.<span class="hljs-property">websocket</span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(<span class="hljs-string">`Upgrade Required`</span>, { <span class="hljs-attr">status</span>: <span class="hljs-number">426</span> })
+    }
+
+    <span class="hljs-keyword">const</span> network = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getNetwork</span>(request)
+    <span class="hljs-keyword">if</span> (!network) {
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(<span class="hljs-string">&quot;Unsupported network&quot;</span>, { <span class="hljs-attr">status</span>: <span class="hljs-number">404</span> })
+    }
+
+    <span class="hljs-keyword">const</span> providers = <span class="hljs-title function_">shuffle</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">providers</span>)
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> provider <span class="hljs-keyword">of</span> providers) {
+      <span class="hljs-keyword">const</span> target = provider.<span class="hljs-title function_">getTargetUrl</span>({ network, upgrade })
+      <span class="hljs-keyword">if</span> (target) {
+        <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(target, request)
+
+        <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> &gt;= <span class="hljs-number">500</span>) {
+          <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(
+            <span class="hljs-string">`Error calling <span class="hljs-subst">${<span class="hljs-keyword">new</span> URL(request.url).host}</span>: <span class="hljs-subst">${response.status}</span> <span class="hljs-subst">${response.statusText}</span>`</span>
+          )
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-comment">// do not modify request for websocket</span>
+          <span class="hljs-keyword">return</span> response
+        }
+      }
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(<span class="hljs-string">&quot;Providers unavailable&quot;</span>, { <span class="hljs-attr">status</span>: <span class="hljs-number">503</span> })
+  }
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

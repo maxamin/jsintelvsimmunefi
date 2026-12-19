@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Add Emote schema and versioning</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-74" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-74" />
+    <meta property="og:title" content="Add Emote schema and versioning" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-74: Add Emote schema and versioning</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-06-09T00:00:00.000Z">2022-06-09</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-74"
+              >https://adr.decentraland.org/adr/ADR-74</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pedrotambo">pedrotambo</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/marianogoldman"
+              >marianogoldman</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-74-add-emote-schema.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-74-add-emote-schema.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-74-add-emote-schema.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Currently, <code>Emotes</code> are being deployed as <code>Wearables</code> in the Catalysts.
+      Even though they are very similar, they are not. For instance, there are emotes deployed with
+      the arbitrary category &quot;hat&quot; just to pass the validations. Secondly, emotes metadata
+      structure is likely to change so versioning of this changes are needed. This way, its changes
+      can be tracked over time and validations can be done according to its corresponding timestamp.
+      For instance, when starting a new Catalyst from scratch, entities from different timestamps
+      will be received and will need to validate them with the validations that
+      <b><em>where present at that timestamp</em></b
+      >.
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <p>
+      Add Emotes schema as similar as possible to the current schema but flexible enough to add
+      versioning.
+    </p>
+    <p>Let's see first the current schema of a Wearable (also used for Emotes):</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Wearable</span> = {
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">description</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">i18n</span>: <span class="hljs-variable constant_">I18N</span>[]
+  <span class="hljs-attr">thumbnail</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">image</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">metrics</span>?: <span class="hljs-title class_">Metrics</span>
+  <span class="hljs-attr">content</span>?: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">string</span>&gt;
+  <span class="hljs-attr">collectionAddress</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">rarity</span>: <span class="hljs-title class_">Rarity</span>
+  <span class="hljs-attr">merkleProof</span>: <span class="hljs-title class_">MerkleProof</span>
+  <span class="hljs-attr">data</span>: {
+    <span class="hljs-attr">replaces</span>: <span class="hljs-title class_">WearableCategory</span>[]
+    <span class="hljs-attr">hides</span>: <span class="hljs-title class_">WearableCategory</span>[]
+    <span class="hljs-attr">tags</span>: <span class="hljs-built_in">string</span>[]
+    <span class="hljs-attr">representations</span>: <span class="hljs-title class_">WearableRepresentation</span>[]
+    <span class="hljs-attr">category</span>: <span class="hljs-title class_">WearableCategory</span>
+  }
+}
+</code></pre>
+    <h3>
+      <a id="changes-involved" class="anchor" aria-hidden="true" href="#changes-involved"></a
+      >Changes involved
+    </h3>
+    <h5>
+      <a
+        id="1.-share-common-properties"
+        class="anchor"
+        aria-hidden="true"
+        href="#1.-share-common-properties"
+      ></a
+      >1. Share common properties
+    </h5>
+    <p>
+      Share some common properties between Wearables/Emotes that are not expected to change in the
+      feature, so there will be no versioning for them (at least in the way described later). Move
+      <code>content?: Record&lt;string, string&gt;</code> to <code>ThirdPartyProps</code> as they're
+      only used in that case. Compared to the current schema, all properties are present except the
+      <code>data</code> property (that will go in the versioned part) and <code>content</code> (that
+      is removed):
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">BaseItem</span> = <span class="hljs-title class_">DisplayableDeployment</span> &amp; {
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">description</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">i18n</span>: <span class="hljs-variable constant_">I18N</span>[]
+  <span class="hljs-attr">thumbnail</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">image</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">metrics</span>?: <span class="hljs-title class_">Metrics</span>
+}
+</code></pre>
+    <h5>
+      <a
+        id="2.-add-emote-versioned-data"
+        class="anchor"
+        aria-hidden="true"
+        href="#2.-add-emote-versioned-data"
+      ></a
+      >2. Add Emote versioned data
+    </h5>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">StandardProps</span> = {
+  <span class="hljs-attr">collectionAddress</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">rarity</span>: <span class="hljs-title class_">Rarity</span>
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThirdPartyProps</span> = {
+  <span class="hljs-attr">merkleProof</span>: <span class="hljs-title class_">MerkleProof</span>
+  <span class="hljs-attr">content</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">string</span>&gt;
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">EmoteDataADR74</span> = {
+  <span class="hljs-attr">category</span>: <span class="hljs-title class_">EmoteCategory</span>
+  <span class="hljs-attr">representations</span>: <span class="hljs-title class_">EmoteRepresentationADR74</span>[]
+  <span class="hljs-attr">tags</span>: <span class="hljs-built_in">string</span>[]
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">EmoteADR74</span> = <span class="hljs-title class_">BaseItem</span> &amp;
+  (<span class="hljs-title class_">StandardProps</span> | <span class="hljs-title class_">ThirdPartyProps</span>) &amp; { <span class="hljs-attr">emoteDataADR74</span>: <span class="hljs-title class_">EmoteDataADR74</span> }
+
+<span class="hljs-comment">// hypothetical future ADR 102</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">EmoteADR102</span> = <span class="hljs-title class_">BaseItem</span> &amp; { <span class="hljs-attr">emoteDataADR102</span>: <span class="hljs-title class_">EmoteDataADR102</span> }
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Emote</span> = <span class="hljs-title class_">EmoteADR74</span> | <span class="hljs-title class_">EmoteADR102</span>
+</code></pre>
+    <h5>
+      <a
+        id="3.-create-new-emotecategory-and-emoterepresentation-types-specific-for-emotes."
+        class="anchor"
+        aria-hidden="true"
+        href="#3.-create-new-emotecategory-and-emoterepresentation-types-specific-for-emotes."
+      ></a
+      >3. Create new EmoteCategory and EmoteRepresentation types specific for Emotes.
+    </h5>
+    <p>
+      Although they're pretty similar, they are different to the ones for Wearables and may diverge
+      more in the future. They will also be included in the versioned properties. One caveat,
+      <em>EmoteCategory</em> is imported from <em>src/dapps</em> but it's not versioned as there
+      only matters the latest version in that context. For that, this proposal suggests changing the
+      dependency to the other way, the latest version is imported in
+      <em>src/dapps from src/platform/</em>. If a new category is added, it will be added to
+      <em>EmoteCategory</em> and a new type called <em>EmoteCategoryADR74</em> will be created to
+      validate emotes before this new change.
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-comment">// &lt;src/platform/…&gt;</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">EmoteRepresentationADR74</span> = {
+  <span class="hljs-attr">bodyShapes</span>: <span class="hljs-title class_">BodyShape</span>[]
+  <span class="hljs-attr">mainFile</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">contents</span>: <span class="hljs-built_in">string</span>[]
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">EmoteCategory</span> {
+  <span class="hljs-variable constant_">SIMPLE</span> = <span class="hljs-string">&quot;simple&quot;</span>,
+  <span class="hljs-variable constant_">LOOP</span> = <span class="hljs-string">&quot;loop&quot;</span>
+}
+
+<span class="hljs-comment">// &lt;src/dapps/…&gt;</span>
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">EmoteCategory</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;.../src/platform/...&quot;</span>
+</code></pre>
+    <h5>
+      <a
+        id="4.-stop-exporting-qualitative-types."
+        class="anchor"
+        aria-hidden="true"
+        href="#4.-stop-exporting-qualitative-types."
+      ></a
+      >4. Stop exporting qualitative types.
+    </h5>
+    <p>
+      (Breaking change) Stop exporting the ThirdPartyWearable, StandardWearable and don't export the
+      analogues for Emote. Instead, the exported types will be Wearable, Emote, StandardProps,
+      ThirdPartyProps and the functions isStandard, isThirdParty. This way, the explosion of the
+      combination of those types (and future properties added) will be prevented:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isStandard</span>(<span class="hljs-params"><span class="hljs-attr">item</span>: <span class="hljs-title class_">Item</span></span>): item is <span class="hljs-title class_">Item</span> &amp; <span class="hljs-title class_">StandardProps</span> {
+  <span class="hljs-comment">/* ... */</span>
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isThirdParty</span>(<span class="hljs-params"><span class="hljs-attr">item</span>: <span class="hljs-title class_">Item</span></span>): item is <span class="hljs-title class_">Item</span> &amp; <span class="hljs-title class_">ThirdPartyProps</span> {
+  <span class="hljs-comment">/* ... */</span>
+}
+<span class="hljs-comment">// Instead of</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThirdPartyEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">StandardEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThirdPartyWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">StandardWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-comment">// Now imaging that we add a new set of properties, let&#x27;s call it t&#x27;Magical&#x27; that is combinable with the others:</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThirdPartyEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">StandardEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThirdPartyWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">StandardWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">MagicalThirdPartyEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">MagicalStandardEmote</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">MagicalThirdPartyWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">MagicalStandardWearable</span> = <span class="hljs-title class_">TypeDecl</span>
+<span class="hljs-comment">// and so on ...</span>
+</code></pre>
+    <h5>
+      <a
+        id="5.-extend-collection-contract-metadata-to-store-the"
+        class="anchor"
+        aria-hidden="true"
+        href="#5.-extend-collection-contract-metadata-to-store-the"
+      ></a
+      >5. Extend Collection contract metadata to store the <code>loop</code> value
+    </h5>
+    <p>
+      Since the ADR74 Emotes will have proper categories now, we need to start saving the
+      <code>loop</code> value in another field, as it used to be stored as the category in the
+      contract metadata. It will be stored at the end of the current metadata string as
+      <code>0</code> (<code>false</code>) or <code>1</code> (<code>true</code>). It's added at the
+      end to avoid introducing breaking changes. In summary, for emotes, the metadata stored in the
+      contract will now be:
+      <code>${version}:${type}:${name}:${description}:${category}:${bodyShapeTypes}:${loop}</code>
+    </p>
+    <h5>
+      <a
+        id="6.-extend-collection-contract-metadata-to-store-sound-and-geometry-properties"
+        class="anchor"
+        aria-hidden="true"
+        href="#6.-extend-collection-contract-metadata-to-store-sound-and-geometry-properties"
+      ></a
+      >6. Extend Collection contract metadata to store sound and geometry properties
+    </h5>
+    <p>
+      As of <em>Emotes 2.0</em> initiative, emotes will now have the possibility to have additional
+      properties to enhance their behavior. These new properties are <em>sound</em> and
+      <em>geometry</em>. To categorize this, a new section will be added to the end of the current
+      emote metadata stored in the contract.
+    </p>
+    <p>
+      The possible values will be: <code>s</code> : Emote has only sound <code>g</code> : Emote has
+      only additional geometry <code>sg</code>: Emote has sound and geometry
+    </p>
+    <p>
+      In summary, for new emotes with geometry and sound, the metadata stored in the contract will
+      now be:
+      <code
+        >${version}:${type}:${name}:${description}:${category}:${bodyShapeTypes}:${loop}:${additionalProperties}</code
+      >
+    </p>
+    <h2><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h2>
+    <p>The bigger benefit is that the validation of schemas over time becomes somehow trivial:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">emote</span>) {
+  adrXX = <span class="hljs-title function_">identifyADR</span>(emote.<span class="hljs-property">timestamp</span>)
+  <span class="hljs-keyword">if</span> (<span class="hljs-title function_">emoteDoesNotHaveTheField</span>(<span class="hljs-string">&quot;emoteData&quot;</span> + ardXX)) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>
+  <span class="hljs-title class_">Emote</span>.<span class="hljs-property">schema</span>.<span class="hljs-title function_">validate</span>(emote)
+}
+</code></pre>
+    <p>
+      *under the assumption that the common properties do not change. This would give the
+      possibility to iterate schema changes quicker and also easily identify the versions over the
+      time along with its reasons explained in the specific ADR.
+    </p>
+    <h3>
+      <a
+        id="date-2022-09-12t13-00-00z-timestamp-1669852800000"
+        class="anchor"
+        aria-hidden="true"
+        href="#date-2022-09-12t13-00-00z-timestamp-1669852800000"
+      ></a
+      >Date: 2022-09-12T13:00:00Z (timestamp 1669852800000)
+    </h3>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

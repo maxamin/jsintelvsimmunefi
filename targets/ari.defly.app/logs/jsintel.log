@@ -1,0 +1,24 @@
+2026-10-12T05:00:06Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T05:00:06Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T05:00:07Z [INFO] Crawl scope anchored to authorized scope: ari.defly.app
+2026-10-12T05:00:07Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T05:00:09Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/ari.defly.app/assets/services.txt
+2026-10-12T05:00:10Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T05:00:11Z [INFO] Seed https://ari.defly.app resolved to https://ari.defly.app/
+2026-10-12T05:00:11Z [INFO] Crawl scope (registered domains): ari.defly.app
+2026-10-12T05:00:11Z [INFO] Crawling with katana (depth 5)
+2026-10-12T05:00:11Z [INFO] Verbose crawl of: https://ari.defly.app/
+2026-10-12T05:00:22Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-12T05:00:22Z [INFO] Crawler discovered 1 candidate assets
+2026-10-12T05:00:22Z [INFO] Classified 1 assets
+2026-10-12T05:00:29Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/ari.defly.app/reports/assets.json
+2026-10-12T05:00:30Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/ari.defly.app/reports
+2026-10-12T05:00:30Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T05:00:30Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T05:00:30Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T05:00:35Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: ari.defly.app)
+2026-10-12T05:00:35Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/ari.defly.app/reports/fuzz.json
+2026-10-12T05:00:35Z [INFO] Active form stage (fill + trigger JS/XHR; scope: ari.defly.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T05:00:38Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/ari.defly.app/reports (see triage.html)

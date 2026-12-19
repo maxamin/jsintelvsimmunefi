@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Scene Preview Server</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-111" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-111" />
+    <meta property="og:title" content="Scene Preview Server" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-111: Scene Preview Server</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-28T00:00:00.000Z">2022-09-28</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-111"
+              >https://adr.decentraland.org/adr/ADR-111</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-111-hosted-preview-service.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-111-hosted-preview-service.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-111-hosted-preview-service.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes how a Scene Preview Service can be created using minimal versions of
+      the Content Server and Comms.
+    </p>
+    <h1>
+      <a id="introduction" class="anchor" aria-hidden="true" href="#introduction"></a>Introduction
+    </h1>
+    <p>
+      Today users that don't own a LAND or are not ready to push their content to production need to
+      use a Heroku application container to be able to preview and share a scene with different
+      stakeholders. This solution requires some extra configuration steps and, on the other hand, it
+      will stop being free according to the
+      <a href="https://blog.heroku.com/next-chapter">latest Heroku news</a>. To ease the life of the
+      content creators, a new scene preview server will be created, leveraging the same steps than
+      when uploading content to the Catalyst network and enabling an easy way to validate and
+      experience the content before it is finally uploaded to the Genesis City.
+    </p>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>The solution for the scenes preview will be done in stages</p>
+    <h3>
+      <a
+        id="stage-1-preview-server"
+        class="anchor"
+        aria-hidden="true"
+        href="#stage-1-preview-server"
+      ></a
+      >Stage 1: Preview Server
+    </h3>
+    <p>
+      Create a BETA program where the technical feasibility of the project can be evaluated and test
+      the experience from the content creators perspective.
+    </p>
+    <p>WARNINGS:</p>
+    <ul>
+      <li>
+        This stage is a Proof of Concept: do not build a production product on top of this or make
+        this feature, as it is, a dependency on other product.
+      </li>
+      <li>
+        In order to go out from the BETA state and for this to scale, some restrictions may be
+        needed besides owning a name, as this can scale fast in terms of resources needed to run the
+        preview server.
+      </li>
+    </ul>
+    <p>Scope of the BETA:</p>
+    <ul>
+      <li>Open to users owning a Decentraland NAME.</li>
+      <li>Only one scene per Decentraland NAME would be allowed.</li>
+      <li>
+        Scenes deployment to the preview server will have the same disk space limitations than the
+        Content Servers hosted on the Catalyst network.
+      </li>
+      <li>
+        Besides scene size and owning a NAME, no other validations will be made as this is just a
+        preview.
+      </li>
+      <li>Explorer mini map won't be displayed.</li>
+      <li>Explorer skybox light can be set up for the scene.</li>
+      <li>Display a Jump to Genesis City button to leave the scene preview.</li>
+      <li>Validated by hosting a scene with the new onboarding experience.</li>
+    </ul>
+    <h4>
+      <a id="the-solution" class="anchor" aria-hidden="true" href="#the-solution"></a>The Solution
+    </h4>
+    <p>
+      This implementation will allow content creators to deploy a scene in a preview server and join
+      the scene with a maximum number of concurrent users. The solution is composed of three areas,
+      the CLI, the backend infrastructure and the Explorer experience which will be detailed below.
+    </p>
+    <p>Some common language considerations to have in mind while reading the next sections:</p>
+    <ul>
+      <li>
+        A scene hosted outside the Genesis City is called a World, and will be identified by a
+        <a href="https://builder.decentraland.org/names">Decentraland NAME</a> (e.g.
+        <code>yourname.dcl.eth</code>).
+      </li>
+      <li>
+        When connected to Decentraland, you can only interact with users connected to the same
+        <b>Realm</b>.
+      </li>
+      <li>In this stage and context, a Realm is equivalent to a World</li>
+    </ul>
+    <h4>
+      <a id="content-creators" class="anchor" aria-hidden="true" href="#content-creators"></a
+      >Content Creators
+    </h4>
+    <p>
+      From the Content Creators point of view, the experience will be very simple, only run the same
+      deploy command but adding as a target the URL of the new preview server, e.g.
+    </p>
+    <p><code>dcl deploy --target-content https://worlds-content-server.decentraland.org</code></p>
+    <p>
+      In case the wallet has multiple NAMEs, the creator can specify under which NAME that
+      deployment is to be made. In <code>scene.json</code> add a section like this:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;worldConfiguration&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;dclName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-name.dcl.eth&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <blockquote>
+      <p>
+        Of course, the NAME specified there needs to be owned by the wallet doing the deployment.
+      </p>
+    </blockquote>
+    <p>
+      The output of this command should contain a link that can be shared and used to jump in to the
+      scene preview, e.g. <code>https://play.decentraland.org/?reaml=yourname.dcl.eth</code>
+    </p>
+    <p>
+      Adding the Decentraland NAME value to the <b>realm</b> queryParameter will take you to the
+      uploaded World, or joining Decentraland and typing
+      <code>/changerealm yourname.dcl.eth</code> will have the same effect.
+    </p>
+    <h4>
+      <a id="architecture" class="anchor" aria-hidden="true" href="#architecture"></a>Architecture
+    </h4>
+    <p>
+      The Explorer client in order to work needs to resolve scenes, users identity (avatar,
+      wearables, emotes, etc) and communications between peers. Unlike production where all of them
+      are obtained from the same
+      <a href="https://docs.decentraland.org/contributor/catalyst/about/">Catalyst Node</a>, here a
+      Preview Content Server and a Comms Preview Server will be needed. The scenes assets and
+      information that the client needs will be resolved from the Preview Content Server and the
+      communications orchestration between peers joining a preview will be handled by the Comms
+      Preview Server. On the other hand, users identity will continue to be retrieved from a DAO
+      Catalyst node.<br />
+      For this to work, the client will receive several new parameters:
+      <b>preview content server</b> from which to resolve the scene assets, <b>scene identifier</b>,
+      and the <b>comms preview server URL</b>.
+    </p>
+    <pre><code class="language-mermaid">flowchart TD
+    B[&quot;Explorer Client&quot;]
+    C(Preview Content Server) -- scene-id --&gt; B
+    D(Preview Comms Server)--&gt;B
+    E(&quot;Catalyst/Realm&quot;) -- avatars --&gt;B
+</code></pre>
+    <h4><a id="realm" class="anchor" aria-hidden="true" href="#realm"></a>Realm</h4>
+    <p>
+      In order to run, the Client needs to connect to a Realm. In this case, the Preview Content
+      Server will act as Realm implementing the endpoint <code>/about</code> documented in
+      <a href="/adr/ADR-110">ADR-110</a>.
+    </p>
+    <p>This way the Client will load:</p>
+    <ul>
+      <li>The URNs from <code>configurations.scenesUrn</code></li>
+      <li>The wearables from <code>content.publicUrl</code></li>
+      <li>The profiles from <code>lambdas.publicUrl</code></li>
+      <li>
+        The minimap configuration from <code>configurations.minimap</code> (loaded from the
+        scene.json)
+      </li>
+    </ul>
+    <p>Example:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;configurations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;networkId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;globalScenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;scenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;urn:decentraland:entity:bafkreifdgd7qccas3r2tywzgzo74mpr4i3vcq?baseUrl=https://worlds-content-server.decentraland.org/ipfs/&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;cityLoaderContentServer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer.decentraland.org/content&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;lambdas&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;healthy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://peer.decentraland.org/lambdas&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <blockquote>
+      <p>
+        Note: the about endpoint schema is defined at
+        <a
+          href="https://github.com/decentraland/protocol/blob/main/proto/decentraland/bff/http_endpoints.proto"
+          >https://github.com/decentraland/protocol/blob/main/proto/decentraland/bff/http_endpoints.proto</a
+        >
+      </p>
+    </blockquote>
+    <h4>
+      <a id="explorer-client" class="anchor" aria-hidden="true" href="#explorer-client"></a>Explorer
+      Client
+    </h4>
+    <p>
+      When the Client loads a scene from the Preview server, the experience should be slightly
+      different as the <b>mini map</b> should not be loaded. The scene is going to be isolated from
+      the Genesis City. Besides this, there should be a way to control the skybox settings so that
+      creators can test their scenes with day light and night light. To accomplish this, a new
+      <code>worldConfiguration</code> field should be added to the <code>scene.json</code>.
+    </p>
+    <p><b>scene.json</b></p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;worldConfiguration&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;skybox&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">36000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;minimapVisible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      <code>skybox</code>: This property indicates how many seconds have passed (in Decentraland
+      time) since the start of the day, assuming the full cycle lasts 24 hours. Divide the seconds
+      value by 60 to obtain minutes, and by 60 again to obtain the hours since the start of the day.
+      For example, if the seconds value is 36000, it corresponds to 10 AM.
+    </p>
+    <p>
+      <code>minimapVisible</code>: this boolean property will determine whether or not to show the
+      Genesis City mini map when loading the scene.
+    </p>
+    <p>
+      These properties will only be processed by the Hosted Scene preview service and be ignored if
+      they are present in any scene deployed to the Genesis City.
+    </p>
+    <p><img src="resources/RFC-11/minimap.png" alt="mini-map" /></p>
+    <h6>
+      <a id="chat-commands" class="anchor" aria-hidden="true" href="#chat-commands"></a>Chat
+      commands
+    </h6>
+    <p>
+      The Explorer Client needs to support the commands <code>/goto</code> and
+      <code>/changerealm</code>.
+    </p>
+    <ul>
+      <li>
+        For the <code>/goto &lt;parcel&gt;</code> command, then the scene will reload to the
+        corresponding parcel of a DAO Realm.
+      </li>
+      <li>
+        For the <code>/changerealm &lt;realm&gt;</code> command, then the scene will reload to the
+        0,0 parcel of the corresponding Realm.
+      </li>
+    </ul>
+    <h6><a id="navbar" class="anchor" aria-hidden="true" href="#navbar"></a>Navbar</h6>
+    <p>
+      To load the navbar with the <code>Explore</code>, <code>Backpack</code>, <code>Map</code> and
+      <code>Settings</code> one Realm will be chosen. So, when loading the map the users connected
+      shown there will correspond to that Realm. So if the user want to jump in to a hot-scene, then
+      the Explorer Client will reload that corresponding scene of the chosen Realm.
+    </p>
+    <h4><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h4>
+    <p>As a result:</p>
+    <ul>
+      <li>
+        The experience to use the preview will be the same as when deploying content to Decentraland
+      </li>
+      <li>Scenes content can be tested multi-player and isolated from the Genesis City</li>
+      <li>The preview UX can be tested with a subset of content creators</li>
+      <li>
+        As the access will be limited, all the focus is going to be on the experience and
+        scalability will come on the following stage
+      </li>
+      <li>
+        Fosters the decentralization by having an alternative solution to the Heroku application
+        container
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="stage-2-preview-server-scalability"
+        class="anchor"
+        aria-hidden="true"
+        href="#stage-2-preview-server-scalability"
+      ></a
+      >Stage 2: Preview Server Scalability
+    </h3>
+    <p>
+      After BETA testing, incorporating feedback and fine tunning the experience, the GA of the
+      preview Server can be planned.
+    </p>
+    <p>Based on the BETA testing:</p>
+    <ul>
+      <li>Define Hardware requirements for the Preview Content Server (Disk space/CPU)</li>
+      <li>Define the max number of concurrent users allowed in a Preview</li>
+      <li>Implement a Garbage Collection</li>
+      <li>Define strategy to open the Preview to all content creators</li>
+      <li>
+        Support deploying a World to a specific Decentraland NAME so that accounts with more than
+        one name can have support for different scenes
+      </li>
+      <li>
+        Review the signing deployment experience in the dApp as it currently displays the Genesis
+        City map
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="stage-3-run-your-own-preview-servers"
+        class="anchor"
+        aria-hidden="true"
+        href="#stage-3-run-your-own-preview-servers"
+      ></a
+      >Stage 3: Run your own Preview Servers
+    </h3>
+    <p>
+      With all the pieces in place, it should be simple to provide an easy way to run preview server
+      that Content Creators can use to share scenes in a private environments.
+    </p>
+    <hr />
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

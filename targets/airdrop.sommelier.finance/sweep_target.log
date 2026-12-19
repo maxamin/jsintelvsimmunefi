@@ -1,0 +1,359 @@
+2026-10-10T15:18:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T15:18:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T15:18:33Z [INFO] Crawl scope anchored to authorized scope: airdrop.sommelier.finance
+2026-10-10T15:18:33Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-10T15:18:35Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/assets/services.txt
+2026-10-10T15:18:35Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T15:19:00Z [WARN] Seed https://airdrop.sommelier.finance redirects off-scope to https://somm.finance/ — NOT following; crawling https://airdrop.sommelier.finance in-scope
+2026-10-10T15:19:00Z [INFO] Crawl scope (registered domains): airdrop.sommelier.finance
+2026-10-10T15:19:00Z [INFO] Crawling with katana (depth 5)
+2026-10-10T15:19:00Z [INFO] Verbose crawl of: https://airdrop.sommelier.finance
+/root/jsintel/modules/crawler.sh: line 170: 3739307 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-10T15:26:35Z [INFO] Crawler saw 323 total URLs before asset filtering
+  crawled: https://airdrop.sommelier.finance
+  crawled: https://app-stage.sommelier.finance/strategies/Real-Yield-BTC
+  crawled: https://app.sommelier.finance/strategies/Real-Yield-ETH
+  crawled: https://app.sommelier.finance/strategies/Real-Yield-USD
+  crawled: https://community.sommelier.finance
+  crawled: https://app-stage.sommelier.finance/strategies/gtm.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies/%5Bid%5D-82f4591662b924ef.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/4480-1b72005c46683132.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/8685-6dcc064f25a1e033.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/7608-18690516828ca5de.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_ssgManifest.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/5257-0f7679cf8008e7e8.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/6649-23b6bc7f3b725557.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1585-aea5322c43241b7d.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_buildManifest.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/5336-b79223314e40247e.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/8230-50ab02359d650f34.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/bb5968dd-06e5f9f24e9bf22e.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/webpack-449ef17ce1528b7a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/44f25b85-b034b86530033f3d.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/5671-eca00898c33d0c70.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/dd314ebf-907622a7e493043b.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/main-0cb2e6b42b23ac98.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1334-4c7afc9daae17060.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/2360-52d9e3516ed12999.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/framework-32492dd9c4fc5870.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/9359-9829ac0d2b6bc4a9.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1704-e65318d0e6bfbb66.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/static/chunks/b37f4333-da5797ad5c06a754.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/_app-e4dec31b3ac58f21.js
+  crawled: https://app-stage.sommelier.finance/user-terms
+  crawled: https://app-stage.sommelier.finance/bridge
+  crawled: https://app-stage.sommelier.finance/snapshot
+  crawled: https://app-stage.sommelier.finance/_banners/outro
+  crawled: https://app-stage.sommelier.finance/_banners/intro
+  crawled: https://app-stage.sommelier.finance/privacy-policy
+  crawled: https://app-stage.sommelier.finance/__export/alpha-steth-intro-like
+  crawled: https://app-stage.sommelier.finance/banners/outro
+  crawled: https://app-stage.sommelier.finance/strategies/Alpha-stETH/deposit_guide
+  crawled: https://app-stage.sommelier.finance/__export/alpha-steth-intro
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/404-8273660dbc84f9fb.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/4587-a775de1a9b29639a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/_banners/outro-304e2b6b604e5ffa.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/_banners/intro-a1fb7336cd03e998.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/bridge-50635c51a3feff47.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies/Alpha-stETH/deposit_guide-64cd29387a72e935.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/83444b60-866000133a837aa3.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1731-4985d885210c9b09.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/__export/alpha-steth-intro-like-73be9900d9d2e6ff.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/banners/outro-7fae54faa3ce7156.js
+  crawled: https://app.sommelier.finance/
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/privacy-policy-eda6b0b304419c4f.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/__export/alpha-steth-intro-6bc095aea3c1d7ab.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1487-3496cc8eda9097e6.js
+  crawled: https://app-stage.sommelier.finance/api/coingecko-simple-price?base=
+  crawled: https://app-stage.sommelier.finance/api/sommelier-api-individual-strat-data?cellarAddress=
+  crawled: https://app-stage.sommelier.finance/_next/static/media
+  crawled: https://app-stage.sommelier.finance/_next/static/media
+  crawled: https://app-stage.sommelier.finance/_next/image
+  crawled: https://app-stage.sommelier.finance/index/
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1813-afaa4e2c2183518e.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/4881-f93d696bfb5d60a3.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1ac8c2b2-aa3af9a8cd273bbc.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/snapshot-9a46b4ab20a8519d.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/535-a450478e5aa025a9.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/926-2d56e4765f78015c.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/2909-6a3626bba1f407d0.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/b37f4333-da5797ad5c06a754.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/382862c2-94a4f0395558ee89.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/13-9407ce29216079fa.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/index-84452ec6d559d980.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/11ba058c-d475f52daa94967e.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/9155-9bb77af453faea5e.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/5300-fdeac31e80e923d5.js
+  crawled: https://app-stage.sommelier.finance/api/sommelier-api-tvl
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/7895-2172acac7e12c327.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/3300-795f2d5c700446b9.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/user-terms-6d74042dd6f27204.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies
+  crawled: https://app-stage.sommelier.finance/assets/icons
+  crawled: https://app-stage.sommelier.finance/assets/icons
+  crawled: https://app-stage.sommelier.finance/strategies
+  crawled: https://app-stage.sommelier.finance/strategies
+  crawled: https://app-stage.sommelier.finance/
+  crawled: https://app-stage.sommelier.finance/
+  crawled: https://app-stage.sommelier.finance/strategies/Alpha-stETH/manage?action=deposit
+  crawled: https://app-stage.sommelier.finance/api/sommelier-api-all-strategies-data
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/webpack-449ef17ce1528b7a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/framework-32492dd9c4fc5870.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/main-0cb2e6b42b23ac98.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/_app-e4dec31b3ac58f21.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/8230-50ab02359d650f34.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1334-4c7afc9daae17060.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/2360-52d9e3516ed12999.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1704-e65318d0e6bfbb66.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies/%5Bid%5D/manage-ae14068d5366bd96.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_buildManifest.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_ssgManifest.js
+  crawled: https://app-stage.sommelier.finance/strategies/Alpha-stETH/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=EXPREXPR
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app-stage.sommelier.finance/strategies/[id]/manage
+  crawled: https://app-stage.sommelier.finance/strategies/Alpha-stETH/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/webpack-449ef17ce1528b7a.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/framework-32492dd9c4fc5870.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/main-0cb2e6b42b23ac98.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/_app-e4dec31b3ac58f21.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/8230-50ab02359d650f34.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1334-4c7afc9daae17060.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/2360-52d9e3516ed12999.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/1704-e65318d0e6bfbb66.js
+  crawled: https://app-stage.sommelier.finance/_next/static/chunks/pages/strategies/%5Bid%5D/manage-ae14068d5366bd96.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_buildManifest.js
+  crawled: https://app-stage.sommelier.finance/_next/static/KeHxCuO7CMSRXz4a7IlG7/_ssgManifest.js
+  crawled: https://www.googletagmanager.com/ns.html?id=GTM-5ZX8883
+  crawled: https://app.somm.finance/strategies/real-yield-eth-arb/manage
+  crawled: https://app.sommelier.finance/strategies/real-yield-eth-arb/manage
+  crawled: https://app.somm.finance/_next/static/chunks/polyfills-42372ed130431b0a.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/webpack-bd170d990ad289a7.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/framework-32492dd9c4fc5870.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/main-58920543aa8f3837.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/pages/_app-c285c5aa7e75f133.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/8230-50ab02359d650f34.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1502-9c9828f040e68255.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/204-cc4bf876b1f82e1f.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1704-5b2d230fdc2124d4.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/pages/strategies/%5Bid%5D/manage-8df58d83fdd4adb5.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_buildManifest.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_ssgManifest.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/strategies/real-yield-eth-arb/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=EXPREXPR
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app.somm.finance/strategies/[id]/manage
+  crawled: https://app.somm.finance/strategies/real-yield-eth-arb/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app.somm.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app.somm.finance/_next/static/chunks/webpack-bd170d990ad289a7.js
+  crawled: https://app.somm.finance/_next/static/chunks/framework-32492dd9c4fc5870.js
+  crawled: https://app.somm.finance/_next/static/chunks/main-58920543aa8f3837.js
+  crawled: https://app.somm.finance/_next/static/chunks/pages/_app-c285c5aa7e75f133.js
+  crawled: https://app.somm.finance/_next/static/chunks/8230-50ab02359d650f34.js
+  crawled: https://app.somm.finance/_next/static/chunks/1502-9c9828f040e68255.js
+  crawled: https://app.somm.finance/_next/static/chunks/204-cc4bf876b1f82e1f.js
+  crawled: https://app.somm.finance/_next/static/chunks/1704-5b2d230fdc2124d4.js
+  crawled: https://app.somm.finance/_next/static/chunks/pages/strategies/%5Bid%5D/manage-8df58d83fdd4adb5.js
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_buildManifest.js
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_ssgManifest.js
+  crawled: https://www.googletagmanager.com/ns.html?id=GTM-5ZX8883
+  crawled: https://app-stage.sommelier.finance/api/checkRegistration
+  crawled: https://app-stage.sommelier.finance/tx
+  crawled: https://app-stage.sommelier.finance/tx
+  crawled: https://app.somm.finance/bridge
+  crawled: https://app-stage.sommelier.finance/api/saveSignedMessage
+  crawled: https://app.sommelier.finance/bridge
+  crawled: https://app-stage.sommelier.finance/api/ingest-rpc
+  crawled: https://app.somm.finance/_next/static/chunks/polyfills-42372ed130431b0a.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/webpack-bd170d990ad289a7.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/framework-32492dd9c4fc5870.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/main-58920543aa8f3837.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/pages/_app-c285c5aa7e75f133.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/44f25b85-b034b86530033f3d.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/dd314ebf-907622a7e493043b.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/83444b60-866000133a837aa3.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/382862c2-94a4f0395558ee89.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1ac8c2b2-aa3af9a8cd273bbc.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/11ba058c-d475f52daa94967e.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/b37f4333-da5797ad5c06a754.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/8230-50ab02359d650f34.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/5336-b79223314e40247e.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1502-9c9828f040e68255.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/9359-45011aab176a7c36.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1585-aea5322c43241b7d.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/4587-81c8102cc7fd0026.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/204-cc4bf876b1f82e1f.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/2909-6a3626bba1f407d0.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/3180-8eadd772c8138d2f.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/5257-0f7679cf8008e7e8.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/926-2d56e4765f78015c.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/4881-f93d696bfb5d60a3.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1813-afaa4e2c2183518e.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/2681-7f2475e52e03c3ac.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/1704-5b2d230fdc2124d4.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/5671-cd4bce448dec6f84.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/chunks/pages/bridge-cbcdc14413ceba82.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_buildManifest.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_ssgManifest.js?dpl=dpl_AkcsudzrohYQA5i9e55HtQoRgaWw
+  crawled: https://app.somm.finance/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=EXPREXPR
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app.somm.finance/bridge
+  crawled: https://app.somm.finance/gtm.js
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://www.googletagmanager.com/gtm.js?id=
+  crawled: https://app.somm.finance/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app.somm.finance/_next/static/chunks/webpack-bd170d990ad289a7.js
+  crawled: https://app.somm.finance/_next/static/chunks/framework-32492dd9c4fc5870.js
+  crawled: https://app.somm.finance/_next/static/chunks/main-58920543aa8f3837.js
+  crawled: https://app.somm.finance/_next/static/chunks/pages/_app-c285c5aa7e75f133.js
+  crawled: https://app.somm.finance/_next/static/chunks/44f25b85-b034b86530033f3d.js
+  crawled: https://app.somm.finance/_next/static/chunks/dd314ebf-907622a7e493043b.js
+  crawled: https://app.somm.finance/_next/static/chunks/83444b60-866000133a837aa3.js
+  crawled: https://app.somm.finance/_next/static/chunks/382862c2-94a4f0395558ee89.js
+  crawled: https://app.somm.finance/_next/static/chunks/1ac8c2b2-aa3af9a8cd273bbc.js
+  crawled: https://app.somm.finance/_next/static/chunks/11ba058c-d475f52daa94967e.js
+  crawled: https://app.somm.finance/_next/static/chunks/b37f4333-da5797ad5c06a754.js
+  crawled: https://app.somm.finance/_next/static/chunks/8230-50ab02359d650f34.js
+  crawled: https://app.somm.finance/_next/static/chunks/5336-b79223314e40247e.js
+  crawled: https://app.somm.finance/_next/static/chunks/1502-9c9828f040e68255.js
+  crawled: https://app.somm.finance/_next/static/chunks/9359-45011aab176a7c36.js
+  crawled: https://app.somm.finance/_next/static/chunks/1585-aea5322c43241b7d.js
+  crawled: https://app.somm.finance/_next/static/chunks/4587-81c8102cc7fd0026.js
+  crawled: https://app.somm.finance/_next/static/chunks/204-cc4bf876b1f82e1f.js
+  crawled: https://app.somm.finance/_next/static/chunks/2909-6a3626bba1f407d0.js
+  crawled: https://app.somm.finance/_next/static/chunks/3180-8eadd772c8138d2f.js
+  crawled: https://app.somm.finance/_next/static/chunks/5257-0f7679cf8008e7e8.js
+  crawled: https://app.somm.finance/_next/static/chunks/926-2d56e4765f78015c.js
+  crawled: https://app.somm.finance/_next/static/chunks/4881-f93d696bfb5d60a3.js
+  crawled: https://app.somm.finance/_next/static/chunks/1813-afaa4e2c2183518e.js
+  crawled: https://app.somm.finance/_next/static/chunks/2681-7f2475e52e03c3ac.js
+  crawled: https://app.somm.finance/_next/static/chunks/1704-5b2d230fdc2124d4.js
+  crawled: https://app.somm.finance/_next/static/chunks/5671-cd4bce448dec6f84.js
+  crawled: https://app.somm.finance/_next/static/chunks/pages/bridge-cbcdc14413ceba82.js
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_buildManifest.js
+  crawled: https://app.somm.finance/_next/static/8N17wl8lwF0sO7z3Qidsu/_ssgManifest.js
+  crawled: https://www.googletagmanager.com/ns.html?id=GTM-5ZX8883
+  crawled: https://app-stage.sommelier.finance/api/new-vaults
+  crawled: https://app.sommelier.finance/user-terms
+  crawled: https://www.sommelier.finance/audits
+  crawled: https://app-stage.sommelier.finance/_vercel/insights/script.js
+  crawled: https://app-stage.sommelier.finance/api/vitals
+  crawled: https://app-stage.sommelier.finance/_vercel/insights
+  crawled: https://sommelier.finance/blog/%5C%5C%5C
+  crawled: https://community.sommelier.finance/highlight-js/community.sommelier.finance/d125c3422119592da271b68fa9500c957dd748c0.js
+  crawled: https://community.sommelier.finance/plugins/discourse-client-performance/javascripts/discourse-client-performance.js?v=a7b922e8787e07682fc55636ddbe93c4307c315489def4c7a44d5d46bf814e3c
+  crawled: https://community.sommelier.finance/manifest.webmanifest
+  crawled: https://community.sommelier.finance/opensearch.xml
+  crawled: https://community.sommelier.finance/search?q=
+  crawled: https://community.sommelier.finance/latest.md
+  crawled: https://community.sommelier.finance/search?q={search_term_string}
+  crawled: https://community.sommelier.finance/discobot/certificate.svg%5C
+  crawled: https://community.sommelier.finance/
+  crawled: https://community.sommelier.finance/svg-sprite/community.sommelier.finance/svg-1-6f9e803ab471060db2e6004bfbac88040b522c04.js
+  crawled: https://community.sommelier.finance/c/other-stuff/1
+  crawled: https://community.sommelier.finance/latest.md?page=1
+  crawled: https://community.sommelier.finance/signup
+  crawled: https://community.sommelier.finance/t/sips-140-real-yield-eth-arbitrum-deployment-liquidity-mining-incentives-proposal/1302
+  crawled: https://community.sommelier.finance/t/sips-135-upcoming-real-yield-usd-arbitrum-deployment-liquidity-mining-incentives-proposal/1287
+  crawled: https://community.sommelier.finance/login
+  crawled: https://community.sommelier.finance/latest
+  crawled: https://community.sommelier.finance/t/sips-132-co-incentives-proposal-for-turbo-ethx/1283
+  crawled: https://community.sommelier.finance/t/sips-134-upcoming-real-yield-eth-arbitrum-deployment-liquidity-mining-incentives-proposal/1285
+  crawled: https://community.sommelier.finance/u/FSA
+  crawled: https://community.sommelier.finance/t/sips-142-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1306
+  crawled: https://community.sommelier.finance/u/DODO
+  crawled: https://community.sommelier.finance/t/sips-133-proposal-to-add-eth-vesting-to-turbo-steth/1284
+  crawled: https://community.sommelier.finance/t/sips-136-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1288
+  crawled: https://community.sommelier.finance/t/sommelier-analytics/1301
+  crawled: https://community.sommelier.finance/t/proposal-for-somm-token-burn-mechanism-using-strategy-vault-fees/1295
+  crawled: https://community.sommelier.finance/t/sips-138-upcoming-real-yield-eth-optimism-deployment-liquidity-mining-incentives-proposal/1290
+  crawled: https://community.sommelier.finance/t/sips-137-upcoming-real-yield-btc-liquidity-mining-incentives-proposal/1289
+  crawled: https://community.sommelier.finance/c/governance/4
+  crawled: https://community.sommelier.finance/t/sips-130-upcoming-turbo-crvusd-liquidity-mining-incentives-proposal/1280
+  crawled: https://community.sommelier.finance/t/sips-139-upcoming-scroll-real-yield-eth-proposal/1293
+  crawled: https://community.sommelier.finance/t/sips-141-proposal-to-add-reth-to-turbo-diveth/1303
+  crawled: https://community.sommelier.finance/u/collin
+  crawled: https://community.sommelier.finance/t/sips-143-upcoming-real-yield-btc-liquidity-mining-incentives-proposal/1307
+  crawled: https://community.sommelier.finance/t/approve-feesandreserves-contract-as-a-cellar-to-allow-auction-triggering/1286
+  crawled: https://community.sommelier.finance/t/sips-144-upcoming-real-yield-eth-optimism-deployment-liquidity-mining-incentives-proposal/1308
+  crawled: https://community.sommelier.finance/latest.md?page=2
+  crawled: https://community.sommelier.finance/client-performance/report.json
+  crawled: https://community.sommelier.finance/highlight-js/community.sommelier.finance/-
+  crawled: https://community.sommelier.finance/latest.md?page=3
+  crawled: https://community.sommelier.finance/latest.md?page=3
+  crawled: https://community.sommelier.finance/latest.md
+  crawled: https://community.sommelier.finance/categories.md
+  crawled: https://community.sommelier.finance/tags.md
+  crawled: https://community.sommelier.finance/t/upcoming-eth-trend-growth-cellar-proposal/1186
+  crawled: https://community.sommelier.finance/u/SilverSunCapital
+  crawled: https://community.sommelier.finance/t/upcoming-eth-trend-growth-liquidity-mining-incentives-proposal/1190
+  crawled: https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177
+  crawled: https://community.sommelier.finance/u/Golden-Ratio-Staking
+  crawled: https://community.sommelier.finance/t/sips-079-upcoming-turbo-gho-liquidity-mining-incentives-proposal/1188
+  crawled: https://community.sommelier.finance/u/7seas.capital
+  crawled: https://community.sommelier.finance/t/sips-078-upcoming-turbo-gho-proposal/1187
+  crawled: https://community.sommelier.finance/t/sips-077-upcoming-proposal-to-add-fraxlend-collateral-and-debt-support-to-rybtc/1185
+  crawled: https://community.sommelier.finance/t/sips-076-upcoming-proposal-to-update-steth-pricing-mechanism/1184
+  crawled: https://community.sommelier.finance/t/sips-075-upcoming-proposal-to-replace-the-cellar-adaptor-in-rybtc/1183
+  crawled: https://community.sommelier.finance/t/sips-074-upcoming-proposal-to-add-aave-and-morpho-borrow-capabilities-to-real-yield-usd/1182
+  crawled: https://community.sommelier.finance/t/sips-073-upcoming-real-yield-btc-liquidity-mining-incentives-proposal/1179
+  crawled: https://community.sommelier.finance/t/sips-072-incentives-proposal-for-turbo-sweth/1175
+  crawled: https://community.sommelier.finance/t/sips-070-upcoming-proposal-to-add-dai-savings-rate-support-to-real-yield-usd/1169
+  crawled: https://community.sommelier.finance/t/sips-071-upcoming-turbo-sweth-cellar-proposal/1170
+  crawled: https://community.sommelier.finance/t/sips-068-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1166
+  crawled: https://community.sommelier.finance/t/sips-069-upcoming-liquidity-mining-incentives-proposal-on-summer-fi-ajna/1167
+  crawled: https://community.sommelier.finance/u/BAJANSS
+  crawled: https://community.sommelier.finance/t/is-somm-able-be-sold-on-which-dex/1165
+  crawled: https://community.sommelier.finance/u/Beau
+  crawled: https://community.sommelier.finance/t/sips-067-upcoming-real-yield-btc-liquidity-mining-incentives-proposal/1164
+  crawled: https://community.sommelier.finance/t/yeild-btc-amount-not-appearing-in-metamask-wallet-but-yeild-eth-does-appear/1163
+  crawled: https://community.sommelier.finance/t/vault-page-is-down/1162
+  crawled: https://community.sommelier.finance/t/sips-066-upcoming-fraximal-liquidity-mining-incentives-renewal-proposal/1160
+  crawled: https://community.sommelier.finance/t/sips-065-upcoming-proposal-to-add-the-dai-usdt-uniswap-v3-pool-to-ryusd/1157
+  crawled: https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148
+  crawled: https://community.sommelier.finance/t/sips-064-upcoming-proposal-to-reduce-ryeth-platform-fee-to-1/1153
+  crawled: https://community.sommelier.finance/t/sips-060-kpi-incentives-real-yield-eth-kpi-proposal/1147
+  crawled: https://community.sommelier.finance/u/DefineLogicLabs
+  crawled: https://community.sommelier.finance/t/sips-062-upcoming-real-yield-btc-liquidity-mining-incentives-proposal/1149
+  crawled: https://community.sommelier.finance/t/kpi-council-kpic-q2-2023-review/1151
+  crawled: https://community.sommelier.finance/u/web3_analyst
+  crawled: https://community.sommelier.finance/t/sips-063-upcoming-rhino-fi-incentives-proposal-contingent-on-related-real-yield-btc-cellar-activation-sips-061-passing/1150
+  crawled: https://community.sommelier.finance/t/real-yield-usd-kpi-analysis/1146
+  crawled: https://community.sommelier.finance/t/sips-059-upcoming-fraximal-liquidity-mining-incentives-proposal/1145
+  crawled: https://community.sommelier.finance/t/sips-057-add-morpho-to-real-yield-eth/1143
+  crawled: https://community.sommelier.finance/latest.md?page=2
+  crawled: https://community.sommelier.finance/latest.md?page=4
+  crawled: https://community.sommelier.finance/t/sips-082-upcoming-real-yield-eth-liquidity-mining-incentives-proposal/1191
+2026-10-10T15:26:35Z [INFO] Crawler discovered 0 candidate assets
+2026-10-10T15:26:35Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-10T15:26:36Z [INFO] Classified 0 assets
+2026-10-10T15:26:43Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-10T15:26:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports
+2026-10-10T15:26:46Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-10T15:26:46Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T15:26:48Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-10T15:27:09Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: airdrop.sommelier.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance [scope=['airdrop.sommelier.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports/fuzz.json
+2026-10-10T15:27:10Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports/fuzz.json
+2026-10-10T15:27:11Z [INFO] Active form stage (fill + trigger JS/XHR; scope: airdrop.sommelier.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-10T15:27:17Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports (see triage.html)

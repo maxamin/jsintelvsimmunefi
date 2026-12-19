@@ -1,0 +1,24 @@
+2026-10-15T22:33:48Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T22:33:48Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T22:33:48Z [INFO] Crawl scope anchored to authorized scope: clustermail.app.spot.cash
+2026-10-15T22:33:48Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-15T22:33:52Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/clustermail.app.spot.cash/assets/services.txt
+2026-10-15T22:33:52Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T22:33:55Z [INFO] Seed https://clustermail.app.spot.cash resolved to https://clustermail.app.spot.cash/
+2026-10-15T22:33:55Z [INFO] Crawl scope (registered domains): clustermail.app.spot.cash
+2026-10-15T22:33:55Z [INFO] Crawling with katana (depth 5)
+2026-10-15T22:33:55Z [INFO] Verbose crawl of: https://clustermail.app.spot.cash/
+2026-10-15T22:34:06Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-15T22:34:06Z [INFO] Crawler discovered 1 candidate assets
+2026-10-15T22:34:07Z [INFO] Classified 1 assets
+2026-10-15T22:34:17Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/clustermail.app.spot.cash/reports/assets.json
+2026-10-15T22:34:18Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/clustermail.app.spot.cash/reports
+2026-10-15T22:34:19Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-15T22:34:19Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T22:34:21Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-15T22:34:29Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: clustermail.app.spot.cash)
+2026-10-15T22:34:30Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/clustermail.app.spot.cash/reports/fuzz.json
+2026-10-15T22:34:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: clustermail.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-15T22:34:34Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/clustermail.app.spot.cash/reports (see triage.html)

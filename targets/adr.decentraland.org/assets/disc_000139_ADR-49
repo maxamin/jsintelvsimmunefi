@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Signed Fetch V2</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-49" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-49" />
+    <meta property="og:title" content="Signed Fetch V2" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-49: Signed Fetch V2</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-01-26T00:00:00.000Z">2022-01-26</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-49"
+              >https://adr.decentraland.org/adr/ADR-49</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/2fd">2fd</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/cazala">cazala</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-49-signed-fetch-v2.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-49-signed-fetch-v2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-49-signed-fetch-v2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <p>
+      This document describe an improved mechanism to communicate Users with Decentraland Services
+      over HTTP messages. This mechanism support all previously use case and includes new security
+      features and follow common and well proved standards:
+    </p>
+    <h2><a id="summary" class="anchor" aria-hidden="true" href="#summary"></a>Summary</h2>
+    <p>Preserved features include:</p>
+    <ul>
+      <li>The ability to generate signed request on front end application</li>
+      <li>Sign request's method and pathname</li>
+      <li>Sign metadata</li>
+      <li>Support <code>decentraland-crypto</code> as signature generator</li>
+    </ul>
+    <p>New features include:</p>
+    <ul>
+      <li>
+        Sign <code>Host</code> and <code>Content-Type</code> headers and query to prevent request
+        re-utilization between services and/or environments
+      </li>
+      <li>Sign arbitrary headers that Services can trust that were provide by Users</li>
+      <li>Sign request's body to prevent manipulation between Users and Services</li>
+      <li>
+        Use <code>Authorization</code> header to take advantage of default behavior of caching for
+        private content (see:
+        <a href="https://greenbytes.de/tech/webdav/rfc7234.html#rfc.section.3">1</a>,
+        <a href="https://www.w3.org/Protocols/HTTP/Issues/cache-authentication.html">2</a>)
+      </li>
+      <li>Support <code>multipart/form-data</code> requests</li>
+      <li>Support <code>PersonalSign</code> as signature generator</li>
+      <li>Self contain expiration</li>
+    </ul>
+    <blockquote>
+      <p>
+        Although this new mechanism is not backward compatible it doesn't include any
+        incompatibility which means that a Service could accept request signed with either of the
+        two mechanisms
+      </p>
+    </blockquote>
+    <h2>
+      <a id="sign-a-request" class="anchor" aria-hidden="true" href="#sign-a-request"></a>Sign a
+      Request
+    </h2>
+    <p>
+      In this mechanism the <code>Authorization</code> header is used to transport the signature of
+      the request:
+    </p>
+    <h3>
+      <a id="authorization" class="anchor" aria-hidden="true" href="#authorization"></a
+      >Authorization
+    </h3>
+    <p>
+      The
+      <a
+        href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication#authorization_and_proxy-authorization_headers"
+        >Authorization</a
+      >
+      request headers contain the credentials to authenticate a User with a Service. Here, the
+      <code>Type</code> is used to differentiate the format on which the <code>Credentials</code> is
+      encode/encrypted.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Authorization</span> = <span class="hljs-title class_">Type</span> + <span class="hljs-string">&quot; &quot;</span> + <span class="hljs-title class_">Credentials</span>
+</code></pre>
+    <p>In mechanism <code>Type</code> is compose of 3 component:</p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Type</span> = <span class="hljs-title class_">SignAlgorithm</span> + <span class="hljs-string">&quot;+&quot;</span> + <span class="hljs-title class_">HashAlgorithm</span>[+<span class="hljs-string">&quot;+&quot;</span> + <span class="hljs-title class_">SignEncoding</span>]
+</code></pre>
+    <ul>
+      <li>
+        <code>SignAlgorithm</code>: Defines how user generates the signature of the request
+        <ul>
+          <li>
+            <code>DCL</code>: when the signature was generated using
+            <a href="https://github.com/decentraland/decentraland-crypto"
+              ><code>decentraland-crypto</code></a
+            >
+          </li>
+          <li>
+            <code>SIGN</code>: when the signature was generated using a
+            <a href="https://eth.wiki/json-rpc/API#eth_sign"><code>eth_sign</code></a> call
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <blockquote>
+      <p>
+        Note: Other methods can be added into this list, like <code>DCL2</code> for future versions
+        of <code>decentraland-crypto</code> or the algorithm change and <code>TYPED4</code> if
+        <code>signTypedData_v4</code> is use to generate the signature
+      </p>
+    </blockquote>
+    <ul>
+      <li>
+        <code>HashAlgorithm</code>: Defines the algorithm used to hash the request, since
+        <a href="https://en.wikipedia.org/wiki/Secure_Hash_Algorithms"
+          >some algorithms as not consider secure</a
+        >
+        any more, <code>SHA256</code> is support as minimum
+        <ul>
+          <li>
+            <code>SHA256</code>: at the moment consider
+            <a href="https://en.wikipedia.org/wiki/Secure_Hash_Algorithms"
+              >secure against collision attack</a
+            >
+            and with the most extended support
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <blockquote>
+      <p>
+        Note: Other Hash methods can be added into this list, like <code>SHA512</code> and
+        <code>SHA3-256</code>
+      </p>
+    </blockquote>
+    <ul>
+      <li>
+        <code>SignEncoding</code>: An optional extra component that defines how Credentials are
+        encoded
+        <ul>
+          <li>
+            <code>BASE64</code>: If credentials should be decoded using
+            <a href="https://datatracker.ietf.org/doc/html/rfc4648"><code>Base64</code></a>
+          </li>
+          <li><b>None</b>: denoting that credentias were sent in plain text</li>
+        </ul>
+      </li>
+    </ul>
+    <blockquote>
+      <p>Example:</p>
+      <pre><code class="language-ts"><span class="hljs-title class_">Authorization</span> = <span class="hljs-string">&quot;DCL+SHA256&quot;</span> + <span class="hljs-string">&quot; &quot;</span> + <span class="hljs-title class_">Credentials</span>
+<span class="hljs-title class_">Authorization</span> = <span class="hljs-string">&quot;DCL+SHA256+BASE64&quot;</span> + <span class="hljs-string">&quot; &quot;</span> + <span class="hljs-title class_">Credentials</span>
+<span class="hljs-title class_">Authorization</span> = <span class="hljs-string">&quot;SIGN+SHA256&quot;</span> + <span class="hljs-string">&quot; &quot;</span> + <span class="hljs-title class_">Credentials</span>
+</code></pre>
+    </blockquote>
+    <p>
+      Meanwhile <code>Credentials</code> is the user signature of the request (called
+      <code>CanonicalRequest</code>) using
+      <a href="https://github.com/decentraland/decentraland-crypto"
+        ><code>decentraland-crypto</code></a
+      >
+      or <a href="https://eth.wiki/json-rpc/API#eth_sign"><code>eth_sign</code></a> as appropriate
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// Hash the request</span>
+<span class="hljs-title class_">Payload</span> = <span class="hljs-title class_">SHA256</span>(<span class="hljs-title class_">CanonicalRequest</span>)
+
+<span class="hljs-comment">// Generate User AuthLink (Signature)</span>
+<span class="hljs-title class_">AuthLink</span> = <span class="hljs-title class_">Authenticator</span>.<span class="hljs-title function_">signPayload</span>(<span class="hljs-title class_">Identity</span>, <span class="hljs-title class_">Payload</span>)
+
+<span class="hljs-comment">// Stringify AuthLink to get the credentials</span>
+<span class="hljs-title class_">Credentials</span> = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(<span class="hljs-title class_">AuthLink</span>)
+</code></pre>
+    <pre><code class="language-ts"><span class="hljs-comment">// Hash the request</span>
+<span class="hljs-title class_">Payload</span> = <span class="hljs-title class_">SHA256</span>(<span class="hljs-title class_">CanonicalRequest</span>)
+
+<span class="hljs-comment">// Generate User Signature</span>
+<span class="hljs-title class_">Credentials</span> = <span class="hljs-title class_">Eth</span>.<span class="hljs-title function_">signMessage</span>(<span class="hljs-title class_">Payload</span>)
+</code></pre>
+    <blockquote>
+      <p>Example:</p>
+      <pre><code class="language-yaml"><span class="hljs-attr">Authorization:</span> <span class="hljs-string">&#x27;DCL+SHA256 [{&quot;type&quot;:&quot;SIGNER&quot;,&quot;payload&quot;:&quot;0x978561a2fcf322d668906a30e561ec3e70756208&quot;,&quot;signature&quot;:&quot;&quot;},{&quot;type&quot;:&quot;ECDSA_EPHEMERAL&quot;,&quot;payload&quot;:&quot;Decentraland Login\\nEphemeral address: 0x0F7254618741D2FbBAaa2187195B241be2B06BB7\\nExpiration: 2022-01-07T19:38:17.741Z&quot;,&quot;signature&quot;:&quot;0x29b5f488411f059b45b22eff66debb716b0617408e5d648f21d8ded12a15089e7232a591cad5a82f41b6020c779ed4427c8f6d84e4cd4b8be5e26c82eec374b71b&quot;},{&quot;type&quot;:&quot;ECDSA_SIGNED_ENTITY&quot;,&quot;payload&quot;:&quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,&quot;signature&quot;:&quot;0x5b3cf13b6e21b41df56bbd5b8fb4ef6241306c666bb4136205a15ff74b698d5b10f2c1eab94306ae83d8b61350e19856cc6a610da135dd1b8601beac855e3d321b&quot;}]&#x27;</span>
+</code></pre>
+      <pre><code class="language-yaml"><span class="hljs-attr">Authorization:</span> <span class="hljs-string">&quot;DCL+SHA256+BASE64 W3sidHlwZSI6IlNJR05FUiIsInBheWxvYWQiOiIweDk3ODU2MWEyZmNmMzIyZDY2ODkwNmEzMGU1NjFlYzNlNzA3NTYyMDgiLCJzaWduYXR1cmUiOiIifSx7InR5cGUiOiJFQ0RTQV9FUEhFTUVSQUwiLCJwYXlsb2FkIjoiRGVjZW50cmFsYW5kIExvZ2luXFxuRXBoZW1lcmFsIGFkZHJlc3M6IDB4MEY3MjU0NjE4NzQxRDJGYkJBYWEyMTg3MTk1QjI0MWJlMkIwNkJCN1xcbkV4cGlyYXRpb246IDIwMjItMDEtMDdUMTk6Mzg6MTcuNzQxWiIsInNpZ25hdHVyZSI6IjB4MjliNWY0ODg0MTFmMDU5YjQ1YjIyZWZmNjZkZWJiNzE2YjA2MTc0MDhlNWQ2NDhmMjFkOGRlZDEyYTE1MDg5ZTcyMzJhNTkxY2FkNWE4MmY0MWI2MDIwYzc3OWVkNDQyN2M4ZjZkODRlNGNkNGI4YmU1ZTI2YzgyZWVjMzc0YjcxYiJ9LHsidHlwZSI6IkVDRFNBX1NJR05FRF9FTlRJVFkiLCJwYXlsb2FkIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsInNpZ25hdHVyZSI6IjB4NWIzY2YxM2I2ZTIxYjQxZGY1NmJiZDViOGZiNGVmNjI0MTMwNmM2NjZiYjQxMzYyMDVhMTVmZjc0YjY5OGQ1YjEwZjJjMWVhYjk0MzA2YWU4M2Q4YjYxMzUwZTE5ODU2Y2M2YTYxMGRhMTM1ZGQxYjg2MDFiZWFjODU1ZTNkMzIxYiJ9XQ==&quot;</span>
+</code></pre>
+      <pre><code class="language-yaml"><span class="hljs-attr">Authorization:</span> <span class="hljs-string">&quot;SIGN+SHA256 0x5b3cf13b6e21b41df56bbd5b8fb4ef6241306c666bb4136205a15ff74b698d5b10f2c1eab94306ae83d8b61350e19856cc6a610da135dd1b8601beac855e3d321b&quot;</span>
+</code></pre>
+    </blockquote>
+    <h3>
+      <a id="canonicalrequest" class="anchor" aria-hidden="true" href="#canonicalrequest"></a
+      >CanonicalRequest
+    </h3>
+    <p>
+      To create a signature that includes information from your request a standardized (canonical)
+      format is required. This ensures that when a Service receives the request, it calculates the
+      same signature that you calculated.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalRequest</span> =
+  <span class="hljs-title class_">HTTPRequestMethod</span> +
+  <span class="hljs-string">&quot; &quot;</span> +
+  <span class="hljs-title class_">CanonicalURI</span> +
+  <span class="hljs-title class_">CanonicalQueryString</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title class_">CanonicalHeaders</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title class_">BodyHashPayload</span>
+</code></pre>
+    <h3>
+      <a
+        id="1.-httprequestmethod"
+        class="anchor"
+        aria-hidden="true"
+        href="#1.-httprequestmethod"
+      ></a
+      >1. HTTPRequestMethod
+    </h3>
+    <blockquote>
+      <p>Required: always <em>MUST</em> be included</p>
+    </blockquote>
+    <p>
+      The <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods">HTTP method</a> that
+      will be use to send the request.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">HTTPRequestMethod</span> =
+  <span class="hljs-string">&quot;GET&quot;</span> | <span class="hljs-string">&quot;HEAD&quot;</span> | <span class="hljs-string">&quot;POST&quot;</span> | <span class="hljs-string">&quot;PUT&quot;</span> | <span class="hljs-string">&quot;DELETE&quot;</span> | <span class="hljs-string">&quot;CONNECT&quot;</span> | <span class="hljs-string">&quot;OPTIONS&quot;</span> | <span class="hljs-string">&quot;TRACE&quot;</span> | <span class="hljs-string">&quot;PATCH&quot;</span>
+</code></pre>
+    <h3>
+      <a id="2.-canonicaluri" class="anchor" aria-hidden="true" href="#2.-canonicaluri"></a>2.
+      CanonicalURI
+    </h3>
+    <blockquote>
+      <p>Required: <em>MUST</em> be always included</p>
+    </blockquote>
+    <p>
+      Normalized URI pathname according with
+      <a href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a>
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalURI</span> = <span class="hljs-string">&quot;/&quot;</span> | <span class="hljs-string">&quot;/path/to/resource&quot;</span> | <span class="hljs-string">&quot;/wiki/%C3%91&quot;</span>
+</code></pre>
+    <blockquote>
+      <p>
+        Note: In Javascript the URL API encodes the pathname using
+        <a href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a> as follow:
+      </p>
+      <pre><code class="language-ts"><span class="hljs-keyword">const</span> url = <span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(<span class="hljs-string">&quot;https://en.wikipedia.org/wiki/Ñ&quot;</span>)
+url.<span class="hljs-property">pathname</span> === <span class="hljs-string">&quot;/wiki/%C3%91&quot;</span>
+</code></pre>
+    </blockquote>
+    <h3>
+      <a
+        id="3.-canonicalquerystring"
+        class="anchor"
+        aria-hidden="true"
+        href="#3.-canonicalquerystring"
+      ></a
+      >3. CanonicalQueryString
+    </h3>
+    <blockquote>
+      <p>Required if: the request includes any query string</p>
+    </blockquote>
+    <p>
+      Normalized URI query string according with
+      <a href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a>
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalURI</span> = <span class="hljs-string">&quot;?order=asc&quot;</span> | <span class="hljs-string">&quot;?q=%C3%B1&quot;</span>
+</code></pre>
+    <blockquote>
+      <p>
+        Note: In Javascript URL API and URLS encodes the query string using
+        <a href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a> as follow:
+      </p>
+      <pre><code class="language-ts"><span class="hljs-keyword">const</span> url = <span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(<span class="hljs-string">&quot;https://www.google.com/search?q=ñ&quot;</span>)
+url.<span class="hljs-property">search</span> === <span class="hljs-string">&quot;?q=%C3%B1&quot;</span>
+</code></pre>
+      <pre><code class="language-ts"><span class="hljs-keyword">const</span> params = <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>(<span class="hljs-string">&quot;?q=ñ&quot;</span>)
+params.<span class="hljs-title function_">toString</span>() === <span class="hljs-string">&quot;?q=%C3%B1&quot;</span>
+</code></pre>
+    </blockquote>
+    <h3>
+      <a id="4.-canonicalheaders" class="anchor" aria-hidden="true" href="#4.-canonicalheaders"></a
+      >4. CanonicalHeaders
+    </h3>
+    <p>
+      The canonical headers consist of a list of all the HTTP headers that you are including with
+      the signed request.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalHeaders</span> =
+  <span class="hljs-string">&quot;host:&quot;</span> +
+  <span class="hljs-title class_">Host</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title class_">ContentType</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-string">&quot;x-identity-expiration:&quot;</span> +
+  <span class="hljs-title class_">Expiration</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-string">&quot;x-identity-metadata:&quot;</span> +
+  <span class="hljs-title class_">Metadata</span> +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title class_">ExtraHeaders</span>
+</code></pre>
+    <h4><a id="4.1.-host" class="anchor" aria-hidden="true" href="#4.1.-host"></a>4.1. Host</h4>
+    <blockquote>
+      <p>Required: <em>MUST</em> be always included</p>
+    </blockquote>
+    <p>
+      Host encoded using <a href="https://datatracker.ietf.org/doc/html/rfc3492">RFC 3492</a> and
+      port number, if a non standard <code>http</code> or <code>https</code> port is used, of the
+      server to which the request will be send.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Host</span> = <span class="hljs-string">&quot;decentraland.org&quot;</span> | <span class="hljs-string">&quot;xn--fiqs8s.asia&quot;</span> | <span class="hljs-string">&quot;localhost:8000&quot;</span>
+</code></pre>
+    <h4>
+      <a id="4.2-contenttype" class="anchor" aria-hidden="true" href="#4.2-contenttype"></a>4.2
+      ContentType
+    </h4>
+    <blockquote>
+      <p>
+        Required if: the request includes some body content it <em>MUST</em> be present, otherwise
+        it <em>MUST</em> be omitted
+      </p>
+    </blockquote>
+    <p>
+      Indicate the original
+      <a href="https://developer.mozilla.org/en-US/docs/Glossary/MIME_type">Media Type</a> of the
+      resource.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">ContentType</span> = <span class="hljs-string">&quot;application/json&quot;</span>
+</code></pre>
+    <p>
+      If the <code>Content-Type</code> header includes the <code>charset</code> directive it
+      <em>MUST</em> be also prensent in lowercase:
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">ContentType</span> = <span class="hljs-string">&quot;application/json; charset=utf-8&quot;</span>
+</code></pre>
+    <p>
+      If the <code>Content-Type</code> header is <code>multipart/form-data</code> the
+      <code>boundary</code> <em>MUST NOT</em> be present :
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">ContentType</span> = <span class="hljs-string">&quot;multipart/form-data&quot;</span>
+</code></pre>
+    <h4>
+      <a
+        id="4.3.-x-identity-expiration"
+        class="anchor"
+        aria-hidden="true"
+        href="#4.3.-x-identity-expiration"
+      ></a
+      >4.3. X-Identity-Expiration
+    </h4>
+    <blockquote>
+      <p>Required: always <em>MUST</em> be included</p>
+    </blockquote>
+    <p>
+      The moment at which this signature is considered invalid (encoded with
+      <a href="https://datatracker.ietf.org/doc/html/rfc3339">RFC 3986</a>)
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Expiration</span> = <span class="hljs-string">`2020-01-01T00:00:00Z`</span>
+</code></pre>
+    <h4>
+      <a
+        id="4.4-x-identity-metadata"
+        class="anchor"
+        aria-hidden="true"
+        href="#4.4-x-identity-metadata"
+      ></a
+      >4.4 X-Identity-Metadata
+    </h4>
+    <blockquote>
+      <p>Required if: the request includes <code>X-Identity-Metadata</code> header</p>
+    </blockquote>
+    <p>
+      Extra metadata sent to the server (encoded as
+      <a href="https://datatracker.ietf.org/doc/html/rfc4627">JSON</a>)
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Metadata</span> = <span class="hljs-string">`{&quot;catalyst&quot;: &quot;peer.decentraland.org&quot;}`</span>
+</code></pre>
+    <h4>
+      <a id="4.5.-extraheaders" class="anchor" aria-hidden="true" href="#4.5.-extraheaders"></a>4.5.
+      ExtraHeaders
+    </h4>
+    <blockquote>
+      <p>Optional</p>
+    </blockquote>
+    <p>
+      To sign other headers not listed previously Users can include them using
+      <code>X-Identity-Headers</code>, which is a list separated by semicolons. If this header is
+      present, all extra headers listed <em>MUST</em> be included in the signature as well in the
+      same order they were listed
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">ExtraHeaders</span> =
+  <span class="hljs-string">&quot;x-identity-headers:&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_1</span>) +
+  <span class="hljs-string">&quot;;&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_2</span>) +
+  <span class="hljs-string">&quot;;&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_N</span>) +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_1</span>) +
+  <span class="hljs-string">&quot;:&quot;</span> +
+  <span class="hljs-title function_">TRIM</span>(<span class="hljs-title class_">Headers</span>[<span class="hljs-variable constant_">SIGNED_HEADER_1</span>]) +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_2</span>) +
+  <span class="hljs-string">&quot;:&quot;</span> +
+  <span class="hljs-title function_">TRIM</span>(<span class="hljs-title class_">Headers</span>[<span class="hljs-variable constant_">SIGNED_HEADER_2</span>]) +
+  <span class="hljs-string">&quot;\n&quot;</span> +
+  <span class="hljs-title function_">LOWERCASE</span>(<span class="hljs-variable constant_">SIGNED_HEADER_N</span>) +
+  <span class="hljs-string">&quot;:&quot;</span> +
+  <span class="hljs-title function_">TRIM</span>(<span class="hljs-title class_">Headers</span>[<span class="hljs-variable constant_">SIGNED_HEADER_N</span>])
+</code></pre>
+    <blockquote>
+      <p>Example: sign <code>Accept</code> and <code>Cookie</code> headers</p>
+      <pre><code class="language-ts"><span class="hljs-title class_">ExtraHeaders</span> = <span class="hljs-string">&quot;x-identity-headers:accept;cookie\n&quot;</span> + <span class="hljs-string">&quot;accept:application/json\n&quot;</span> + <span class="hljs-string">&quot;cookie:lang=en&quot;</span>
+</code></pre>
+    </blockquote>
+    <h3>
+      <a id="5.-bodyhashpayload" class="anchor" aria-hidden="true" href="#5.-bodyhashpayload"></a>5.
+      BodyHashPayload
+    </h3>
+    <blockquote>
+      <p>
+        Required if: the request includes some body content it <em>MUST</em> be present, otherwise
+        it <em>MUST</em> be omitted
+      </p>
+    </blockquote>
+    <p>
+      For almost every case this is the result of hashing the content of the body, but for
+      <a
+        href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type#content-type_in_html_forms"
+        ><code>multipart/form-data</code> request</a
+      >
+      a different approach is needed in order to be used on web applications
+    </p>
+    <p>When <code>ContentType != 'multipart/form-data'</code></p>
+    <h3>
+      <a
+        id="5.1-contenttype-multipart-form-data"
+        class="anchor"
+        aria-hidden="true"
+        href="#5.1-contenttype-multipart-form-data"
+      ></a
+      >5.1 ContentType != multipart/form-data
+    </h3>
+    <p>Just hash the entire body</p>
+    <pre><code class="language-ts"><span class="hljs-title class_">BodyHashPayload</span> = <span class="hljs-title class_">SHA265</span>(<span class="hljs-variable constant_">REQUEST_BODY</span>)
+</code></pre>
+    <h3>
+      <a
+        id="5.2-contenttype-multipart-form-data"
+        class="anchor"
+        aria-hidden="true"
+        href="#5.2-contenttype-multipart-form-data"
+      ></a
+      >5.2 ContentType == multipart/form-data
+    </h3>
+    <p>
+      The ordered list of all fields in the request, each field <em>MUST</em> be normalized as well
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">BodyHashPayload</span> = <span class="hljs-title function_">SORT</span>(<span class="hljs-title class_">CanonicalField1</span>, <span class="hljs-title class_">CanonicalField2</span> <span class="hljs-comment">/*, ... */</span>)
+</code></pre>
+    <p>
+      Each field <em>MUST</em> include <code>name</code> and <code>size</code> directives as prefix
+      of the content hash
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalFieldX</span> = <span class="hljs-string">&#x27;name=&quot;description&quot;;&#x27;</span> + <span class="hljs-string">&quot;size=50;&quot;</span> + <span class="hljs-title class_">SHA256</span>(<span class="hljs-title class_">FieldContent</span>)
+</code></pre>
+    <p>
+      Additionally if some fields are files they <em>MUST</em> also include
+      <code>filename</code> and <code>type</code> directives
+    </p>
+    <pre><code class="language-ts"><span class="hljs-title class_">CanonicalFieldX</span> =
+  <span class="hljs-string">&#x27;name=&quot;description&quot;;&#x27;</span> +
+  <span class="hljs-string">&#x27;filename=&quot;image.png&quot;;&#x27;</span> +
+  <span class="hljs-string">&#x27;type=&quot;image/png&quot;;&#x27;</span> +
+  <span class="hljs-string">&quot;size=99999999999;&quot;</span> +
+  <span class="hljs-title class_">SHA256</span>(<span class="hljs-title class_">FieldContent</span>)
+</code></pre>
+    <h3>
+      <a
+        id="canonical-request-examples"
+        class="anchor"
+        aria-hidden="true"
+        href="#canonical-request-examples"
+      ></a
+      >Canonical Request Examples
+    </h3>
+    <h4>
+      <code
+        ><a
+          id="get-https-decentraland.org-api-status"
+          class="anchor"
+          aria-hidden="true"
+          href="#get-https-decentraland.org-api-status"
+        ></a
+        >GET https://decentraland.org/api/status</code
+      >
+    </h4>
+    <pre><code class="language-http">GET /api/status
+host:decentraland.org
+x-identity-expiration:2020-01-01T00:00:00Z
+</code></pre>
+    <h4>
+      <code
+        ><a
+          id="get-https-decentraland.org-api-status"
+          class="anchor"
+          aria-hidden="true"
+          href="#get-https-decentraland.org-api-status"
+        ></a
+        >GET https://decentraland.org/api/status</code
+      >
+      with metadata
+    </h4>
+    <pre><code class="language-http">GET /api/status
+host:decentraland.org
+x-identity-expiration:2020-01-01T00:00:00Z
+x-identity-metadata:{&quot;service&quot;:&quot;market.decentraland.org&quot;}
+</code></pre>
+    <h4>
+      <code
+        ><a
+          id="post-https-decentraland.org-api-status-filter-asc"
+          class="anchor"
+          aria-hidden="true"
+          href="#post-https-decentraland.org-api-status-filter-asc"
+        ></a
+        >POST https://decentraland.org/api/status?filter=asc</code
+      >
+      with metadata
+    </h4>
+    <pre><code class="language-http">POST /api/status?filter=asc
+host:decentraland.org
+x-identity-expiration:2020-01-01T00:00:00Z
+x-identity-metadata:{&quot;service&quot;:&quot;market.decentraland.org&quot;}
+</code></pre>
+    <h4>
+      <code
+        ><a
+          id="post-https-decentraland.org-api-status"
+          class="anchor"
+          aria-hidden="true"
+          href="#post-https-decentraland.org-api-status"
+        ></a
+        >POST https://decentraland.org/api/status</code
+      >
+      with metadata and extra headers
+    </h4>
+    <pre><code class="language-http">POST /api/status
+host:decentraland.org
+x-identity-expiration:2020-01-01T00:00:00Z
+x-identity-metadata:{&quot;service&quot;:&quot;market.decentraland.org&quot;}
+x-identity-headers:accept;cookie
+accept:*/*
+cookie:eu_cn=1;
+</code></pre>
+    <h4>
+      <code
+        ><a
+          id="post-https-decentraland.org-api-status"
+          class="anchor"
+          aria-hidden="true"
+          href="#post-https-decentraland.org-api-status"
+        ></a
+        >POST https://decentraland.org/api/status</code
+      >
+      with json data
+    </h4>
+    <pre><code class="language-http">POST /api/status
+host:decentraland.org
+content-type:application/json; charset=utf-8
+x-identity-expiration:2020-01-01T00:00:00Z
+0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+</code></pre>
+    <h4>
+      <code
+        ><a
+          id="post-https-decentraland.org-api-status"
+          class="anchor"
+          aria-hidden="true"
+          href="#post-https-decentraland.org-api-status"
+        ></a
+        >POST https://decentraland.org/api/status</code
+      >
+      with multipart data
+    </h4>
+    <pre><code class="language-http">POST /api/status
+host:decentraland.org
+content-type:multipart/form-data
+x-identity-expiration:2020-01-01T00:00:00Z
+name=&quot;avatar&quot;;filename=&quot;avatar.png&quot;;type=&quot;application/png&quot;;0x585460e3d01c950dd755f4c369bbf2edb9e6025fa88db029c02bfe6a89e5ec7f
+name=&quot;email&quot;;size=22;0xfefe75065b68e4fb6ef79e1e5f542b84cfe6b8050b01f4ba05a64060131d534b
+</code></pre>
+    <h2><a id="references" class="anchor" aria-hidden="true" href="#references"></a>References</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/decentraland-crypto"
+          ><code>decentraland-crypto</code></a
+        >
+      </li>
+      <li>
+        <a href="https://docs.aws.amazon.com/general/latest/gr/sigv4_elements.html"
+          >Elements of an AWS Signature Version 4 request</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication#authentication_schemes"
+          >HTTP Authentication schemes</a
+        >
+      </li>
+      <li>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization"
+          >HTTP Authorization</a
+        >
+      </li>
+      <li>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type"
+          >HTTP Content-Type</a
+        >
+      </li>
+      <li>
+        <a href="https://httpwg.org/http-extensions/draft-ietf-httpbis-message-signatures.html"
+          >HTTP Message Signatures</a
+        >
+      </li>
+      <li>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods">HTTP request methods</a>
+      </li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/MIME_type">Media Type</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL">Javascript URL API</a></li>
+      <li>
+        <a href="https://datatracker.ietf.org/doc/html/rfc3339"
+          >RFC3339: Date and Time on the Internet</a
+        >
+      </li>
+      <li>
+        <a href="https://datatracker.ietf.org/doc/html/rfc3492"
+          >RFC3492: Internationalized Domain Names</a
+        >
+      </li>
+      <li>
+        <a href="https://datatracker.ietf.org/doc/html/rfc3986"
+          >RFC3986: Uniform Resource Identifier</a
+        >
+      </li>
+      <li>
+        <a href="https://datatracker.ietf.org/doc/html/rfc4627"
+          >RFC4627: JavaScript Object Notation</a
+        >
+      </li>
+      <li>
+        <a href="https://datatracker.ietf.org/doc/html/rfc4648"
+          >RFC4648: The Base16, Base32, and Base64 Data Encodings</a
+        >
+      </li>
+      <li>
+        <a href="https://en.wikipedia.org/wiki/Secure_Hash_Algorithms">Secure Hash Algorithms</a>
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

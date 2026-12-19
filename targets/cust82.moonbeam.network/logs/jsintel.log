@@ -1,0 +1,24 @@
+2026-10-17T03:43:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T03:43:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T03:43:31Z [INFO] Crawl scope anchored to authorized scope: cust82.moonbeam.network
+2026-10-17T03:43:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-17T03:43:33Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/cust82.moonbeam.network/assets/services.txt
+2026-10-17T03:43:33Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T03:43:37Z [INFO] Seed https://cust82.moonbeam.network resolved to https://cust82.moonbeam.network/
+2026-10-17T03:43:38Z [INFO] Crawl scope (registered domains): cust82.moonbeam.network
+2026-10-17T03:43:38Z [INFO] Crawling with katana (depth 5)
+2026-10-17T03:43:38Z [INFO] Verbose crawl of: https://cust82.moonbeam.network/
+2026-10-17T03:43:49Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-17T03:43:49Z [INFO] Crawler discovered 1 candidate assets
+2026-10-17T03:43:49Z [INFO] Classified 1 assets
+2026-10-17T03:43:58Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/cust82.moonbeam.network/reports/assets.json
+2026-10-17T03:43:59Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/cust82.moonbeam.network/reports
+2026-10-17T03:44:00Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-17T03:44:00Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T03:44:01Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-17T03:44:09Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: cust82.moonbeam.network)
+2026-10-17T03:44:10Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/cust82.moonbeam.network/reports/fuzz.json
+2026-10-17T03:44:10Z [INFO] Active form stage (fill + trigger JS/XHR; scope: cust82.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-17T03:44:12Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/cust82.moonbeam.network/reports (see triage.html)

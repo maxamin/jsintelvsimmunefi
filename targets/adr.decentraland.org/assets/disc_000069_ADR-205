@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Streaming Support</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-205" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-205" />
+    <meta property="og:title" content="Streaming Support" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-205: Streaming Support</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-05-28T00:00:00.000Z">2025-05-28</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-205"
+              >https://adr.decentraland.org/adr/ADR-205</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-205-streaming.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-205-streaming.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-205-streaming.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The current implementation of <a href="https://cast.decentraland.org/">Decentraland Cast</a>,
+      which offers a Meet-like experience for streaming, presents several limitations that restrict
+      accessibility and functionality for users. Primarily, it is confined to World scenes due to
+      the old communications architecture, lacks support for the Decentraland Reference Client v2.0.
+      Additionally, it is limited to the cast web application and does not integrate with widely
+      used tools such as OBS, Zoom, or Streamyard that rely on RMTP protocol or m3u8 files. This
+      document explores the new architecture necessary to enable streaming in Genesis City for all
+      users, as well as support for RTMP protocol.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Decentraland is a social platform where streaming for events plays a crucial role in enhancing
+      social interactions within the ecosystem. LAND owners and creators should have the capability
+      to not only broadcast audio and video streams to the screens in their scenes but also to
+      moderate the audio to prevent disruptions during events. The new communications architecture
+      introduces a communication channel tied directly to the scene (the scene-room), which means it
+      can be governed by the authority of the LAND owner. This model empowers LAND owners with
+      greater control over communications within their domain, allowing them to manage interactions
+      effectively. It can be leveraged to publish streaming content and provide admin moderators to
+      assist during live events.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      With the implementation of the new communications architecture outlined in
+      <a href="https://adr.decentraland.org/adr/ADR-204">ADR-204</a>, a bounded scene communication
+      channel has been established that can be used to broadcast streams to all users within the
+      scene. Additionally, the introduction of the
+      <a
+        href="https://decentraland.org/blog/announcements/decentraland-updates-fresh-features-and-fixes/#scene-admin-smart-item"
+        >scene admin smart item</a
+      >
+      empowers LAND owners and creators to appoint admins who can access a new user interface. This
+      interface already provides controls for managing various elements, including videos playing,
+      sending announcement messages, and activating other smart items.
+    </p>
+    <p>
+      By combining the scene communication channel with the scene admin smart item, this
+      administration tool can be enhanced to not only manage video playback but also oversee
+      streaming access to the scene. The transport layer, LiveKit, supports
+      <a href="https://docs.livekit.io/home/ingress/overview/">Ingress</a>, which allows us to
+      inject a stream into a LiveKit room using RTMP or m3u8 playlists. The scene admin smart item
+      displays a UI only for users who are administrators of the scene. This administration panel
+      can be used to reveal sensitive information, such as the Decentraland RTMP URL and access
+      tokens required for streaming. The scene admins can share the RMTP credentials to external
+      streamers to broadcast content using popular tools like OBS, Zoom, or any other
+      RTMP-compatible or m3u8 streaming application. Finally, the Decentraland runtime will need to
+      retrieve the stream from the LiveKit room and make it available for display on the
+      corresponding scene texture so that all users present in the scene can enjoy it.
+    </p>
+    <p>
+      To implement this streaming architecture effectively, several workflows and implications must
+      be addressed.
+    </p>
+    <h3>
+      <a id="scene-admins" class="anchor" aria-hidden="true" href="#scene-admins"></a>Scene Admins
+    </h3>
+    <p>
+      Initially, in the first version of the scene admin smart item, admins were stored in memory;
+      however, they now need to be stored in a database within the comms-gatekeeper. As of today,
+      the comms-gatekeeper is the ideal location for storing admin information, as it manages and
+      validates access to the scene-rooms in LiveKit. Scene admins will have authority over the
+      communication channel, enabling them to create streaming access and moderate user activity. A
+      wallet will be recognized as the admin of a scene under specific conditions:
+    </p>
+    <ul>
+      <li>
+        if the scene is a World and the wallet is the owner of the NAME where the world is deployed
+        or if the owner of the NAME has granted streaming or deployment permissions to the wallet.
+      </li>
+      <li>
+        if the scene is located in Genesis City and the wallet owns the LAND, possesses LAND
+        operator rights, has an active LAND rental contract, or has a LAND lease. Furthermore, a
+        scene admin can grant admin access to a wallet for a specific scene where the granter has
+        admin permissions. The gatekeeper will provide the CRUD API for the scene Admins and perform
+        all the required ownership validations.
+      </li>
+    </ul>
+    <h3>
+      <a id="streaming-key" class="anchor" aria-hidden="true" href="#streaming-key"></a>Streaming
+      Key
+    </h3>
+    <p>
+      In the first workflow, a scene admin enters a scene where they have admin permissions and
+      generates the streaming keys to use or share with a streamer for publishing content via the
+      RTMP protocol.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+actor User as Admin User
+participant S as Scene Admin Smart Item
+participant G as GateKeeper 
+participant L as LiveKit 
+
+S-&gt;&gt;G: GET /scene-admin
+Note over S: If admin then render 
+User-&gt;&gt;S: Get Streaming Access
+S-&gt;&gt;G: POST /scene-stream-access
+G-&gt;&gt;L: getOrCreateIngress(room) 
+L--&gt;&gt;G: RMTP Url &amp; token 
+G--&gt;&gt;S: RMTP Url &amp; token 
+Note over S: Display Credentials  
+</code></pre>
+    <img
+      src="/resources/ADR-205/scene-admin.png"
+      alt="admin"
+      style="max-width: 100%; height: auto"
+    />
+    <h3>
+      <a id="streaming-content" class="anchor" aria-hidden="true" href="#streaming-content"></a
+      >Streaming Content
+    </h3>
+    <p>
+      Once an admin obtains the streaming credentials for RTMP, they can share these with the
+      streamer. Below is an outline of how the streaming workflow would work:
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+actor User as Streamer
+participant O as OBS
+participant L as LiveKit 
+participant S as Screen Smart Item
+actor User2 as Watcher
+User-&gt;&gt;O: Configure Credentials 
+User-&gt;&gt;O: Start Streaming 
+O-&gt;&gt;L: RMTP:// send stream
+Note over L: Make stream available in the scene-room
+S-&gt;&gt;L: Read scene-room stream 
+User2-&gt;&gt;S: watch stream
+</code></pre>
+    <img
+      src="/resources/ADR-205/streamer.png"
+      alt="streaming-flow"
+      style="max-width: 100%; height: auto"
+    />
+    <img src="/resources/ADR-205/obs.png" alt="obs" style="max-width: 100%; height: auto" />
+    <h3>
+      <a
+        id="streaming-channel-policies"
+        class="anchor"
+        aria-hidden="true"
+        href="#streaming-channel-policies"
+      ></a
+      >Streaming channel policies
+    </h3>
+    <p>
+      The streaming feature was specifically designed for hosting live events rather than playing
+      online videos in an endless loop, as this would lead to inefficient use of network resources
+      and the computing power required to process videos via the real-time messaging protocol when
+      this can be done in other ways. To prevent misuse of the transport, bandwidth, and processing
+      capabilities, policies are necessary regarding streaming keys and the maximum duration for
+      streaming sessions.
+    </p>
+    <p>
+      For context, each scene has a single streaming key, which serves as the access key to the
+      scene room. All administrators have access to the streaming credentials and can refresh the
+      token as needed. It is important to note that if the token has already been shared and is
+      subsequently refreshed, the previous token will become invalid.
+    </p>
+    <ul>
+      <li>
+        <p>
+          Streaming keys will expire four days after their creation. They are designed for use
+          during events, and this expiration policy helps prevent orphaned keys from lingering in
+          the system.
+        </p>
+      </li>
+      <li>
+        <p>
+          A streaming session cannot last longer than four hours. This limitation is in place to
+          avoid situations where a video or stream runs in an infinite loop. Streams can be started
+          or stopped as needed, but no single session should exceed four hours in duration.
+        </p>
+      </li>
+    </ul>
+    <blockquote>
+      <p>
+        Note: If a live streaming session is currently active, the expiration date will not
+        terminate the session, however, the four-hour limit will.
+      </p>
+    </blockquote>
+    <p>
+      To keep users informed about important events, the Comms Gatekeeper—responsible for managing
+      LiveKit and overseeing streaming keys—will be integrated into the notifications system. It
+      will send notifications to all scene administrators in the following scenarios:
+    </p>
+    <ul>
+      <li>When the streaming key has expired</li>
+      <li>When the streaming key has been refreshed, rendering the previous version invalid</li>
+      <li>When the streaming key is revoked (delete without referesh)</li>
+      <li>When the streaming session is terminated due to the 4 hours limit</li>
+      <li>
+        When a streaming key becomes obsolete due to the deployment of a new place in the location
+        of the previous scene (new places as defined in
+        <a href="https://adr.decentraland.org/adr/ADR-186">ADR-186</a>).
+      </li>
+    </ul>
+    <h2><a id="deadline" class="anchor" aria-hidden="true" href="#deadline"></a>Deadline</h2>
+    <p>Date: Q4 2025</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <p>
+      This will introduce new functionality that enables seamless streaming of content into any
+      scene through the available communication channel. Only the owners or their designated users
+      will have the authority to manage streaming access, empowering them to control communications
+      within their scenes.
+    </p>
+    <p>
+      On the other hand, administrators will have all the essential tools needed to effectively
+      moderate the event while remaining fully engaged in the experience without the need to jump to
+      other applications.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

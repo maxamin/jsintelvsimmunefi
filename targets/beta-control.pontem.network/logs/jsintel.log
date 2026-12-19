@@ -1,0 +1,24 @@
+2026-10-13T06:10:14Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T06:10:14Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T06:10:14Z [INFO] Crawl scope anchored to authorized scope: beta-control.pontem.network
+2026-10-13T06:10:14Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T06:10:17Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/beta-control.pontem.network/assets/services.txt
+2026-10-13T06:10:17Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T06:10:18Z [INFO] Seed https://beta-control.pontem.network resolved to https://beta-control.pontem.network/
+2026-10-13T06:10:18Z [INFO] Crawl scope (registered domains): beta-control.pontem.network
+2026-10-13T06:10:18Z [INFO] Crawling with katana (depth 5)
+2026-10-13T06:10:18Z [INFO] Verbose crawl of: https://beta-control.pontem.network/
+2026-10-13T06:10:29Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-13T06:10:29Z [INFO] Crawler discovered 1 candidate assets
+2026-10-13T06:10:29Z [INFO] Classified 1 assets
+2026-10-13T06:10:32Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/beta-control.pontem.network/reports/assets.json
+2026-10-13T06:10:32Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beta-control.pontem.network/reports
+2026-10-13T06:10:33Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T06:10:33Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T06:10:33Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T06:10:38Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: beta-control.pontem.network)
+2026-10-13T06:10:38Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/beta-control.pontem.network/reports/fuzz.json
+2026-10-13T06:10:38Z [INFO] Active form stage (fill + trigger JS/XHR; scope: beta-control.pontem.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T06:10:40Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/beta-control.pontem.network/reports (see triage.html)

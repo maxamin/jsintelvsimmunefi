@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Entities meta-data flow for builder in-world</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-23" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-23" />
+    <meta property="og:title" content="Entities meta-data flow for builder in-world" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-23: Entities meta-data flow for builder in-world</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-02-03T00:00:00.000Z">2021-02-03</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-23"
+              >https://adr.decentraland.org/adr/ADR-23</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-23-entities-meta-data-flow-for-builder-in-world.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-23-entities-meta-data-flow-for-builder-in-world.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-23-entities-meta-data-flow-for-builder-in-world.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Builder in-world needs having per-entity meta-data. For now, is believed that this data stores
+      editor specific attributes, like entity names, lock status, and so on.
+    </p>
+    <p>This data will be replicated across the network, and will take part of the scene state.</p>
+    <p>At the moment, the following data is needed per-entity:</p>
+    <ul>
+      <li>
+        <b>Entity name:</b> Entities need a name to display on the builder in-world editor outline
+        and info panel.
+      </li>
+      <li>
+        <b>Lock state:</b> Entities need a lock state that determines if the entity can be moved
+        around or not.
+      </li>
+      <li>
+        <b>Floor trait:</b> The floor trait is used to handle floor special cases. i.e.: when a
+        floor is replaced, all the entities that have the floor trait have to be replaced.
+      </li>
+      <li><b>Smart item data:</b> Each smart item will need its config data to work properly.</li>
+    </ul>
+    <p>The options have been discussed on the following needs:</p>
+    <ul>
+      <li>
+        <b>Legibility:</b> The data format has to be legible. We want users to read/write on it.
+      </li>
+      <li>
+        <b>Maintenance cost:</b> The data has to be friendly with our existing systems to minimize
+        maintenance efforts.
+      </li>
+      <li>
+        <b>Flexibility:</b> We want to be able to modify the data specifications without
+        invalidating existing scenes.
+      </li>
+      <li>
+        <b>Scalability:</b> How our entire stack will behave considering we don't have an upper
+        bound on this data size. New data can be added with each builder in-world feature.
+      </li>
+      <li>
+        <b>Performance:</b> Network replication and data encoding/decoding shouldn't incur new
+        bottlenecks for the editor use cases. We already agreed that performance shouldn't be an
+        issue because the data update frequency will be low for most use cases, so this is not
+        covered in the discussion.
+      </li>
+    </ul>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <h3>
+      <a
+        id="option-1-use-many-ecs-components-to-deliver-the-data"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-1-use-many-ecs-components-to-deliver-the-data"
+      ></a
+      >Option 1: Use many ECS components to deliver the data
+    </h3>
+    <p>With this solution, a new ECS component will be created for each unit of data.</p>
+    <pre><code>{
+  entities: [
+    {
+      id: &#x27;Entity 1&#x27;,
+      components: [
+        {
+          type: &quot;name&quot;,
+          value: &quot;Mi nombre&quot;
+        },
+        {
+          type: &quot;floor&quot;,
+          value: true
+        },
+        ...
+      ]
+    }
+  ]
+</code></pre>
+    <p>The following concerns were raised against this approach:</p>
+    <ul>
+      <li>
+        <p>
+          <b>Scalability:</b> The current pipeline for ECS components is prepared for use cases that
+          require a memory footprint and processing that may be too big for a component that's
+          supposed to hold a single field of data. When an component is created from Unity side, a
+          coroutine queue is instantiated (<code>ComponentUpdateHandler</code>) and extra hoops are
+          made from our messaging manager. If here we are looking at 50+ components with the sole
+          purpose of holding data this may be too much.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Maintenance:</b> There's a significant maintenance overhead that wouldn't scale very
+          well when talking about 50+ data holding components.
+        </p>
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="option-2-use-a-single-ecs-component-with-all-the-needed-attributes"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-2-use-a-single-ecs-component-with-all-the-needed-attributes"
+      ></a
+      >Option 2: Use a single ECS component with all the needed attributes
+    </h3>
+    <p>
+      To deal with the Option 1 scalability issues, we discussed to just put all the attributes into
+      a single component.
+    </p>
+    <pre><code>{
+  entities: [
+    {
+      id: &#x27;Entity 1&#x27;,
+      components: [
+        {
+          type: &quot;EditMode&quot;,
+          value: {
+            name: &quot;Mi nombre&quot;,
+            floor: true,
+            visible: true  
+        }
+      ]
+    },
+  ]
+}
+</code></pre>
+    <p>This enables us to solve Option #1 scalability and maintenance issues.</p>
+    <p>However, it raised the following concerns:</p>
+    <ul>
+      <li>
+        <p>
+          <b>Maintenance costs:</b> This component model will grow highly over time, and we can't
+          rely on sending the entire payload with each update. This is leading us to devise a
+          mechanism for partial updates, and we will have to implement some kind of sub-component
+          system inside this component.
+        </p>
+      </li>
+      <li>
+        <p><b>Legibility:</b> The model will be hard to understand if it grows too much.</p>
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="option-3-decouple-the-data-model-from-ecs-send-the-data-through-a-custom-pipeline"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-3-decouple-the-data-model-from-ecs-send-the-data-through-a-custom-pipeline"
+      ></a
+      >Option 3: Decouple the data model from ECS, send the data through a custom pipeline
+    </h3>
+    <p>
+      We can ignore the component pipeline and have the editor meta-data as a raw dictionary in the
+      stateful scene model.
+    </p>
+    <pre><code>{
+  entities: [ ... ]
+  editInfo: [
+    {
+      entity: &#x27;Entity1&#x27;,
+      value: {
+        name: &quot;Mi nombre&quot;,
+        floor: true,
+        visible: true
+      }
+    }
+  ]
+}
+</code></pre>
+    <ul>
+      <li>
+        <p>
+          At first glance, we gain <b>legibility</b> but we have to know on advance if the data is
+          only to be used by the builder in-world, as this may not be the case. If this is not the
+          case we will have a data-domain mismatch, and this may make <b>legibility</b> even worse.
+        </p>
+      </li>
+      <li><p>Like in option #2, the model will be hard to understand if it grows too much</p></li>
+      <li>
+        <p>
+          How this data is going to travel the pipeline is still yet to be defined, but we could
+          have the same <b>maintenance cost</b> issues as option #2, or maybe bigger because we'd
+          need to implement a specific data pipeline for this option.
+        </p>
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="option-4-use-many-ecs-components-but-deliver-the-data-on-a-separate-set"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-4-use-many-ecs-components-but-deliver-the-data-on-a-separate-set"
+      ></a
+      >Option 4: Use many ECS components but deliver the data on a separate set
+    </h3>
+    <p>
+      To counter the data translation issues posed by the option #3, we can keep the data separated
+      from the rest of the &quot;runtime&quot; components but as ECS components.
+    </p>
+    <pre><code>{
+  entities: [
+    {
+      id: &#x27;Entity 1&#x27;,
+      components: [ ... ],
+      non-runtime-components: [
+        {
+          type: &quot;name&quot;,
+          value: &quot;Mi nombre&quot;
+        },
+        {
+          type: &quot;floor&quot;,
+          value: true
+        }
+      ]
+    },
+  ]
+}
+</code></pre>
+    <p>
+      Very similar to option #3, but now we use components as option #1. We still have the
+      <b>scalability</b> issues of option #1 and the danger of data-domain mismatch of option #3.
+    </p>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <ul>
+      <li>
+        <p>
+          Options #3 and #4 are reliant on having a clear distinction between having an editor mode
+          and runtime mode, and after realizing that the future plans involve having a blurry line
+          between editor and runtime (i.e. users are going to stumble upon globally editable scenes)
+          the options were discarded.
+        </p>
+      </li>
+      <li>
+        <p>
+          The benefits behind #2 are linked to implementation details that can be ironed out instead
+          of design benefits, so this option was ultimately discarded as well.
+        </p>
+      </li>
+      <li>
+        <p>
+          This leaves us again with the #1 option. After discussing, we agreed that some of the data
+          can be grouped in a way logical to its domain. This grouping would mitigate the data
+          scaling issues while preserving all the benefits. So, the outcome is to choose this option
+          but put more effort on the components design. If we do this right, down the road we could
+          cluster all the data in a few mid-sized components.
+        </p>
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="criteria-for-components"
+        class="anchor"
+        aria-hidden="true"
+        href="#criteria-for-components"
+      ></a
+      >Criteria for components:
+    </h3>
+    <p>
+      Looking at the data based on its use cases and future plans for builder in-world, we can group
+      them like this:
+    </p>
+    <ul>
+      <li>
+        <p>
+          <b>Entity name:</b> This data is used for organizing and visual purposes. Most likely,
+          there will be the need of having <em>creator</em>, <em>creation date</em>,
+          <em>description</em>, et cetera. A single component can hold all this information.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Lock state:</b> There have been talks about having whitelists or user specific lock
+          status. Right now, the <b>lock</b> component will have only a single field, but as this
+          feature gets more complex, all the related data can go into a single component.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Floor trait:</b> The floor trait is used to handle floor special cases. i.e.: when a
+          floor is replaced, all the entities that have the floor trait have to be replaced. At
+          first glance this looks like can belong into a <b>traits</b> component. As this data is
+          too specific, we are going to let it be as a single component and try to improve the
+          design if we need more traits or a behaviour pattern emerges.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Smart item data:</b> Each smart item will need its config data to work properly. We
+          already agreed on having the smart items have their own component regardless of the option
+          chosen.
+        </p>
+      </li>
+    </ul>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Nico Chamo</li>
+      <li>Adrian</li>
+      <li>Marcos</li>
+      <li>Brian</li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Withdrawn
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

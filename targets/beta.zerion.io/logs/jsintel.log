@@ -1,0 +1,29 @@
+2026-10-13T06:36:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T06:36:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T06:36:31Z [INFO] Crawl scope anchored to authorized scope: beta.zerion.io
+2026-10-13T06:36:32Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T06:36:34Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/assets/services.txt
+2026-10-13T06:36:34Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T06:36:37Z [INFO] Seed https://beta.zerion.io resolved to https://beta.zerion.io/trending
+2026-10-13T06:36:37Z [INFO] Crawl scope (registered domains): beta.zerion.io
+2026-10-13T06:36:37Z [INFO] Crawling with katana (depth 5)
+2026-10-13T06:36:37Z [INFO] Verbose crawl of: https://beta.zerion.io/trending
+2026-10-13T06:44:37Z [INFO] Crawler saw 68199 total URLs before asset filtering
+2026-10-13T06:44:37Z [INFO] Crawler discovered 1 candidate assets
+2026-10-13T06:44:38Z [INFO] Classified 1 assets
+2026-10-13T06:44:42Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports/assets.json
+2026-10-13T06:44:44Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports
+2026-10-13T06:49:10Z [INFO] Discovery round 1: fetched 200 new in-scope asset(s)
+2026-10-13T06:49:24Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports
+2026-10-13T06:50:49Z [INFO] Discovery round 2: fetched 54 new in-scope asset(s)
+2026-10-13T06:51:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports
+2026-10-13T06:54:26Z [INFO] Discovery round 3: fetched 192 new in-scope asset(s)
+2026-10-13T06:55:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports
+2026-10-13T06:55:23Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T06:55:24Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T06:55:29Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: beta.zerion.io)
+2026-10-13T07:53:40Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports/fuzz.json
+2026-10-13T07:53:40Z [INFO] Active form stage (fill + trigger JS/XHR; scope: beta.zerion.io)
+{"pages_probed": 5, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T07:53:47Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/beta.zerion.io/reports (see triage.html)

@@ -1,0 +1,43 @@
+2026-10-13T22:54:23Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T22:54:23Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T22:54:23Z [INFO] Crawl scope anchored to authorized scope: boba.network
+2026-10-13T22:54:23Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T22:54:25Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/boba.network/assets/services.txt
+2026-10-13T22:54:25Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T22:54:25Z [INFO] Seed https://boba.network resolved to https://boba.network/
+2026-10-13T22:54:25Z [INFO] Crawl scope (registered domains): boba.network
+2026-10-13T22:54:25Z [INFO] Crawling with katana (depth 5)
+2026-10-13T22:54:25Z [INFO] Verbose crawl of: https://boba.network/
+2026-10-13T23:00:15Z [INFO] Crawler saw 2959 total URLs before asset filtering
+2026-10-13T23:00:15Z [INFO] Crawler discovered 354 candidate assets
+2026-10-13T23:00:17Z [INFO] Classified 642 assets
+2026-10-13T23:00:55Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/boba.network/reports/assets.json
+2026-10-13T23:02:37Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/boba.network/reports
+Traceback (most recent call last):
+  File "/root/jsintel/modules/discover.py", line 164, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/jsintel/modules/discover.py", line 134, in main
+    cands = [u for u in _candidates(reports, in_scope, existing, a.limit * 4) if u not in attempted][:a.limit]
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jsintel/modules/discover.py", line 90, in _candidates
+    if urlsplit(u).netloc in in_scope:
+       ~~~~~~~~^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 497, in urlsplit
+    scheme, netloc, url, query, fragment = _urlsplit(url, scheme, allow_fragments)
+                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 527, in _urlsplit
+    _check_bracketed_netloc(netloc)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 452, in _check_bracketed_netloc
+    raise ValueError("Invalid IPv6 URL")
+ValueError: Invalid IPv6 URL
+2026-10-13T23:02:38Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T23:02:38Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T23:02:38Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T23:02:42Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: boba.network)
+2026-10-13T23:40:58Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/boba.network/reports/fuzz.json
+2026-10-13T23:40:58Z [INFO] Active form stage (fill + trigger JS/XHR; scope: boba.network)
+{"pages_probed": 5, "forms_found": 1, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T23:41:05Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/boba.network/reports (see triage.html)

@@ -1,0 +1,77 @@
+[
+  {
+    "host": "app.spot.cash",
+    "risk_score": 1056,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1052,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 1,
+      "medium": 77,
+      "low": 14
+    },
+    "finding_count": 94,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...2268 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...2375 (len 21)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...jQLF (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 10 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 18 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 25 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 33 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 60 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 67 (len 36)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 7,
+    "sensitive_endpoints": [
+      "/graphql"
+    ]
+  }
+]

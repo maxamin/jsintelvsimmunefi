@@ -1,0 +1,75 @@
+[
+  {
+    "host": "app.superbots.finance",
+    "risk_score": 1299,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1299,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "high": 7,
+      "medium": 51,
+      "low": 3
+    },
+    "finding_count": 66,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 31 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 172 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 179 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 184 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 208 (len 20)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...e 31 (len 44)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...e 93 (len 44)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca... 142 (len 45)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4yNz (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 33,
+    "sensitive_endpoints": []
+  }
+]

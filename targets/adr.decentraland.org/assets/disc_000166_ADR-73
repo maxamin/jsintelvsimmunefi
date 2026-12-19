@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>A/B testing</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-73" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-73" />
+    <meta property="og:title" content="A/B testing" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-73: A/B testing</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-06-14T00:00:00.000Z">2022-06-14</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-73"
+              >https://adr.decentraland.org/adr/ADR-73</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/2fd">2fd</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-73-ab-testing.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-73-ab-testing.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-73-ab-testing.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      Given the number of new features we have, we need a way to measure the impact that each one
+      has on the use of our products. A/B testing is what we use to decide between two or more
+      versions of a new feature and/or to compare it with the current one. This ADR describes how we
+      measure A/B testings in our products.
+    </p>
+    <h2>
+      <a id="main-objectives" class="anchor" aria-hidden="true" href="#main-objectives"></a>Main
+      objectives
+    </h2>
+    <ul>
+      <li>sanitize metrics</li>
+      <li>
+        allow the data team to develop, monitor, and improve dashboards and tools decoupled from the
+        implementation on each app
+      </li>
+      <li>
+        allow any team to implement A/B testings on their environment without dependencies with
+        other teams
+      </li>
+      <li>leverage already implemented and tested tools</li>
+    </ul>
+    <h2>
+      <a
+        id="current-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#current-implementation"
+      ></a
+      >Current implementation
+    </h2>
+    <p>
+      To setup an A/B testing we use Feature Flags as an assignation tool and Segment as a
+      measurement tool.
+    </p>
+    <h3>
+      <a
+        id="feature-flags-setting-up-a-new-a-b-testing"
+        class="anchor"
+        aria-hidden="true"
+        href="#feature-flags-setting-up-a-new-a-b-testing"
+      ></a
+      >Feature Flags: Setting up a new A/B testing
+    </h3>
+    <p>
+      Using this standard, an A/B is defined as a feature flag that ends with
+      <code>_variant</code> with each of the possible variants defined as a variant and the
+      activation defined as your application required.
+    </p>
+    <blockquote>
+      <p>
+        Please note that if you need to test a new variant against the current one it is preferable
+        to use a variant with two options (<code>enabled</code> and <code>disabled</code>) instead
+        of the activation because otherwise, you won't be able to differentiate (and measure) when
+        your A/B is active or just should show the current version.
+      </p>
+    </blockquote>
+    <h4>
+      <a id="creating-a-new-flag" class="anchor" aria-hidden="true" href="#creating-a-new-flag"></a
+      >Creating a new flag
+    </h4>
+    <p>Just create a new feature that ends <code>_variant</code></p>
+    <figure>
+      <img alt="Create new flag" src="resources/ADR-73/001-create-new-feature.png" />
+    </figure>
+    <h4>
+      <a
+        id="defining-your-activation"
+        class="anchor"
+        aria-hidden="true"
+        href="#defining-your-activation"
+      ></a
+      >Defining your activation
+    </h4>
+    <p>
+      You can define your activation as your project needs, but in most of the cases you will need
+      one of this two options:
+    </p>
+    <ul>
+      <li>activation by host: <code>applicationHostname</code></li>
+      <li>activation rollout session: <code>gradualRolloutSessionId</code></li>
+    </ul>
+    <p>
+      <code>applicationHostname</code> allows you to keep your test active on any testing
+      environment and when its active on production
+    </p>
+    <figure>
+      <img alt="Activation by host" src="resources/ADR-73/002-activation-by-host.jpg" />
+    </figure>
+    <p>If you also add <code>gradualRolloutSessionId</code> you can rollout your test gradually</p>
+    <figure>
+      <img alt="Activation rollout" src="resources/ADR-73/003-activation-rollout.jpg" />
+    </figure>
+    <h4>
+      <a
+        id="defining-your-variants"
+        class="anchor"
+        aria-hidden="true"
+        href="#defining-your-variants"
+      ></a
+      >Defining your variants
+    </h4>
+    <p>
+      In the <code>VARIANT</code> tab you can define as many cases as you need and control the
+      percentage of users that will get each variant.
+    </p>
+    <figure>
+      <img alt="Add variant" src="resources/ADR-73/004-add-variant.png" />
+    </figure>
+    <figure>
+      <img alt="List variants" src="resources/ADR-73/005-varian-list.png" />
+    </figure>
+    <blockquote>
+      <p>
+        Please note that if you define and activation with rollout and <code>enabled</code>/<code
+          >disabled</code
+        >
+        variants you will split your users as follow:
+      </p>
+      <ul>
+        <li>assuming total: <code>1.000</code> users</li>
+        <li>activation rollout (50%): <code>500</code> users</li>
+        <li><code>enabled</code> variant (50%): <code>250</code> users</li>
+        <li><code>disabled</code> variant (50%): <code>250</code> users</li>
+      </ul>
+      <p>
+        For a total of <code>1.000</code> only half of them will count as testing users and half of
+        those will see the <code>enabled</code> options, that means that <code>750</code> users will
+        see the old version but only <code>250</code> will be considered in the result of the A/B
+        testing. If your objective is to test <code>500</code> users with <code>enabled</code> and
+        <code>500</code> users with <code>disabled</code> remove the rollout configuration.
+      </p>
+    </blockquote>
+    <p>Once your A/B testing is ready you should get something like this:</p>
+    <pre><code class="language-jsonc">{
+  <span class="hljs-string">&quot;flags&quot;</span>: {
+    <span class="hljs-string">&quot;test-flag&quot;</span>: <span class="hljs-literal">true</span>, <span class="hljs-comment">// not an A/B testing</span>
+    <span class="hljs-string">&quot;test-test-feature_name_variant&quot;</span>: <span class="hljs-literal">true</span>
+  },
+  <span class="hljs-string">&quot;variants&quot;</span>: {
+    <span class="hljs-string">&quot;test-feature_name_variant&quot;</span>: {
+      <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;enabled&quot;</span> <span class="hljs-comment">// or &quot;disabled&quot;</span>
+    }
+  }
+}
+</code></pre>
+    <p>If instead your A/B testing is inactive you should get something like this:</p>
+    <pre><code class="language-jsonc">{
+  <span class="hljs-string">&quot;flags&quot;</span>: {
+    <span class="hljs-string">&quot;test-flag&quot;</span>: <span class="hljs-literal">true</span> <span class="hljs-comment">// not an A/B testing</span>
+  },
+  <span class="hljs-string">&quot;variants&quot;</span>: {}
+}
+</code></pre>
+    <h4>
+      <a
+        id="including-extra-data"
+        class="anchor"
+        aria-hidden="true"
+        href="#including-extra-data"
+      ></a
+      >Including extra data
+    </h4>
+    <p>
+      Some times you need to include additional data to know how to handle each variant, this is
+      useful because you can develop the variant implementation detached from the end value (that
+      can be content that is not ready yet). You will then be able to develop and deploy your A/B
+      testing and, other teams in charge of producing the content, will be able to test it without
+      any other interaction with your code.
+    </p>
+    <figure>
+      <img alt="Extra data" src="resources/ADR-73/006-extra-data.png" />
+    </figure>
+    <h3>
+      <a
+        id="segment-measuring-your-new-a-b-testing"
+        class="anchor"
+        aria-hidden="true"
+        href="#segment-measuring-your-new-a-b-testing"
+      ></a
+      >Segment: measuring your new A/B testing
+    </h3>
+    <p>
+      To measure if any of the variants of an A/B testing is significant we need to know three
+      things:
+    </p>
+    <ul>
+      <li>the total number of users in the A/B testing</li>
+      <li>which variant each one got</li>
+      <li>the success metric</li>
+    </ul>
+    <p>
+      To know the total number of users we send an event <code>feature_flags</code> each time a user
+      gets a new set of feature flags, but to know which variant each user gets we need to format
+      our feature flags as the following array:
+    </p>
+    <pre><code class="language-js">;[<span class="hljs-string">`<span class="hljs-subst">${FEATURE_FLAG_NAME}</span>`</span>, <span class="hljs-string">`<span class="hljs-subst">${FEATURE_FLAG_NAME}</span>:<span class="hljs-subst">${FEATURE_FLAG_VARIANT_NAME}</span>`</span>]
+</code></pre>
+    <p>For example, the previous feature flags will be format as:</p>
+    <pre><code class="language-jsonc">[
+  <span class="hljs-string">&quot;test-flag&quot;</span>, <span class="hljs-comment">// not an A/B testing</span>
+  <span class="hljs-string">&quot;test-feature_name_variant&quot;</span>,
+  <span class="hljs-string">&quot;test-feature_name_variant:enabled&quot;</span>
+  <span class="hljs-comment">// or &quot;test-feature_name_variant:disabled&quot;,</span>
+]
+</code></pre>
+    <p>
+      And send it in the prop <code>featureFlags</code> this way we can easily search feature flags
+      and/or variants.
+    </p>
+    <pre><code class="language-ts">analytics.<span class="hljs-title function_">track</span>(<span class="hljs-string">`feature_flags`</span>, {
+  <span class="hljs-attr">featureFlags</span>: [
+    <span class="hljs-string">&quot;test-flag&quot;</span>, <span class="hljs-comment">// not an A/B testing</span>
+    <span class="hljs-string">&quot;test-feature_name_variant&quot;</span>,
+    <span class="hljs-string">&quot;test-feature_name_variant:enabled&quot;</span>
+  ]
+})
+</code></pre>
+    <p>
+      Finally, you need to define your success metric (and time frame). This way the data team (or
+      any other team) will be able to generate a dashboard to measure the success (or failure) of
+      your test.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

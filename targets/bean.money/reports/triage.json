@@ -1,0 +1,301 @@
+[
+  {
+    "host": "app.bean.money",
+    "risk_score": 1672,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1652,
+      "endpoints": 20,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 7,
+      "high": 1,
+      "medium": 84,
+      "low": 24
+    },
+    "finding_count": 116,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 534 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 635 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 642 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...1204 (len 17)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...1228 (len 17)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1235 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1276 (len 21)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 6 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 22,
+    "sensitive_endpoints": [
+      "/graphql",
+      "/v1/config",
+      "/v1/session",
+      "/v1/session/challenge",
+      "/v1/session/verify"
+    ]
+  },
+  {
+    "host": "community.bean.money",
+    "risk_score": 815,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 799,
+      "endpoints": 16,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 3,
+      "medium": 49,
+      "low": 3
+    },
+    "finding_count": 55,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 3 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 23 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 4 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 309,
+    "sensitive_endpoints": [
+      "/_next/image?url=https%3A%2F%2Fassets.super.so%2F24ee9048-bc34-4e20-87bc-190b6da4b7a3%2Fimages%2F6febbf92-d193-48ec-82e1-8df7da0e3f4f%2Ffavicon.ico&amp;w=32&amp;q=75",
+      "/api/membership/logout",
+      "/api/password",
+      "/recordings/s1e17-xtoken-terminal"
+    ]
+  },
+  {
+    "host": "bean.money",
+    "risk_score": 459,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 419,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "medium": 12,
+      "low": 33
+    },
+    "finding_count": 47,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 30)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 28)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 29)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 145,
+    "sensitive_endpoints": [
+      "/assets/uploads/b13.png",
+      "/assets/uploads/b14.png",
+      "/assets/uploads/b15.png",
+      "/assets/uploads/basin-beanfts.png",
+      "/assets/uploads/bean-logo-128.png",
+      "/assets/uploads/bean-lusd-curve-pool-announcement.png",
+      "/assets/uploads/bean-peg-mechanics.jpeg",
+      "/assets/uploads/bean-price-10.png",
+      "/assets/uploads/bean-siloed-lp.png",
+      "/assets/uploads/beanft-barn-raise.png",
+      "/assets/uploads/beanprice11.png",
+      "/assets/uploads/beanprice12.png",
+      "/assets/uploads/beansiloo.jpeg",
+      "/assets/uploads/beanstalk-pod-rate.png",
+      "/assets/uploads/beanstalk-weather.png",
+      "/assets/uploads/beansupply11.png",
+      "/assets/uploads/deleverage.png",
+      "/assets/uploads/framework-stablecoins.png",
+      "/assets/uploads/jack-and-the-beanstalk.jpg",
+      "/assets/uploads/l13.png",
+      "/assets/uploads/l14.png",
+      "/assets/uploads/l15.png",
+      "/assets/uploads/liquidity12.png",
+      "/assets/uploads/pod-rate-10.png",
+      "/assets/uploads/pod13.png",
+      "/assets/uploads/podrate11.png",
+      "/assets/uploads/podrate12.png",
+      "/assets/uploads/pr14.png",
+      "/assets/uploads/pr15.png",
+      "/assets/uploads/replant-timeline.png",
+      "/assets/uploads/roundup.png",
+      "/assets/uploads/supply-10.png",
+      "/assets/uploads/t13.png",
+      "/assets/uploads/t14.png",
+      "/assets/uploads/t15.png",
+      "/assets/uploads/temp11.png",
+      "/assets/uploads/temp12.png",
+      "/assets/uploads/temperature-10.png",
+      "/assets/uploads/unpause-anniversary.png",
+      "/blog/beanstalk-website-settings-guide"
+    ]
+  },
+  {
+    "host": "docs.bean.money",
+    "risk_score": 6,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 6,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 2
+    },
+    "finding_count": 2,
+    "top_findings": [
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...2Fgi (len 135)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...2Fgi (len 135)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 49,
+    "sensitive_endpoints": []
+  }
+]

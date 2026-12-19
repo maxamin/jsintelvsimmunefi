@@ -1,0 +1,49 @@
+2026-10-16T05:57:53Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T05:57:53Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T05:57:53Z [INFO] Crawl scope anchored to authorized scope: contracts.decentraland.org
+2026-10-16T05:57:53Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-16T05:57:56Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/assets/services.txt
+2026-10-16T05:57:56Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T05:57:57Z [INFO] Seed https://contracts.decentraland.org resolved to https://contracts.decentraland.org/
+2026-10-16T05:57:57Z [INFO] Crawl scope (registered domains): contracts.decentraland.org
+2026-10-16T05:57:57Z [INFO] Crawling with katana (depth 5)
+2026-10-16T05:57:58Z [INFO] Verbose crawl of: https://contracts.decentraland.org/
+2026-10-16T05:58:11Z [INFO] Crawler saw 4 total URLs before asset filtering
+  crawled: https://contracts.decentraland.org/
+  crawled: https://contracts.decentraland.org/assets/css/style.css?v=ad67d64897b1d9554b2a766e6d53711eaec7f267
+  crawled: https://contracts.decentraland.org/_includes/head-custom.html
+  crawled: https://contracts.decentraland.org/addresses.json
+2026-10-16T05:58:12Z [INFO] Crawler discovered 3 candidate assets
+2026-10-16T05:58:12Z [INFO] Classified 3 assets
+2026-10-16T05:58:16Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T05:58:17Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports
+2026-10-16T05:58:21Z [INFO] Discovery round 1: fetched 2 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T05:58:22Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports
+2026-10-16T05:58:23Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-16T05:58:23Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T05:58:23Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-16T05:58:44Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: contracts.decentraland.org)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org [scope=['contracts.decentraland.org']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Read 16 finding(s); 7 in-scope path(s); 11354 candidate(s); 11354 request(s); 22 interesting; 26 error(s).
+INFO   directory  870 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    3000 candidate(s)
+INFO   parameter  6000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports/fuzz.json
+2026-10-16T06:19:47Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports/fuzz.json
+2026-10-16T06:19:47Z [INFO] Active form stage (fill + trigger JS/XHR; scope: contracts.decentraland.org)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "contracts.decentraland.org", "top_score": 0}
+2026-10-16T06:19:50Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/contracts.decentraland.org/reports (see triage.html)

@@ -1,0 +1,89 @@
+[
+  {
+    "host": "beyond.illuvium.io",
+    "risk_score": 1575,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1535,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 6,
+      "high": 10,
+      "medium": 46,
+      "low": 25
+    },
+    "finding_count": 87,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 14 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 728 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 737 (len 20)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...Xjok (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...3ZM7 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...qi6s (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...luMY (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 112,
+    "sensitive_endpoints": [
+      "/_next/static/chunks/pages/logout-80c624c29a62ff88.js",
+      "/api/v2/addresses/{}/tokens?type={}",
+      "/logout",
+      "/v1/chains/{chain_name}/accounts/{account_address}/collections",
+      "/v1/chains/{chain_name}/accounts/{account_address}/nfts",
+      "/v1/chains/{chain_name}/collections/{contract_address}/nfts/{token_id}",
+      "/v1/chains/{chain_name}/collections/{contract_address}/nfts/{token_id}/owners",
+      "/v1/chains/{chain_name}/passport/users/{user_id}/linked-addresses",
+      "/v1/chains/{chain_name}/tokens",
+      "/v1/chains/{chain_name}/tokens/{contract_address}",
+      "/v1/chains/{}/tokens?verification_status=verified&is_canonical=true",
+      "/v1/sdk/session-activity/check",
+      "/v2/logout"
+    ]
+  }
+]

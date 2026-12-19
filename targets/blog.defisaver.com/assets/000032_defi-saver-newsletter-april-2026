@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver Newsletter: April 2026</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="In this month&#x27;s DeFi Saver Newsletter, we cover everything you need to know about the launch of Aave V4 (and our features for it), highlights from EthCC, some DFS stats, and some of the most prominent DeFi exploits in Q1.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/defi-saver-newsletter-april-2026/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver Newsletter: April 2026">
+    <meta property="og:description" content="In this month&#x27;s DeFi Saver Newsletter, we cover everything you need to know about the launch of Aave V4 (and our features for it), highlights from EthCC, some DFS stats, and some of the most prominent DeFi exploits in Q1.">
+    <meta property="og:url" content="https://blog.defisaver.com/defi-saver-newsletter-april-2026/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/04/1920x1080-newsletter-2026-April.jpg">
+    <meta property="article:published_time" content="2026-04-13T15:38:41.000Z">
+    <meta property="article:modified_time" content="2026-04-13T15:54:28.000Z">
+    <meta property="article:tag" content="Newsletter">
+    <meta property="article:tag" content="News">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver Newsletter: April 2026">
+    <meta name="twitter:description" content="In this month&#x27;s DeFi Saver Newsletter, we cover everything you need to know about the launch of Aave V4 (and our features for it), highlights from EthCC, some DFS stats, and some of the most prominent DeFi exploits in Q1.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/defi-saver-newsletter-april-2026/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/04/1920x1080-newsletter-2026-April.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alex">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Newsletter, News">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alex",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2025/05/J58A1700.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/alex/",
+        "sameAs": []
+    },
+    "headline": "DeFi Saver Newsletter: April 2026",
+    "url": "https://blog.defisaver.com/defi-saver-newsletter-april-2026/",
+    "datePublished": "2026-04-13T15:38:41.000Z",
+    "dateModified": "2026-04-13T15:54:28.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/04/1920x1080-newsletter-2026-April.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Newsletter, News",
+    "description": "In this month's DeFi Saver Newsletter, we cover everything you need to know about the launch of Aave V4 (and our features for it), highlights from EthCC, some DFS stats, and some of the most prominent DeFi exploits in Q1.",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-newsletter-april-2026/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-newsletter tag-news is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-newsletter tag-news">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/newsletter/">Newsletter</a>
+
+                <h1 class="gh-article-title">DeFi Saver Newsletter: April 2026</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alex/">
+                        <img src="https://blog.defisaver.com/content/images/2025/05/J58A1700.jpg" alt="Alex">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alex/">Alex</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-04-13">Apr 13, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">5 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">In this month&#x27;s DeFi Saver Newsletter, we cover everything you need to know about the launch of Aave V4 (and our features for it), highlights from EthCC, some DFS stats, and some of the most prominent DeFi exploits in Q1.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/04/1920x1080-newsletter-2026-April.jpg 300w,
+                    /content/images/size/w720/2026/04/1920x1080-newsletter-2026-April.jpg 720w,
+                    /content/images/size/w960/2026/04/1920x1080-newsletter-2026-April.jpg 960w,
+                    /content/images/size/w1200/2026/04/1920x1080-newsletter-2026-April.jpg 1200w,
+                    /content/images/size/w2000/2026/04/1920x1080-newsletter-2026-April.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/04/1920x1080-newsletter-2026-April.jpg"
+            alt="DeFi Saver Newsletter: April 2026"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>Welcome again to the latest DFS Newsletter, where we go over everything new that's happened across the ecosystem, as well as all the latest DFS updates for the previous month!</p><p>&nbsp;For this month, we’ll cover:</p><ol><li>Ecosystem news: DeFi exploit number for Q1 thus far;</li><li><strong>DFS news and updates: </strong>Aave v4 launch and Lazy Summer vault integration<strong>;</strong></li><li>A look back at <strong>EthCC in Cannes</strong>;</li><li><strong>DeFi Saver Stats for March;</strong></li></ol><h2 id="q1-exploits-security-and-the-launch-of-aave-v4"><strong>Q1: Exploits, security, and the launch of Aave v4&nbsp;</strong></h2><p>Over the first quarter of 2026, hackers <a href="https://www.mexc.com/news/1002332?ref=blog.defisaver.com"><u>pulled</u></a> approximately $168.6 million across 34 protocols, a stark contrast to the $1.58 billion recorded during the same period in 2025, a figure heavily skewed by a single $1.4 billion breach.</p><p>Several events stood out during the quarter, including a $40 million private key compromise at Step Finance, a $26.4 million exploit targeting Truebit via smart contract manipulation, and a later attack on Resolv Labs tied to another private-key breach.&nbsp;</p><p>At the same time, Nick Percoco (the chief security officer at Kraken) highlights that cybercrime in crypto is closely linked to market dynamics and innovation (big launches where more liquidity is available).</p><p>&nbsp;<a href="https://www.binance.com/en/square/post/308458747246882?ref=blog.defisaver.com"><u>“Bull markets, major product launches, and fast-moving growth phases all create more attractive conditions for attackers because more value is at stake and new infrastructure can introduce risk</u></a>,” he explained.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/04/data-src-image-c9e0035a-1fab-48fd-99ff-84489ea017a1.png" class="kg-image" alt="" loading="lazy" width="1600" height="587" srcset="https://blog.defisaver.com/content/images/size/w600/2026/04/data-src-image-c9e0035a-1fab-48fd-99ff-84489ea017a1.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/04/data-src-image-c9e0035a-1fab-48fd-99ff-84489ea017a1.png 1000w, https://blog.defisaver.com/content/images/2026/04/data-src-image-c9e0035a-1fab-48fd-99ff-84489ea017a1.png 1600w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Source:</span><a href="https://defillama.com/hacks?time=90d&ref=blog.defisaver.com"><u><span class="underline" style="white-space: pre-wrap;">https://defillama.com/hacks?time=90d</span></u></a></figcaption></figure><p>One incident especially stood out in late March, when a Solana perpetual DEX was hit by a major private key exploit that wiped away more than $200 million, with some estimates placing total loss as high as $285 million.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Earlier today, a malicious actor gained unauthorized access to Drift Protocol through a novel attack involving durable nonces, resulting in a rapid takeover of Drift’s Security Council administrative powers.<br><br>This was a highly sophisticated operation that appears to have involved…</p>— Drift (@DriftProtocol) <a href="https://twitter.com/DriftProtocol/status/2039564437795836039?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">April 2, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>In the lead-up to the <a href="https://www.chainalysis.com/blog/lessons-from-the-drift-hack/?ref=blog.defisaver.com" rel="noreferrer">exploit</a>, the attacker behind the breach used social engineering to trick council members into signing deceptive txs. These approvals sat unused for days, then remained valid even after a council rotation, where the attacker compromised new signers again. On April 1, a routine test triggered the attack: pre-signed transactions were executed, granting full admin control.&nbsp;</p><p>Now, despite ongoing setbacks and security concerns, there are still positive developments across the ecosystem: most notably, the <a href="https://blog.defisaver.com/aave-v4-is-now-live-on-defi-saver/" rel="noreferrer">launch of Aave V4</a>.</p><h2 id="defi-saver-news-updates"><strong>DeFi Saver news &amp; updates</strong></h2><p>The past month has been uniquely challenging, as the whole team was heads-down trying to ensure that the new Aave V4 UI is intuitive, as comprehensive as possible, and supported from day one. And we think we’ve succeeded in doing just that, though you can certainly look forward to many V4 updates in the near future.</p><p>So, without further ado, let’s go over the new release and everything else that’s new on DeFi Saver.</p><h3 id="aave-v4-is-live-on-defi-saver"><strong>Aave v4 is live on DeFi Saver</strong></h3><p>As of March 30, Aave V4 is officially live on Ethereum Mainnet.<br><br>Building on a long-standing partnership that dates back to Aave V1, we have now extended our signature advanced position management toolkit to <a href="https://blog.defisaver.com/aave-v4-is-now-live-on-defi-saver/" rel="noreferrer">V4</a>, with over $1B in Aave V3 positions already managed through the app.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Support for Aave V4 is now live at DeFi Saver.<br><br>Having supported Aave since V1 in 2020, and having integrated both V2 and V3 on launch days, we're thrilled to go live with the next major version of DeFi's most popular lending protocol.<br><br>Congratulations on the launch <a href="https://twitter.com/aave?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@Aave</a>! 👻 <a href="https://t.co/zlaRzT9AtS?ref=blog.defisaver.com">pic.twitter.com/zlaRzT9AtS</a></p>— DeFi Saver (@DeFiSaver) <a href="https://twitter.com/DeFiSaver/status/2038630461895999576?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">March 30, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>On DeFi Saver, users can now access 1-tx leverage tools like Boost and Repay, automated strategies such as Stop Loss and Take Profit, and advanced actions like position flipping, collateral/debt switching, and lending directly into V4 markets.&nbsp;</p><p>Our UI itself allows users to compare rates across multiple Markets and Hubs in one place, prompting quicker execution.&nbsp;</p><p>And this is just the start; many cool features are in the works, such as a dedicated V3-to-V4 migration tool (currently possible only with Loan Shifter), so stay tuned!</p><h3 id="lazy-summer-vaults-integration-on-dfs"><strong>Lazy Summer vaults integration on DFS</strong></h3><p>Lazy Summer vaults are now live in DeFi Saver, marking the next step in our partnership with Summer.fi.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Lazy Summer vaults are now available in DeFi Saver. ☀<br><br>As the next step of our partnership with <a href="https://twitter.com/summerfinance_?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@summerfinance_</a>, users can now access and deposit into Lazy vaults directly from the DFS app.<br><br>Available across Ethereum, <a href="https://twitter.com/arbitrum?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@Arbitrum</a> &amp; <a href="https://twitter.com/base?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@Base</a>.<br><br>Explore them in DeFi Saver today.👇 <a href="https://t.co/QFzrHvz9S4?ref=blog.defisaver.com">pic.twitter.com/QFzrHvz9S4</a></p>— DeFi Saver (@DeFiSaver) <a href="https://twitter.com/DeFiSaver/status/2034299123621642408?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">March 18, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>Users can now access and deposit into Lazy Vaults directly through the DFS app, available across Ethereum, Arbitrum, and Base.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">This is what yield looks like inside <a href="https://twitter.com/DeFiSaver?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@DeFiSaver</a> now.<br><br>Lazy Summer vaults across:<br>- <a href="https://twitter.com/search?q=%24USDC&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$USDC</a><br>- <a href="https://twitter.com/search?q=%24ETH&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$ETH</a><br>- <a href="https://twitter.com/search?q=%24USDT&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$USDT</a><br>- Higher risk strategies <a href="https://twitter.com/search?q=%24USDC&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$USDC</a> &amp; <a href="https://twitter.com/search?q=%24ETH&src=ctag&ref_src=twsrc%5Etfw&ref=blog.defisaver.com">$ETH</a><br><br>All accessible in one place, without managing positions across protocols manually.<br><br>Less fragmentation.<br>More coordination. <a href="https://t.co/n4vQMKehQX?ref=blog.defisaver.com">pic.twitter.com/n4vQMKehQX</a></p>— Summer.fi ☀ (@summerfinance_) <a href="https://twitter.com/summerfinance_/status/2034915528075100320?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">March 20, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>All Lazy Vaults are also integrated into the Smart Savings dashboard, making yield strategies easier to manage in one place.&nbsp;</p><p>In case you missed it, this follows the Summer.fi Pro transition to DeFi Saver, and we’d like to remind you that the previous automations are no longer active and must be recreated in DFS to keep positions secure.</p><h3 id="defi-saver-goes-to-cannes"><strong>Defi Saver goes to Cannes</strong></h3><p>Our team went to Cannes yet again, from March 30 until 2 April, for another edition of EthCC. We’re especially proud of this year's&nbsp; DFS merch, and from what we hear, you guys found it cool as well.&nbsp;</p><p>We asked our Madam de Marketing, <a href="https://x.com/defisaver_nat?ref=blog.defisaver.com"><u>Natasha</u></a>, for her thoughts on this year's event:&nbsp;</p><p>“The highlight for us was Aave V4 launching on the very first day of the conference. We'd shipped support for it the same day, so it was great to be able to show that off in person and hear what people thought about it directly,’’ she explained.</p><p>She especially emphasised that “agentic finance kept coming up in conversations throughout the week. It's clearly something a lot of teams are actively working on, but trust in agents to independently execute transactions is still pretty low across the board. That feels like a natural space for DeFi Saver to step into, given how long we've been building in this space and the track record our automations have built up over the years.”</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Goodbye Cannes 🫶🇫🇷<br>Don't know about you but leaving a CC event for me is like getting off a high <a href="https://t.co/PBRuO3wKpF?ref=blog.defisaver.com">pic.twitter.com/PBRuO3wKpF</a></p>— Natasha Bujosevic (@defisaver_nat) <a href="https://twitter.com/defisaver_nat/status/2040106563357094218?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">April 3, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>On April 1, we also hosted a special side event together with the LI.FI team, titled “The DeFi Rendezvous: Where Lending Meets Perpetuals.” The gathering took place at the <a href="http://li.fi/?ref=blog.defisaver.com"><u>LI.FI</u></a>&nbsp; Villa, just a short walk from the main event venue, brought together builders, users, and partners across the DeFi ecosystem.&nbsp;</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">The DeFi Rendezvous was a resounding success - thanks once for help with the hosting <a href="https://twitter.com/lifiprotocol?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@lifiprotocol</a>!<br><br>And thanks Genzio for capturing these cool moments. <a href="https://t.co/RyOsL1werY?ref=blog.defisaver.com">https://t.co/RyOsL1werY</a></p>— DeFi Saver (@DeFiSaver) <a href="https://twitter.com/DeFiSaver/status/2039712491257655519?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">April 2, 2026</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></figure><p>A big thank you to everyone who stopped by and contributed to the discussions around the evolving relationship between perpetuals and lending protocols.&nbsp;</p><p>You can look forward to many exciting updates on DFS related to perps and trading, as well as quick hedging options between different protocols.</p><h2 id="defi-saver-stats"><strong>DeFi Saver stats</strong></h2><p>At the end of March, <a href="https://help.defisaver.com/features/automation?ref=blog.defisaver.com"><u>DeFi Saver Automation</u></a> managed around <strong>$324M</strong> of collateralized assets across <strong>936 user positions</strong>.&nbsp;</p><p>The <strong>total number of transactions</strong> for March is around <strong>10.099</strong>, with the number of <strong>total unique addresses </strong>(presumably the number of users) executing them being <strong>1.591</strong>.</p><p>In terms of the most common collateral/debt asset pairings, <strong>ETH/USDC</strong> remains the most popular, followed by <strong>USDC/WBTC</strong>, <strong>ETH/DAI</strong>, <strong>USDC/ETH</strong>, and <strong>WBTC/USDC</strong>.</p><p>And with this, we've reached the end of this month's Newsletter. We hope you found it useful, and please remember that you can always hit up our support guys via the <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com" rel="noreferrer">DFS Discord</a> for any specific DFS-related questions you might have.</p><p>Until the next post, stay safe out there! 🛟</p><p><strong>Stay connected:</strong></p><p>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-newsletter-september-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/1920x1080-newsletter-2026-September--1-.jpg 300w,
+                            /content/images/size/w720/2026/09/1920x1080-newsletter-2026-September--1-.jpg 720w,
+                            /content/images/size/w960/2026/09/1920x1080-newsletter-2026-September--1-.jpg 960w,
+                            /content/images/size/w1200/2026/09/1920x1080-newsletter-2026-September--1-.jpg 1200w,
+                            /content/images/size/w2000/2026/09/1920x1080-newsletter-2026-September--1-.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/1920x1080-newsletter-2026-September--1-.jpg"
+                    alt="DeFi Saver Newsletter: September 2026"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver Newsletter: September 2026</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">A look at some of August’s ecosystem happenings, the latest DeFi Saver updates, and platform stats.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-10">Sep 10, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

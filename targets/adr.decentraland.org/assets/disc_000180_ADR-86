@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Realm Picking Algorithm</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-86" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-86" />
+    <meta property="og:title" content="Realm Picking Algorithm" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-86: Realm Picking Algorithm</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-03T00:00:00.000Z">2022-11-03</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-86"
+              >https://adr.decentraland.org/adr/ADR-86</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pablitar">pablitar</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-86-realm-picking-algorithm.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-86-realm-picking-algorithm.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-86-realm-picking-algorithm.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>This ADR documents the current implementation for Realm Picking in Kernel.</p>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <p>
+      When an user starts the client and no realm is specified, then there are multiple criterias to
+      pick realms, and there is no clear agreement on which of these criterias is more important.
+    </p>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>There are different variables to take into consideration:</p>
+    <ul>
+      <li>
+        <b>Latency</b>: Different realms will have different latency. The user should prioritize
+        those with lower latency, and if using P2P connections that will group people that have low
+        latency to each other too.
+      </li>
+      <li>
+        <b>Amount of users</b>: In order for people to have a fun and social experience, they should
+        be directed to those realms that have the most amount of people.
+      </li>
+      <li>
+        <b>Load balancing</b>: When there is a high load of users, or all other criteria being
+        equal, the users should be distributed to different catalysts servers in order to balance
+        the load.
+      </li>
+    </ul>
+    <p>
+      This is quite straightforward. The main issue is that those variables sometimes run against
+      each other. For instance, what if the catalyst with the lowest latency is empty and there is a
+      catalyst with a little more latency that has users? Or what happens if the catalyst that has
+      the lowest latency is overloaded?
+    </p>
+    <p>
+      A simple solution would be to define a priority of these variables. But which is more
+      important? The answer most of the time is it depends. For instance, if latency is too much
+      (let's say, &gt;3 seconds), it’d be the most important variable. But if you have two
+      catalysts, one with 20 ms of latency and the other with 30 ms latency, maybe you can consider
+      them equal and the amount of users would become the most important factor. Let’s say that
+      there’s an event, and there are 3 catalysts that have at least 1000 people. In that case,
+      given their latency can be considered equal, balancing the load would probably be the most
+      important factor.
+    </p>
+    <h2>
+      <a id="the-algorithm" class="anchor" aria-hidden="true" href="#the-algorithm"></a>The
+      Algorithm
+    </h2>
+    <p>
+      Taking into consideration the cases variables and cases listed above is how the algorithm
+      works. Something that will try to “intelligently” decide which is the best realm, given all
+      the conditions.
+    </p>
+    <ol>
+      <li>
+        It considers the latency difference as the most important factor. If the difference is
+        greater than a hard limit (for instance, 1.5 seconds), always prefer the catalyst with the
+        lowest latency. If the latency difference is less than this hard limit, consider the next
+        criteria.
+      </li>
+      <li>
+        It gives an score to a realm based on the amount of users it has. The greater the number of
+        users, the better.
+      </li>
+      <li>
+        Then, it deduces some score based on the latency, exponentially. For instance, consider 100
+        ms of latency equivalent to 1 user. 200 ms equivalent to 5 users. 500 ms equivalent to 30
+        users. 1000 ms equivalent to 200 users, etc. This is to account for the effect the latency
+        may have on user experience (latencies lower than 500 ms may not be noticed by most people,
+        given our current experiences).
+      </li>
+      <li>
+        If the number of users pass a certain threshold (for instance, 1000 users), give a maximum
+        score so the next criteria can be considered.
+      </li>
+      <li>
+        Of those catalysts that have the same score, and latency that can be considered
+        “acceptable”, pick the one with the least amount of users, to balance the load.
+      </li>
+    </ol>
+    <p>
+      This algorithm considers the three variables listed above balancing between them in most of
+      the cases.
+    </p>
+    <p>
+      The algorithm has some configurable parameters, in order to be able to tune it without
+      deploying, and even making hot changes.
+    </p>
+    <p>There are a couple of requirements that are nice to have for the algorithm, namely:</p>
+    <ul>
+      <li>Making it so it is easy to add/remove/tune the different rules considered</li>
+      <li>Adding the possibility of changing parameters of the algorithm in runtime</li>
+    </ul>
+    <p>
+      This algorithm also checks that the Catalysts are healthy to send traffic to check that they
+      read the endpoint
+      <a
+        href="https://decentraland.github.io/catalyst-api-specs/#tag/Global/operation/getAboutCatalystInfo"
+        >/about</a
+      >.
+    </p>
+    <h3>
+      <a
+        id="chain-of-responsibility"
+        class="anchor"
+        aria-hidden="true"
+        href="#chain-of-responsibility"
+      ></a
+      >Chain of Responsibility
+    </h3>
+    <p>
+      This algorithm is implemented as a
+      <a href="https://sourcemaking.com/design_patterns/chain_of_responsibility"
+        >Chain of Responsibility</a
+      >.
+    </p>
+    <p>
+      This means that it encapsulates the processing elements inside a &quot;pipeline&quot;
+      abstraction; and have clients &quot;launch and leave&quot; their requests at the entrance to
+      the pipeline. The pattern chains the receiving objects together, and then passes any request
+      messages from object to object until it reaches an object capable of handling the message. The
+      number and type of handler objects isn't known a priori, they can be configured dynamically.
+      The chaining mechanism uses recursive composition to allow an unlimited number of handlers to
+      be linked.
+    </p>
+    <p>
+      The request for the chain will be picking a realm from a list of candidates. Each “rule” of
+      the algorithm can be a link of the chain. Rules are prioritized. If a rule can make a
+      decision, then it does. If not, it delegates in the following rules.
+    </p>
+    <p>
+      Rules can share a context. This context could be used to avoid recalculating values if rules
+      can reuse them. Rules have a name, which is used to log and report analytics on which rule was
+      used to make a decision. The rules can be enabled or disabled through runtime configuration.
+      Rules have parameters to tune their configuration.
+    </p>
+    <p>
+      Extending the algorithm should be as simple as adding a new rule and selecting the appropriate
+      priority for it. In the same vein, changing or tuning an existing rule should be quite
+      independent from other rules. Rules may be composed in the future, effectively turning the
+      chain into a kind of decision tree.
+    </p>
+    <h3><a id="links" class="anchor" aria-hidden="true" href="#links"></a>Links</h3>
+    <h4>
+      <a id="load-balancing" class="anchor" aria-hidden="true" href="#load-balancing"></a>Load
+      Balancing
+    </h4>
+    <p>
+      <em>Description</em>: Is a Round Robin Mechanism to distribute all peers between all
+      Catalysts.
+    </p>
+    <p><em>Configuration</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">LoadBalancingConfig</span> = {
+  <span class="hljs-attr">type</span>: <span class="hljs-title class_">AlgorithmLinkTypes</span>.<span class="hljs-property">LOAD_BALANCING</span>
+}
+</code></pre>
+    <h4>
+      <a id="large-latency" class="anchor" aria-hidden="true" href="#large-latency"></a>Large
+      Latency
+    </h4>
+    <p>
+      <em>Description</em>: Calculates the latency to all peer candidates, then filters out the ones
+      with a latency greater than the threshold. If only one meets the condition, then it's
+      returned. If not, then it delegates the decision to the next link from the filtered peers.
+    </p>
+    <p><em>Pseudo Code</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">largeLatencyLink</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> sorted <span class="hljs-comment">// all peers sorted by latency</span>
+  <span class="hljs-keyword">const</span> minElapsed = sorted[<span class="hljs-number">0</span>]
+
+  picked = sorted.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">it</span>) =&gt;</span> it.<span class="hljs-property">elapsed</span> - minElapsed &lt; largeLatencyThreshold)
+
+  <span class="hljs-keyword">if</span> (picked.<span class="hljs-property">length</span> === <span class="hljs-number">1</span>) {
+    context.<span class="hljs-property">selected</span> = context.<span class="hljs-property">picked</span>[<span class="hljs-number">0</span>] <span class="hljs-comment">// return a candidate only if one meets the threshold</span>
+  }
+
+  <span class="hljs-keyword">return</span> picked <span class="hljs-comment">// delegate to next link only the filtered peers</span>
+}
+</code></pre>
+    <p><em>Configuration</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">LargeLatencyConfig</span> = {
+  <span class="hljs-attr">type</span>: <span class="hljs-title class_">AlgorithmLinkTypes</span>.<span class="hljs-property">LARGE_LATENCY</span>
+  <span class="hljs-attr">config</span>?: { <span class="hljs-attr">largeLatencyThreshold</span>: <span class="hljs-built_in">number</span> }
+}
+</code></pre>
+    <h4>
+      <a id="all-peers-score" class="anchor" aria-hidden="true" href="#all-peers-score"></a>All
+      Peers Score
+    </h4>
+    <p>
+      <em>Description</em>: Assigns to all peers a scored based on their amount of total users. Then
+      calculates the estimation of the size of the peer if assigning current user to it, and returns
+      the score deduced by latency, equivalent to users. This responds to the following formula:
+      <code>m * (e ^ (x / d) - 1)</code>.
+    </p>
+    <p><em>Pseudo Code</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">allPeersScoreLink</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> score = peers.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">peer</span>) =&gt;</span> <span class="hljs-title function_">calculateAllPeersScore</span>(peer))
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">selectFirstByScore</span>(context, score, definitiveDecisionThreshold)
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">linearUsersScore</span>(<span class="hljs-params"><span class="hljs-attr">usersCount</span>: <span class="hljs-built_in">number</span></span>) {
+  <span class="hljs-keyword">return</span> baseScore + usersCount
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">calculateAllPeersScore</span>(<span class="hljs-params">peer</span>) {
+  <span class="hljs-keyword">if</span> (peer.<span class="hljs-property">usersCount</span> === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-comment">// Prefer realms that have users. Those will have at least baseScore</span>
+
+  <span class="hljs-keyword">if</span> (maxUsers) {
+    <span class="hljs-comment">// Try to fill all realms until around the percentage provided</span>
+    <span class="hljs-keyword">if</span> (peer.<span class="hljs-property">usersCount</span> &gt;= fillTargetPercentage * max) {
+      <span class="hljs-comment">// If this is the case, then it&#x27;s &quot;downward&quot; phase of the score</span>
+      <span class="hljs-comment">// Calculate a segment joining the fillTargetPercentage% of users with baseScore at discourageFillTargetPercentage% maxUsers</span>
+      <span class="hljs-comment">// In that way, when reach discourageFillTargetPercentage% maxUsers, realms that have at least one user start to get prioritized</span>
+      <span class="hljs-keyword">const</span> segment = {
+        <span class="hljs-attr">start</span>: { <span class="hljs-attr">x</span>: fillTargetPercentage * max, <span class="hljs-attr">y</span>: <span class="hljs-title function_">linearUsersScore</span>(fillTargetPercentage * max) },
+        <span class="hljs-attr">end</span>: { <span class="hljs-attr">x</span>: discourageFillTargetPercentage * max, <span class="hljs-attr">y</span>: baseScore }
+      }
+
+      <span class="hljs-keyword">const</span> slope = (segment.<span class="hljs-property">end</span>.<span class="hljs-property">y</span> - segment.<span class="hljs-property">start</span>.<span class="hljs-property">y</span>) / (segment.<span class="hljs-property">end</span>.<span class="hljs-property">x</span> - segment.<span class="hljs-property">start</span>.<span class="hljs-property">x</span>)
+
+      <span class="hljs-comment">// The score is the result of calculating the corresponding point of this segment at usersCount</span>
+      <span class="hljs-keyword">return</span> segment.<span class="hljs-property">start</span>.<span class="hljs-property">y</span> + slope * (count - segment.<span class="hljs-property">start</span>.<span class="hljs-property">x</span>)
+    }
+  }
+
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">linearUsersScore</span>(peer.<span class="hljs-property">usersCount</span>)
+}
+</code></pre>
+    <p><em>Configuration</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">AllPeersScoreConfig</span> = {
+  <span class="hljs-attr">type</span>: <span class="hljs-title class_">AlgorithmLinkTypes</span>.<span class="hljs-property">ALL_PEERS_SCORE</span>
+  <span class="hljs-attr">config</span>?: {
+    <span class="hljs-attr">baseScore</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// Base score for any realm that has at least 1 user. Default: 40</span>
+    <span class="hljs-attr">fillTargetPercentage</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// If the realm has maxUsers, the score will rise only until the target percentage of fullness represented by this value is reached</span>
+    <span class="hljs-attr">discourageFillTargetPercentage</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// If the realm has maxUsers, the score will become baseScore when this percentage is reached</span>
+    <span class="hljs-attr">definitiveDecisionThreshold</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// If the score difference between two candidates is greater than this value, this link makes a definitive decision. Otherwise, it is delegated to the next link</span>
+    <span class="hljs-attr">latencyDeductionsParameters</span>?: <span class="hljs-title class_">LatencyDeductionsParameters</span>
+  }
+}
+</code></pre>
+    <h4>
+      <a id="close-peers" class="anchor" aria-hidden="true" href="#close-peers"></a>Close Peers
+    </h4>
+    <p>
+      <em>Description</em>: Calculates the score acording the amount of users near the current
+      parcel.
+    </p>
+    <p><em>Pseudo Code</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">closePeersScoreLink</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> score = peers.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">peer</span>) =&gt;</span> <span class="hljs-title function_">closeUsersScore</span>(peer))
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">selectFirstByScore</span>(context, score, definitiveDecisionThreshold)
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">closeUsersScore</span>(<span class="hljs-params">peer</span>) {
+  <span class="hljs-keyword">const</span> parcels = <span class="hljs-title function_">usersParcels</span>(peer)
+  <span class="hljs-keyword">if</span> (parcels &amp;&amp; parcels.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">return</span> baseScore + <span class="hljs-title function_">countParcelsCloseTo</span>(currentParcel, parcels, closePeersDistance)
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+}
+</code></pre>
+    <p><em>Configuration</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ClosePeersScoreConfig</span> = {
+  <span class="hljs-attr">type</span>: <span class="hljs-title class_">AlgorithmLinkTypes</span>.<span class="hljs-property">CLOSE_PEERS_SCORE</span>
+  <span class="hljs-attr">config</span>?: {
+    <span class="hljs-attr">closePeersDistance</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// Distance in parcels to which a peer is considered close, so it can count for the score.</span>
+    <span class="hljs-attr">baseScore</span>?: <span class="hljs-built_in">number</span>
+    <span class="hljs-attr">definitiveDecisionThreshold</span>?: <span class="hljs-built_in">number</span> <span class="hljs-comment">// If the score difference between two candidates is greater than this value, the link makes a definitive decision. Otherwise, it delegates to the next link</span>
+    <span class="hljs-attr">latencyDeductionsParameters</span>?: <span class="hljs-title class_">LatencyDeductionsConfig</span>
+  }
+}
+</code></pre>
+    <h4>
+      <a
+        id="common-configurations"
+        class="anchor"
+        aria-hidden="true"
+        href="#common-configurations"
+      ></a
+      >Common Configurations
+    </h4>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">LatencyDeductionsConfig</span> = <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">LatencyDeductionsParameters</span>&gt;
+<span class="hljs-comment">/**
+ * Score deduced by latency, equivalent to users. This responds to the following formula: m * (e ^ (x / d) - 1)
+ * Where m is the multiplier, e is Euler&#x27;s number, x is the latency and d is the exponencialDivisor.
+ * See here for a visualization of the formula: https://www.desmos.com/calculator/zflj2ik6pl
+ * By default, these values are 60 for the multiplier, and 700 for the divisor, resulting, for example, in the following values:
+ *
+ * | latency | deduction |
+ * | ------- | --------- |
+ * | 500     | 62        |
+ * | 750     | 115       |
+ * | 1000    | 190       |
+ * | 1250    | 300       |
+ * | 1500    | 451       |
+ * | 1750    | 670       |
+ * | 2000    | 984       |
+ *
+ * If a maxDeduction is provided, then no more than that number of users will be deduced from the score.
+ */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">LatencyDeductionsParameters</span> = {
+  <span class="hljs-attr">multiplier</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">exponentialDivisor</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">maxDeduction</span>: <span class="hljs-built_in">number</span>
+}
+</code></pre>
+    <h3>
+      <a id="feature-flag" class="anchor" aria-hidden="true" href="#feature-flag"></a>Feature Flag
+    </h3>
+    <p>
+      To Configure which algorithms to use, then a feature flag
+      <code>explorer-pick_realm_algorithm_config</code> is used. Currently it has two
+      configurations:
+    </p>
+    <ol>
+      <li>Default config</li>
+    </ol>
+    <pre><code class="language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ALL_PEERS_SCORE&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CLOSE_PEERS_SCORE&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+    <ol start="2">
+      <li>Prioritize Load Balancing</li>
+    </ol>
+    <pre><code class="language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;LARGE_LATENCY&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;LOAD_BALANCING&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CLOSE_PEERS_SCORE&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ALL_PEERS_SCORE&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+    <h3>
+      <a id="pseudo-code" class="anchor" aria-hidden="true" href="#pseudo-code"></a>Pseudo Code
+    </h3>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pickCandidate</span>(<span class="hljs-params"><span class="hljs-attr">candidates</span>: <span class="hljs-title class_">Candidate</span>[], <span class="hljs-attr">userParcel</span>: <span class="hljs-title class_">Parcel</span></span>) {
+  <span class="hljs-comment">// candidates = all DAO Peers</span>
+  <span class="hljs-keyword">if</span> (candidates.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Cannot pick candidates from an empty list&quot;</span>)
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> link <span class="hljs-keyword">of</span> chain) {
+    <span class="hljs-comment">// Default: chain = [&quot;ALL_PEERS_SCORE&quot;, &quot;CLOSE_PEERS_SCORE&quot;]</span>
+
+    context = link.<span class="hljs-title function_">pick</span>(context) <span class="hljs-comment">// Execute the current Link</span>
+
+    <span class="hljs-keyword">if</span> (context.<span class="hljs-property">selected</span>) <span class="hljs-keyword">return</span> context.<span class="hljs-property">selected</span> <span class="hljs-comment">// If a link picks a particular candidate, it is returned</span>
+  }
+
+  <span class="hljs-keyword">return</span> candidates[<span class="hljs-number">0</span>] <span class="hljs-comment">// If all the links have gone through, and there is not a clear candidate, then pick the first</span>
+}
+</code></pre>
+    <h2><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h2>
+    <p>
+      The main benefit is having an algorithm that can be tuned. In the long run, it could take
+      advantage of the resources available to enable a nice user experience for those users who
+      don’t pick a particular realm.
+    </p>
+    <h2>
+      <a
+        id="competition-alternatives"
+        class="anchor"
+        aria-hidden="true"
+        href="#competition-alternatives"
+      ></a
+      >Competition (alternatives)
+    </h2>
+    <p>
+      Another option is also to leave the choice of the realm to the user, making them pick a realm
+      from a list of options or suggestions when they haven’t selected one.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

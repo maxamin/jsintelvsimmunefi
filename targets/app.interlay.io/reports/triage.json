@@ -1,0 +1,89 @@
+[
+  {
+    "host": "app.interlay.io",
+    "risk_score": 639,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 599,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 6,
+      "medium": 25,
+      "low": 3
+    },
+    "finding_count": 35,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...zxwB (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...MwIS (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tHFr (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...zxwB (len 127)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ureL (len 60)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 63,
+    "sensitive_endpoints": [
+      "/AccountId.js",
+      "/AccountIndex.js",
+      "/GraphQLError.mjs",
+      "/account.js",
+      "/accounts",
+      "/accounts/index.js",
+      "/internal/streams/BufferList",
+      "/internal/streams/async_iterator",
+      "/internal/streams/buffer_list",
+      "/internal/streams/destroy",
+      "/internal/streams/from",
+      "/internal/streams/state",
+      "/internal/streams/stream"
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+2026-10-11T20:53:52Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T20:53:52Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T20:53:52Z [INFO] Crawl scope anchored to authorized scope: app.marsecosystem.com
+2026-10-11T20:53:53Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T20:53:55Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/assets/services.txt
+2026-10-11T20:53:55Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T20:53:57Z [INFO] Seed https://app.marsecosystem.com resolved to https://app.marsecosystem.com/
+2026-10-11T20:53:57Z [INFO] Crawl scope (registered domains): app.marsecosystem.com
+2026-10-11T20:53:57Z [INFO] Crawling with katana (depth 5)
+2026-10-11T20:53:57Z [INFO] Verbose crawl of: https://app.marsecosystem.com/
+2026-10-11T20:54:54Z [INFO] Crawler saw 17 total URLs before asset filtering
+  crawled: https://app.marsecosystem.com/
+  crawled: https://app.marsecosystem.com/static/js/main.93d24e1b.chunk.js
+  crawled: https://app.marsecosystem.com/static/js/2.9686d635.chunk.js
+  crawled: https://app.marsecosystem.com/static/manifest.json
+  crawled: https://app.marsecosystem.com/static/css/2.9d23430e.chunk.css
+  crawled: https://app.marsecosystem.com/static/css/main.0a240fa1.chunk.css
+  crawled: https://app.marsecosystem.com/static/js/
+  crawled: https://www.marsecosystem.com/home
+  crawled: https://api.marsecosystem.com/api
+  crawled: https://www.marsecosystem.com/static/js/main.7ee36d44.chunk.js
+  crawled: https://www.marsecosystem.com/static/js/5.7cc798c1.chunk.js
+  crawled: https://www.marsecosystem.com/static/css/main.3d2c6799.chunk.css
+  crawled: https://www.marsecosystem.com/manifest.json
+  crawled: https://www.marsecosystem.com/static/css/5.8dde0b84.chunk.css
+  crawled: https://api.marsecosystem.com/api/tradevolume/user
+  crawled: https://api.marsecosystem.com/api/tokens
+  crawled: https://testapi.marsecosystem.com/api
+2026-10-11T20:54:54Z [INFO] Crawler discovered 5 candidate assets
+2026-10-11T20:54:54Z [INFO] Classified 7 assets
+2026-10-11T20:55:09Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T20:55:42Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/reports
+2026-10-11T20:55:42Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T20:55:42Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T20:55:43Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T20:55:48Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.marsecosystem.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com [scope=['app.marsecosystem.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 1057 finding(s); 31 in-scope path(s); 19895 candidate(s); 19895 request(s); 3145 interesting; 20 error(s).
+INFO   api        5993 candidate(s)
+INFO   directory  4934 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/reports/fuzz.json
+2026-10-11T21:36:05Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/reports/fuzz.json
+2026-10-11T21:36:05Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.marsecosystem.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.marsecosystem.com", "top_score": 312}
+2026-10-11T21:36:31Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.marsecosystem.com/reports (see triage.html)

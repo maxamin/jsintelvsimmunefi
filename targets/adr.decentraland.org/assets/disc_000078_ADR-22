@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Quests Progress UI</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-22" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-22" />
+    <meta property="og:title" content="Quests Progress UI" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-22: Quests Progress UI</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-01-19T00:00:00.000Z">2021-01-19</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-22"
+              >https://adr.decentraland.org/adr/ADR-22</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-22-quests-progress-ui.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-22-quests-progress-ui.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-22-quests-progress-ui.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>How to render the Quests progression?</p>
+    <p>
+      Based on the context of a previous meeting with Pravus, Alex, Pablo, Marcosnc and Mendez on
+      Jan 7, 2021:
+    </p>
+    <h2>
+      <a
+        id="portable-experiences-quests"
+        class="anchor"
+        aria-hidden="true"
+        href="#portable-experiences-quests"
+      ></a
+      >Portable experiences &amp; quests
+    </h2>
+    <h3>
+      <a
+        id="how-do-we-integrate-quests-with-portable-experiences"
+        class="anchor"
+        aria-hidden="true"
+        href="#how-do-we-integrate-quests-with-portable-experiences"
+      ></a
+      >How do we integrate quests with portable experiences?
+    </h3>
+    <ul>
+      <li><p>Unity should uniformly render all quests' progression in the same way.</p></li>
+      <li>
+        <p>
+          Every quest is a regular scene that runs in a &quot;global&quot; scene. &quot;global&quot;
+          means without limits of parcels.
+        </p>
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="the-quest-the-sdk-scene-running-the-logic-and-visible-part-of-the-quest"
+        class="anchor"
+        aria-hidden="true"
+        href="#the-quest-the-sdk-scene-running-the-logic-and-visible-part-of-the-quest"
+      ></a
+      >The quest (the SDK scene running the logic and visible part of the quest)
+    </h4>
+    <ul>
+      <li>
+        <p>
+          The quest' scene will use an SDK
+          <code>QuestTrackingInformation(steps &amp; progression)</code> primitive to consistently
+          render the quest UI
+        </p>
+      </li>
+      <li><p>The quest' scene will handle the execution of the logic of the quest</p></li>
+      <li>
+        <p>The progression of the quest will have to be saved and loaded from the quest'scene</p>
+      </li>
+    </ul>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <h2><a id="option-a" class="anchor" aria-hidden="true" href="#option-a"></a>Option A</h2>
+    <ul>
+      <li>
+        <p>
+          <code>quest_scene</code> is the scene running the quest. It can be either a global scene
+          (PE) or a regular LAND scene.
+        </p>
+      </li>
+      <li>
+        <p>
+          <code>controller</code> is the quests controller in kernel, it transparently handles the
+          interaction with the quests server.
+        </p>
+      </li>
+    </ul>
+    <pre><code class="language-mermaid">sequenceDiagram
+  quest_scene-&gt;&gt;controller: make some progress
+  controller-&gt;&gt;server: update quest state
+  server-&gt;&gt;controller: new state
+  controller-&gt;&gt;unity: quest progress state(new state)
+  controller-&gt;&gt;quest_scene: new state (return)
+</code></pre>
+    <ul>
+      <li>
+        In this scenario, special code would have to be put in place to send the messages to unity
+        in behalf of the scene and update the state from the quests server.
+      </li>
+      <li>
+        Quests UI will be always limited by our server, which points the implementation in a
+        centralized direction.
+      </li>
+    </ul>
+    <h2><a id="option-b" class="anchor" aria-hidden="true" href="#option-b"></a>Option B</h2>
+    <ul>
+      <li>
+        <p>
+          <code>quest_scene</code> is the scene running the quest. It can be either a global scene
+          (PE) or a regular LAND scene.
+        </p>
+      </li>
+      <li>
+        <p>
+          <code>controller</code> is the quests controller in kernel, it transparently handles the
+          interaction with the quests server.
+        </p>
+      </li>
+    </ul>
+    <pre><code class="language-mermaid">sequenceDiagram
+  quest_scene-&gt;&gt;controller: make some progress
+  controller-&gt;&gt;server: update quest state
+  server-&gt;&gt;controller: new state
+  controller-&gt;&gt;quest_scene: new state (return)
+  quest_scene-&gt;&gt;unity: quest progress state(new state)
+</code></pre>
+    <p>It enables us to test the UI without interacting with the controller or the scene:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  quest_scene-&gt;&gt;unity: quest progress state(new state)
+</code></pre>
+    <ul>
+      <li>
+        It also allows any scene to show quests progression, enabling developers to perform their
+        own quests in their LAND or wearables.
+      </li>
+      <li>
+        In this scenario, the quests state would be sent to unity using an SDK component, leveraging
+        our current messaging structure. It can be attached to the <code>engine.rootEntity</code> to
+        not treat it differently than other components.
+      </li>
+      <li>
+        Quests UI will be decoupled from the quests controller and quests server, aligning the
+        implementation with our decentralization objectives (by removing a requirement of a
+        centralized server).
+      </li>
+      <li>
+        Even though it is relly useful to test and debug quests, more limitations can be set in
+        place for production mode.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="implementation-details"
+        class="anchor"
+        aria-hidden="true"
+        href="#implementation-details"
+      ></a
+      >Implementation details
+    </h2>
+    <p>
+      The renderer will receive an entity with a component of the type
+      <code>QuestTrackingInformation(data)</code>. Based on that component, the renderer will have
+      custom logic to render the component following the UX designs.
+    </p>
+    <p>
+      Since the component will be tied to an entity, once the entity is removed from the engine the
+      UI will disappear.
+    </p>
+    <p>
+      UI for quests is different than UI for the rest of the SDK, it has few customization options
+      and it doesn't dissapear if you leave the boundaries of the scene. This is so, to enable a
+      better experience with quests <em>and</em> because the UI/UX designs also offer a way to close
+      the individual UIs.
+    </p>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <p>
+      We choose B because it enables us to render the quests UI without coupling the quests
+      controller and therefore, the server. Also positions Decentraland in a more decentralized path
+      by making centralized servers not required to access the features.
+    </p>
+    <p>
+      Anyone could now implement their own custom Quests servers without asking permission or having
+      the platform as a limitation.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

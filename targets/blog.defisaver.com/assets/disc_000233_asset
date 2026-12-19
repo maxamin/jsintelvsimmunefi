@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automated Perpetual Rebonding Strategy on DeFi Saver</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Continuous Automation for LUSD Chicken Bonds is now available on the DeFi Saver app. Check out how you can use this strategy in this article.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Automated Perpetual Rebonding Strategy on DeFi Saver">
+    <meta property="og:description" content="Continuous Automation for LUSD Chicken Bonds is now available on the DeFi Saver app.">
+    <meta property="og:url" content="https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/11/defi-saver-automated-chicken-bonds-rebonding.png">
+    <meta property="article:published_time" content="2022-11-17T13:18:56.000Z">
+    <meta property="article:modified_time" content="2025-11-21T14:15:10.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automated Perpetual Rebonding Strategy on DeFi Saver">
+    <meta name="twitter:description" content="Continuous Automation for LUSD Chicken Bonds is now available on the DeFi Saver app.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/11/defi-saver-automated-chicken-bonds-rebonding.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="definikola">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@definikola">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "definikola",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2022/08/definikola.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://blog.defisaver.com/author/definikola/",
+        "sameAs": [
+            "https://x.com/definikola"
+        ]
+    },
+    "headline": "Automated Perpetual Rebonding Strategy on DeFi Saver",
+    "url": "https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/",
+    "datePublished": "2022-11-17T13:18:56.000Z",
+    "dateModified": "2025-11-21T14:15:10.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2022/11/defi-saver-automated-chicken-bonds-rebonding.png",
+        "width": 1200,
+        "height": 675
+    },
+    "description": "Continuous Automation for LUSD Chicken Bonds is now available on the DeFi Saver app.",
+    "mainEntityOfPage": "https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+
+                <h1 class="gh-article-title">Automated Perpetual Rebonding Strategy on DeFi Saver</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/definikola/">
+                        <img src="https://blog.defisaver.com/content/images/2022/08/definikola.jpg" alt="definikola">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/definikola/">definikola</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-11-17">Nov 17, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">4 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Continuous Automation for LUSD Chicken Bonds is now available on the DeFi Saver app.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2022/11/defi-saver-automated-chicken-bonds-rebonding.png 300w,
+                    /content/images/size/w720/2022/11/defi-saver-automated-chicken-bonds-rebonding.png 720w,
+                    /content/images/size/w960/2022/11/defi-saver-automated-chicken-bonds-rebonding.png 960w,
+                    /content/images/size/w1200/2022/11/defi-saver-automated-chicken-bonds-rebonding.png 1200w,
+                    /content/images/size/w2000/2022/11/defi-saver-automated-chicken-bonds-rebonding.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2022/11/defi-saver-automated-chicken-bonds-rebonding.png"
+            alt="Automated Perpetual Rebonding Strategy on DeFi Saver"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>Since the launch on October 4th, Liquity's <a href="https://www.chickenbonds.org/lusd-bonds?ref=blog.defisaver.com">LUSD Chicken Bonds</a> have seen respectable adoption, managing to attract over $40m of LUSD in the form of 1,506 unique bonds, at the moment of writing.</p><p>The floor price of bLUSD (boosted LUSD) has so far reached 1.042 LUSD and, more importantly, it cannot go down by design. That results in a 4.2% yield on your principal in just a little over one month, guaranteed by the <a href="https://docs.chickenbonds.org/faq/economic-design?ref=blog.defisaver.com#_v4b2soewuv6f">CB redemption mechanism</a> - the possibility to redeem bLUSD for LUSD at redemption price (floor price) from the Reserve Bucket anytime.</p><p>However, as the bLUSD yield depends on the incoming LUSD liquidity (aka new bonds) and two yield sources (Stability Pool and Yearn's LUSD vault), users should bear in mind that this may vary in the future.</p><p>From October 18th, users were able to use this novel bonding protocol <a href="https://app.defisaver.com/liquity/bonds?ref=blog.defisaver.com">on DeFi Saver</a>, too, with the addition of some advanced DFS features like claiming &amp; selling bLUSD or rebonding (claiming, selling, and creating a new bond with greater LUSD principal), both available as 1-tx options.</p><p>A quick look at the stats shows that there've been 320+ Chicken Bonds related transactions at DeFi Saver, including over $4m of fresh LUSD deposited into newly created bonds.</p><p>In our <a href="https://blog.defisaver.com/liquity-chicken-bonds-now-available-on-defi-saver/">Chicken Bonds release blog post</a>, we teased that we were already working on automating some of these options, and one of our goals was to provide a fully autonomous rebonding strategy.</p><p>Today we are proud to share that we are turning this into a reality.</p><h2 id="continuous-auto-rebond-strategy-breakdown">Continuous auto-rebond strategy breakdown</h2><p>First off, we'd recommend checking the <a href="https://blog.defisaver.com/automated-strategies-technical-overview/">technical overview</a> of our new modular system for automated strategies, if you want to get familiar with the way our strategies work under the hood.</p><p>Here, we'll explain the latest work of ours, the perpetual auto-rebond strategy. <br>It can be seen as a 'set and forget' strategy for earning amplified yield with LUSD, as it can run continuously, although you of course have the option to opt out at any given time.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/11/recipe@2x.png" class="kg-image" alt loading="lazy" width="2000" height="1602" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/recipe@2x.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/11/recipe@2x.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/11/recipe@2x.png 1600w, https://blog.defisaver.com/content/images/2022/11/recipe@2x.png 2400w" sizes="(min-width: 720px) 720px"></figure><h3 id="the-rebonding-strategy-trigger">The rebonding strategy trigger</h3><p>The goal of the strategy is to maximize profit, and compound it in an automated fashion.</p><p>This is done by calculating the "Optimal rebonding time" - the point at which accruing more bLUSD at the current market price and current accrual rate for your bond is less profitable than selling your current bLUSD accrued for LUSD and opening a new bond with the increased LUSD principal. This is due to the steeper accrual curve at the start of the bond.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/2022/11/graphic@2x--1-.png" class="kg-image" alt loading="lazy" width="2000" height="1560" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/graphic@2x--1-.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/11/graphic@2x--1-.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/11/graphic@2x--1-.png 1600w, https://blog.defisaver.com/content/images/2022/11/graphic@2x--1-.png 2400w" sizes="(min-width: 1200px) 1200px"></figure><p>For anyone interested, the formula for calculating the Optimal rebond time in plain English looks like this:</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/2022/11/calc4@2x.png" class="kg-image" alt loading="lazy" width="2000" height="1200" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/calc4@2x.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/11/calc4@2x.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/11/calc4@2x.png 1600w, https://blog.defisaver.com/content/images/2022/11/calc4@2x.png 2400w" sizes="(min-width: 1200px) 1200px"></figure><p>The result of the formula represents the number of days needed to pass from the moment of opening a bond, for the rebonding strategy to be the most profitable one in the CB system (e.g. 81 days).</p><p>After calculating the optimal rebonding time (the number of days of accumulating bLUSD according to the accumulation curve), we can easily get the optimal (target) LUSD amount for rebonding action.</p><p>Then, we can just do the periodical comparison to see if the current accrued amount has reached the optimal accrued amount, which essentially describes our on-chain trigger for this strategy:<br><br><strong>- if (currentAccruedAmount &gt;= optimalAccruedAmount) then rebond</strong></p><p>Or in short, the trigger is calculated as following:<br><br><strong>optimal rebond time -&gt; optimal bLUSD accrued (in LUSD) -&gt; if currentAccruedAmount &gt;= optimalAccruedAmount -&gt; rebond</strong></p><p>We created a quick <a href="https://docs.google.com/spreadsheets/d/1MPnxcjP95GxYFtItJ57dYZF1sUmnY3qnFrpzxLXends/edit?usp=sharing&ref=blog.defisaver.com">calculator tool</a> for anyone interested in simulating different bLUSD market prices, and its reflection on the optimal rebonding time.</p><p>As with other automated strategies, this strategy's <a href="https://github.com/defisaver/defisaver-v3-contracts/blob/0f387b6b5d6b073cdf5c244ee987907e53ebd301/contracts/triggers/CBRebondTrigger.sol?ref=blog.defisaver.com#L16">on-chain trigger</a> is continuously monitored by DFS Automation bots, with verification during execution done fully on-chain within the strategy's smart contracts.</p><h2 id="what-do-you-mean-perpetual-automated-strategy">What do you mean "perpetual" automated strategy?</h2><p>Unlike previous automated strategies released on DeFi Saver, this one is a continuous one, meaning that the automation is enabled for each new bond created by the strategy. </p><p>This is done by changing strategy's subData during execution, resulting in perpetual rebonding experience, until the user decides to turn off Automation feature for a specific bond (which can be done anytime).</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/11/scheme@2x.png" class="kg-image" alt loading="lazy" width="2000" height="1200" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/scheme@2x.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/11/scheme@2x.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/11/scheme@2x.png 1600w, https://blog.defisaver.com/content/images/2022/11/scheme@2x.png 2400w" sizes="(min-width: 720px) 720px"></figure><p>It's also worth noting that users can have multiple auto-rebond strategies enabled for multiple bonds (one active auto-rebond strategy for each bond in pending state).</p><h2 id="how-to-enable-automation-for-chicken-bonds">How to enable Automation for Chicken Bonds?</h2><p>First, there are some requirements for enabling this auto-rebond strategy:</p><ul><li><strong>Bond needs to be on the user's Smart Wallet (DSProxy)</strong></li><li><strong>Bond needs to be in pending state (active)</strong></li><li><strong>Minimum bond size: 10k LUSD</strong></li></ul><p>Considering the above conditions, the flow for enabling automation for a bond is quite simple:<br><br>1. Create LUSD Chicken Bond on DeFi Saver (bond size &gt; 10k LUSD).<br>2. Choose the 'Automate' option.<br>3. Review automation configuration (including the estimated rebond date).<br>4. Enable auto-rebond strategy.</p><p>And voila! You are now subscribed to the automated perpetual rebonding strategy.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/11/Screenshot-2022-11-16-at-14.03.09.png" class="kg-image" alt loading="lazy" width="568" height="477"></figure><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/2022/11/Screenshot-2022-11-16-at-14.04.21.png" class="kg-image" alt loading="lazy" width="1101" height="753" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/Screenshot-2022-11-16-at-14.04.21.png 600w, https://blog.defisaver.com/content/images/size/w1000/2022/11/Screenshot-2022-11-16-at-14.04.21.png 1000w, https://blog.defisaver.com/content/images/2022/11/Screenshot-2022-11-16-at-14.04.21.png 1101w"></figure><p>As always, we'd love to hear any other ideas for automated strategies and really any feedback for our new Chicken Bonds integration, so make sure to join us in the <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">DFS discord</a>!</p><p>Were also always available there for any questions, with some of our Nikolas always standing by to help.</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/introducing-eth-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/09/ethsaver-intro@2x.jpg 300w,
+                            /content/images/size/w720/2023/09/ethsaver-intro@2x.jpg 720w,
+                            /content/images/size/w960/2023/09/ethsaver-intro@2x.jpg 960w,
+                            /content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg 1200w,
+                            /content/images/size/w2000/2023/09/ethsaver-intro@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/09/ethsaver-intro@2x.jpg"
+                    alt="Introducing ETH Saver - A new home for leveraged staking"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Introducing ETH Saver - A new home for leveraged staking</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">tl;dr: We&#39;ve launched a new app for leveraged staking strategies, that builds on Aave, Compound, Morpho, Lido (wstETH), Rocketpool (rETH) and Coinbase (cbETH) and provides an accessible UI with a new fee model for these positions. Read on for the full story or jump further below for</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">nikola_j</span>
+                <time class="gh-card-date" datetime="2023-09-22">Sep 22, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

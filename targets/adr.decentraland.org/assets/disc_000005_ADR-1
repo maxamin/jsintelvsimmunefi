@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ADR documents specification &amp; process</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-1" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-1" />
+    <meta property="og:title" content="ADR documents specification &amp; process" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-1: ADR documents specification &amp; process</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-10-05T00:00:00.000Z">2020-10-05</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-1"
+              >https://adr.decentraland.org/adr/ADR-1</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-1-adr-process.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-1-adr-process.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-1-adr-process.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a id="what-is-an-adr" class="anchor" aria-hidden="true" href="#what-is-an-adr"></a>What is an
+      ADR?
+    </h2>
+    <p>
+      ADR stands for Architecture Decision Record. An ADR is a design document providing information
+      to the Decentraland community, or describing a new feature for Decentraland or its processes
+      or environment. The ADR should provide a concise technical specification of the feature and a
+      rationale for the feature. The ADR author is responsible for building consensus within the
+      community and documenting dissenting opinions.
+    </p>
+    <h2>
+      <a id="adr-rationale" class="anchor" aria-hidden="true" href="#adr-rationale"></a>ADR
+      Rationale
+    </h2>
+    <p>ADRs are heavily inspired in Ethereum Improvement Proposals (EIPs).</p>
+    <p>
+      We intend ADRs to be the primary mechanisms for proposing new features, for collecting
+      community technical input on an issue, and for documenting the design decisions that have gone
+      into Decentraland. Because the ADRs are maintained as text files in a versioned repository,
+      their revision history is the historical record of the feature proposal.
+    </p>
+    <p>
+      For Decentraland implementers, ADRs are a convenient way to track the progress of their
+      implementation. Ideally each implementation maintainer would list the ADRs that they have
+      implemented. This will give end users a convenient way to know the current status of a given
+      implementation or library.
+    </p>
+    <h2><a id="adr-types" class="anchor" aria-hidden="true" href="#adr-types"></a>ADR Types</h2>
+    <p>There are three types of ADR:</p>
+    <ul>
+      <li>
+        <p>
+          A <b>Standards Track</b> ADR describes any change that affects most or all Decentraland
+          implementations, such as—a change to the synchronization protocol, a change in deployments
+          validity rules, proposed application standards/conventions, or any change or addition that
+          affects the interoperability of applications using Decentraland. Standards Track ADRs
+          consist of three parts—a design document, an implementation, and (if warranted) an update
+          to the <a href="https://github.com/decentraland/yellowpaper">formal specification</a>.
+        </p>
+      </li>
+      <li>
+        <p>
+          A <b>Meta</b> ADR describes a process surrounding Decentraland or proposes a change to (or
+          an event in) a process. Process ADRs are like Standards Track ADRs but apply to areas
+          other than the Decentraland protocol itself.
+        </p>
+      </li>
+      <li>
+        <p>
+          An <b>RFC</b> describes a Decentraland design issue, or provides general guidelines or
+          information to the Decentraland community. RFCs do not necessarily represent Decentraland
+          community consensus or a recommendation, so users and implementers are free to ignore RFCs
+          or follow their advice.
+        </p>
+      </li>
+    </ul>
+    <p>
+      It is highly recommended that a single ADR contain a single key proposal or new idea. The more
+      focused the ADR, the more successful it tends to be.
+    </p>
+    <p>
+      An ADR must meet certain minimum criteria. It must be a clear and complete description of the
+      proposed enhancement. The enhancement must represent a net improvement. The proposed
+      implementation, if applicable, must be solid and must not complicate the protocol unduly.
+    </p>
+    <h2>
+      <a id="adr-work-flow" class="anchor" aria-hidden="true" href="#adr-work-flow"></a>ADR Work
+      Flow
+    </h2>
+    <h3>
+      <a id="shepherding-an-adr" class="anchor" aria-hidden="true" href="#shepherding-an-adr"></a
+      >Shepherding an ADR
+    </h3>
+    <p>
+      Before you begin writing a formal ADR, you should vet your idea. Ask the Decentraland
+      community first if an idea is original to avoid wasting time on something that will be
+      rejected based on prior research. It is thus recommended to open a discussion thread on
+      <a href="https://github.com/decentraland/adr/discussions">the ADR discussions</a> to do this.
+    </p>
+    <p>
+      Once the idea has been vetted, your next responsibility will be to present (by means of an
+      ADR) the idea to the reviewers and all interested parties, invite editors, developers, and the
+      community to give feedback on the aforementioned channels. You should try and gauge whether
+      the interest in your ADR is commensurate with both the work involved in implementing it and
+      how many parties will have to conform to it.
+    </p>
+    <h3>
+      <a id="adr-process" class="anchor" aria-hidden="true" href="#adr-process"></a>ADR Process
+    </h3>
+    <p>The following is the standardization process for all ADRs in all tracks:</p>
+    <pre><code class="language-mermaid">flowchart TB
+    Draft --&gt; Withdrawn
+    Idea --&gt; Draft
+
+    Draft --&gt; Review
+    Review &lt;--&gt; Living
+    Review &lt;--&gt; LastCall
+    LastCall --&gt; Final
+
+    Review --&gt; Withdrawn
+    LastCall --&gt; Withdrawn
+
+    LastCall &lt;--&gt; Stagnant
+    Review &lt;--&gt; Stagnant
+    Draft &lt;--&gt; Stagnant
+
+    Final --&gt; Deprecated
+    Living --&gt; Deprecated
+
+</code></pre>
+    <p>
+      <b>Idea</b> - An idea that is pre-draft. This is not tracked within the ADR Repository as a
+      text file, it is recommended to start with an issue or discussion.
+    </p>
+    <p>
+      <b>Draft</b> - The first formally tracked stage of an ADR in development. An ADR is merged by
+      an ADR Editor into the ADR repository when properly formatted.
+    </p>
+    <p><b>Review</b> - An ADR Author marks an ADR as ready for and requesting Peer Review.</p>
+    <p>
+      <b>Last Call</b> - This is the final review window for an ADR before moving to
+      <code>Final</code>. An ADR editor will assign <code>Last Call</code> status and set a review
+      end date (<code>last-call-deadline</code>), typically 14 days later.
+    </p>
+    <p>
+      If this period results in necessary normative changes it will revert the ADR to
+      <code>Review</code>.
+    </p>
+    <p>
+      <b>Final</b> - This ADR represents the final standard. A Final ADR exists in a state of
+      finality and should only be updated to correct errata and add non-normative clarifications.
+    </p>
+    <p>
+      <b>Stagnant</b> - Any ADR in <code>Draft</code> or <code>Review</code> or
+      <code>Last Call</code> if inactive for a period of 6 months or greater is moved to
+      <code>Stagnant</code>. An ADR may be resurrected from this state by Authors or ADR Editors
+      through moving it back to <code>Draft</code> or its earlier status. If not resurrected, a
+      proposal may stay forever in this status.
+    </p>
+    <p>
+      <b>Withdrawn</b> - The ADR Author(s) have withdrawn the proposed ADR. This state has finality
+      and can no longer be resurrected using this ADR number. If the idea is pursued at a later date
+      it is considered a new proposal.
+    </p>
+    <p>
+      <b>Living</b> - A special status for ADRs that are designed to be continually updated and not
+      reach a state of finality. This includes most notably ADR-1.
+    </p>
+    <p>
+      <b>Deprecated</b> - An ADR that was previously marked as <code>Final</code> and implemented
+      but has become obsolete or no longer relevant due to protocol or feature changes. Deprecated
+      ADRs must include a Deprecation Reason explaining their obsolescence and, where applicable,
+      link to newer ADRs that supersede them.
+    </p>
+    <h2>
+      <a
+        id="what-belongs-in-a-successful-adr"
+        class="anchor"
+        aria-hidden="true"
+        href="#what-belongs-in-a-successful-adr"
+      ></a
+      >What belongs in a successful ADR?
+    </h2>
+    <p>Each ADR should have the following parts:</p>
+    <ul>
+      <li>
+        <b>Preamble</b> - RFC 822 style headers containing metadata about the ADR, including the ADR
+        number, a short descriptive title (limited to a maximum of 44 characters), a description
+        (limited to a maximum of 140 characters), and the author details. Irrespective of the
+        category, the title and description should not include ADR number.
+      </li>
+      <li>
+        <b>Abstract</b> - Abstract is a multi-sentence (short paragraph) technical summary. This
+        should be a very terse and human-readable version of the document section.
+        <b
+          >Someone should be able to read only the abstract to get the gist of what this document is
+          about in its current state.</b
+        >
+        Abstracts should be always up to date with the current state of the document.
+      </li>
+      <li>
+        <b>Context, Reach &amp; Prioritization</b> - Go into detail about the subject in question.
+        Why is this decision important? The urgency of the decision? Datapoints and related
+        background information. Vocabulary and key terms.
+      </li>
+      <li>
+        <b>Solution Space Exploration</b> - Discuss the potential alternatives and their impact.
+        What alternatives are being considered, their benefits, their costs (team resources, money,
+        time frames), and mitigations for any drawbacks.
+      </li>
+      <li>
+        <b>Specification</b> - The technical specification should describe the syntax and semantics
+        of any new feature.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="picking-an-adr-number"
+        class="anchor"
+        aria-hidden="true"
+        href="#picking-an-adr-number"
+      ></a
+      >Picking an ADR number
+    </h2>
+    <p>
+      The initial issue number or the pull request number that adds the file to the
+      <a href="https://github.com/decentraland/adr">decentraland/adr</a> <b>MUST</b> be used as the
+      final ADR number. This will ensure not having number conflicts in &quot;wip&quot; pull
+      requests.
+    </p>
+    <h2>
+      <a
+        id="adr-formats-and-templates"
+        class="anchor"
+        aria-hidden="true"
+        href="#adr-formats-and-templates"
+      ></a
+      >ADR Formats and Templates
+    </h2>
+    <p>
+      ADRs should be written in
+      <a href="https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet">markdown</a>
+      format. There is a
+      <a href="https://github.com/decentraland/adr/blob/main/content/.TEMPLATE.md">template</a> to
+      follow.
+    </p>
+    <h2>
+      <a id="adr-header-preamble" class="anchor" aria-hidden="true" href="#adr-header-preamble"></a
+      >ADR Header Preamble
+    </h2>
+    <p>
+      Each ADR must begin with an <a href="https://www.ietf.org/rfc/rfc822.txt">RFC 822</a> style
+      header preamble, preceded and followed by three hyphens (<code>---</code>). This header is
+      also termed
+      <a href="https://jekyllrb.com/docs/front-matter/">&quot;front matter&quot; by Jekyll</a>. The
+      headers must appear in the following order.
+    </p>
+    <ul>
+      <li><code>adr</code>: <em>ADR number</em> (this is determined by the ADR editor)</li>
+      <li><code>title</code>: <em>The ADR title is a few words, not a complete sentence</em></li>
+      <li><code>description</code>: <em>Description is one full (short) sentence</em></li>
+      <li><code>authors</code>: <em>The list of the author's GitHub username(s).</em></li>
+      <li><code>discussion</code>: <em>The url pointing to the official discussion thread</em></li>
+      <li>
+        <code>status</code>:
+        <em>Draft, Review, Last Call, Final, Stagnant, Withdrawn, Living, Deprecated</em>
+      </li>
+      <li>
+        <code>last-call-deadline</code>: <em>The date last call period ends on</em> (Optional field,
+        only needed when status is <code>Last Call</code>)
+      </li>
+      <li>
+        <code>type</code>:
+        <em>One of <code>Standards Track</code>, <code>Meta</code>, or <code>ADR</code></em>
+      </li>
+      <li><code>date</code>: <em>Date the ADR was created on</em></li>
+      <li>
+        <code>withdrawal-reason</code>:
+        <em>A sentence explaining why the ADR was withdrawn.</em> (Optional field, only needed when
+        status is <code>Withdrawn</code>)
+      </li>
+      <li>
+        <code>deprecated-reason</code>:
+        <em>A sentence explaining why the ADR was deprecated.</em> (Optional field, only needed when
+        status is <code>Deprecated</code>)
+      </li>
+    </ul>
+    <p>Headers that permit lists must separate elements with commas.</p>
+    <p>Headers requiring dates will always do so in the format of ISO 8601 (yyyy-mm-dd).</p>
+    <h3>
+      <code><a id="authors" class="anchor" aria-hidden="true" href="#authors"></a>authors</code>
+      header
+    </h3>
+    <p>The <code>authors</code> header lists the GitHub usernames of the authors.</p>
+    <blockquote>
+      <p>@menduz</p>
+    </blockquote>
+    <h3>
+      <code
+        ><a id="discussion" class="anchor" aria-hidden="true" href="#discussion"></a
+        >discussion</code
+      >
+      header
+    </h3>
+    <p>
+      While an ADR is a draft, a <code>discussion</code> header will indicate the URL where the ADR
+      is being discussed.
+    </p>
+    <p>
+      The preferred discussion URL is an issue or discussion on the
+      <a href="https://github.com/decentraland/adr">ADR repository</a>. The URL cannot point to
+      Github pull requests, any URL which is ephemeral, and any URL which can get locked over time
+      (i.e. Reddit topics).
+    </p>
+    <h3>
+      <code><a id="type" class="anchor" aria-hidden="true" href="#type"></a>type</code> header
+    </h3>
+    <p>The <code>type</code> header specifies the type of ADR: Standards Track, Meta, or RFC.</p>
+    <h3>
+      <code><a id="date" class="anchor" aria-hidden="true" href="#date"></a>date</code> header
+    </h3>
+    <p>
+      The <code>date</code> header records the date that the ADR was assigned a number. Both headers
+      should be in yyyy-mm-dd format, e.g. 2020-02-20.
+    </p>
+    <h2>
+      <a
+        id="linking-to-external-resources"
+        class="anchor"
+        aria-hidden="true"
+        href="#linking-to-external-resources"
+      ></a
+      >Linking to External Resources
+    </h2>
+    <p>
+      Links to external resources <b>SHOULD NOT</b> be included. External resources may disappear,
+      move, or change unexpectedly.
+    </p>
+    <h2>
+      <a
+        id="linking-to-other-adrs"
+        class="anchor"
+        aria-hidden="true"
+        href="#linking-to-other-adrs"
+      ></a
+      >Linking to other ADRs
+    </h2>
+    <p>
+      References to other ADRs should follow the format <code>ADR-N</code> where <code>N</code> is
+      the ADR number you are referring to. Each ADR that is referenced in an ADR <b>MUST</b> be
+      accompanied by an absolute markdown link to the absolute rendered path i.e.
+      <code>/adr/ADR-1</code>.
+    </p>
+    <h2>
+      <a id="auxiliary-files" class="anchor" aria-hidden="true" href="#auxiliary-files"></a
+      >Auxiliary Files
+    </h2>
+    <p>
+      Images, diagrams and auxiliary files should be included in a subdirectory of the
+      <code>public/resources</code> folder for that ADR as follows:
+      <code>public/resources/ADR-N</code> (where <b>N</b> is to be replaced with the ADR number).
+      When linking to an image in the ADR public/resources, use absolute links such as
+      <code>/resources/ADR-1/image.png</code>.
+    </p>
+    <h2>
+      <a id="adr-editors" class="anchor" aria-hidden="true" href="#adr-editors"></a>ADR Editors
+    </h2>
+    <p>
+      ADR Editors are defined in the
+      <a href="https://github.com/orgs/decentraland/teams/adr-editors">ADR Editors</a> GitHub team.
+    </p>
+    <h2>
+      <a
+        id="adr-editors-responsibilities"
+        class="anchor"
+        aria-hidden="true"
+        href="#adr-editors-responsibilities"
+      ></a
+      >ADR Editors responsibilities
+    </h2>
+    <p>For each new ADR that comes in, an editor does the following:</p>
+    <ul>
+      <li>
+        Read the ADR to check if it is ready: sound and complete. The ideas must make technical
+        sense, even if they don’t seem likely to get to final status.
+      </li>
+      <li>The title should accurately describe the content.</li>
+      <li>
+        Check the ADR for language (spelling, grammar, sentence structure, etc.), markup (GitHub
+        flavored Markdown), code style
+      </li>
+    </ul>
+    <p>
+      If the ADR isn’t ready, the editor will send it back to the author for revision, with specific
+      instructions.
+    </p>
+    <p>Once the ADR is ready for the repository, the ADR editor will:</p>
+    <ul>
+      <li>Assign an ADR number (generally the PR number, but the decision is with the editors)</li>
+      <li>Merge the corresponding pull request</li>
+      <li>Send a message back to the ADR author with the next step.</li>
+    </ul>
+    <p>
+      Many ADRs are written and maintained by developers with write access to the Decentraland
+      codebase. The ADR editors monitor ADR changes, and correct any structure, grammar, spelling,
+      or markup mistakes they see.
+    </p>
+    <p>
+      The editors don’t pass judgment on ADRs. They merely do the administrative &amp; editorial
+      part.
+    </p>
+    <h2>
+      <a id="style-guide" class="anchor" aria-hidden="true" href="#style-guide"></a>Style Guide
+    </h2>
+    <h3><a id="titles" class="anchor" aria-hidden="true" href="#titles"></a>Titles</h3>
+    <p>The <code>title</code> field in the preamble:</p>
+    <ul>
+      <li>Should not include the word &quot;standard&quot; or any variation thereof; and</li>
+      <li>Should not include the ADR's number.</li>
+    </ul>
+    <h3>
+      <a id="adr-numbers" class="anchor" aria-hidden="true" href="#adr-numbers"></a>ADR numbers
+    </h3>
+    <p>
+      When referring to an ADR by number, it should be written in the hyphenated form
+      <code>ADR-X</code> where <code>X</code> is the ADR's assigned number.
+    </p>
+    <h3>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h3>
+    <p>
+      ADRs are encouraged to follow <a href="https://www.ietf.org/rfc/rfc2119.html">RFC 2119</a> and
+      <a href="https://www.ietf.org/rfc/rfc8174.html">RFC 8174</a> for terminology and to insert the
+      following at the beginning of the Specification section:
+    </p>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+    <h2><a id="history" class="anchor" aria-hidden="true" href="#history"></a>History</h2>
+    <p>
+      This document was derived heavily from
+      <a href="https://github.com/ethereum/eips">Ethereum EIPs</a> which was also derived from
+      <a href="https://github.com/bitcoin/bips">Bitcoin's BIP-0001</a> written by Amir Taaki which
+      in turn was derived from <a href="https://peps.python.org/">Python's PEP-0001</a>. In many
+      places text was simply copied and modified. Although the PEP-0001 text was written by Barry
+      Warsaw, Jeremy Hylton, and David Goodger.
+    </p>
+    <p>
+      The initial document for ADRs for Decentraland can be found in the git history of this file
+      and it was derived from
+      <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+        >Documenting Architecture Decisions</a
+      >
+      by Michael Nygard.
+    </p>
+    <ol>
+      <li>
+        <a href="http://www.computer.org/portal/web/csdl/doi/10.1109/MS.2009.52"
+          >Importance of architecture decisions</a
+        >
+      </li>
+      <li>
+        <a href="http://www.sei.cmu.edu/library/abstracts/books/0321552687.cfm"
+          >Documenting software architectures</a
+        >
+      </li>
+    </ol>
+    <h2><a id="changelog" class="anchor" aria-hidden="true" href="#changelog"></a>Changelog</h2>
+    <h3>
+      <a id="2024-11-28" class="anchor" aria-hidden="true" href="#2024-11-28"></a>[2024-11-28]
+    </h3>
+    <ul>
+      <li>
+        <b>Added <code>Deprecated</code> Status</b>:
+        <ul>
+          <li>
+            Introduced the <code>Deprecated</code> status to identify ADRs that were previously
+            marked as <code>Final</code> but are now obsolete due to changes in Decentraland's
+            architecture, protocol, or feature set.
+          </li>
+          <li>
+            Deprecated ADRs must include a <code>deprecated-reason</code> explaining their
+            obsolescence and, if applicable, link to newer ADRs that supersede them.
+          </li>
+          <li>
+            More details
+            <a href="https://adr.decentraland.org/adr/ADR-277"
+              >https://adr.decentraland.org/adr/ADR-277</a
+            >
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

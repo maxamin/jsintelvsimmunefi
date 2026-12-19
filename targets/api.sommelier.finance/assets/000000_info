@@ -1,0 +1,278 @@
+
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>API Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: rgba(18, 18, 20, 1);
+            color: #D9D7E0;
+        }
+        h1, h2 {
+            color: #6C4ED9;  /* purple headers */
+            padding-bottom: 10px;
+        }
+        h1 {
+            border-bottom: 3px solid #4C4B52;
+        }
+        h2 {
+            border-bottom: 1px solid #4C4B52;
+        }
+        h3 {
+            /* orange */
+            color: #D97B6C;
+        }
+        pre {
+            background-color: #38373D;
+            padding: 10px;
+            border: 1px solid #4C4B52;
+            border-radius: 4px;
+            color: #D9D7E0;
+            overflow-x: auto;
+            display: block;
+        }
+        ul {
+            list-style-type: disc;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        code {
+            background-color: #38373D;
+            padding: 2px;
+            border: 1px solid #4C4B52;
+            border-radius: 4px;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 2px solid #4C4B52;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="section">
+    <h1>Sommelier Finance API Information</h1>
+    <p>This is the official documentation for our new API.</p>
+</div>
+
+<div class="section">
+    <h2>Available Endpoints:</h2>
+    <div class="section">
+        <h2>Daily Data</h3>
+        A snapshot of a vault at midnight UTC.
+        <br/>
+        <h3>Request Structure:</h3> 
+        <pre>https://api.sommelier.finance/dailyData/&lt;network&gt;/&lt;vault_address&gt;/&lt;start_unix_timestamp&gt;/&lt;end_unix_timestamp&gt;</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>network</code> - The network the vault is on. Currently supports: <code>ethereum</code>.</li>
+            <li><code>vault_address</code> - The address of the vault you want data for.</li>
+            <li><code>start_unix_timestamp</code> - The unix timestamp of the start of the data you want.</li>
+            <li><code>end_unix_timestamp</code> - The unix timestamp of the end of the data you want. You can replace this with the word <code>latest</code> to get all of the data up to the present time.</li>
+        </ul>
+        <h3>Response Params:</h3>
+        <ul>
+            <li><code>block_number</code> - Block number on the the snapshot.</li>
+            <li><code>cellar_address</code> - Address of the vault.</li>
+            <li><code>daily_apy</code> - APY of the vault on that day (note this are already decimal adjusted, so a value of 13.5 indicates 13.5% APY).</li>
+            <li><code>price_usd</code> - Price of the base asset of the vault in USD at the timestamp.</li>
+            <li><code>share_price</code> - Share price of the vault at the timestamp.</li>
+            <li><code>timestamp</code> - Human readable datetime of the snapshot.</li>
+            <li><code>total_assets</code> - Decimal adjusted TVL in terms of the base asset (e.g. for Real Yield ETH a value of 10000.0 would indicate 10,000 units of WETH in TVL).</li>
+            <li><code>tvl</code> - USD denominated TVL of the vault (e.g. for Real Yield ETH a value of 10000000.0 would indicate $10,000,000 worth of TVL).</li>
+            <li><code>unix_seconds</code> - The timestamp of the snapshot in unix seconds.</li>
+        </ul>
+        <h3>Example Requests:</h3>
+        <pre>https://api.sommelier.finance/dailyData/ethereum/0xd33dAd974b938744dAC81fE00ac67cb5AA13958E/0/latest</pre>
+        <pre>https://api.sommelier.finance/dailyData/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec/1692921600/1693094400</pre>
+
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": [
+    {
+        "block_number": 18002283,
+        "cellar_address": "0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec",
+        "daily_apy": 75.01029330056662,
+        "price_usd": "1646.089999999999918145476840436458587646484375",
+        "share_price": 1.0342082927801795,
+        "timestamp": "Sun, 27 Aug 2023 00:00:00 GMT",
+        "total_assets": "7709.674497742499402588",
+        "tvl": "12690818.09398895021053435119",
+        "unix_seconds": 1693094400
+    },
+    {
+        "block_number": 17995139,
+        "cellar_address": "0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec",
+        "daily_apy": -15.439423963983618,
+        "price_usd": "1653.26267000000007101334631443023681640625",
+        "share_price": 1.0320829155918145,
+        "timestamp": "Sat, 26 Aug 2023 00:00:00 GMT",
+        "total_assets": "7690.050064043300642797",
+        "tvl": "12713672.70131389876241947286",
+        "unix_seconds": 1693008000
+    }
+  ]
+}</pre>
+    </div>
+    <div class="section">
+        <h2>Hourly Data</h2>
+        Hourly snapshots of a vault. All parameters are exactly the same as that of the daily data endpoint above, aside from the response not including an APY and the request path being <code>hourlyData</code> instead of <code>dailyData</code>.
+        <br/>
+        <h3>Example Requests:</h3>
+        <pre>https://api.sommelier.finance/hourlyData/ethereum/0xd33dAd974b938744dAC81fE00ac67cb5AA13958E/0/latest</pre>
+        <pre>https://api.sommelier.finance/hourlyData/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec/1693087200/1693090800</pre>
+    </div>
+    <div class="section">
+        <h2>TVL</h2>
+        Get the total value locked (TVL) across all cellars.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/tvl</pre>
+        <h3>Example Requests:</h3>
+        <pre>https://api.sommelier.finance/tvl</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "total_tvl": 123456789.0,
+    "eth-tvl": 98765432.1,
+    "other-chain-tvl": 24681012.0
+  }
+}</pre>
+    </div>
+    <div class="section">
+        <h2>Kelp Data</h2>
+        Get kelp data for a specific cellar.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/kelp/&lt;chain&gt;/&lt;cellar_address&gt;/&lt;block_number&gt;</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>chain</code> - The blockchain network (e.g., ethereum).</li>
+            <li><code>cellar_address</code> - The address of the cellar.</li>
+            <li><code>block_number</code> - The block number to get the kelp data for.</li>
+        </ul>
+        <h3>Example Request:</h3>
+        <pre>https://api.sommelier.finance/kelp/ethereum/0x1dffb366b5c5a37a12af2c127f31e8e0ed86bdbe/19971333</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "0x1234567890abcdef1234567890abcdef12345678": 0.1234,
+    "0xabcdef1234567890abcdef1234567890abcdef12": 0.5678
+  }
+}</pre>
+    </div>
+    <div class="section">
+        <h2>Etherfi Data</h2>
+        Get etherfi data for a specific user or all users.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/etherfi/&lt;network&gt;/&lt;user_address&gt;</pre>
+        <pre>https://api.sommelier.finance/etherfi/&lt;network&gt;</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>network</code> - The blockchain network (e.g., ethereum).</li>
+            <li><code>user_address</code> - (Optional) The address of the user.</li>
+        </ul>
+        <h3>Example Request:</h3>
+        <pre>https://api.sommelier.finance/etherfi/ethereum/0x1234567890abcdef1234567890abcdef12345678</pre>
+        <pre>https://api.sommelier.finance/etherfi/ethereum</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "address": "0x1234567890abcdef1234567890abcdef12345678",
+    "eigenlayerPoints": 1000,
+    "loyaltyPoints": 500
+  }
+}</pre>
+    </div>
+    <div class="section">
+        <h2>Etherfi Balances</h2>
+        Get etherfi balances data for a specific block or the latest block.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/etherfi/&lt;network&gt;/balances/&lt;block_number&gt;</pre>
+        <pre>https://api.sommelier.finance/etherfi/&lt;network&gt;/balances</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>network</code> - The blockchain network (e.g., ethereum).</li>
+            <li><code>block_number</code> - (Optional) The block number to get the balances data for.</li>
+        </ul>
+        <h3>Example Request:</h3>
+        <pre>https://api.sommelier.finance/etherfi/ethereum/balances/19971333</pre>
+        <pre>https://api.sommelier.finance/etherfi/ethereum/balances</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "balances": {
+      "0x1234567890abcdef1234567890abcdef12345678": 0.1234,
+      "0xabcdef1234567890abcdef1234567890abcdef12": 0.5678
+    }
+  }
+}</pre>
+    </div>
+    <div class="section">
+        <h2>Snapshot Data</h2>
+        Get a snapshot of data for a specific cellar.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/snapshot/&lt;network&gt;/&lt;cellar_address&gt;</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>network</code> - The blockchain network (e.g., ethereum).</li>
+            <li><code>cellar_address</code> - The address of the cellar.</li>
+        </ul>
+        <h3>Example Request:</h3>
+        <pre>https://api.sommelier.finance/snapshot/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "usd_tvl": 1234567.89,
+    "base_asset_tvl": 9876.54321,
+    "somm_price_usd": 2.34,
+    "somm_per_day": 123.45,
+    "somm_incentive_apy": 5.67
+  }
+}</pre>
+    </div>
+    <div class="section">
+        <h2>All Cellars Daily Data</h2>
+        Get daily data for all cellars.
+        <br/>
+        <h3>Request Structure:</h3>
+        <pre>https://api.sommelier.finance/dailyData/&lt;network&gt;/allCellars/&lt;start_unix_timestamp&gt;/&lt;end_unix_timestamp&gt;</pre>
+        <h3>Request Params:</h3>
+        <ul>
+            <li><code>network</code> - The blockchain network (e.g., ethereum).</li>
+            <li><code>start_unix_timestamp</code> - The unix timestamp of the start of the data you want.</li>
+            <li><code>end_unix_timestamp</code> - The unix timestamp of the end of the data you want. You can replace this with the word <code>latest</code> to get all of the data up to the present time.</li>
+        </ul>
+        <h3>Example Request:</h3>
+        <pre>https://api.sommelier.finance/dailyData/ethereum/allCellars/1692921600/1693094400</pre>
+        <h3>Example Response:</h3>
+        <pre>{
+  "Response": {
+    "0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec": [
+      {
+        "block_number": 18002283,
+        "daily_apy": 75.01029330056662,
+        "price_usd": "1646.089999999999918145476840436458587646484375",
+        "share_price": 1.0342082927801795,
+        "timestamp": "Sun, 27 Aug 2023 00:00:00 GMT",
+        "total_assets": "7709.674497742499402588",
+        "tvl": "12690818.09398895021053435119",
+        "unix_seconds": 1693094400
+      }
+    ]
+  }
+}</pre>
+    </div>
+</div>
+
+</body>
+</html>
+    

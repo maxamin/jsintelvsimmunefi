@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GltfContainer SDK Component</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-215" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-215" />
+    <meta property="og:title" content="GltfContainer SDK Component" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-215: GltfContainer SDK Component</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-02-20T00:00:00.000Z">2020-02-20</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-215"
+              >https://adr.decentraland.org/adr/ADR-215</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pbosio">pbosio</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/robtfm">robtfm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-215-gltfcomponent-sdk-component.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-215-gltfcomponent-sdk-component.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-215-gltfcomponent-sdk-component.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="component-description"
+        class="anchor"
+        aria-hidden="true"
+        href="#component-description"
+      ></a
+      >Component description
+    </h2>
+    <!-- Human readable description of the component, what does it fix and how it affects the entities or the systems from an SDK user point of view -->
+    <p>
+      The <code>GltfContainer</code> component allows to load GLTF models into the scene. The
+      <code>GltfContainerLoadingState</code> component allows to track the loading state of the GLTF
+      model.
+    </p>
+    <h2>
+      <a id="serialization" class="anchor" aria-hidden="true" href="#serialization"></a
+      >Serialization
+    </h2>
+    <!-- Please complete the follwoing table: -->
+    <pre><code class="language-yaml"><span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">COMPONENT_ID:</span> <span class="hljs-number">1041</span>
+  <span class="hljs-attr">COMPONENT_NAME:</span> <span class="hljs-string">core::GltfContainer</span>
+  <span class="hljs-attr">CRDT_TYPE:</span> <span class="hljs-string">LastWriteWin-Element-Set</span>
+</code></pre>
+    <pre><code class="language-yaml"><span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">COMPONENT_ID:</span> <span class="hljs-number">1049</span>
+  <span class="hljs-attr">COMPONENT_NAME:</span> <span class="hljs-string">core::GltfContainerLoadingState</span>
+  <span class="hljs-attr">CRDT_TYPE:</span> <span class="hljs-string">LastWriteWin-Element-Set</span>
+</code></pre>
+    <!-- And provide a complete and commented protobuf serialization for the component -->
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">PBGltfContainer</span> {
+  <span class="hljs-comment">// the GLTF file path as listed in the deployed entity</span>
+  <span class="hljs-type">string</span> src = <span class="hljs-number">1</span>;
+  
+  <span class="hljs-comment">// default: 0</span>
+  <span class="hljs-keyword">optional</span> <span class="hljs-type">uint32</span> visible_meshes_collision_mask = <span class="hljs-number">4</span>;
+  
+  <span class="hljs-comment">// default: CL_POINTER | CL_PHYSICS</span>
+  <span class="hljs-keyword">optional</span> <span class="hljs-type">uint32</span> invisible_meshes_collision_mask = <span class="hljs-number">5</span>;
+}
+
+<span class="hljs-comment">// GltfContainerLoadingState is set by the engine and provides information about</span>
+<span class="hljs-comment">// the current state of the GltfContainer of an entity.</span>
+<span class="hljs-keyword">message </span><span class="hljs-title class_">PBGltfContainerLoadingState</span> {
+  <span class="hljs-keyword">enum </span><span class="hljs-title class_">LoadingState</span> {
+    UNKNOWN = <span class="hljs-number">0</span>;
+    LOADING = <span class="hljs-number">1</span>;
+    NOT_FOUND = <span class="hljs-number">2</span>;
+    FINISHED_WITH_ERROR = <span class="hljs-number">3</span>;
+    FINISHED = <span class="hljs-number">4</span>;
+  }
+
+  LoadingState current_state = <span class="hljs-number">1</span>;
+}
+</code></pre>
+    <h1><a id="semantics" class="anchor" aria-hidden="true" href="#semantics"></a>Semantics</h1>
+    <h2>
+      <a id="version-of-gltf" class="anchor" aria-hidden="true" href="#version-of-gltf"></a>Version
+      of glTF
+    </h2>
+    <p>
+      The only supported version of
+      <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF is 2.0</a>. The
+      engine MUST NOT support any other version for this component.
+    </p>
+    <h2>
+      <a id="loading-assets" class="anchor" aria-hidden="true" href="#loading-assets"></a>Loading
+      assets
+    </h2>
+    <p>
+      The loading of the glTF will be done by the engine. The <code>src</code> property will be used
+      to load the glTF from the deployed entity filesystem (<a href="/adr/ADR-80">ADR-80</a>).
+    </p>
+    <p>
+      In the scope of a scene, it is RECOMMENDED that the engine caches the loaded glTF files, so
+      that if the same glTF is used in multiple entities, it is only loaded once. Instancing should
+      be used.
+    </p>
+    <p>
+      Even though marked as optional by the specification, any protocol that is not
+      <code>data:</code> MUST not be supported, i.e. <code>file://</code> or <code>https://</code>.
+    </p>
+    <p>
+      The only resolvable assets for the glTF are the ones deployed along with the .gltf/.glb file.
+      Those will be resolved using the same mechanism as the <code>src</code> property of the
+      component.
+    </p>
+    <p>
+      Since <code>data:</code> URLs are a bottleneck for parsing resources, it is RECOMMENDED that
+      tooling and engines in &quot;developer mode&quot; warn the scene creators about its
+      performance implications.
+    </p>
+    <h3>
+      <a
+        id="additional-extensions"
+        class="anchor"
+        aria-hidden="true"
+        href="#additional-extensions"
+      ></a
+      >Additional extensions
+    </h3>
+    <p>
+      As per general performance recommendations, every engine and loader SHOULD implement the
+      following extensions:
+    </p>
+    <ul>
+      <li>
+        <a
+          href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md"
+          ><code>KHR_materials_basisu</code></a
+        >
+        for texture compression
+      </li>
+      <li>KHR_draco_mesh_compression</li>
+      <li>EXT_mesh_gpu_instancing</li>
+      <li>EXT_meshopt_compression</li>
+    </ul>
+    <h3>
+      <a
+        id="sharing-base-models-with-other-scenes-internally"
+        class="anchor"
+        aria-hidden="true"
+        href="#sharing-base-models-with-other-scenes-internally"
+      ></a
+      >Sharing base models with other scenes internally
+    </h3>
+    <p>
+      Due to the fact that the deployments contain hashed assets, it is natural to thing that glTF
+      models inside the engine internally, could be shared across scenes. That is not always true.
+      Here is an example of a scene that uses a glTF model that is not shared with other scenes:
+    </p>
+    <pre><code class="language-rust"><span class="hljs-title function_ invoke__">Scene</span>(Hash=<span class="hljs-string">&quot;A&quot;</span>)
+└── <span class="hljs-string">&quot;box.gltf&quot;</span>(Hash=<span class="hljs-number">0x11111111</span>)
+    └── <span class="hljs-string">&quot;assets/texture.png&quot;</span>(Hash=<span class="hljs-number">0x123123123</span>)
+
+<span class="hljs-title function_ invoke__">Scene</span>(Hash=<span class="hljs-string">&quot;B&quot;</span>)
+└── <span class="hljs-string">&quot;box.gltf&quot;</span>(Hash=<span class="hljs-number">0x11111111</span>)
+    └── <span class="hljs-string">&quot;assets/texture.png&quot;</span>(Hash=<span class="hljs-number">0xFFFFFFFF</span>)
+</code></pre>
+    <p>
+      We can clearly see that regardless of the deployed texture, the glTF model remains exactly the
+      same file. This is a common usecase and if caching is applied, the process MUST be aware of
+      all the dependencies of the glTF itself to prevent a vector of attack (poisoning other scene's
+      models with a different texture).
+    </p>
+    <h2><a id="animations" class="anchor" aria-hidden="true" href="#animations"></a>Animations</h2>
+    <h3>
+      <a id="initial-state" class="anchor" aria-hidden="true" href="#initial-state"></a>Initial
+      state
+    </h3>
+    <p>
+      All animations in a glTF instance MUST be stopped as the default state when a Animator is
+      present in the entity, so the Animator can manually control the state.
+    </p>
+    <p>If Animator is not present, only the first animation MUST be played in loop state.</p>
+    <h3>
+      <a
+        id="controlling-animations"
+        class="anchor"
+        aria-hidden="true"
+        href="#controlling-animations"
+      ></a
+      >Controlling animations
+    </h3>
+    <p>
+      Each entity will have its own animation state. The engine MUST provide a way to control the
+      animations of each entity via the Animator component this will be detailed in the (<a
+        href="/adr/ADR-216"
+        >ADR-216</a
+      >).
+    </p>
+    <h2>
+      <a
+        id="modifying-materials-of-the-models"
+        class="anchor"
+        aria-hidden="true"
+        href="#modifying-materials-of-the-models"
+      ></a
+      >Modifying materials of the models
+    </h2>
+    <p>
+      This version of the component does not specify any way to modify the materials of the models.
+      This is a future work.
+    </p>
+    <h2>
+      <a
+        id="handling-visibility-colliders"
+        class="anchor"
+        aria-hidden="true"
+        href="#handling-visibility-colliders"
+      ></a
+      >Handling visibility &amp; colliders
+    </h2>
+    <p>
+      All meshes belong either to visible or invisible category. Names of invisible meshes should
+      end in <code>_collider</code> (case insensitive). Those meshes MUST be invisible and the rest
+      of the properties of the mesh (like its position in an animation) should be honored. This
+      convention is permanent and is not affected by any flag or configuration.
+    </p>
+    <p>
+      Nodes that are not meshes are also affected by this naming convention. If a node is not a
+      mesh, but it has a direct child that is a mesh, then the mesh MUST be invisible. This behavior
+      only affects the direct children meshes, but not the children of the children and the rest of
+      the descendants.
+    </p>
+    <p>
+      Collision layers of both visible and invisible meshes are set via
+      <code>visible_meshes_collision_mask</code> and <code>invisible_meshes_collision_mask</code>.
+      Collision mask set to 0 indicates that collision detection / physics system should ignore
+      meshes of this group, otherwise an engine MUST generate a collider for each mesh of this group
+      and set its collision layers accordingly.
+    </p>
+    <p>
+      It is RECOMMENDED that an engine implements a way to visualize the colliders for debugging
+      purposes, making these meshes visible with a distinctive material.
+    </p>
+    <p>
+      By default, collision mask of visible meshes is set to 0, but it could be set, for example, to
+      <code>CL_POINTER</code> if it is desirable for pointer meshes to receive pointer events.
+    </p>
+    <p>
+      It is possible that the value of collision masks is changed at runtime, so the engine SHOULD
+      be able to enable/disable the colliders at runtime.
+    </p>
+    <p>Skinned meshes are not supported for colliders of any kind.</p>
+    <h3>
+      <a
+        id="automatic-collider-based-on-the-model-properties"
+        class="anchor"
+        aria-hidden="true"
+        href="#automatic-collider-based-on-the-model-properties"
+      ></a
+      >Automatic collider based on the model properties
+    </h3>
+    <p>
+      Besides the automatic colliders generated by the engine, it is possible to provide custom
+      colliders with custom masks. This is done by adding a custom property to the glTF file. This
+      is the RECOMMENDED via to provide custom colliders that puts the responsibility of the
+      collider creation in the content creator.
+    </p>
+    <p>
+      The glTF
+      <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#reference-extras"
+        >extra property</a
+      >
+      named <code>dcl_collider_mask: uint32</code> is reserved to the engine and it will be used to
+      generate the collider with the provided mask.
+    </p>
+    <p>
+      The <code>dcl_collider_mask</code> property MUST be a valid <code>uint32</code> value. If the
+      value is not valid, the engine MUST ignore it.
+    </p>
+    <p>
+      The meshes of node names ending in <code>_collider</code> MUST <em>always</em> be invisible.
+      This enables both invisible colliders and visible colliders to operate at once.
+    </p>
+    <p>
+      The extra property <code>dcl_collider_mask</code> will be used as
+      <code>MeshCollider.collider_mask</code> for each mesh if provided.
+    </p>
+    <h2>
+      <a
+        id="reporting-loading-state"
+        class="anchor"
+        aria-hidden="true"
+        href="#reporting-loading-state"
+      ></a
+      >Reporting loading state
+    </h2>
+    <p>
+      For cases depending on the complete loading of an asset like calculating raycasts or
+      colliders, the engine MUST provide a way to report the loading state of the glTF. This is done
+      via the <code>GltfContainerLoadingState</code> component. The component provides information
+      about the current state of loading using the following properties:
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">PBGltfContainerLoadingState</span> {
+  <span class="hljs-keyword">enum </span><span class="hljs-title class_">LoadingState</span> {
+    UNKNOWN = <span class="hljs-number">0</span>;
+    LOADING = <span class="hljs-number">1</span>;
+    NOT_FOUND = <span class="hljs-number">2</span>;
+    FINISHED_WITH_ERROR = <span class="hljs-number">3</span>;
+    FINISHED = <span class="hljs-number">4</span>;
+  }
+
+  LoadingState current_state = <span class="hljs-number">1</span>;
+}
+</code></pre>
+    <p>
+      Where <code>UNKNOWN</code> is the default state, <code>LOADING</code> is the state when the
+      glTF is being loaded, <code>NOT_FOUND</code> is the state when the glTF is not found,
+      <code>FINISHED_WITH_ERROR</code> is the state when the glTF finished loading but with errors
+      and <code>FINISHED</code> is the state when the glTF finished loading without errors.
+    </p>
+    <p>
+      This component also represents the instancing state of the glTF. If the glTF is instanced, the
+      <code>current_state</code> will be <code>FINISHED</code>. Otherwise, the
+      <code>current_state</code> will be <code>LOADING</code> until the glTF is instanced correctly.
+    </p>
+    <h3>
+      <a id="possible-errors" class="anchor" aria-hidden="true" href="#possible-errors"></a>Possible
+      errors
+    </h3>
+    <p>The <code>FINISHED_WITH_ERROR</code> can be caused by the following errors:</p>
+    <ul>
+      <li>An asset is not found, including textures, mesh data, etc.</li>
+      <li>An extension is not compatible with the engine.</li>
+    </ul>
+    <!-- - Weights are not normalized -->
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+2026-10-10T15:18:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T15:18:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T15:18:33Z [INFO] Crawl scope anchored to authorized scope: airdrop.sommelier.finance
+2026-10-10T15:18:33Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-10T15:18:35Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/assets/services.txt
+2026-10-10T15:18:35Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T15:19:00Z [WARN] Seed https://airdrop.sommelier.finance redirects off-scope to https://somm.finance/ — NOT following; crawling https://airdrop.sommelier.finance in-scope
+2026-10-10T15:19:00Z [INFO] Crawl scope (registered domains): airdrop.sommelier.finance
+2026-10-10T15:19:00Z [INFO] Crawling with katana (depth 5)
+2026-10-10T15:19:00Z [INFO] Verbose crawl of: https://airdrop.sommelier.finance
+2026-10-10T15:26:35Z [INFO] Crawler saw 323 total URLs before asset filtering
+2026-10-10T15:26:35Z [INFO] Crawler discovered 0 candidate assets
+2026-10-10T15:26:35Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-10T15:26:36Z [INFO] Classified 0 assets
+2026-10-10T15:26:43Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports/assets.json
+2026-10-10T15:26:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports
+2026-10-10T15:26:46Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-10T15:26:46Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T15:26:48Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-10T15:27:09Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: airdrop.sommelier.finance)
+2026-10-10T15:27:10Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports/fuzz.json
+2026-10-10T15:27:11Z [INFO] Active form stage (fill + trigger JS/XHR; scope: airdrop.sommelier.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-10T15:27:17Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/airdrop.sommelier.finance/reports (see triage.html)

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Avatar assembling instructions for visualization</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-57" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-57" />
+    <meta property="og:title" content="Avatar assembling instructions for visualization" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-57: Avatar assembling instructions for visualization</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-01-27T00:00:00.000Z">2022-01-27</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-57"
+              >https://adr.decentraland.org/adr/ADR-57</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/AjimenezDCL">AjimenezDCL</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-57-avatar-assembling-for-visualization.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-57-avatar-assembling-for-visualization.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-57-avatar-assembling-for-visualization.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h1>
+    <p>
+      An Avatar in Decentraland is a set of <em>wearables</em> on top of a bodyshape. Its complexity
+      lies in the relations between different <em>wearables</em>, how they interact with one another
+      and their capability to shift form based on the bodyshape they are attached. This documents
+      breaks down the steps and requirements to visualize an Avatar properly.
+    </p>
+    <h1>
+      <a id="definitions" class="anchor" aria-hidden="true" href="#definitions"></a>Definitions
+    </h1>
+    <ul>
+      <li>
+        <em>Wearable</em>
+        <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:black_sun_glasses&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;representations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AvatarWearables_TX.png&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmRaHnacT5G7oLYTYGsRWZtLXzXuTNEq7gWAcvXRSxfwEU&quot;</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmXLrokLeJkmyFD64xGicQyD3R3M4AWcPFLXJMNQx9U7eK&quot;</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseFemale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AvatarWearables_TX.png&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmRaHnacT5G7oLYTYGsRWZtLXzXuTNEq7gWAcvXRSxfwEU&quot;</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmXLrokLeJkmyFD64xGicQyD3R3M4AWcPFLXJMNQx9U7eK&quot;</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyewear&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;accesories&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;woman&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;women&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;male&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;man&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;base-wearable&quot;</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+      </li>
+    </ul>
+    <h1>
+      <a
+        id="hides-and-force-render"
+        class="anchor"
+        aria-hidden="true"
+        href="#hides-and-force-render"
+      ></a
+      >Hides and Force Render
+    </h1>
+    <p>
+      To avoid issues such as clipping when rendering, each <em>wearable</em> contains sets of
+      categories to <em>hide</em>. In addition, the avatar definition contains a field called
+      <em>forceRender</em> to allow specific hidden categories to be displayed anyway. More info at
+      <a href="/adr/ADR-239">ADR-239</a>
+    </p>
+    <h2><a id="hides" class="anchor" aria-hidden="true" href="#hides"></a>Hides</h2>
+    <p>
+      This list represents the categories a wearable hides. They are still part of the profile, but
+      just invisible. For instance, your <em>helmet</em> wearable might want to hide the facial hair
+      to avoid a beard from coming out of the mesh, but you want your beard to still be equiped if
+      you remove the helmet.
+    </p>
+    <p>
+      Conflicts are solved in order within the profile. If two wearables mutually hide one another,
+      the first one in the list of wearables in the profile will hide the other one (which won’t be
+      taken into account).
+    </p>
+    <p>Hides list is mostly used at rendering time.</p>
+    <h1>
+      <a id="representations" class="anchor" aria-hidden="true" href="#representations"></a
+      >Representations
+    </h1>
+    <p>
+      A <em>wearable</em> definition holds an array of representations that determines its content
+      for a specific bodyshape. The lack of a representation for a bodyshape is handled as an
+      incompatibility.
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AvatarWearables_TX.png&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmRaHnacT5G7oLYTYGsRWZtLXzXuTNEq7gWAcvXRSxfwEU&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;F_Eyewear_BlackSunglasses.glb&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmXLrokLeJkmyFD64xGicQyD3R3M4AWcPFLXJMNQx9U7eK&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h1>
+      <a id="required-categories" class="anchor" aria-hidden="true" href="#required-categories"></a
+      >Required Categories
+    </h1>
+    <p>
+      Avatars shouldn’t run naked around the world, to prevent this a fallback system was designed
+      when something goes wrong. Only missing wearables in specific categories will be fallen back.
+    </p>
+    <ul>
+      <li>
+        <em>BaseFemale</em>
+        <pre><code>&quot;eyes&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:f_eyes_00&quot;
+&quot;mouth&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:f_mouth_00&quot;
+&quot;hair&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:standard_hair&quot;
+</code></pre>
+      </li>
+      <li>
+        <em>BaseMale</em>
+        <pre><code>&quot;eyes&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:eyes_00&quot;
+&quot;mouth&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:mouth_00&quot;
+&quot;hair&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:casual_hair_01&quot;
+&quot;facial&quot; =&gt; &quot;urn:decentraland:off-chain:base-avatars:beard&quot;
+</code></pre>
+      </li>
+    </ul>
+    <h1>
+      <a id="cheat-sheet" class="anchor" aria-hidden="true" href="#cheat-sheet"></a>Cheat sheet
+    </h1>
+    <p>This is a summary of the process to render an avatar.</p>
+    <ol>
+      <li>Gather the <em>bodyshape.</em></li>
+      <li>
+        Filter out <em>wearables</em> that doesn’t contain a <em>representation</em> for that
+        <em>bodyshape.</em>
+      </li>
+      <li>
+        Iterate the hides list and remove affected <em>wearables</em> from the process if not
+        present in the <em>forceRender</em> field.
+      </li>
+      <li>
+        Fill <em>required categories</em> with default <em>wearables</em> for the
+        <em>bodyshape.</em>
+      </li>
+      <li>
+        Download the wearable assets.
+        <ol>
+          <li>If the download fails, fallback to a default one.</li>
+        </ol>
+      </li>
+      <li>Apply coloring to hair and skin.</li>
+    </ol>
+    <h1><a id="armature" class="anchor" aria-hidden="true" href="#armature"></a>Armature</h1>
+    <p>
+      Each wearable carries its own set of bones (only the needed ones) which makes them completely
+      autonomous and capable of playing animations on their own.
+    </p>
+    <h1><a id="shading" class="anchor" aria-hidden="true" href="#shading"></a>Shading</h1>
+    <p>
+      The only requirement about shading is tinting the correct materials with skin/hair colors. Any
+      material matching <code>(?i)\bskin\b</code> will be tinted with the skin color and any other
+      matching <code>(?i)\bhair\b</code> will be tinted with the hair color.
+    </p>
+    <p>Three different shaders are used when rendering an avatar.</p>
+    <ul>
+      <li>
+        <em>Unlit Cutout with Tint</em>: Used for mouth and eyebrows: The tint can be masked with a
+        monochannel texture, <em>black</em> tints*, white* doesnt tint.
+      </li>
+      <li>
+        <em>Unlit Cutout for Eyes</em>: It’s similar to the previous one but this one contains a
+        mask where the iris is tinted.
+      </li>
+      <li><em>Toon shader:</em> The rest of the avatar is rendered with a <em>Toon Shader.</em></li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

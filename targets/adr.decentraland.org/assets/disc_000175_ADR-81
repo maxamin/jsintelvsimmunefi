@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Minimum communications adapter</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-81" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-81" />
+    <meta property="og:title" content="Minimum communications adapter" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-81: Minimum communications adapter</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-21T00:00:00.000Z">2022-09-21</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-81"
+              >https://adr.decentraland.org/adr/ADR-81</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/HugoArregui">HugoArregui</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-81-minimum-comms-transport.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-81-minimum-comms-transport.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-81-minimum-comms-transport.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes the minimum communications interface to be used with any Decentraland
+      Explorer. The content of this ADR is based on the results of the implementation of RFC-4 and
+      RFC-5. The communications interface has some characteristics:
+    </p>
+    <ul>
+      <li>
+        Connects with multiple peers, each peer is identified by their unique Ethereum address
+      </li>
+      <li>Peers can't have two connections to the same comms interface</li>
+      <li>The interface must be able to send and receive messages from these peers</li>
+      <li>Has to validate the addresses in order to trust them</li>
+      <li>
+        The actual implementation of the interface is swappable at runtime (changing realms,
+        islands, rooms, private servers, etc).
+      </li>
+      <li>
+        At minimum, the interface must ensure broadcast capabilities with all peers. 1-to-1
+        optimizations are possible but should be transparent to the interface.
+      </li>
+      <li>
+        The <code>.send</code> can be hinted to be RELIABLE (must ensure all messages are delivered)
+      </li>
+    </ul>
+    <p>
+      The actual proposed code interface has events and methods. Typescript will be used to
+      illustrate the behavior. The <code>Emmiter</code> is assumed to be
+      <a href="https://www.npmjs.com/package/mitt">mitt</a>
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">MinimumCommunicationsAdapter</span> {
+  <span class="hljs-comment">/**
+   * The .send method is used to send information to all the peers
+   * connected to this adapter. The hints can be used to tweak the
+   * default behavior of the adapter.
+   */</span>
+  <span class="hljs-title function_">send</span>(<span class="hljs-attr">data</span>: <span class="hljs-title class_">Uint8Array</span>, <span class="hljs-attr">hints</span>: <span class="hljs-title class_">SendHints</span>): <span class="hljs-built_in">void</span>
+  <span class="hljs-comment">/**
+   * The .connect() method resolves when the connection with the
+   * adapter was successful and it is ready to send and receive
+   * messages.
+   */</span>
+  <span class="hljs-title function_">connect</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;
+  <span class="hljs-comment">/**
+   * The .disconnect() method can optionally receive an error that will
+   * be bubbled up in the DISCONNECTED event. It should be used to
+   * notify the user about possible network errors and to help with the
+   * UX of the explorer.
+   */</span>
+  <span class="hljs-title function_">disconnect</span>(<span class="hljs-attr">error</span>?: <span class="hljs-title class_">Error</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;
+
+  <span class="hljs-comment">/**
+   * Event emitter (mitt) with all the events produced by the adapter.
+   */</span>
+  <span class="hljs-attr">events</span>: <span class="hljs-title class_">Emmiter</span>&lt;{
+    <span class="hljs-attr">DISCONNECTION</span>: <span class="hljs-title class_">AdapterDisconnectedEvent</span>
+    <span class="hljs-attr">PEER_DISCONNECTED</span>: <span class="hljs-title class_">PeerDisconnectedEvent</span>
+    <span class="hljs-attr">message</span>: <span class="hljs-title class_">AdapterMessageEvent</span>
+    <span class="hljs-attr">error</span>: <span class="hljs-title class_">Error</span>
+  }&gt;
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">SendHints</span> = { <span class="hljs-attr">reliable</span>: <span class="hljs-built_in">boolean</span> }
+
+<span class="hljs-comment">// DISCONNECTION</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">AdapterDisconnectedEvent</span> = {
+  <span class="hljs-comment">// Whether or no the reason of disconnection was that we logged in on</span>
+  <span class="hljs-comment">// a different session</span>
+  <span class="hljs-attr">kicked</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-comment">// Optional error</span>
+  <span class="hljs-attr">error</span>?: <span class="hljs-title class_">Error</span>
+}
+
+<span class="hljs-comment">// PEER_DISCONNECTED</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">PeerDisconnectedEvent</span> = {
+  <span class="hljs-comment">// The ethereum address of the disconnected peer</span>
+  <span class="hljs-attr">address</span>: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-comment">// message</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">AdapterMessageEvent</span> = {
+  <span class="hljs-comment">// The ethereum address of the sender</span>
+  <span class="hljs-attr">address</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-attr">data</span>: <span class="hljs-title class_">Uint8Array</span>
+}
+</code></pre>
+    <p>
+      This interface was designed with extensibility in mind and abstracting all the necessary
+      functions to make Decentraland work. The communications protocol that is transferred using
+      this Adapter is defined in the <a href="/adr/ADR-104">ADR-104</a>.
+    </p>
+    <h2>
+      <a
+        id="lifecycle-of-an-adapter"
+        class="anchor"
+        aria-hidden="true"
+        href="#lifecycle-of-an-adapter"
+      ></a
+      >Lifecycle of an Adapter
+    </h2>
+    <p>
+      The session of Decentraland may be rather stateful, the explorer depends on content servers,
+      feature flags, blockchain nodes and TheGraph nodes and lastly the communication servers or
+      schemas themselves. To handle that complexity, a stateful CommunicationsDirector is used. In
+      practice, the BFF (link) implements a service in charge of the functions of the
+      CommunicationsDirector, the BFF connects the positions with Archipelago and then forwards the
+      JoinComms messages to the Explorer.
+    </p>
+    <p>
+      Among its functions, the CommunicationsDirector receives a live stream of information about
+      the position of each connected peer and thanks to that, server-side optimizations can be
+      performed i.e. <a href="/adr/ADR-35">real-time clustering of users in Islands (ADR-35)</a>.
+    </p>
+    <p>
+      It is important to notice that the Communications Adapter and the CommunicationsDirector
+      should have decoupled lifecycles.
+    </p>
+    <p>
+      The CommunicationsDirector by itself DOES NOT provide any communications capabilities as the
+      adapter would do, but instead it sends information about which Adapter should be connected at
+      all times. The Explorer MUST listen to this stream of &quot;JoinComms(connectionString)&quot;
+      to create and connect the adapters.
+    </p>
+    <p>
+      Therefore, we can infer that during a CommunicationsDirector session, one or multiple adapters
+      can be configured, allowing only one at once. The down-to-earth example of this is the Islands
+      behavior, in which walking from one physical location to another connects us first with a
+      group of people (island1) in the first location and then to a different group (island2) in the
+      second location.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant BFF
+    participant Explorer
+    participant S1 as Comms ABC
+    participant S2 as Comms XYZ
+    opt Connect the BFF
+      Explorer-&gt;&gt;BFF: Connect
+    end
+    BFF--&gt;&gt;Explorer: JoinComms(ws://ABC)
+    opt Connection with ABC
+      Explorer-&gt;&gt;Explorer: SetCommunicationsAdapter(ws://ABC)
+      S1--&gt;Explorer: Messages both ways
+    end
+    Explorer--&gt;&gt;BFF: ReportNewPosition()
+    BFF--&gt;&gt;Explorer: JoinComms(livekit://XYZ)
+    opt Connection with XYZ
+      Explorer-&gt;&gt;Explorer: SetCommunicationsAdapter(ws://ABC)
+      S2--&gt;Explorer: Messages both ways
+    end
+</code></pre>
+    <h3>
+      <a
+        id="implementation-suggestions-using-sagas"
+        class="anchor"
+        aria-hidden="true"
+        href="#implementation-suggestions-using-sagas"
+      ></a
+      >Implementation suggestions using sagas
+    </h3>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">program</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-title function_">fork</span>(communicationsDirectorMainLoop)
+  <span class="hljs-keyword">yield</span> <span class="hljs-title function_">fork</span>(communicationsAdapterMainLoop)
+}
+
+<span class="hljs-keyword">function</span>* <span class="hljs-title function_">communicationsDirectorMainLoop</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">director</span>: <span class="hljs-title class_">CommunicationsDirector</span>
+
+  <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+    <span class="hljs-keyword">const</span> newCatalystEvent = <span class="hljs-keyword">yield</span> <span class="hljs-title function_">take</span>(<span class="hljs-variable constant_">SET_NEW_CATALYST_URL</span>)
+
+    <span class="hljs-comment">// disconnect previous adapter</span>
+    <span class="hljs-keyword">yield</span> director?.<span class="hljs-title function_">disconnect</span>()
+
+    director = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CommunicationsDirector</span>(newCatalystEvent.<span class="hljs-property">directorService</span>)
+    positionsObservable.<span class="hljs-title function_">on</span>(<span class="hljs-string">&quot;position&quot;</span>, <span class="hljs-function">(<span class="hljs-params">pos</span>) =&gt;</span> director.<span class="hljs-title function_">notifyPosition</span>(pos))
+    director.<span class="hljs-title function_">on</span>(<span class="hljs-string">&quot;setCommunicationsAdapter&quot;</span>, <span class="hljs-function">(<span class="hljs-params">url</span>) =&gt;</span> {
+      <span class="hljs-keyword">yield</span> <span class="hljs-title function_">put</span>(<span class="hljs-title function_">SET_COMMS_ADAPTER</span>(url))
+    })
+  }
+}
+
+<span class="hljs-keyword">function</span>* <span class="hljs-title function_">communicationsAdapterMainLoop</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">communicationsAdapter</span>: <span class="hljs-title class_">MinimumCommunicationsAdapter</span>
+
+  <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+    <span class="hljs-keyword">const</span> newAdapterEvent = <span class="hljs-keyword">yield</span> <span class="hljs-title function_">take</span>(<span class="hljs-variable constant_">SET_COMMS_ADAPTER</span>)
+
+    <span class="hljs-comment">// disconnect previous adapter</span>
+    <span class="hljs-keyword">yield</span> communicationsAdapter?.<span class="hljs-title function_">disconnect</span>()
+    <span class="hljs-title function_">unbindCommsMessages</span>(communicationsAdapter)
+
+    communicationsAdapter = <span class="hljs-title function_">createCommunicationsAdapter</span>(newAdapterEvent.<span class="hljs-property">url</span>)
+
+    <span class="hljs-title function_">bindCommsMessages</span>(communicationsAdapter)
+  }
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

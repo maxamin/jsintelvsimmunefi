@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</title>
+    <link>https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148</link>
+    <description>## Goal
+
+The goal of this forum post is to discuss the upcoming Cellar proposal asking Governance to accept the Real Yield BTC strategy.
+
+## Context
+
+Sommelier’s Real Yield ETH and USD strategies have demonstrated impressive performance, generating state of the art yields for ETH and stablecoins respectively. WBTC represents a significant opportunity because it (1) is a widely held asset with (2) relatively few on-chain yield opportunities. 
+
+The primary goal of Real Yield BTC is to make available sustainable WBTC-denominated yields through a dynamic and evolving set of strategies. Initially, the Cellar will use Morpho for efficient leveraged ETH staking against WBTC collateral. The Cellar may additionally borrow ETH to deposit into Real Yield ETH. In the future, there is a possibility for Real Yield BTC to make use of the Fraximal Cellar. 
+
+The Cellar will make use of the following assets
+
+- WBTC
+- WETH
+
+and the following protocols: 
+
+- Aave V3
+- Morpho (both lending and borrowing on Aave V3)
+
+## Proposal for cellar authorization for strategy Real Yield BTC
+
+If approved, the chain will accept signed function calls submitted to the cellar contract from the strategy provider.
+
+**Name**: Real Yield BTC
+
+**Cellar share token**: YieldBTC
+
+**Platform fee**: 1% (0.75% for strategy provider + 0.25% for protocol)
+
+**Performance fee**: 20% (15% for strategy provider, 5% for protocol)
+
+**Strategy providers**: [Seven Seas Capital](https://www.sevenseas.capital/) and [DeFine Logic Labs](https://twitter.com/DefineLogicLabs)
+
+We will update this post with more details in the coming days, including contract deployments and relevant content.</description>
+    
+    <lastBuildDate>Sat, 15 Jul 2023 04:29:45 +0000</lastBuildDate>
+    <category>Other Stuff</category>
+    <atom:link href="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148.md" rel="alternate" type="text/markdown" />
+      <item>
+        <title>[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</title>
+        <dc:creator><![CDATA[7seas.capital]]></dc:creator>
+        <description><![CDATA[
+            <p>Notice: The list of assets that the Real Yield BTC Cellar can take on includes (in addition to WETH) wstETH, rETH, and cbETH. Because RYBTC can take positions in the Real Yield ETH Cellar, it can also indirectly take exposure to assets that RYETH has access to (which include wstETH, rETH, and cbETH).<br>
+Similarly, has exposure to Uniswap V3 and Aave V2 through RYETH. As a result, Uniswap V3 and Aave V2 should have been included in the list of protocols for RYBTC.<br>
+The Cellar was not initialized with Uniswap V3 so a Steward update is being released to add direct support for it.</p>
+          <p><a href="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/3">Read full topic</a></p>
+        ]]></description>
+        <link>https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/3</link>
+        <pubDate>Sat, 15 Jul 2023 04:29:45 +0000</pubDate>
+        <guid isPermaLink="false">community.sommelier.finance-post-1148-3</guid>
+        <source url="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148.rss">[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</source>
+      </item>
+      <item>
+        <title>[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</title>
+        <dc:creator><![CDATA[7seas.capital]]></dc:creator>
+        <description><![CDATA[
+            <p>The Cellar has been deployed at the following address: <a href="https://etherscan.io/address/0x0274a704a6D9129F90A62dDC6f6024b33EcDad36" class="inline-onebox" rel="noopener nofollow ugc">CellarInitializableV2_2 | Address 0x0274a704a6D9129F90A62dDC6f6024b33EcDad36 | Etherscan</a></p>
+          <p><a href="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/2">Read full topic</a></p>
+        ]]></description>
+        <link>https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/2</link>
+        <pubDate>Tue, 11 Jul 2023 03:21:43 +0000</pubDate>
+        <guid isPermaLink="false">community.sommelier.finance-post-1148-2</guid>
+        <source url="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148.rss">[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</source>
+      </item>
+      <item>
+        <title>[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</title>
+        <dc:creator><![CDATA[7seas.capital]]></dc:creator>
+        <description><![CDATA[
+            <h2><a name="p-2489-goal-1" class="anchor" href="https://community.sommelier.finance#p-2489-goal-1" aria-label="Heading link"></a>Goal</h2>
+<p>The goal of this forum post is to discuss the upcoming Cellar proposal asking Governance to accept the Real Yield BTC strategy.</p>
+<h2><a name="p-2489-context-2" class="anchor" href="https://community.sommelier.finance#p-2489-context-2" aria-label="Heading link"></a>Context</h2>
+<p>Sommelier’s Real Yield ETH and USD strategies have demonstrated impressive performance, generating state of the art yields for ETH and stablecoins respectively. WBTC represents a significant opportunity because it (1) is a widely held asset with (2) relatively few on-chain yield opportunities.</p>
+<p>The primary goal of Real Yield BTC is to make available sustainable WBTC-denominated yields through a dynamic and evolving set of strategies. Initially, the Cellar will use Morpho for efficient leveraged ETH staking against WBTC collateral. The Cellar may additionally borrow ETH to deposit into Real Yield ETH. In the future, there is a possibility for Real Yield BTC to make use of the Fraximal Cellar.</p>
+<p>The Cellar will make use of the following assets</p>
+<ul>
+<li>WBTC</li>
+<li>WETH</li>
+</ul>
+<p>and the following protocols:</p>
+<ul>
+<li>Aave V3</li>
+<li>Morpho (both lending and borrowing on Aave V3)</li>
+</ul>
+<h2><a name="p-2489-proposal-for-cellar-authorization-for-strategy-real-yield-btc-3" class="anchor" href="https://community.sommelier.finance#p-2489-proposal-for-cellar-authorization-for-strategy-real-yield-btc-3" aria-label="Heading link"></a>Proposal for cellar authorization for strategy Real Yield BTC</h2>
+<p>If approved, the chain will accept signed function calls submitted to the cellar contract from the strategy provider.</p>
+<p><strong>Name</strong>: Real Yield BTC</p>
+<p><strong>Cellar share token</strong>: YieldBTC</p>
+<p><strong>Platform fee</strong>: 1% (0.75% for strategy provider + 0.25% for protocol)</p>
+<p><strong>Performance fee</strong>: 20% (15% for strategy provider, 5% for protocol)</p>
+<p><strong>Strategy providers</strong>: <a href="https://www.sevenseas.capital/" rel="noopener nofollow ugc">Seven Seas Capital</a> and <a href="https://twitter.com/DefineLogicLabs" rel="noopener nofollow ugc">DeFine Logic Labs</a></p>
+<p>We will update this post with more details in the coming days, including contract deployments and relevant content.</p>
+          <p><a href="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/1">Read full topic</a></p>
+        ]]></description>
+        <link>https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148/1</link>
+        <pubDate>Tue, 04 Jul 2023 03:58:30 +0000</pubDate>
+        <guid isPermaLink="false">community.sommelier.finance-post-1148-1</guid>
+        <source url="https://community.sommelier.finance/t/sips-061-upcoming-real-yield-btc-cellar-proposal/1148.rss">[SIPS-061] Upcoming Real Yield BTC Cellar Proposal</source>
+      </item>
+  </channel>
+</rss>

@@ -1,0 +1,70 @@
+2026-10-14T04:33:16Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T04:33:16Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T04:33:16Z [INFO] Crawl scope anchored to authorized scope: bridge.zksync.io
+2026-10-14T04:33:16Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T04:33:19Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/assets/services.txt
+2026-10-14T04:33:19Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T04:33:20Z [INFO] Seed https://bridge.zksync.io resolved to https://bridge.zksync.io/
+2026-10-14T04:33:20Z [INFO] Crawl scope (registered domains): bridge.zksync.io
+2026-10-14T04:33:20Z [INFO] Crawling with katana (depth 5)
+2026-10-14T04:33:20Z [INFO] Verbose crawl of: https://bridge.zksync.io/
+2026-10-14T04:34:09Z [INFO] Crawler saw 36 total URLs before asset filtering
+  crawled: https://bridge.zksync.io/
+  crawled: https://portal.zksync.io/bridge
+  crawled: https://portal.zksync.io/_nuxt/
+  crawled: https://portal.zksync.io/_nuxt/VYqakv0Q.js
+  crawled: https://portal.zksync.io/_nuxt/Search.BB4A56BD.css
+  crawled: https://portal.zksync.io/_nuxt/BsRV4F0U.js
+  crawled: https://portal.zksync.io/_nuxt/DeOVcuZx.js
+  crawled: https://portal.zksync.io/_nuxt/Spinner.CSAgzQxN.css
+  crawled: https://portal.zksync.io/_nuxt/BO06K83n.js
+  crawled: https://portal.zksync.io/_nuxt/TokenImage.fjBWkl6o.css
+  crawled: https://portal.zksync.io/_nuxt/DuekrWeq.js
+  crawled: https://portal.zksync.io/_nuxt/BTBBD47N.js
+  crawled: https://portal.zksync.io/_nuxt/TokenBalanceLoader.B3uuzl4z.css
+  crawled: https://portal.zksync.io/_nuxt/TokenSelectModal.DMlOj7VX.css
+  crawled: https://portal.zksync.io/_nuxt/Cos-AEwL.js
+  crawled: https://portal.zksync.io/_nuxt/0ALtyp4E.js
+  crawled: https://portal.zksync.io/config.js
+  crawled: https://portal.zksync.io/_nuxt/HeightTransition.BP4kQi4q.css
+  crawled: https://portal.zksync.io/_nuxt/CKCRKfOl.js
+  crawled: https://portal.zksync.io/_nuxt/Label.Ca10Ta7R.css
+  crawled: https://portal.zksync.io/_nuxt/default.u_Z_WiWw.css
+  crawled: https://portal.zksync.io/_nuxt/TokenBalance.BIrD5Hno.css
+  crawled: https://portal.zksync.io/_nuxt/BmUlXr7p.js
+  crawled: https://portal.zksync.io/_nuxt/CZ8nwt2E.js
+  crawled: https://portal.zksync.io/_nuxt/index.4JmKanR1.css
+  crawled: https://portal.zksync.io/_nuxt/C1KgFgkH.js
+  crawled: https://portal.zksync.io/manifest.json
+  crawled: https://portal.zksync.io/_nuxt/C80O2CpX.js
+  crawled: https://portal.zksync.io/_nuxt/entry.CeuHXY9z.css
+  crawled: https://portal.zksync.io/_nuxt/flVfUd0g.js
+  crawled: https://portal.zksync.io/_nuxt/DKLqzYzW.js
+  crawled: https://portal.zksync.io/_nuxt/fh0OJkU9.js
+  crawled: https://portal.zksync.io/_nuxt/CMBi7saQ.js
+  crawled: https://portal.zksync.io/_nuxt/Cd2pOeI4.js
+  crawled: https://zksync.io/privacy
+  crawled: https://zksync.io/terms
+2026-10-14T04:34:09Z [INFO] Crawler discovered 1 candidate assets
+2026-10-14T04:34:09Z [INFO] Classified 1 assets
+2026-10-14T04:34:11Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T04:34:12Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/reports
+2026-10-14T04:34:13Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-14T04:34:13Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T04:34:14Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T04:34:22Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bridge.zksync.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io [scope=['bridge.zksync.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 1 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/reports/fuzz.json
+2026-10-14T04:34:23Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/reports/fuzz.json
+2026-10-14T04:34:23Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bridge.zksync.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-14T04:34:26Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bridge.zksync.io/reports (see triage.html)

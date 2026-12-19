@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>P2P adapter with routing</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-114" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-114" />
+    <meta property="og:title" content="P2P adapter with routing" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-114: P2P adapter with routing</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-10-17T00:00:00.000Z">2022-10-17</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-114"
+              >https://adr.decentraland.org/adr/ADR-114</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/hugoArregui">hugoArregui</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusAldasoro">agusAldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-114-p2p-adapter.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-114-p2p-adapter.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-114-p2p-adapter.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes a possible implementation for a P2P adapter using a minimum spanning
+      tree to calculate the optimal routes for broadcasting a packet to whole network. For more
+      information about what an adapter is, check
+      <a href="/ADR/ADR-81-minimum-comms-transport.md">ADR-81</a>.
+    </p>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <p>
+      A P2P adapter is needed in order to provide a light mechanism for comms. This alternative
+      won't require extra infrastructure to work, which means it can be used in constraint
+      environments as opposed to <a href="/adr/ADR-105">ADR-105: comms service using websocket</a>.
+      For example: P2P could be a default adapter for comms v3 <a href="/adr/ADR-70">ADR-70</a>.
+    </p>
+    <h2>
+      <a
+        id="current-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#current-implementation"
+      ></a
+      >Current implementation
+    </h2>
+    <p>
+      The new implementation should solve the problems in
+      <a href="https://github.com/decentraland/lighthouse">the old version</a>:
+    </p>
+    <ul>
+      <li>
+        When two peers are unable to see each other, it's hard to identify if there is a network
+        failure or they are in different clusters, or a bug in the client.
+      </li>
+      <li>
+        Since all peers broadcast information on an ever-changing logical mesh (every tick the relay
+        changes), it's almost impossible to measure latency. The impact of the number of packages
+        that are circulating around the network or even how many are been currently relayed isn't
+        measurable. The relay suspension mechanism that prevents the network to be flooded with
+        packages also prevents the stabilization of the mesh.
+      </li>
+      <li>
+        As there isn't a way to measure the impact of the &quot;suspension relay&quot; heuristic,
+        there's no guarantee on the efficiency of the available routes.
+      </li>
+      <li>
+        There are two unhandled scenarios that may cause messages to not be delivered:
+        <ul>
+          <li>
+            if there are two clusters (or more), peers will be completely isolated from each other,
+            and no communication using the P2P mesh is possible.
+          </li>
+          <li>
+            At some point, relay suspension may suspend the only peer that is able to deliver a
+            message. This is a temporal failure, since the next time the mesh is negotiated, the
+            delivery will be resumed.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>This approach focuses on addressing the problems mentioned above:</p>
+    <ol>
+      <li>
+        Handle clusters: identifying peers outside of the current mesh, and providing a fallback
+        service to deliver the messages. Optionally (outside of the scope of this RFC), this service
+        could provide hints to the peers in order to connect separated clusters.
+      </li>
+      <li>
+        Efficient usage of resources: messages are received only once, they are decoded only once
+        and they are relayed using only the most efficient route, avoiding to flood the network.
+        There is also no additional expiration TTL, hops TTL or relay suspension since the route is
+        already determined.
+      </li>
+      <li>
+        This solution aims to have a stable mesh, so it is possible to have a consistent latency
+        between peers.
+      </li>
+    </ol>
+    <h2>
+      <a id="the-solution" class="anchor" aria-hidden="true" href="#the-solution"></a>The solution
+    </h2>
+    <p>This implementation requires an extra service:</p>
+    <ul>
+      <li>
+        Messaging service: in charge of sending messages between specific peers, when the target is
+        in another cluster.
+      </li>
+    </ul>
+    <p>
+      This implementation also requires the usage of the Messaging Service to send notifications to
+      all peers about the changes in the mesh (every time a new conection is stablish or lost).
+    </p>
+    <p>
+      Note:
+      <em
+        >As defined in <a href="/ADR/ADR-81-minimum-comms-transport.md">ADR-81</a>, each peer will
+        know the ids of the peers around them</em
+      >
+    </p>
+    <p>
+      The basic idea of this implementation is for peers to connect randomly to a subset of the
+      others forming a mesh, and reporting their connections to each other using the Messaging
+      service. Then, each node will build the routing information needed for each package to be
+      broadcasted to all the other peers: this is the minimal set of paths that cover all the
+      connected peers from their point of view. So, when a peer needs to deliver a message, it will
+      use the paths provided by the routing service, and if the connection to a neighbor fails, then
+      nothing will be done. This may imply that some packages are lost, anyway the paths generation
+      for the next package should reflect this change in the mesh so no path is cut.
+    </p>
+    <p>
+      This implementation tries to maximize the usage of P2P connections, by ensuring that each peer
+      recives the same package only once. Also, each peer needs to decode the package to parse it
+      but they don't make changes to it, so there is no cost associated to the encoding of each
+      package.
+    </p>
+    <p>
+      This approach is simple, it should be easy to debug and it could be refined in the future for
+      performance, if needed.
+    </p>
+    <h2>
+      <a id="flow-example" class="anchor" aria-hidden="true" href="#flow-example"></a>Flow example
+    </h2>
+    <h3>
+      <a
+        id="1.-peers-establish-random-connections-with-their-known-peers"
+        class="anchor"
+        aria-hidden="true"
+        href="#1.-peers-establish-random-connections-with-their-known-peers"
+      ></a
+      >1. Peers establish random connections with their known peers
+    </h3>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Peer1
+    participant Peer2
+    participant Peer3
+    participant Peer4
+    participant Peer5
+
+    Peer1-&gt;&gt;Peer2: Initiate P2P webrtc connection
+    Peer2-&gt;&gt;Peer1: Establish P2P webrtc connection
+
+    Peer1-&gt;&gt;Peer3: Initiate P2P webrtc connection
+    Peer3-&gt;&gt;Peer1: Establish P2P webrtc connection
+
+    Peer1-&gt;&gt;Peer4: Initiate P2P webrtc connection
+    Peer4-&gt;&gt;Peer1: Establish P2P webrtc connection
+
+    Peer2-&gt;&gt;Peer3: Initiate P2P webrtc connection
+    Peer3-&gt;&gt;Peer2: Establish P2P webrtc connection
+</code></pre>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer1---Peer2;
+      Peer1---Peer3;
+      Peer1---Peer4;
+      Peer2---Peer3;
+</code></pre>
+    <h3>
+      <a
+        id="2.-each-peer-reports-its-connections-to-the-messaging-service"
+        class="anchor"
+        aria-hidden="true"
+        href="#2.-each-peer-reports-its-connections-to-the-messaging-service"
+      ></a
+      >2. Each peer reports its connections to the Messaging Service
+    </h3>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Peer1
+    participant Peer2
+    participant Peer3
+    participant Peer4
+    participant Peer5
+    participant TS as Messaging Service
+
+    Peer1-&gt;&gt;TS: connected to peer2
+    Peer1-&gt;&gt;TS: connected to peer3
+    Peer1-&gt;&gt;TS: connected to peer4
+    Peer2-&gt;&gt;TS: connected to peer1
+    Peer2-&gt;&gt;TS: connected to peer3
+    Peer3-&gt;&gt;TS: connected to peer1
+    Peer3-&gt;&gt;TS: connected to peer2
+    Peer4-&gt;&gt;TS: connected to peer1
+</code></pre>
+    <h3>
+      <a
+        id="3.-the-messaging-service-sends-all-new-connections-to-all-peers"
+        class="anchor"
+        aria-hidden="true"
+        href="#3.-the-messaging-service-sends-all-new-connections-to-all-peers"
+      ></a
+      >3. The Messaging Service sends all new connections to all peers
+    </h3>
+    <p>
+      Each new connection is a new message, but for clarity in the diagram they are collapsed in one
+      line. New connections includes a message for each of the following pairs:
+      <code>[1, 2], [1, 3], [1, 4], [2, 3], [2, 1], [3, 1], [3, 2], [4, 1]</code>
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Peer1
+    participant Peer2
+    participant Peer3
+    participant Peer4
+    participant Peer5
+    participant RS as Routing Service
+
+    RS-&gt;&gt;Peer1: new connections
+    RS-&gt;&gt;Peer2: new connections
+    RS-&gt;&gt;Peer3: new connections
+    RS-&gt;&gt;Peer4: new connections
+    RS-&gt;&gt;Peer5: new connections
+</code></pre>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer1---Peer2;
+      Peer1---Peer3;
+      Peer1---Peer4;
+      Peer2---Peer3;
+</code></pre>
+    <p>
+      Then each of the peers calculates all the paths needed to cover for broadcasting a package to
+      all the other peers. It is a list of all the needed paths so that the whole network can be
+      notified by the message. As every message is broadcast, each peer needs to know the smallest
+      set of paths that covers all the nodes. It will also notify the unreachable nodes (by using
+      the Message Service), so the peer can do the relay by the Messaging Service. To calculate all
+      the unreachable nodes, each peer will make a diff of the complete list of known peers against
+      all the other peers mentioned in all the paths.
+    </p>
+    <p>Paths for Peer1</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer1--&gt;Peer2;
+      Peer1--&gt;Peer3;
+      Peer1--&gt;Peer4;
+</code></pre>
+    <p>Paths for Peer2</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer2--&gt;Peer1;
+      Peer1--&gt;Peer4;
+      Peer2--&gt;Peer3;
+</code></pre>
+    <p>Paths for Peer3</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer3--&gt;Peer1;
+      Peer1--&gt;Peer4;
+      Peer3--&gt;Peer2;
+</code></pre>
+    <p>Paths for Peer4</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer4--&gt;Peer1;
+      Peer1--&gt;Peer2;
+      Peer2--&gt;Peer3;
+</code></pre>
+    <p>Empty Paths for Peer5</p>
+    <h3>
+      <a
+        id="peer2-sends-a-message"
+        class="anchor"
+        aria-hidden="true"
+        href="#peer2-sends-a-message"
+      ></a
+      >Peer2 sends a message
+    </h3>
+    <p>
+      First the peer2 creates and encodes a package that contains its own paths, so all the peers
+      obey that rule.
+    </p>
+    <p>Paths for Peer2</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer2--&gt;Peer1;
+      Peer1--&gt;Peer4;
+      Peer2--&gt;Peer3;
+</code></pre>
+    <pre><code>{
+  source: 2
+  payload,
+  targets: [[2, 1, 4], [2, 3]]
+}
+</code></pre>
+    <p>
+      When each peer receives a package, it checks if it is contained in any of the paths and
+      continues the relay with the given order.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Peer1
+    participant Peer2
+    participant Peer3
+    participant Peer4
+    participant Peer5
+    participant MS as Messaging Service
+
+    Peer2-&gt;&gt;Peer1: peer2 sends message directly to peer1
+    Peer2-&gt;&gt;Peer3: peer2 sends message directly to peer3
+    Peer2-&gt;&gt;MS: peer2 sends message trough Messaging Service to peer5
+
+    Peer1-&gt;&gt;Peer4: peer1 sends message directly to peer4
+</code></pre>
+    <h2>
+      <a
+        id="example-a-connection-is-lost-while-relaying-a-package"
+        class="anchor"
+        aria-hidden="true"
+        href="#example-a-connection-is-lost-while-relaying-a-package"
+      ></a
+      >Example: A connection is lost while relaying a package
+    </h2>
+    <p>
+      Let's assume peer4 needs to distribute a package, but loses the connection to peer1 while
+      trying to send the package. Then, nothing will be done.
+    </p>
+    <p>Paths for Peer4</p>
+    <pre><code class="language-mermaid">  graph TD;
+      Peer4--&gt;Peer1;
+      Peer1--&gt;Peer2;
+      Peer2--&gt;Peer3;
+</code></pre>
+    <pre><code>{
+  source: 4
+  payload,
+  targets: [[4, 1, 2, 3]]
+}
+</code></pre>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Peer1
+    participant Peer2
+    participant Peer3
+    participant Peer4
+    participant Peer5
+
+    Peer4-&gt;&gt;Peer1: send message
+    Note over Peer1: peer1 is disconnected
+    Peer4-&gt;&gt;RS: update status: lost connection to peer1
+</code></pre>
+    <p>
+      That package will not be broadcasted to all other peers, if it's a hearbeat then the next one
+      will have different routes that should work.
+    </p>
+    <h2>
+      <a id="definitions" class="anchor" aria-hidden="true" href="#definitions"></a>Definitions
+    </h2>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Address</span> = <span class="hljs-built_in">string</span>
+
+<span class="hljs-comment">// A route is a list of peer ids.</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Route</span> = <span class="hljs-title class_">Address</span>[]
+
+<span class="hljs-comment">// A list of all the paths that need to be covered to broadcast the network</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">PeerRoutingTable</span> = <span class="hljs-title class_">Route</span>[]
+</code></pre>
+    <h2>
+      <a id="messaging-service" class="anchor" aria-hidden="true" href="#messaging-service"></a
+      >Messaging service
+    </h2>
+    <p>
+      To establish a P2P webrtc connection, peers will exchange signals with each other using the
+      messaging service. This service will act as a fallback when no P2P route is available to
+      deliver a message due to the existence of clusters.
+    </p>
+    <p>
+      This service has same level of trust than any peer in the network, this means it has no
+      specific authentication requirements, and any trust feature has to be built in the message
+      itself.
+    </p>
+    <h2>
+      <a id="routing-service" class="anchor" aria-hidden="true" href="#routing-service"></a>Routing
+      service
+    </h2>
+    <p>
+      This service will receive peer status updates including the connections to other peers, and
+      will return the routing table which specifies the routes to every other peer in the mesh.
+    </p>
+    <h2><a id="interfaces" class="anchor" aria-hidden="true" href="#interfaces"></a>Interfaces</h2>
+    <pre><code class="language-typescript"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">MessagingService</span> {
+  <span class="hljs-comment">/**
+   * The .send method is used to send the message `message` to the peers provided in the `to` field.
+   */</span>
+  <span class="hljs-title function_">send</span>(<span class="hljs-attr">message</span>: <span class="hljs-title class_">Uint8Array</span>, <span class="hljs-attr">to</span>: <span class="hljs-title class_">Address</span>[]): <span class="hljs-built_in">void</span>
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">PeerStatus</span> = {
+  <span class="hljs-attr">timestamp</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">room</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">connectedTo</span>: <span class="hljs-title class_">Address</span>[]
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">RoutingService</span> {
+  <span class="hljs-comment">/**
+   * The .updatePeerStatus method is used to update the peer status in the service.
+   */</span>
+  <span class="hljs-title function_">updatePeerStatus</span>(<span class="hljs-attr">status</span>: <span class="hljs-title class_">PeerStatus</span>): <span class="hljs-built_in">void</span>
+
+  <span class="hljs-comment">/**
+   * Event emitter (mitt) with all the events produced by the service.
+   */</span>
+  <span class="hljs-attr">events</span>: <span class="hljs-title class_">Emmiter</span>&lt;{
+    <span class="hljs-attr">newPeerRoutingTable</span>: <span class="hljs-title class_">NewPeerRoutingTableEvent</span>
+  }&gt;
+}
+
+<span class="hljs-comment">// NewPeerRoutingTableEvent</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">NewPeerRoutingTableEvent</span> = {
+  <span class="hljs-comment">// the new peer routing table</span>
+  <span class="hljs-attr">routingTable</span>: <span class="hljs-title class_">PeerRoutingTable</span>
+}
+</code></pre>
+    <h2><a id="packet" class="anchor" aria-hidden="true" href="#packet"></a>Packet</h2>
+    <p>
+      A packet contains a source (peer id) and a target specifying to whom the packet is for and the
+      route to follow to reach it.
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Packet</span> = {
+  <span class="hljs-attr">source</span>: <span class="hljs-title class_">Address</span>
+  <span class="hljs-attr">target</span>: <span class="hljs-title class_">Route</span>[]
+}
+</code></pre>
+    <h2><a id="peer" class="anchor" aria-hidden="true" href="#peer"></a>Peer</h2>
+    <p>
+      Each time a package needs to be sent, then the peer will create it using its own paths as
+      routing table and will make the network to obey that flow.
+    </p>
+    <pre><code class="language-typescript">{
+  <span class="hljs-attr">source</span>: <span class="hljs-string">&quot;peer1&quot;</span>
+  <span class="hljs-attr">target</span>: [[<span class="hljs-string">&quot;peer2&quot;</span>, <span class="hljs-string">&quot;peer3&quot;</span>]]
+}
+</code></pre>
+    <p>
+      This means each peer will check the <code>target</code> field, always the message will be
+      processed, and then it will be relayed in the way the route value indicates.
+    </p>
+    <p>
+      Notice the peer relaying the message is not expected to remove itself either as a recipient or
+      as a hop in the route, since this will require encoding the package again.
+    </p>
+    <h1><a id="benefits" class="anchor" aria-hidden="true" href="#benefits"></a>Benefits</h1>
+    <ul>
+      <li>
+        Since there is a specific routing table for each message, there is no need to expire message
+        or count hops. If a route is cut, the message will not be delivered by the mesh, this means
+        the message should be relayed using the messaging service (if reliable) or discarded (if
+        unreliable).
+      </li>
+      <li>
+        The messaging service fallback provide a safety guarantee against network cluster
+        partitions.
+      </li>
+      <li>
+        A given implementation can be optimized by suggesting peers to connect to certain others in
+        order to avoid clustering and minimize messaging service usage. This is out of the scope for
+        this document.
+      </li>
+    </ul>
+    <h1><a id="risks" class="anchor" aria-hidden="true" href="#risks"></a>Risks</h1>
+    <ul>
+      <li>
+        Potentially the messages may be too big, if they include all the routes. Mitigation: if
+        bandwidth becomes a problem, it is possible to encode the message again by removing the
+        current peer from the routing paths, this way the message is small but the process will
+        consume more CPU instead.
+      </li>
+      <li>
+        The cost to keep the routes updated for each node. Mitigation: based on metrics we can
+        adjust the parameters: frequency of the routes calculation, the routing algorithm, and how
+        the graph is stored in memory.
+      </li>
+    </ul>
+    <h1>
+      <a
+        id="competition-alternatives"
+        class="anchor"
+        aria-hidden="true"
+        href="#competition-alternatives"
+      ></a
+      >Competition (alternatives)
+    </h1>
+    <ul>
+      <li>
+        One simple solution using a P2P mesh, in which peers broadcast to others, and upon receiving
+        a message, they relay to their connections. The problem with this solution is there is the
+        possibility of messages going through the network after the same message is delivered, which
+        implies the need to build a mechanism to discard old messages (using time or hops). Another
+        problem is the possibility of clusters in the mesh, which may cause certain group of peers
+        to not see the ones in another group (partitioned).
+      </li>
+      <li>
+        Keep the current implementation with the problems described in the &quot;Need&quot; section.
+      </li>
+    </ul>
+    <h1><a id="non-goals" class="anchor" aria-hidden="true" href="#non-goals"></a>Non-goals</h1>
+    <ul>
+      <li>
+        The route representation is not as efficient as it could be, since it uses
+        <code>Address</code> (string) as a peer identification. This should be possible to improve,
+        by assigning a numeric alias to every peer. However, detailing how to do that is out of the
+        scope of this document, and doesn't change the overall proposed solution.
+      </li>
+    </ul>
+    <h1>
+      <a
+        id="key-dependencies-and-open-questions"
+        class="anchor"
+        aria-hidden="true"
+        href="#key-dependencies-and-open-questions"
+      ></a
+      >Key dependencies and Open questions
+    </h1>
+    <ul>
+      <li>
+        Why not let each peer calculate the best routing table, by broadcasting each peer status to
+        the network?
+        <ul>
+          <li>
+            This solution will consume a lot of resources from each client, since the table needs to
+            be updated (or verified) every time there is a change.
+          </li>
+          <li>
+            This solution is somehow more difficult to debug, since routing tables have no source of
+            truth, and different peers may build them differently.
+          </li>
+        </ul>
+      </li>
+      <li>
+        Can we replace the messaging service by providing alternatives routes for broadcasting a
+        message?
+        <ul>
+          <li>This won't solve the cluster partitions problem.</li>
+          <li>
+            By looking at the metrics of the messaging service usage, it is possible to conclude
+            that the service is not solving a frequent enough problem, and then it can be removed or
+            replaced.
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Withdrawn
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

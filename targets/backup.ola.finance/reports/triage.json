@@ -1,0 +1,77 @@
+[
+  {
+    "host": "backup.ola.finance",
+    "risk_score": 397,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 393,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 6,
+      "medium": 5,
+      "low": 1
+    },
+    "finding_count": 13,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4yNz (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...2VIq (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...8iD2 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4zMz (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...ne 2 (len 63)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 13,
+    "sensitive_endpoints": [
+      "/static/css/2.52fadc81.chunk.css"
+    ]
+  }
+]

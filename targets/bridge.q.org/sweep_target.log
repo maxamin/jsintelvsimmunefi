@@ -1,0 +1,52 @@
+2026-10-14T03:45:13Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T03:45:13Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T03:45:13Z [INFO] Crawl scope anchored to authorized scope: bridge.q.org
+2026-10-14T03:45:13Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T03:45:16Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/assets/services.txt
+2026-10-14T03:45:17Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T03:45:17Z [INFO] Seed https://bridge.q.org resolved to https://bridge.q.org/
+2026-10-14T03:45:17Z [INFO] Crawl scope (registered domains): bridge.q.org
+2026-10-14T03:45:17Z [INFO] Crawling with katana (depth 5)
+2026-10-14T03:45:17Z [INFO] Verbose crawl of: https://bridge.q.org/
+2026-10-14T03:45:31Z [INFO] Crawler saw 6 total URLs before asset filtering
+  crawled: https://bridge.q.org/
+  crawled: https://bridge.q.org/static/js/main.ce383f60.chunk.js
+  crawled: https://bridge.q.org/static/css/main.527dd481.chunk.css
+  crawled: https://bridge.q.org/static/js/2.95fdb426.chunk.js
+  crawled: https://bridge.q.org/tokens-foreign.json
+  crawled: https://bridge.q.org/tokens-home.json
+2026-10-14T03:45:31Z [INFO] Crawler discovered 5 candidate assets
+2026-10-14T03:45:32Z [INFO] Classified 7 assets
+2026-10-14T03:45:35Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T03:46:35Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports
+2026-10-14T03:46:44Z [INFO] Discovery round 1: fetched 8 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T03:47:39Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports
+2026-10-14T03:47:39Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-14T03:47:39Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T03:47:40Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T03:47:45Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bridge.q.org)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bridge.q.org [scope=['bridge.q.org']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 188 finding(s); 11 in-scope path(s); 20000 candidate(s); 20000 request(s); 29 interesting; 0 error(s).
+INFO   api        8994 candidate(s)
+INFO   directory  2022 candidate(s)
+INFO   generic    6000 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports/fuzz.json
+2026-10-14T04:23:47Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports/fuzz.json
+2026-10-14T04:23:47Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bridge.q.org)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "bridge.q.org", "top_score": 415}
+2026-10-14T04:23:51Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bridge.q.org/reports (see triage.html)

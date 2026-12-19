@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>Spot Market V3 Alpha Release</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/spot-market-v3-alpha-release/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Spot Market V3 Alpha Release">
+    <meta property="og:description" content="Per SIP-317 and SCCP-304, a synthetic ETH spot market and the snxETH token have been deployed to Optimism. Find the README and source code for the spot market on GitHub. Prototype UIs for interacting with these smart contracts are available for liquidity providers and for traders. The documentation">
+    <meta property="og:url" content="https://blog.synthetix.io/spot-market-v3-alpha-release/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Spot-Market-V3-Alpha-Release.png">
+    <meta property="article:published_time" content="2023-06-07T17:26:34.000Z">
+    <meta property="article:modified_time" content="2023-07-07T13:25:36.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spot Market V3 Alpha Release">
+    <meta name="twitter:description" content="Per SIP-317 and SCCP-304, a synthetic ETH spot market and the snxETH token have been deployed to Optimism. Find the README and source code for the spot market on GitHub. Prototype UIs for interacting with these smart contracts are available for liquidity providers and for traders. The documentation">
+    <meta name="twitter:url" content="https://blog.synthetix.io/spot-market-v3-alpha-release/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Spot-Market-V3-Alpha-Release.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "Spot Market V3 Alpha Release",
+    "url": "https://blog.synthetix.io/spot-market-v3-alpha-release/",
+    "datePublished": "2023-06-07T17:26:34.000Z",
+    "dateModified": "2023-07-07T13:25:36.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/07/Spot-Market-V3-Alpha-Release.png",
+        "width": 1200,
+        "height": 675
+    },
+    "description": "Per SIP-317 and SCCP-304, a synthetic ETH spot market and the snxETH token have been deployed to Optimism. Find the README and source code for the spot market on GitHub. Prototype UIs for interacting with these smart contracts are available for liquidity providers and for traders. The documentation for Synthetix V3 has been updated as well.\n\nThis codebase has received an initial audit from Open Zeppelin and Iosiro, and is currently undergoing a security review from Macro. Vulnerabilities for the",
+    "mainEntityOfPage": "https://blog.synthetix.io/spot-market-v3-alpha-release/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="971696f3-df94-436a-ab19-f1ec7cba697c" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-hash-noah is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-hash-noah image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+        </div>
+
+        <h1 class="article-title">Spot Market V3 Alpha Release</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2023-06-07">07 Jun 2023</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 5 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2023/07/Spot-Market-V3-Alpha-Release.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/07/Spot-Market-V3-Alpha-Release.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/07/Spot-Market-V3-Alpha-Release.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/07/Spot-Market-V3-Alpha-Release.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/07/Spot-Market-V3-Alpha-Release.png"
+                    alt="Spot Market V3 Alpha Release"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p>Per <a href="https://sips.synthetix.io/sips/sip-317/?ref=blog.synthetix.io">SIP-317</a> and <a href="https://sips.synthetix.io/sccp/sccp-304/?ref=blog.synthetix.io">SCCP-304</a>, a synthetic ETH spot market and the snxETH token have been deployed to <a href="https://www.optimism.io/?ref=blog.synthetix.io">Optimism</a>. Find the README and source code for the spot market <a href="https://github.com/Synthetixio/synthetix-v3/tree/main/markets/spot-market?ref=blog.synthetix.io">on GitHub</a>. Prototype UIs for interacting with these smart contracts are available <a href="https://v3.synthetix.io/?ref=blog.synthetix.io">for liquidity providers</a> and <a href="https://synthetix-markets-prototype.vercel.app/?ref=blog.synthetix.io">for traders</a>. The <a href="https://docs.synthetix.io/v/v3/?ref=blog.synthetix.io">documentation for Synthetix V3</a> has been updated as well.</p><p>This codebase has received an initial audit from <a href="https://www.openzeppelin.com/?ref=blog.synthetix.io">Open Zeppelin</a> and <a href="https://iosiro.com/?ref=blog.synthetix.io">Iosiro</a>, and is currently undergoing a security review from <a href="https://0xmacro.com/?ref=blog.synthetix.io">Macro</a>. Vulnerabilities for the spot market (as well as the V3 core protocol) may be disclosed via <a href="https://immunefi.com/?ref=blog.synthetix.io">Immunefi</a>. Feedback can be provided in the <a href="https://discordapp.com/invite/synthetix?ref=blog.synthetix.io">#synthetix-v3 channel on Discord</a>. Upgrades to the spot market can be proposed in future <a href="https://sips.synthetix.io/all-sip/?ref=blog.synthetix.io">SIPs</a>. The addition of markets and configuration changes can be proposed in future <a href="https://sips.synthetix.io/all-sccp/?ref=blog.synthetix.io">SCCPs</a>.</p><p><strong>This should be considered an experimental alpha release.</strong> You may currently prefer to use Synthetix V2, including the existing staking app to provide liquidity, the sETH synth, and the Perps V2 ETH market. (Currently, voting power and any other incentives are calculated exclusively based on participation in the Synthetix V2 system.)</p><h2 id="what-is-a-spot-market">What is a Spot Market?</h2><p>Spot markets powered by Synthetix V3 allow anyone to exchange the V3 protocol’s stablecoin with a synthetic asset (or “synth”). Per <a href="https://sips.synthetix.io/sccp/sccp-304/?ref=blog.synthetix.io">SCCP-304</a>, the spot market system has deployed a synthetic ETH token by creating a market for it.</p><p>Synths comply with the <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/?ref=blog.synthetix.io">ERC-20 standard</a>, which means they are compatible with an enormous number of protocols, standard smart contracts, wallet applications, and more. The exchange rate (i.e. the price) for each market is determined by decentralized oracle networks like <a href="https://chain.link/?ref=blog.synthetix.io">Chainlink</a> and <a href="https://pyth.network/?ref=blog.synthetix.io">Pyth</a>, after various fixed and dynamic fees are applied.</p><p>Though the spot market has been built with the same tooling and tech stack as the core system, it is technically a standalone system which integrates with the core system for the stablecoin and liquidity provisioning.</p><h2 id="buying-and-selling-synths">Buying and Selling Synths</h2><p>The market’s core functionality is exposed in the <code>buy</code> and <code>sell</code> functions. These are “atomic orders” (as they are fulfilled in a single transaction). In Synthetix V2, this logic is primarily found in the <a href="https://github.com/Synthetixio/synthetix/blob/master/contracts/ExchangerWithFeeRecAlternatives.sol?ref=blog.synthetix.io">ExchangerWithFeeRecAlternatives</a> contract.</p><p>A major benefit of atomic orders is composability. Any smart contract can integrate with the spot market to have an order fulfilled as a part of another function. Integrations can also be built with functions that generate quotes (to decide whether to execute an order) and place orders specifying the desired amount to receive in the exchange (rather than the amount to provide). Orders can also specify a slippage tolerance, as fills could deviate from a quote if price updates or other orders are completed ahead of a transaction, even on the same block.</p><p>Price data is provided to the spot market via the <a href="https://github.com/Synthetixio/synthetix-v3/tree/main/protocol/oracle-manager?ref=blog.synthetix.io">oracle manager</a>, a standalone system which is responsible for conforming on-chain price data from various oracles, circuit-breaking functionality, and any pre-processing.</p><p>A drawback to atomic orders is their susceptibility to front-running. The market can apply a fixed fee to mitigate this risk and then override the fixed fee with a lower value when it’s being called from specific addresses where that context provides its own mitigation (which may be its own fee, or otherwise).</p><p>The spot market also implements asynchronous orders, which complicate composability but effectively solve for front-running. Here, two transactions are required to complete a trade: a commitment and a settlement. Markets can utilize an array of settlement strategies.</p><p>The on-chain settlement strategy is mostly analogous to <a href="https://sips.synthetix.io/sips/sip-37/?ref=blog.synthetix.io">fee reclamation</a> in Synthetix V2. The user commits a certain amount to trade and their order is executed using a price later available on-chain. Depending on price volatility, the frequency of oracle updates, and the speed of the chain, the settlement delay may need to be long to effectively mitigate front-running.</p><p>For significantly smaller settlement delays, the other strategy implemented so far uses Pyth’s <a href="https://docs.pyth.network/pythnet-price-feeds/on-demand?ref=blog.synthetix.io">On-Demand Updates</a>. This is essentially the same pattern currently in use with Synthetix Perps V2. Here, to settle an order, the market requests a signed price with a timestamp from an off-chain URI per <a href="https://eips.ethereum.org/EIPS/eip-3668?ref=blog.synthetix.io">EIP-3668</a>. The returned data is cryptographically verified on-chain, the timestamp is validated, and the order is filled using the price provided.</p><p>Regardless of the settlement strategy used, a reward can be set such that bots will be incentivized to settle orders, improving end-user experience.</p><h2 id="scaling-derivatives-liquidity">Scaling Derivatives Liquidity</h2><p>In Synthetix V2, <a href="https://sips.synthetix.io/sips/sip-112/?ref=blog.synthetix.io">wrappers</a> serve as a useful mechanism to increase synth liquidity. Wrappers allow an asset to be “wrapped” into an equivalent synthetic asset.</p><p>By providing collateral to the core system (via the mechanism outlined in <a href="https://sips.synthetix.io/sips/sip-308/?ref=blog.synthetix.io">SIP-308</a>), the V3 Spot Market implements <code>wrap</code> and <code>unwrap</code> functions. Positive and negative fees can be applied to wrappers, which can incentivize arbitrageurs to fill or empty them.</p><p>The main risk of wrappers is the skew they can introduce to the debt issued by the system. Because there isn’t a liquidations mechanism related to market-provided collateral, price action could lead to losses for liquidity providers. To mitigate this risk, the maximum amount of collateral a market can provide is set by governance. The new skew fee, discussed below, mitigates this risk as well.</p><h2 id="new-in-v3">New in V3</h2><p>In addition to asynchronous order functionality, this spot market implementation adds some novel dynamic fees which may be enabled optionally, per-market. (Note that it generally wouldn’t make sense for all three of these fees to be enabled on the same market. The snxETH market currently has the only the skew fee enabled.)</p><h3 id="skew-fee">Skew Fee</h3><p>The skew fee is meant for spot markets with wrappers enabled. It serves an analogous role to <a href="https://sips.synthetix.io/sips/sip-279/?ref=blog.synthetix.io">the premium/discount function in Perps V2</a>, where traders are incentivized to buy or sell such that the skew is reduced. (The core system takes on zero price exposure when the amount wrapped and the amount issued are equal.)</p><p>For example, if the market has wrapped 100 ETH and has issued 50 snxETH, traders will be incentivized to buy snxETH and disincentivize to sell snxETH. The opposite is the case if the amount issued is greater than the amount wrapped.</p><h3 id="utilization-fee">Utilization Fee</h3><p>Because the V3 system enables significantly more fine-grained control in the “contract” between liquidity pools and markets, the utilization fee has been introduced to help limit liquidity provider’s exposure to price action. This is especially useful for long-tail, experimental synths which may have limited liquidity available to them.</p><p>Instead of applying a hard cap on the supply of synths that a market is able to issue, for better end-user experience, it can instead apply a fee which grows as the total supply of synths exceeds the amount of credit provided to it by the core system.</p><h3 id="interest-rate">Interest Rate</h3><p>Markets can enable an interest rate for synths with low exchange volume. This creates a stronger incentive to back these derivatives, allowing for a more sustainable dynamic between liquidity providers and synth holders.</p><p>The <a href="https://github.com/Synthetixio/synthetix-v3/blob/main/utils/core-modules/contracts/modules/DecayTokenModule.sol?ref=blog.synthetix.io">Decay Token Module</a> implements an approximation of the compound interest rate formula on-chain, such that synth balances rebase to collect this fee. Synths with an interest rate can introduce complications for composability, as holders’ balances are reduced each block. Existing solutions, like wrapping rebase tokens, could be used to resolve this.</p><h2 id="next-steps">Next Steps</h2><p>Synthetix Governance and the broader community will test and monitor this deployment. Upgrades, the creation of additional markets, and configuration changes can be proposed as SIPs/SCCPs and voted on by the Spartan Council.</p><p>The Core Contributors are now largely focused on testing cross-chain functionality and building version 3 of perpetual futures markets. Notably, Perps V3 is being built to integrate with the spot market system, such that synths (not only the stablecoin) can be used as collateral for margining positions.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

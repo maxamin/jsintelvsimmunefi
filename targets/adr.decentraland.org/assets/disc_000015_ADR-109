@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>On-chain validators</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-109" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-109" />
+    <meta property="og:title" content="On-chain validators" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-109: On-chain validators</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-28T00:00:00.000Z">2022-09-28</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-109"
+              >https://adr.decentraland.org/adr/ADR-109</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-109-on-chain-validators.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-109-on-chain-validators.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-109-on-chain-validators.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      Evaluates an alternative to validate deployments in the content server to remove the
+      dependency on TheGraph. Using an RPC provider and a set of upgradable smart contracts are
+      enough to validate access to the entities being deployed.
+    </p>
+    <h1>
+      <a id="introduction" class="anchor" aria-hidden="true" href="#introduction"></a>Introduction
+    </h1>
+    <p>
+      Remove the usage of subgraphs on behalf of smart contracts to perform validations when
+      deploying entities (access-checkers). This removes the dependency with subgraphs and creates
+      an immutable and decentralized way of validating entity deployments that need to query
+      blockchain information. The content server will still need to use an RPC provider but this RPC
+      is also used nowadays to validate smart contract wallets' deployments.
+    </p>
+    <p>
+      The final goal is to have a set of different upgradable smart contracts managed by the DAO
+      that emulate the subgraphs. The DAO will be in charge of upgrading them in case of any issues
+      or new logic needed.
+    </p>
+    <p>
+      <b
+        >Disclaimer: This document also describes some migration ideas needed to make profile
+        validations possible. The effort needed for the migration won't be covered. It will require
+        a new RFC or ADR describing the migration proposal. Lambdas are out of the scope for this
+        iteration as they are not part of the Decentraland Protocol.</b
+      >
+    </p>
+    <h2><a id="analysis" class="anchor" aria-hidden="true" href="#analysis"></a>Analysis</h2>
+    <p>Subgraphs are being used by the content server to check the access to:</p>
+    <ul>
+      <li>LANDs</li>
+      <li>Collections items</li>
+      <li>ThirdParty Wearables</li>
+      <li>Ethereum &amp; Polygon block numbers</li>
+      <li>Decentraland Names</li>
+    </ul>
+    <p>There are two types of deployments:</p>
+    <ul>
+      <li>Organic deployments: the timestamp of the entity is now().</li>
+      <li>
+        Sync deployments: the timestamp of the entity is in the past. Used when a catalyst
+        bootstraps or needs to catch up with the latest state.
+      </li>
+    </ul>
+    <p>
+      The following sections will describe how to use only RPC calls and smart contracts to validate
+      deployments by entity type.
+    </p>
+    <h3>
+      <a
+        id="ethereum-polygon-block-numbers"
+        class="anchor"
+        aria-hidden="true"
+        href="#ethereum-polygon-block-numbers"
+      ></a
+      >Ethereum &amp; Polygon block numbers
+    </h3>
+    <p>
+      Each entity deployment has a timestamp. We get the block number for that timestamp by using
+      <a href="https://github.com/decentraland/ethereum-blocks">subgraphs</a> per each chain. It is
+      not possible to get a block number by timestamp directly with only one RPC request because
+      timestamps are just part of the block metadata. In order to remove this dependency, we need
+      extra work:
+    </p>
+    <ul>
+      <li>
+        A) Use a <a href="https://github.com/nachomazzara/eth-block-timestamp">binary search</a> or
+        any other new way to get the closest block for a given timestamp.
+      </li>
+      <li>
+        B) Start adding block numbers to the deployments. For old deployments, we can create an
+        immutable file with all the blocks per each timestamp used for previous deployments. This
+        file will have a fixed size because new deployments will have the block number directly
+        inside the deployment. The client can get the latest block number. The content server will
+        keep using the 5 minutes window for validate deployments.
+      </li>
+    </ul>
+    <h3><a id="profiles" class="anchor" aria-hidden="true" href="#profiles"></a>Profiles</h3>
+    <ul>
+      <li><b>Entity</b>: Profile</li>
+      <li>
+        <b>Pointer</b>: Ethereum Address. E.g:
+        <code>0x5e5d9d1dfd87e9b8b069b8e5d708db92be5ade99</code>
+      </li>
+      <li>
+        <b>Contracts</b>: Decentraland Collections (Ethereum &amp; Polygon). Decentraland Name.
+      </li>
+      <li>
+        <b>Check</b>: Every profile deployment checks if the address owns the wearables, emotes and
+        Decentaland name.
+      </li>
+    </ul>
+    <h4>
+      <a id="decentraland-name" class="anchor" aria-hidden="true" href="#decentraland-name"></a
+      >Decentraland Name
+    </h4>
+    <p>
+      The
+      <a href="https://etherscan.io/address/0x2a187453064356c898cae034eaed119e1663acb8"
+        >DCLRegistrar</a
+      >
+      contract has a method to get who is the owner of a specific domain:
+      <em><code>getOwnerOf(subdomain: string)</code></em
+      >.
+    </p>
+    <h4>
+      <a id="wearables-emotes" class="anchor" aria-hidden="true" href="#wearables-emotes"></a
+      >Wearables &amp; Emotes
+    </h4>
+    <p>
+      Each Profile entity stores the wearables and emotes equipped by the user. Wearables are stored
+      under <code>entity.metadata.avatar.wearables</code> as an array of item URNs, and Emotes are
+      stored under <code>entity.metadata.avatar.emotes</code> as an array of
+      <code>{ slot: string, urn: string }</code>. In both cases, the URNs used are the item's urn,
+      not the token's urn. Checking if a user owns a specific item does not scale, since it would
+      require looping within a contract method. Users that own too many NFTs or collections that are
+      too big could cause this to lag or timeout. Another alternative could be making several RPC
+      calls between the catalyst and the Ethereum nodes, which also would not scale well. We should
+      start storing the token's urn within the profiles to make the access checks possible in a
+      single RPC call. The ERC721 standard has a method <code>ownerOf(tokenId: uint256)</code> which
+      serves to get the owner of the NFT.
+    </p>
+    <p>
+      This document will propose two ideas on how the old profiles can be migrated but an new RFC or
+      ADR should be needed describing the final approach.
+    </p>
+    <ul>
+      <li>
+        <p><b>Alternative 1</b></p>
+        <p>
+          Use the Decentraland Address to signal profile deployments in order to consider them valid
+          without the need to perform further validations. It can be a new field to the profiles
+          schema to avoid re-deploying the profiles by the Decentraland address which can duplicate
+          the storage. If duplicating the profiles is the only alternative, then old ones can be
+          removed.
+        </p>
+      </li>
+      <li>
+        <p><b>Alternative 2</b></p>
+        <p>
+          Build a
+          <a href="https://github.com/decentraland/content-hash-tree"
+            >Merkle tree with every profile hash</a
+          >
+          and submit the root to a smart contract. A static file must be added to the repository
+          with all the proofs needed to check if a deployment is part of the tree. The file with the
+          proofs may weight
+          <a
+            href="https://github.com/decentraland/content-hash-tree#generate-a-tree-with-content-hashes"
+            >~100MB for 1M of profiles</a
+          >.
+        </p>
+      </li>
+    </ul>
+    <p>
+      For new profiles, a new ADR with a date to make it effective to start receiving profiles with
+      an extended urn with the token id at the end. This implies changes in the Explorer, Kernel,
+      Catalysts, and URN Resolver. New urn resolvers
+    </p>
+    <ul>
+      <li>
+        <code>decentraland:{protocol}:collections-v1:{contract(0x[a-fA-F0-9]+)}:{itemName}</code>
+      </li>
+      <li><code>decentraland:{protocol}:collections-v1:{collection-name}:{itemName}</code></li>
+      <li>
+        <code>decentraland:{protocol}:collections-v2:{contract(0x[a-fA-F0-9]+)}:{itemId}</code>
+      </li>
+      <li>
+        <code
+          >decentraland:{protocol}:collections-v1:{contract(0x[a-fA-F0-9]+)}:{itemId}:{tokenId}</code
+        >
+        -&gt; new
+      </li>
+      <li>
+        <code>decentraland:{protocol}:collections-v1:{collection-name}:{itemName}:{tokenId}</code>
+        -&gt; new
+      </li>
+      <li>
+        <code
+          >decentraland:{protocol}:collections-v2:{contract(0x[a-fA-F0-9]+)}:{itemId}:{tokenId}</code
+        >
+        -&gt; new
+      </li>
+    </ul>
+    <p>
+      The <b>Explorer</b> should show the items grouped by item kinds but allow the user to select
+      the specific NFT to add to their profile. Once the users save their profile for the first time
+      once the ADR is running effectively, a process in the client should select the first NFT for
+      each item kind saved in the profile. E.g: if the user has this item
+      <code>urn:decentraland:ethereum:collections-v1:wonderzone_steampunk:steampunk_jacket</code>
+      selected in their profile but he has 10 of them with the token ids from <code>1</code> to
+      <code>10</code>, the explorer should select the first
+      (<code>urn:decentraland:ethereum:collections-v1:wonderzone_steampunk:steampunk_jacket:1</code>)
+      one and replace it. For off-chain wearables, we should not do any kind of validation.
+    </p>
+    <p>
+      The <b>Kernel</b> and the <b>Catalysts</b> should accept and return all the NFTs. The lambdas
+      e.g: <code>/collections/wearables-by-owner/{address}</code> and
+      <code>/collections/emotes-by-owner/{address}</code> will return the NFTs' urns and not the
+      items' urns. There is a change needed in the collections subgraphs as well to use the NFT urn
+      instead of the item urn for the NFT entity (<a
+        href="https://github.com/decentraland/collections-graph/blob/7cd1754b9114dbe79daa49df0a759fd57b80e48d/src/handlers/nft.ts#L49"
+        >1</a
+      >;
+      <a
+        href="https://github.com/decentraland/collections-graph/blob/7cd1754b9114dbe79daa49df0a759fd57b80e48d/src/handlers/nft.ts#L251"
+        >2</a
+      >).
+    </p>
+    <p>
+      The catalyst should extract the contract address and token id from each asset in the profile
+      to check if the profile owner owns the NFT by using
+      <code>IERC721(contract_address).ownerOf(tokenId)</code>. Also, the contract address must be a
+      valid one: a Decentraland or ThirdParty collection.
+    </p>
+    <details>
+      <summary>Entity Example</summary>
+      <pre><code class="language-JSON"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;entityVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entityType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;profile&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreihf6pm7ethywxzjta364wixtrqcrc4th6miumczizldc32rythzua&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entityTimestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1663327122490</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;deployedBy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x87956abc4078a0cc3b89b419928b857b8af826ed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pointers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;0x87956abc4078a0cc3b89b419928b857b8af826ed&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;body.png&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreibalpcvevsbke5r4vzkbkltjwwgfxm6mkl74asxtxlgrvgbqxafma&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;face256.png&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;hash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreietgcdkbx6mtuxcfjxwifxyicpe5s2mtumycbvlfxvsdn3htnxlse&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;avatars&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;hasClaimedName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Nacho&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;This is fine&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;tutorialStep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">355</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x87956abc4078a0cc3b89b419928b857b8af826ed&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;ethAddress&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x87956abc4078a0cc3b89b419928b857b8af826ed&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">62</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;avatar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;bodyShape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;wearables&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:tall_front_01&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:eyes_08&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:eyebrows_00&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:mouth_05&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:classic_shoes&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:trash_jean&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:ethereum:collections-v1:wonderzone_steampunk:steampunk_jacket&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-string">&quot;urn:decentraland:matic:collections-v2:0xf6f601efee04e74cecac02c8c5bdc8cc0fc1c721:0&quot;</span>
+          <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;emotes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;wave&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-v2:0x875146d1d26e91c80f25f5966a84b098d3db1fc8:1&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-v2:0xef832a5183bf2e4099efed4c6ec981b7b41aa545:0&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;raiseHand&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;headexplode&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;money&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;kiss&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fistpump&quot;</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;slot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;handsair&quot;</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;snapshots&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreibalpcvevsbke5r4vzkbkltjwwgfxm6mkl74asxtxlgrvgbqxafma&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;face256&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreietgcdkbx6mtuxcfjxwifxyicpe5s2mtumycbvlfxvsdn3htnxlse&quot;</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;eyes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;r&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.23046875</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;g&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.625</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;b&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3125</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;a&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;hair&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;r&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.35546875</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;g&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.19140625</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;b&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.05859375</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;a&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;skin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;r&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.94921875</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;g&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.76171875</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;b&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.6484375</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;a&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;interests&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;hasConnectedWeb3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;localTimestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1663327126487</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </details>
+    <h3><a id="scenes" class="anchor" aria-hidden="true" href="#scenes"></a>Scenes</h3>
+    <ul>
+      <li><b>Entity</b>: Scenes</li>
+      <li><b>Pointer</b>: x,y</li>
+      <li><b>Contracts</b>: LAND &amp; Estate</li>
+      <li>
+        <b>Check</b>: The LANDRegistry and Estate smart contracts should be used to check the
+        validity of a scene deployment. The check should be performed through all the possible LAND
+        and Estate roles. Every role can be fetched directly on-chain from each smart contract.
+      </li>
+    </ul>
+    <h4>
+      <a id="landregistry" class="anchor" aria-hidden="true" href="#landregistry"></a>LANDRegistry
+    </h4>
+    <p>Checks by using the coordinates and the entity deployer (signer):</p>
+    <ul>
+      <li>If the deployer is the <code>owner</code> of the LAND.</li>
+      <li>If the deployer has <code>operator</code> rights for the LAND.</li>
+      <li>If the deployer has <code>approvalForAll</code> rights for the LAND.</li>
+      <li>If the deployer has <code>updateOperator</code> rights for the LAND.</li>
+      <li>If the deployer has <code>updateManager</code> rights for the LAND.</li>
+    </ul>
+    <h4><a id="estate" class="anchor" aria-hidden="true" href="#estate"></a>Estate</h4>
+    <p>
+      If the LAND is owned by the Estate Contract. The estate id should be retrieved. Checks by
+      using the estate id and the entity deployer (signer):
+    </p>
+    <ul>
+      <li>If the deployer is the <code>owner</code> of the Estate.</li>
+      <li>If the deployer has <code>operator</code> rights for the Estate.</li>
+      <li>If the deployer has <code>approvalForAll</code> rights for the Estate.</li>
+      <li>If the deployer has <code>updateOperator</code> rights for the Estate.</li>
+      <li>If the deployer has <code>updateManager</code> rights for the Estate.</li>
+    </ul>
+    <p>If <b>any</b> of the above checks is valid, the deployment is valid.</p>
+    <h3>
+      <a id="ethereum-items" class="anchor" aria-hidden="true" href="#ethereum-items"></a>Ethereum
+      Items
+    </h3>
+    <ul>
+      <li><b>Entity</b>: Wearable</li>
+      <li>
+        <b>Pointer</b>:
+        <code>decentraland:{protocol}:collections-v1:{contract(0x[a-fA-F0-9]+)}:{itemName}</code>
+        (Item URN)
+      </li>
+      <li><b>Contracts</b>: Ethereum Decentraland Collections</li>
+      <li>
+        <b>Check</b>: Off-chain check. The only signer allowed to deploy Ethereum wearables is the
+        Decentraland Address. Decentraland is not creating more collections in Ethereum. The ones
+        created are considered <b>legacy</b> and the addresses are known beforehand. A list of those
+        addresses can be used to check if the collection address is valid.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="polygon-items-wearables-emotes"
+        class="anchor"
+        aria-hidden="true"
+        href="#polygon-items-wearables-emotes"
+      ></a
+      >Polygon Items: Wearables &amp; Emotes
+    </h3>
+    <ul>
+      <li>
+        <p><b>Entity</b>: Wearable &amp; Emote</p>
+      </li>
+      <li>
+        <p>
+          <b>Pointer</b>:
+          <code>decentraland:{protocol}:collections-v2:{contract(0x[a-fA-F0-9]+)}:{itemId}</code>
+          (Item URN)
+        </p>
+      </li>
+      <li>
+        <p><b>Contracts</b>: Polygon Decentraland Collections</p>
+      </li>
+      <li>
+        <p>
+          <b>Check</b>: Each collection in Polygon is created by a collection factory. The addresses
+          of the factories are known in advance. At the time of this RFC, Decentraland has only two
+          collection factories. The information needed to check the validity of the deployment is
+          the contract address and the item id which should be extracted from the urn, and the
+          content hash and the signer of the deployment. The on-chain validations needed are:
+        </p>
+      </li>
+      <li><p>If the collection was created by any official Decentraland factory.</p></li>
+      <li><p>If the collection is completed.</p></li>
+      <li><p>If the collection is approved.</p></li>
+      <li>
+        <p>
+          If the signer is the <code>creator</code>, <code>manager</code> and/or
+          <code>itemManager</code> of the collection.
+        </p>
+      </li>
+      <li>
+        <p>
+          If the <code>contentHash</code> of the item in the contract matches to the content hash of
+          the deployment
+        </p>
+      </li>
+    </ul>
+    <p>If <b>every</b> of the above checks are true, the deployment is valid.</p>
+    <h3>
+      <a
+        id="third-party-wearables"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-wearables"
+      ></a
+      >Third Party Wearables
+    </h3>
+    <ul>
+      <li>
+        <p><b>Entity</b>: ThirdParty Wearable</p>
+      </li>
+      <li>
+        <p>
+          <b>Pointer</b>:
+          <code
+            >decentraland:{protocol}:collections-thirdparty:{thirdPartyName}:{collectionId}:{itemId}</code
+          >
+          (Item URN)
+        </p>
+      </li>
+      <li>
+        <p><b>Contracts</b>: Decentraland ThirdPartyRegistry</p>
+      </li>
+      <li>
+        <p>
+          <b>Check</b>: The information needed to perform the validity of the deployment is the
+          thirdparty id extracted from the urn, the Merkle Tree root, and the signer extracted from
+          the deployment. The on-chain validations needed are:
+        </p>
+      </li>
+      <li><p>If the third party is approved</p></li>
+      <li>
+        <p>If the signer is a <code>manager</code> of the third party.</p>
+      </li>
+      <li>
+        <p>
+          If the third party <code>root</code> in the contract matches to the root in the deployment
+          payload.
+        </p>
+      </li>
+    </ul>
+    <p>
+      If <b>every</b> of the above checks are true, the deployment may be valid. The catalyst also
+      checks if the content hash of the deployment is part of the Merkle Tree in order to consider
+      the deployment valid.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+2026-10-13T00:27:27Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T00:27:27Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T00:27:27Z [INFO] Crawl scope anchored to authorized scope: backendpreview.dev.gerowallet.io
+2026-10-13T00:27:28Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T00:27:30Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/backendpreview.dev.gerowallet.io/assets/services.txt
+2026-10-13T00:27:30Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T00:27:35Z [INFO] Seed https://backendpreview.dev.gerowallet.io resolved to https://backendpreview.dev.gerowallet.io/
+2026-10-13T00:27:35Z [INFO] Crawl scope (registered domains): backendpreview.dev.gerowallet.io
+2026-10-13T00:27:35Z [INFO] Crawling with katana (depth 5)
+2026-10-13T00:27:35Z [INFO] Verbose crawl of: https://backendpreview.dev.gerowallet.io/
+2026-10-13T00:27:46Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-13T00:27:46Z [INFO] Crawler discovered 1 candidate assets
+2026-10-13T00:27:47Z [INFO] Classified 1 assets
+2026-10-13T00:28:10Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/backendpreview.dev.gerowallet.io/reports/assets.json
+2026-10-13T00:28:11Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/backendpreview.dev.gerowallet.io/reports
+2026-10-13T00:28:11Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T00:28:11Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T00:28:12Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T00:28:17Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: backendpreview.dev.gerowallet.io)
+2026-10-13T00:28:17Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/backendpreview.dev.gerowallet.io/reports/fuzz.json
+2026-10-13T00:28:17Z [INFO] Active form stage (fill + trigger JS/XHR; scope: backendpreview.dev.gerowallet.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T00:28:19Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/backendpreview.dev.gerowallet.io/reports (see triage.html)

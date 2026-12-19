@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Everything you need to know about on-chain limit orders</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/everything-you-need-to-know-about-on-chain-limit-orders/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Everything you need to know about on-chain limit orders">
+    <meta property="og:description" content="How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.">
+    <meta property="og:url" content="https://blog.defisaver.com/everything-you-need-to-know-about-on-chain-limit-orders/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg">
+    <meta property="article:published_time" content="2026-09-30T12:19:55.000Z">
+    <meta property="article:modified_time" content="2026-09-30T13:01:27.000Z">
+    <meta property="article:tag" content="Product">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Everything you need to know about on-chain limit orders">
+    <meta name="twitter:description" content="How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/everything-you-need-to-know-about-on-chain-limit-orders/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alex">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Product">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alex",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2025/05/J58A1700.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/alex/",
+        "sameAs": []
+    },
+    "headline": "Everything you need to know about on-chain limit orders",
+    "url": "https://blog.defisaver.com/everything-you-need-to-know-about-on-chain-limit-orders/",
+    "datePublished": "2026-09-30T12:19:55.000Z",
+    "dateModified": "2026-09-30T13:01:27.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Product",
+    "description": "How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.\n\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/everything-you-need-to-know-about-on-chain-limit-orders/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-product is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-product">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/product/">Product</a>
+
+                <h1 class="gh-article-title">Everything you need to know about on-chain limit orders</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alex/">
+                        <img src="https://blog.defisaver.com/content/images/2025/05/J58A1700.jpg" alt="Alex">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alex/">Alex</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-09-30">Sep 30, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">5 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.
+
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 300w,
+                    /content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 720w,
+                    /content/images/size/w960/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 960w,
+                    /content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 1200w,
+                    /content/images/size/w2000/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg"
+            alt="Everything you need to know about on-chain limit orders"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>We first introduced <strong><u>l</u></strong><a href="https://app.defisaver.com/exchange/limit-order?ref=blog.defisaver.com" rel="noreferrer"><strong><u>imit orders</u></strong></a> about five years ago, when we noticed a growing interest in bringing one of the most familiar trading tools from traditional markets to DeFi. Today, we’re happy to pass $9M in executed limit order volume across Mainnet and our supported L2s.</p><p>And lately, we’ve been taking inspiration from some of the most common questions we get on Discord, which led us to put together a series of in-depth articles exploring why we built some of DeFi Saver’s features in the first place.</p><p>We’ll dive into the context and history behind each one, share a few fun facts along the way, and, most importantly, explain how the feature works and answer some of the most common questions you might have when using it through DFS.</p><p>Sounds like a lot to cover? Let’s get into it.</p><h2 id="understanding-limit-orders"><strong>Understanding limit orders</strong></h2><p>You do not have to have dabbled in traditional equities to know trading in any market ultimately comes down to the same basic idea of giving structured instructions to a market venue on how and when you want to trade.</p><p>Limit orders are part of a broader family of <a href="https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders?ref=blog.defisaver.com"><u>order types</u></a>, traditionally divided into four main categories: Market, Limit, Stop Loss, and Stop Buy orders.</p><p><strong>Market Orders </strong>are an instruction to buy or sell an asset immediately at the best available price. </p><p><strong>Limit Orders, </strong>on the other hand, enable buying or selling an asset only at a specified price or better. </p><p><strong>Stop Loss</strong> ultimately becomes a market order once an asset reaches a specified trigger price, typically used to limit potential losses. </p><p>Finally, <strong>Stop Buy</strong> orders also become market orders once an asset reaches a specified trigger price, typically used to enter a position once the market moves above a certain level</p><p>However, traditional markets have historically had their series of limitations. They have set trading hours, meaning the venues close overnight and on weekends.&nbsp;Orders can remain queued until markets reopen, and in volatile conditions, execution can lag behind price movements.</p><p>And unlike DeFi, you rely on centralized brokers and market makers to route and execute orders.</p><p>To top it off, before electronic trading took over, these instructions were handled in those famed <a href="https://www.seattletimes.com/business/no-more-roar-as-famed-trading-pits-come-to-an-end/?ref=blog.defisaver.com"><u>open-outcry trading pits</u></a>, where traders shouted orders and used hand signals to communicate whether they wanted to buy or sell.&nbsp;</p><p>And if you have ever watched <a href="https://www.imdb.com/title/tt0086465/?ref=blog.defisaver.com" rel="noreferrer"><em>Trading Places</em></a>, this might ring a bell.</p><figure class="kg-card kg-embed-card"><iframe width="200" height="150" src="https://www.youtube.com/embed/RLySXTIBS3c?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="Orange Juice Trade - Trading Places"></iframe></figure><p>DeFi definitely has some of these assumptions.&nbsp;</p><p>There are no traditional market hours, no broker sitting between you and the protocol, and execution can be automated directly on-chain.</p><p>On-chain limit orders, however, do not come without their own set of challenges. </p><p>Now, let’s go over all the pros and cons that accompany them (as well as the ways we, at DFS, work around them).</p><h2 id="how-on-chain-limit-orders-work"><strong>How on-chain limit orders work</strong></h2><p>A limit order goes through a few checks before the swap is actually executed. So, when you create an order, you tell DeFi Saver what you want to happen under specific conditions.&nbsp;</p><p>For example:</p><blockquote> I<em>f the price hits $78,000, swap this much of Token A for Token B.</em></blockquote><p>Our backend then monitors the relevant price and checks the condition every few seconds. Once it detects that the condition has been met, it prepares and submits the transaction.</p><p>But that is not the final check. </p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/09/LO-recipe-1@2x--1-.jpg" class="kg-image" alt="A visual brekadown of how DeFi Saver executes Limit Orders." loading="lazy" width="2000" height="1125" srcset="https://blog.defisaver.com/content/images/size/w600/2026/09/LO-recipe-1@2x--1-.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2026/09/LO-recipe-1@2x--1-.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/09/LO-recipe-1@2x--1-.jpg 1600w, https://blog.defisaver.com/content/images/size/w2400/2026/09/LO-recipe-1@2x--1-.jpg 2400w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">A visual brekadown of how DeFi Saver executes Limit Orders.</span></figcaption></figure><p>When the tx reaches the smart contract, the conditions are checked again on-chain. If the price moves too quickly (in <u><em>extremely</em> </u>volatile periods) and no longer meets the required condition by the time the tx is processed, it will ultimately revert.</p><p>Moreover, these orders are part of our DFS <a href="https://help.defisaver.com/features/automation?ref=blog.defisaver.com"><u>Automation</u></a> toolkit. That means a limit order<strong> </strong>lets you set the price at which you want a swap to execute, while our backend takes care of monitoring the market and preparing the tx.</p><p>Once you set your metrics and sign the tx, that's it. Our backend monitors the order and handles the execution when the conditions are met.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/09/data-src-image-8b5a93c0-d6ba-459a-920d-b7814a7af4db.png" class="kg-image" alt="" loading="lazy" width="1113" height="882" srcset="https://blog.defisaver.com/content/images/size/w600/2026/09/data-src-image-8b5a93c0-d6ba-459a-920d-b7814a7af4db.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/09/data-src-image-8b5a93c0-d6ba-459a-920d-b7814a7af4db.png 1000w, https://blog.defisaver.com/content/images/2026/09/data-src-image-8b5a93c0-d6ba-459a-920d-b7814a7af4db.png 1113w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">A snapshot of DeFi Saver's Exchange feature and Limit order set-up.</span></figcaption></figure><p><em>Helpful note: This also means that you are not the one executing the swap when the order triggers; our backend is. So, changing your wallet's RPC or using a MEV-protected RPC when setting up the order will not determine how the eventual limit order tx is submitted. All DFS Automation tools have their own MEV protection in place.</em></p><p><em>MEV protection can still be useful for other swaps where your wallet is directly submitting the transaction.</em></p><h2 id="what-happens-when-the-price-is-triggered">What happens when the price is triggered</h2><p>This is where some of the confusion around limit orders came from.</p><p>On-chain limit orders need a certain amount of room between the point where an order is detected and the point where its tx is actually executed. Previously, at DeFi Saver, that buffer was 1%.</p><p>For example, if you set an order to buy WETH at $2,500, the system could previously require the relevant quote to reach approximately $2,475 before triggering the order.</p><p>We have since reduced that buffer from 1% to 0.15% to bring the execution threshold closer to your target. The available swap quote still needs to be slightly better than your target before execution is attempted, so it can leave room for small price movements while the transaction is being prepared and submitted. </p><p><em><strong>Important note:</strong></em> <em>This does not change your limit price, but it means reaching that price alone does not guarantee immediate execution.</em></p><p><strong>But why is there a buffer in the first place?</strong></p><p>Great, and completely understandable question.&nbsp;</p><p>The reason is the aforementioned small amount of price movement that has to be accounted for while a transaction is being prepared and sent on-chain. It is not intended to change your limit or make the final swap execute at a worse price.</p><h3 id="what-happens-if-i-dont-have-enough-tokens-when-my-limit-order-triggers"><strong>What happens if I don't have enough tokens when my limit order triggers?</strong></h3><p>The wallet needs to have enough of the token being sold when the order is executed. If the required balance is not available when the limit order triggers, the tx will revert.</p><p>However, the order itself does not necessarily disappear. If the required funds return to the wallet before the order expires, and the  is still met, the order can execute.</p><h3 id="can-i-cancel-a-limit-order-after-creating-it"><strong>Can I cancel a limit order after creating it?</strong></h3><p>Of course. An active limit order can be canceled as long as it has not already been executed.</p><h3 id="can-the-limit-order-partially-fill"><strong>Can the limit order partially fill?</strong></h3><p>Nope. Either the order fills completely, or not at all. The order will never split.</p><hr><p>We hope this clears up some of the confusion around <a href="https://app.defisaver.com/exchange/limit-order?ref=blog.defisaver.com" rel="noreferrer">limit orders</a>. If you enjoyed the read and would like to see more pieces like this in the future, let us know. The writer of this piece is, after all, always hungry for compliments.&nbsp;</p><p>Until the next post, stay safe out there!🫡</p><p><strong>Stay connected:</strong></p><p>🌍:<a href="https://defisaver.com/?ref=blog.defisaver.com"> <u>DeFiSaver.com</u></a></p><p>💬:<a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"> <u>Official Discord</u></a></p><p>📢:<a href="https://twitter.com/defisaver?ref=blog.defisaver.com"> <u>Official Twitter</u></a><strong><u>/X</u></strong></p><p></p><p></p><p></p><p></p><p></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/morpho-midnight-is-live-on-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 300w,
+                            /content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 720w,
+                            /content/images/size/w960/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 960w,
+                            /content/images/size/w1200/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 1200w,
+                            /content/images/size/w2000/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg"
+                    alt="Morpho Midnight is live on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Morpho Midnight is live on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Morpho Midnight is up and running on DeFi Saver, and today, we’re taking you through how it works, what it brings to the table, and everything you can do with Midnight, via DFS.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-08-28">Aug 28, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

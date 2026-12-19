@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Runtime Architecture For Renderer</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-67" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-67" />
+    <meta property="og:title" content="Runtime Architecture For Renderer" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-67: Runtime Architecture For Renderer</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-04-27T00:00:00.000Z">2022-04-27</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-67"
+              >https://adr.decentraland.org/adr/ADR-67</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/brianamadori">brianamadori</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-67-runtime-architecture-for-renderer.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-67-runtime-architecture-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-67-runtime-architecture-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a id="problem-statement" class="anchor" aria-hidden="true" href="#problem-statement"></a
+      >Problem Statement
+    </h2>
+    <p>The world runtime is a collection of services that should allow the following:</p>
+    <ul>
+      <li>Proper representation of the ECS model to use by the Renderer services.</li>
+      <li>Message enqueuing and processing of messages that come from each scene.</li>
+      <li>Translation of messages into the proper modifications of the ECS model.</li>
+      <li>
+        Any core systems that need to exist to ensure a performant execution of the messages and are
+        considered for common use cases of any component.
+      </li>
+    </ul>
+    <p>
+      On top of that, there are a variable number of components that make use of the core systems to
+      keep the world running. When expanding the SDK, the main activity involved is to add new
+      component implementations on top of the runtime.
+    </p>
+    <p>This is how the dependency relationships of the runtime worked until now:</p>
+    <p><img src="resources/ADR-67/ADR-67-1.png" alt="Current Architecture" /></p>
+    <p>
+      The Factory references all the components and explicitily register the builder methods for
+      them in its constructor. Then each component has its own implementation, but it has to
+      reference the runtime interfaces and not the runtime itself, to solve a cyclic references
+      issue.
+    </p>
+    <p>
+      If the component need a specialized service, this service must reside on the runtime or
+      application (global) level.
+    </p>
+    <h3>
+      <a
+        id="problem-0-this-design-has-anti-patterns"
+        class="anchor"
+        aria-hidden="true"
+        href="#problem-0-this-design-has-anti-patterns"
+      ></a
+      >Problem #0: This design has anti-patterns
+    </h3>
+    <p>
+      A known anti-pattern is that lower level systems can’t have knowledge about higher level ones.
+      Here, the runtime has knowledge about the components. Components are just high level
+      implementations put on top of the SDK.
+    </p>
+    <p>On the long run, this design invariabily lead to too many services on the global scope.</p>
+    <p>These anti-patterns lead to other more specific problems described below.</p>
+    <h3>
+      <a
+        id="problem-1-components-lacking-a-domain-lifecycle"
+        class="anchor"
+        aria-hidden="true"
+        href="#problem-1-components-lacking-a-domain-lifecycle"
+      ></a
+      >Problem #1: Components lacking a domain lifecycle
+    </h3>
+    <p>
+      If a group of closely related components needed a specialized service, this service had to be
+      put into the global scope. When many components are implemented, this makes the code hard to
+      maintain to new contributors because a lot of services start to reside in the global scope,
+      like this:
+    </p>
+    <p><img src="resources/ADR-67/ADR-67-2.png" alt="Problem #1" /></p>
+    <p>
+      On top of this, these services have to be implemented as Singletons or be created and
+      destroyed as part of the global scope of the application. So, when implementing a new
+      component, the contributor has to modify code related with the entry point of the whole
+      application, instead of having a easier to understand construct, like a plugin.
+    </p>
+    <p>
+      A clear example of this are the <code>NFTShape</code> and <code>UUIDComponent</code> related
+      components, each of those need shared instances of specific services between all the component
+      instances. These shared instances need to have a clear lifecycle that’s related with the
+      existence of the component. With no clear construct to allow for this, singletons were used.
+    </p>
+    <h3>
+      <a
+        id="problem-2-external-features-that-need-components"
+        class="anchor"
+        aria-hidden="true"
+        href="#problem-2-external-features-that-need-components"
+      ></a
+      >Problem #2: External features that need components
+    </h3>
+    <p>
+      The previous problem covered different components that need services, this problem is about
+      the opposite: A specific service or feature that needs specific components.
+    </p>
+    <p>This use case is very clear in the Builder feature:</p>
+    <p><img src="resources/ADR-67/ADR-67-3.png" alt="Problem #2" /></p>
+    <p>
+      Note that in this case, the only way the Builder feature has to add new components to the
+      system is to modify the Factory implementation by adding the new components to it. For this to
+      happen, Factory has to reference the new components. So now, all the components coming from
+      different domains are muddled into the same class, and the Factory has to reference
+      everything.
+    </p>
+    <h3>
+      <a
+        id="problem-3-cyclic-reference-issues"
+        class="anchor"
+        aria-hidden="true"
+        href="#problem-3-cyclic-reference-issues"
+      ></a
+      >Problem #3: Cyclic reference issues
+    </h3>
+    <p>
+      If any component need something from the runtime, its forced to reference only interfaces to
+      avoid cyclical dependencies. This is technically correct and complies to SOLID, however it may
+      also lead to over-engineering and assembly segregation.
+    </p>
+    <p>
+      Cyclical dependencies are a problem that may be hard to fix to someone not very familiar with
+      the codebase and its an issue that should be avoided with a good design.
+    </p>
+    <h3>
+      <a
+        id="problem-4-easy-to-come-up-with-component-specific-hacks"
+        class="anchor"
+        aria-hidden="true"
+        href="#problem-4-easy-to-come-up-with-component-specific-hacks"
+      ></a
+      >Problem #4: Easy to come up with component-specific hacks
+    </h3>
+    <p>
+      As the runtime is referencing the components, is very easy to make conditional type-checks and
+      more code smell as the project grows up. This leads to high maintenance costs over time.
+    </p>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>
+      The approach is to put the components inside of plugins. Each component is registered to the
+      Factory at the plugin level, this registration tied to the plugin lifecycle.
+    </p>
+    <p>
+      If a component group has a need for a specialized service, this service is put inside the
+      plugin as well.
+    </p>
+    <p><img src="resources/ADR-67/ADR-67-4.png" alt="Approach" /></p>
+    <p>
+      In this approach, the runtime doesn’t know the components directly and will use the Factory to
+      create them as it should. Services don’t have to be on the application scope. Now, components
+      can reference the runtime if they need something from it. Refering to interfaces is
+      recommended, but they don’t have to be in another assembly, so assemblies can start to be
+      merged to avoid maintenance costs.
+    </p>
+    <p>
+      Having to reference lots of assemblies can be painful, and a high number of assemblies has
+      negative impact on compilation times and project updating in general due to high I/O costs.
+    </p>
+    <h2><a id="benefits" class="anchor" aria-hidden="true" href="#benefits"></a>Benefits</h2>
+    <p>
+      Aside of solving the needs, this approach paves the way of segregating the component
+      implementations into UPM packages, like this:
+    </p>
+    <p><img src="resources/ADR-67/ADR-67-5.png" alt="Benefits-UPM" /></p>
+    <p>
+      This allows easier external contributions, and in fact allow easier segregation of teams
+      according to <a href="https://en.wikipedia.org/wiki/Conway%27s_law">Conway’s Law</a>. This
+      works in tandem with the inminent scaling of the decentraland contribution efforts.
+    </p>
+    <h2>
+      <a id="competition" class="anchor" aria-hidden="true" href="#competition"></a>Competition
+    </h2>
+    <p>No competitions are considered in this document.</p>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The runtime architecture and component registration
+      approach described here has been replaced by an ECS-based architecture with
+      ComponentsContainer and plugin-level component registration in the new explorer client
+      (decentraland/unity-explorer). Refer to
+      <a href="/adr/ADR-294">ADR-294: Explorer ECS runtime architecture</a> for the current
+      architecture.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

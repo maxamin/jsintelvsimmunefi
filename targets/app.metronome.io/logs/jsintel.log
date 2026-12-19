@@ -1,0 +1,29 @@
+2026-10-11T21:01:47Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T21:01:47Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T21:01:47Z [INFO] Crawl scope anchored to authorized scope: app.metronome.io
+2026-10-11T21:01:47Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T21:01:50Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/assets/services.txt
+2026-10-11T21:01:50Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T21:01:51Z [INFO] Seed https://app.metronome.io resolved to https://app.metronome.io/eth
+2026-10-11T21:01:51Z [INFO] Crawl scope (registered domains): app.metronome.io
+2026-10-11T21:01:51Z [INFO] Crawling with katana (depth 5)
+2026-10-11T21:01:51Z [INFO] Verbose crawl of: https://app.metronome.io/eth
+2026-10-11T21:08:09Z [INFO] Crawler saw 2249 total URLs before asset filtering
+2026-10-11T21:08:09Z [INFO] Crawler discovered 47 candidate assets
+2026-10-11T21:08:09Z [INFO] Classified 74 assets
+2026-10-11T21:09:54Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports/assets.json
+2026-10-11T21:10:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports
+2026-10-11T21:11:39Z [INFO] Discovery round 1: fetched 33 new in-scope asset(s)
+2026-10-11T21:11:50Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports
+2026-10-11T21:15:55Z [INFO] Discovery round 2: fetched 77 new in-scope asset(s)
+2026-10-11T21:16:22Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports
+2026-10-11T21:22:01Z [INFO] Discovery round 3: fetched 10 new in-scope asset(s)
+2026-10-11T21:22:28Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports
+2026-10-11T21:22:28Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T21:22:29Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T21:22:35Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.metronome.io)
+2026-10-11T22:01:24Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports/fuzz.json
+2026-10-11T22:01:24Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.metronome.io)
+{"pages_probed": 30, "forms_found": 10, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T22:01:33Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.metronome.io/reports (see triage.html)

@@ -1,0 +1,53 @@
+2026-10-17T12:25:34Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T12:25:34Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T12:25:34Z [INFO] Crawl scope anchored to authorized scope: deactivated-v1.shellprotocol.io
+2026-10-17T12:25:35Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-17T12:25:40Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/assets/services.txt
+2026-10-17T12:25:41Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T12:25:42Z [INFO] Seed https://deactivated-v1.shellprotocol.io resolved to https://deactivated-v1.shellprotocol.io/
+2026-10-17T12:25:42Z [INFO] Crawl scope (registered domains): deactivated-v1.shellprotocol.io
+2026-10-17T12:25:42Z [INFO] Crawling with katana (depth 5)
+2026-10-17T12:25:42Z [INFO] Verbose crawl of: https://deactivated-v1.shellprotocol.io/
+2026-10-17T12:25:57Z [INFO] Crawler saw 6 total URLs before asset filtering
+  crawled: https://deactivated-v1.shellprotocol.io/
+  crawled: https://deactivated-v1.shellprotocol.io/.chunk.js
+  crawled: https://deactivated-v1.shellprotocol.io/manifest.json
+  crawled: https://deactivated-v1.shellprotocol.io/static/css/main.a26eaadc.chunk.css
+  crawled: https://deactivated-v1.shellprotocol.io/static/js/main.d13ba99f.chunk.js
+  crawled: https://deactivated-v1.shellprotocol.io/static/js/10.0df1e84b.chunk.js
+2026-10-17T12:25:58Z [INFO] Crawler discovered 5 candidate assets
+2026-10-17T12:25:59Z [INFO] Classified 8 assets
+2026-10-17T12:26:11Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T12:26:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports
+2026-10-17T12:28:22Z [INFO] Discovery round 1: fetched 3 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T12:29:24Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports
+2026-10-17T12:29:26Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-17T12:29:26Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T12:29:27Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-17T12:29:41Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: deactivated-v1.shellprotocol.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io [scope=['deactivated-v1.shellprotocol.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 433 finding(s); 88 in-scope path(s); 20000 candidate(s); 20000 request(s); 8 interesting; 90 error(s).
+INFO   api        11032 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports/fuzz.json
+2026-10-17T13:09:34Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports/fuzz.json
+2026-10-17T13:09:34Z [INFO] Active form stage (fill + trigger JS/XHR; scope: deactivated-v1.shellprotocol.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "deactivated-v1.shellprotocol.io", "top_score": 83}
+2026-10-17T13:09:42Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/deactivated-v1.shellprotocol.io/reports (see triage.html)

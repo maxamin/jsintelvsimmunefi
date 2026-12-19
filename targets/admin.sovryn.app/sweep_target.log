@@ -1,0 +1,56 @@
+2026-10-10T06:14:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T06:14:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T06:14:31Z [INFO] Crawl scope anchored to authorized scope: admin.sovryn.app
+2026-10-10T06:14:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-10T06:14:35Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/assets/services.txt
+2026-10-10T06:14:35Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T06:14:36Z [INFO] Seed https://admin.sovryn.app resolved to https://admin.sovryn.app/
+2026-10-10T06:14:36Z [INFO] Crawl scope (registered domains): admin.sovryn.app
+2026-10-10T06:14:36Z [INFO] Crawling with katana (depth 5)
+2026-10-10T06:14:36Z [INFO] Verbose crawl of: https://admin.sovryn.app/
+2026-10-10T06:15:41Z [INFO] Crawler saw 11 total URLs before asset filtering
+  crawled: https://admin.sovryn.app/
+  crawled: https://admin.sovryn.app/datafeeds/udf/dist/bundle.js
+  crawled: https://admin.sovryn.app/datafeeds/udf/dist/polyfills.js
+  crawled: https://admin.sovryn.app/manifest.json
+  crawled: https://admin.sovryn.app/static/css/2.f9a3efca.chunk.css
+  crawled: https://admin.sovryn.app/static/js/main.029c8fe6.chunk.js
+  crawled: https://admin.sovryn.app/static/css/main.ca7d7673.chunk.css
+  crawled: https://admin.sovryn.app/static/js/2.821df157.chunk.js
+  crawled: https://rsk-live.sovryn.app/rpc
+  crawled: https://maintenance-mode.sovryn.app
+  crawled: https://testnet.sovryn.app/rpc
+2026-10-10T06:15:41Z [INFO] Crawler discovered 6 candidate assets
+2026-10-10T06:15:42Z [INFO] Classified 10 assets
+2026-10-10T06:15:45Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-10T06:17:30Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports
+2026-10-10T06:17:36Z [INFO] Discovery round 1: fetched 7 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-10T06:18:47Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports
+2026-10-10T06:18:47Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-10T06:18:47Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T06:18:49Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-10T06:18:56Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: admin.sovryn.app)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app [scope=['admin.sovryn.app']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 170 finding(s); 12 in-scope path(s); 15403 candidate(s); 15403 request(s); 14 interesting; 0 error(s).
+INFO   directory  3435 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4484 candidate(s)
+INFO   js         6000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports/fuzz.json
+2026-10-10T06:51:12Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports/fuzz.json
+2026-10-10T06:51:12Z [INFO] Active form stage (fill + trigger JS/XHR; scope: admin.sovryn.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "admin.sovryn.app", "top_score": 853}
+2026-10-10T06:51:17Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/admin.sovryn.app/reports (see triage.html)

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Content server synchronization protocol</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-103" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-103" />
+    <meta property="og:title" content="Content server synchronization protocol" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-103: Content server synchronization protocol</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-01T00:00:00.000Z">2022-09-01</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-103"
+              >https://adr.decentraland.org/adr/ADR-103</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-103-synchronization-protocol.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-103-synchronization-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-103-synchronization-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes the minimum mandatory synchronization protocol between content
+      servers. It does not specify any validations for the entitites, it rather focuses on the
+      endpoints and information flows instead. For validations of entities refer to
+      <a href="/adr/ADR-51">ADR-51</a>. An initial version of this document lives on the
+      <a href="/adr/ADR-52">ADR-52</a> which was then upgraded to a new version described in the
+      <a href="/adr/ADR-116">ADR-116</a>. This is a living document.
+    </p>
+    <h1>
+      <a id="introduction" class="anchor" aria-hidden="true" href="#introduction"></a>Introduction
+    </h1>
+    <h2>
+      <a
+        id="content-server-synchronization"
+        class="anchor"
+        aria-hidden="true"
+        href="#content-server-synchronization"
+      ></a
+      >Content Server Synchronization
+    </h2>
+    <p>
+      Each Content server in a Catalyst bundle stores the assets of the deployed entities. Those
+      entities are replicated in all DAO Content Servers. The schemas of the entities is defined in
+      <a href="/adr/ADR-80">ADR-80</a>
+    </p>
+    <h2>
+      <a
+        id="what-to-expect-from-this-document"
+        class="anchor"
+        aria-hidden="true"
+        href="#what-to-expect-from-this-document"
+      ></a
+      >What to expect from this document?
+    </h2>
+    <p>
+      This document serves as reference to outline the boundaries of what the Decentraland protocol
+      for Content Synchronization <em>is</em>. It defines the common mechanisms and protocols
+      (sometimes including its messages and serializations) to make that information available to
+      implementers willing to create their own versions of the Content Server.
+    </p>
+    <h2>
+      <a id="how-does-sync-work" class="anchor" aria-hidden="true" href="#how-does-sync-work"></a
+      >How does sync work?
+    </h2>
+    <p>
+      Every server will check the deployment history the others provide, and detect when a new
+      deployment is made. All servers have a deployments endpoint that exposed all deployments that
+      happened on the server, sorted chronologically. So it's rather simple for other peers to pick
+      up on new events.
+    </p>
+    <p>So the workflow looks like this.</p>
+    <ol>
+      <li>Server learns about new deployment in a remote server</li>
+      <li>It downloads all associated files and date</li>
+      <li>Then it performs all validations</li>
+      <li>If it ends up being valid, then it will be deployed locally</li>
+    </ol>
+    <p>
+      It is important to re-iterate that before updating its own vision of the Metaverse, each node
+      will validate the entity again (the auth chain, the hashes, everything). If the validation
+      fails, then that change will be ignored. Besides cryptographic signatures and smart contracts,
+      there are no trusted parties involved in the process.
+    </p>
+    <p>
+      The full mechanism of Content Sync is defined in <a href="/adr/ADR-116">ADR-116</a> and
+      <a href="/adr/ADR-52">ADR-52</a>.
+    </p>
+    <h2>
+      <a
+        id="which-endpoints-are-used"
+        class="anchor"
+        aria-hidden="true"
+        href="#which-endpoints-are-used"
+      ></a
+      >Which endpoints are used?
+    </h2>
+    <blockquote>
+      <p>
+        The library used to query the following endpoints is
+        <a href="https://github.com/decentraland/snapshots-fetcher">snapshots-fetcher</a>. It serves
+        as reference implementation of the synchronization.
+      </p>
+    </blockquote>
+    <h3>
+      <code
+        ><a
+          id="get-content-snapshots"
+          class="anchor"
+          aria-hidden="true"
+          href="#get-content-snapshots"
+        ></a
+        >GET /content/snapshots</code
+      >
+    </h3>
+    <p>
+      This endpoint returns the hash ids of the files that contain all the active entities of the
+      server. Each file contains all the deployments in a server for a specific time range. The
+      timeranges of all the files don't overlap and together complete a timeline with all the
+      changes in the server from the beginning of Decentraland to one day before the present. Then,
+      each file can be downloaded from the server and parsed to deploy the changes locally.
+    </p>
+    <p>
+      The format of the snapshots is a list of JSONs also known as
+      <a href="http://ndjson.org/">ndjson</a>, so it can be read line by line and each of them can
+      be parsed as a valid JSON.
+    </p>
+    <h3>
+      <code
+        ><a
+          id="get-content-contents-ipfscid"
+          class="anchor"
+          aria-hidden="true"
+          href="#get-content-contents-ipfscid"
+        ></a
+        >GET /content/contents/{ipfsCid}</code
+      >
+    </h3>
+    <p>
+      Endpoint to retrieve all files: snapshots files, entity.json files and content files. The
+      semantics of this endpoint are also explained in <a href="/adr/ADR-79">ADR-79</a>
+    </p>
+    <h3>
+      <code
+        ><a
+          id="get-content-pointer-changes"
+          class="anchor"
+          aria-hidden="true"
+          href="#get-content-pointer-changes"
+        ></a
+        >GET /content/pointer-changes</code
+      >
+    </h3>
+    <p>Endpoint that returns all the deployed entities in a period of time.</p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

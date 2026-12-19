@@ -1,0 +1,52 @@
+2026-10-11T15:36:34Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T15:36:34Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T15:36:34Z [INFO] Crawl scope anchored to authorized scope: api.sommelier.finance
+2026-10-11T15:36:35Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T15:36:36Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/assets/services.txt
+2026-10-11T15:36:37Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T15:36:43Z [INFO] Seed https://api.sommelier.finance resolved to https://api.sommelier.finance/info
+2026-10-11T15:36:43Z [INFO] Crawl scope (registered domains): api.sommelier.finance
+2026-10-11T15:36:43Z [INFO] Crawling with katana (depth 5)
+2026-10-11T15:36:43Z [INFO] Verbose crawl of: https://api.sommelier.finance/info
+2026-10-11T15:36:54Z [INFO] Crawler saw 15 total URLs before asset filtering
+  crawled: https://api.sommelier.finance/info
+  crawled: https://api.sommelier.finance/snapshot/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec
+  crawled: https://api.sommelier.finance/kelp/&lt
+  crawled: https://api.sommelier.finance/etherfi/ethereum/balances/19971333
+  crawled: https://api.sommelier.finance/etherfi/ethereum/balances
+  crawled: https://api.sommelier.finance/etherfi/ethereum/0x1234567890abcdef1234567890abcdef12345678
+  crawled: https://api.sommelier.finance/hourlyData/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec/1693087200/1693090800
+  crawled: https://api.sommelier.finance/dailyData/ethereum/0xb5b29320d2Dde5BA5BAFA1EbcD270052070483ec/1692921600/1693094400
+  crawled: https://api.sommelier.finance/etherfi/&lt
+  crawled: https://api.sommelier.finance/dailyData/ethereum/allCellars/1692921600/1693094400
+  crawled: https://api.sommelier.finance/etherfi/ethereum
+  crawled: https://api.sommelier.finance/dailyData/ethereum/0xd33dAd974b938744dAC81fE00ac67cb5AA13958E/0/latest
+  crawled: https://api.sommelier.finance/kelp/ethereum/0x1dffb366b5c5a37a12af2c127f31e8e0ed86bdbe/19971333
+  crawled: https://api.sommelier.finance/hourlyData/ethereum/0xd33dAd974b938744dAC81fE00ac67cb5AA13958E/0/latest
+  crawled: https://api.sommelier.finance/tvl
+2026-10-11T15:36:54Z [INFO] Crawler discovered 2 candidate assets
+2026-10-11T15:36:55Z [INFO] Classified 2 assets
+2026-10-11T15:37:05Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T15:37:05Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/reports
+2026-10-11T15:38:37Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T15:38:37Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T15:38:37Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T15:38:41Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.sommelier.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance [scope=['api.sommelier.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 20 finding(s); 20 in-scope path(s); 20000 candidate(s); 20000 request(s); 5787 interesting; 1264 error(s).
+INFO   directory  20000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/reports/fuzz.json
+2026-10-11T16:46:03Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/reports/fuzz.json
+2026-10-11T16:46:03Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.sommelier.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-11T16:46:07Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.sommelier.finance/reports (see triage.html)

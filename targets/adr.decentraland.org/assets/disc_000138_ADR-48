@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Locking Collections in the builder</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-48" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-48" />
+    <meta property="og:title" content="Locking Collections in the builder" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-48: Locking Collections in the builder</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-12-06T00:00:00.000Z">2021-12-06</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-48"
+              >https://adr.decentraland.org/adr/ADR-48</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nicosantangelo"
+              >nicosantangelo</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-48-locking-collections-in-the-builder.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-48-locking-collections-in-the-builder.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-48-locking-collections-in-the-builder.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The builder allows users to create items which are composed of GLB or PNG files, and group
+      them in Collections. There's a distinction here between Decentraland Collections and Third
+      Party Collections, we'll point out the differences as they arise. Managing items and
+      collections is done off-chain until you decide to publish. This means that you can take items
+      in and out of collections, modify their data, etc and it will be saved in our database. Once
+      the publication occurs, some of the data (like the Decentraland's collection name for example)
+      cannot change, and will be stored both in the blockchain and in our database
+    </p>
+    <p>Publications vary for each type described above:</p>
+    <ul>
+      <li>Decentraland: You publish the entire collection with all it's items</li>
+      <li>Third Party: You publish each item individually, but you can do it in batches</li>
+    </ul>
+    <h2><a id="problem" class="anchor" aria-hidden="true" href="#problem"></a>Problem</h2>
+    <p>
+      Publishing is done by sending a transaction. This means that the user will craft a transaction
+      and send it to our server where it will ultimately be sent to the corresponding Polygon
+      network to be processed. This process is usually pretty quick, but it can still take a while.
+      It's a combination of a remote request to our server, and waiting for a transaction to be
+      confirmed. The problem is therefore, that while we're waiting for the transaction to complete
+      we should <b>lock</b> the collection/items that are being published, to avoid having
+      missmatching data between the blockchain and our database.
+    </p>
+    <h3><a id="solution" class="anchor" aria-hidden="true" href="#solution"></a>Solution</h3>
+    <p>
+      We propose a locking mechanism for both types of Collections and Items. We'll lock the
+      collection/items for a day while the publication is still going. The lock is released after
+      that if the publication ends successfully. The idea behind it is to lock the UI while the
+      publish transaction is loading, preventing the user from making changes and the data to be in
+      a missmatched state.
+    </p>
+    <p>
+      To do this we'll have to put two mechanisms in place, for both Decentraland and Third Party
+      data:
+    </p>
+    <ul>
+      <li>
+        <p>
+          <b>Decentraland</b>: Once the user confirms the signature to send the publication, we'll
+          send a POST to the server locking the collection
+          (<code>/collections/COLLECTION_ID/lock</code>). This will set the current timestamp
+          (<code>Date.now()</code>) on the <code>lock: timestamp</code> property of the Collection.
+          This will be then checked in the server when returning each Decentraland Collection,
+          adding a <code>isLocked: boolean</code> property to each object if the publication is
+          still pending and a day has not gone by.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Third Party</b>: For Third party collections we publish items not collections. After
+          the user signs the transaction that will lock the items, we send a POST to the server
+          (<code>/items/lock</code>) with each item id to lock in the body of the request. This will
+          set the current timestamp (<code>Date.now()</code>) on the
+          <code>lock: timestamp</code> property of each Third party Item and set the same property
+          for the collection that holds them. When the server returns the data it will add an
+          <code>isLocked: boolean</code> property using the same logic we use for Decentraland data,
+          the difference will be on how isPublished is filled for collections. Because Collections
+          do not exist as an Entity on the third party graph, we need to check if any item has the
+          <code>urn_suffix</code> set as a <code>searchCollectionId</code>.
+        </p>
+      </li>
+    </ul>
+    <p>An example of how we can implement the method is:</p>
+    <pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">isLocked</span>(<span class="hljs-params"><span class="hljs-attr">element</span>: <span class="hljs-title class_">Collection</span> | <span class="hljs-title class_">Item</span></span>) {
+  <span class="hljs-keyword">if</span> (element.<span class="hljs-property">isPublished</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>
+  }
+
+  <span class="hljs-keyword">const</span> { lock } = element
+  <span class="hljs-keyword">const</span> deadline = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(lock)
+  deadline.<span class="hljs-title function_">setDate</span>(deadline.<span class="hljs-title function_">getDate</span>() + <span class="hljs-number">1</span>)
+
+  <span class="hljs-keyword">return</span> deadline.<span class="hljs-title function_">getTime</span>() &gt; <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>()
+}
+</code></pre>
+    <h3>
+      <a id="what-s-being-locked" class="anchor" aria-hidden="true" href="#what-s-being-locked"></a
+      >What's being locked
+    </h3>
+    <p>
+      As we said before, the locking mechanism is in place so we can avoid desynching the database
+      with the blockchain. Anyone consuming this data can read this property and disable all
+      components that change data that's being commited to the Blockchain.
+    </p>
+    <ul>
+      <li>
+        <p>
+          <b>Decentraland</b>: Once the collection is published, every property that changes the
+          address should not be updated. These are:
+        </p>
+        <ul>
+          <li>The name</li>
+          <li>Adding or removing items</li>
+          <li>
+            Changing items data:
+            <ul>
+              <li>rarity</li>
+              <li>price</li>
+              <li>beneficiary</li>
+              <li>
+                metadata
+                <ul>
+                  <li>type</li>
+                  <li>name</li>
+                  <li>description</li>
+                  <li>data (the BodyShape and Category)</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          <b>Third Party</b>: Once the items are published, the URN cannot change anymore. That
+          means that item <code>token_id</code>s and virtual collection <code>urn_suffix</code>es.
+          For reference, and URN looks like this:
+          <code
+            >urn:decentraland:{network}:collections-thirdparty:{third-party-name}:{collection-id}:{item-id}</code
+          >
+          where
+        </p>
+        <ul>
+          <li>network: the network the item is in, <code>mumbai</code>, <code>matic</code>, etc</li>
+          <li>
+            third-party-name: the name of the third party record the item belongs to, like
+            <code>crypto-motors</code>
+          </li>
+          <li>
+            collection-id: the virtual collection's <code>urn_suffix</code>, used as part of the
+            full URN and locked after the first item is published as it will be used for all
+            subsequent items
+          </li>
+          <li>item-id: the item's <code>token_id</code>, editable up until publication</li>
+        </ul>
+      </li>
+    </ul>
+    <h2>
+      <a id="implementation" class="anchor" aria-hidden="true" href="#implementation"></a
+      >Implementation
+    </h2>
+    <ul>
+      <li><a href="https://github.com/decentraland/builder-server">Builder-server</a></li>
+      <li><a href="https://github.com/decentraland/builder">Builder</a></li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

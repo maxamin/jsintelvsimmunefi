@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The DeFi Saver Compound extension &amp; improved EOA support</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Boost, Repay, and Automation for EOA positions and DFS extension for Compound V3 users are now available on DeFi Saver app.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The DeFi Saver Compound extension &amp; improved EOA support">
+    <meta property="og:description" content="Boost, Repay, and Automation for EOA positions and DFS extension for Compound V3 users are now available on DeFi Saver app.">
+    <meta property="og:url" content="https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/12/defi-saver-compound-v3-extension.jpg">
+    <meta property="article:published_time" content="2022-12-07T20:35:19.000Z">
+    <meta property="article:modified_time" content="2025-11-21T13:34:53.000Z">
+    <meta property="article:tag" content="Product">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The DeFi Saver Compound extension &amp; improved EOA support">
+    <meta name="twitter:description" content="Boost, Repay, and Automation for EOA positions and DFS extension for Compound V3 users are now available on DeFi Saver app.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/12/defi-saver-compound-v3-extension.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Product">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "The DeFi Saver Compound extension & improved EOA support",
+    "url": "https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/",
+    "datePublished": "2022-12-07T20:35:19.000Z",
+    "dateModified": "2025-11-21T13:34:53.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2022/12/defi-saver-compound-v3-extension.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Product",
+    "description": "Boost, Repay, and Automation for EOA positions and DFS extension for Compound V3 users are now available on DeFi Saver app.",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-compound-extension-improved-eoa-support/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-product tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-product tag-hash-import-2024-11-01-14-24 featured">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/product/">Product</a>
+
+                <h1 class="gh-article-title">The DeFi Saver Compound extension &amp; improved EOA support</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-12-07">Dec 7, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">4 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Boost, Repay, and Automation for EOA positions and DFS extension for Compound V3 users are now available on DeFi Saver app.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2022/12/defi-saver-compound-v3-extension.jpg 300w,
+                    /content/images/size/w720/2022/12/defi-saver-compound-v3-extension.jpg 720w,
+                    /content/images/size/w960/2022/12/defi-saver-compound-v3-extension.jpg 960w,
+                    /content/images/size/w1200/2022/12/defi-saver-compound-v3-extension.jpg 1200w,
+                    /content/images/size/w2000/2022/12/defi-saver-compound-v3-extension.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2022/12/defi-saver-compound-v3-extension.jpg"
+            alt="The DeFi Saver Compound extension &amp; improved EOA support"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>With the introduction of <a href="https://help.defisaver.com/protocols/compound?ref=blog.defisaver.com" rel="noreferrer">Compound v3</a>, the Compound dev team introduced a new `permit` function that allowed execution of advanced, multi-step actions on your position with the use of special 'operator' contracts.</p><p>These multi-step options, such as our <a href="https://help.defisaver.com/features/boost-and-repay?ref=blog.defisaver.com" rel="noreferrer"><em>Boost</em></a> and <a href="https://help.defisaver.com/features/boost-and-repay?ref=blog.defisaver.com" rel="noreferrer"><em>Repay</em></a> features, previously required the user to keep their position on a proxy smart contract, such as the smart wallet or dsproxy that we use at DeFi Saver.</p><p>However, since the release of Compound v3, we've been working on making use of this new functionality at the protocol level and preparing improved support for users who prefer to keep their positions solely on their standard account (EOA). Improving interoperability and making DeFi Saver as open as possible to the broadest possible audience has always been our goal, and we're always glad to explore new ways to achieve this.</p><p>Today, we're very happy to introduce <a href="https://help.defisaver.com/features/boost-and-repay?ref=blog.defisaver.com" rel="noreferrer">Boost, Repay</a>, and <a href="https://help.defisaver.com/features/automation/automation-strategies?ref=blog.defisaver.com" rel="noreferrer">Automation options</a>one-time for standard account (EOA) users, together with the brand new DeFi Saver Compound v3 extension prepared in collaboration with the Compound team.</p><h2 id="using-boost-repay-and-automation-for-eoa-positions">Using Boost, Repay, and Automation for EOA positions</h2><p>Starting today, you can use all three of these options without having to migrate your position from your standard account to your smart wallet.</p><p>This means that any Compound v3 user can now visit <a href="https://app.defisaver.com/compound/?ref=blog.defisaver.com">our Compound dashboard</a> <em>(or the new DFS Extension in the Compound app!)</em> and, for example, unwind a part of their position in 1-tx in order to protect it from liquidation during a large market crash.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2022/12/dfs-compound-v3-dashboard-eoa-support.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1125" srcset="https://blog.defisaver.com/content/images/size/w600/2022/12/dfs-compound-v3-dashboard-eoa-support.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2022/12/dfs-compound-v3-dashboard-eoa-support.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/12/dfs-compound-v3-dashboard-eoa-support.jpg 1600w, https://blog.defisaver.com/content/images/size/w2400/2022/12/dfs-compound-v3-dashboard-eoa-support.jpg 2400w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">You'll find all the new features available in our </span><a href="https://app.defisaver.com/compound/?ref=blog.defisaver.com"><span style="white-space: pre-wrap;">Compound dashboard</span></a><span style="white-space: pre-wrap;">.</span></figcaption></figure><p>Note that you do still need to have a smart wallet created, as it functions as the 'operator' in this case and provides the needed execution layer for these advanced actions.</p><p>If it's your first time using DeFi Saver, the app will most likely ask you to create your smart wallet, though you might have one if you have ever used protocols such as MakerDAO or Reflexer before. Either way, this is a one-time thing, so just one additional transaction to consider.</p><h3 id="should-you-keep-your-position-on-eoa-or-the-smart-wallet">Should you keep your position on EOA or the smart wallet?</h3><p>There are pros and cons to consider with both approaches. While keeping your position on your standard account makes it manageable within both the official Compound app and DeFi Saver, that way you still won't have access to the full array of features we have available. For example, tools such as the Loan Shifter and the Recipe Creator will not be available to EOA users for the foreseeable future.</p><p>It's likely that at some point in the future, these kinds of smart wallets will no longer be needed for executing more complex transactions, once account abstraction is introduced to Ethereum. But this is something that won't happen for at least another year or potentially multiple years, and we think that in the meantime, approaches around different proxy smart contract wallets are still a good option.</p><p>Still, in order to make the transition between the two options easier, we'll be looking to add reverse migration options for protocols where this is doable, such as Compound v3 and Aave v3, in the next month or so.</p><h2 id="the-defi-saver-compound-extension">The DeFi Saver Compound extension</h2><p>Over the past month or so, we've been collaborating with the Compound team on preparing a DeFi Saver extension that will be available within the Compound app moving forward. Today, it's finally available at <a href="https://app.compound.finance/extensions?ref=blog.defisaver.com">https://app.compound.finance/extensions/</a>.</p><p>The DFS Extension provides all Compound v3 users with quick access to our Boost and Repay 1-tx leverage management options, as well as our Automation features which can provide users with liquidation protection and auto-leveraging up depending on market movements.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2022/12/defi-saver-compound-v3-extension-1.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1677" srcset="https://blog.defisaver.com/content/images/size/w600/2022/12/defi-saver-compound-v3-extension-1.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2022/12/defi-saver-compound-v3-extension-1.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2022/12/defi-saver-compound-v3-extension-1.jpg 1600w, https://blog.defisaver.com/content/images/size/w2400/2022/12/defi-saver-compound-v3-extension-1.jpg 2400w" sizes="(min-width: 720px) 720px"></figure><p>The DFS Extension currently supports the CompoundV3-USDC market, and we will be looking to support all new V3 markets moving forward, such as the <a href="https://www.comp.xyz/t/initialize-compound-iii-weth-on-ethereum/3737?ref=blog.defisaver.com">CompoundV3-WETH market</a> that's likely coming soon.</p><p>Extensions are a new framework that the Compound team envisioned as a way to allow different developer teams to build new features on top of the Compound protocol and make it available to all users.</p><p>We're extremely happy to have been chosen as the first team to get to work on this, and we're looking forward to seeing what other teams come up with in the future.</p><h3 id="the-complete-compound-experience">The complete Compound experience</h3><p>With the release of our improved EOA support and the new DFS Extension for Compound, we are looking to provide users with all the features needed for optimal position management.</p><p>As a quick reminder, this includes Boost, Repay, and Automation options, as well as our Loan Shifting dashboard for debt, collateral, and protocol shifts, and the Recipe Creator that allows creation of custom complex transactions.</p><p>To further complete the experience, we recently also introduced DFS Notify as an option for users of all protocols we integrate to set up notifications for changes to their position that they can currently receive via Telegram or email - make sure to <a href="https://app.defisaver.com/compound/account/v3/USDC/notify?ref=blog.defisaver.com">check those out</a>, too.</p><p>As always, we'd love to hear your comments and feedback on all of this, as well as any suggestions for other features and improvements - looking forward to seeing you in the <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">DeFi Saver discord</a> to talk more!</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/everything-you-need-to-know-about-on-chain-limit-orders/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg"
+                    alt="Everything you need to know about on-chain limit orders"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Everything you need to know about on-chain limit orders</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-30">Sep 30, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

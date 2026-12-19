@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Back-end dependencies for the new Backpack V2</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-206" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-206" />
+    <meta property="og:title" content="Back-end dependencies for the new Backpack V2" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-206: Back-end dependencies for the new Backpack V2</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-04-17T00:00:00.000Z">2023-04-17</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-206"
+              >https://adr.decentraland.org/adr/ADR-206</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/sandrade-dcl">sandrade-dcl</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/lorux0">lorux0</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/davidejensen">davidejensen</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pedrotambo">pedrotambo</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/marianogoldman"
+              >marianogoldman</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-206-backpack-v2-back-end-dependencies.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-206-backpack-v2-back-end-dependencies.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-206-backpack-v2-back-end-dependencies.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This is a technical proposal for the needs that we have from back-end to implement the new
+      BackpackV2 feature.
+    </p>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229762895-ea269990-2b40-412b-be26-071228f6a226.png"
+        alt="image"
+      />
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      We currently have several lambdas endpoints (some of them compatible with pagination) that are
+      already being used by the current version of the Backpack to retrieve the information about
+      the wearables. These endpoints are:
+    </p>
+    <ul>
+      <li>
+        <b>Base Wearables</b>:
+        <code
+          >/lambdas/collections/wearables?collectionId=urn:decentraland:off-chain:base-avatars</code
+        >
+      </li>
+      <li>
+        <b>Owned Wearables</b>:
+        <code>/lambdas/users/:userId/wearables?includeDefinitions=true</code>
+      </li>
+      <li>
+        <b>Owned Emotes</b>: <code>/lambdas/users/:userId/emotes?includeDefinitions=true</code>
+      </li>
+      <li>
+        <b>Third Party Wearables by collection</b>:
+        <code
+          >/lambdas/users/:userId/third-party-wearables/:collectionId&amp;includeDefinitions=true</code
+        >
+      </li>
+    </ul>
+    <p>
+      In order to support the new features that come with the version 2 of the backpack, new
+      endpoints are needed. We'll describe below the functional requirements that they must suffice.
+    </p>
+    <h3>
+      <a
+        id="filter-wearables-by-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-wearables-by-collection"
+      ></a
+      >Filter WEARABLES by collection
+    </h3>
+    <p>
+      In order to give the user the possibility of seeing and managing any type of wearables (BASE,
+      OWNED and THIRD PARTY) together in the backpack, we would need to receive all the information
+      from a single endpoint instead of having to request them separately.
+    </p>
+    <p>These will be the filters available in the UI to filter the wearables:</p>
+    <h4>
+      <a
+        id="show-base-wearables-on-off"
+        class="anchor"
+        aria-hidden="true"
+        href="#show-base-wearables-on-off"
+      ></a
+      >Show BASE WEARABLES ON/OFF
+    </h4>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229766671-009331d0-b6db-42db-89c2-9b6d76249dcb.png"
+        alt="image"
+      />
+    </p>
+    <h4>
+      <a
+        id="select-1-or-more-collections-decentraland-would-be-the-owned-wearables-and-any-other-would-belong-to-tpw"
+        class="anchor"
+        aria-hidden="true"
+        href="#select-1-or-more-collections-decentraland-would-be-the-owned-wearables-and-any-other-would-belong-to-tpw"
+      ></a
+      >Select 1 or more COLLECTIONS (&quot;decentraland&quot; would be the owned wearables and any
+      other would belong to TPW)
+    </h4>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229814201-e2518fb9-336d-4adb-b113-f1e803d97607.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to manage these filters, we will need an endpoint where we can specify a
+      list of collection ids (either &quot;Decentraland&quot;,
+      &quot;urn:decentraland:off-chain:base-avatars&quot; or any third party collection) and return
+      the list of wearables that match with those collections.
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples:</h4>
+    <h5>
+      <a
+        id="only-owned-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#only-owned-collection"
+      ></a
+      >Only owned collection
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=on-chain
+</code></pre>
+    <h5>
+      <a
+        id="only-base-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#only-base-collection"
+      ></a
+      >Only base collection
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=base-wearable
+</code></pre>
+    <h5>
+      <a
+        id="several-third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#several-third-party-collections"
+      ></a
+      >Several third party collections
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=third-party&amp;collectionIds=urn:decentraland:matic:collections-thirdparty:cryptoavatars,urn:decentraland:matic:collections-thirdparty:kollectiff,...
+</code></pre>
+    <h5>
+      <a id="any-combination" class="anchor" aria-hidden="true" href="#any-combination"></a>Any
+      combination
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=on-chain,base-wearable,third-party&amp;collectionIds=urn:decentraland:matic:collections-thirdparty:cryptoavatars,urn:decentraland:matic:collections-thirdparty:kollectiff,...
+</code></pre>
+    <h3>
+      <a
+        id="filter-emotes-by-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-emotes-by-collection"
+      ></a
+      >Filter EMOTES by collection
+    </h3>
+    <p>
+      In order to give the user the possibility of seeing and managing any type of emotes (BASE or
+      OWNED) together in the backpack, we would need to receive all the information from a single
+      endpoint instead of having to request them separately.
+    </p>
+    <p>This will be the filter available in the UI to filter the emotes:</p>
+    <h4>
+      <a
+        id="show-base-emotes-on-off"
+        class="anchor"
+        aria-hidden="true"
+        href="#show-base-emotes-on-off"
+      ></a
+      >Show BASE EMOTES ON/OFF
+    </h4>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229766671-009331d0-b6db-42db-89c2-9b6d76249dcb.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to manage these filters, we will need an endpoint where we can specify a
+      list of collection ids (either &quot;decentraland&quot; or &quot;base&quot;) and return the
+      list of emotes that match with those collections.
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples:</h4>
+    <h5>
+      <a
+        id="only-owned-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#only-owned-collection"
+      ></a
+      >Only owned collection
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/emotes?collectionCategory=on-chain
+</code></pre>
+    <h5>
+      <a
+        id="only-base-collection"
+        class="anchor"
+        aria-hidden="true"
+        href="#only-base-collection"
+      ></a
+      >Only base collection
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/emotes?collectionCategory=base
+</code></pre>
+    <h5>
+      <a id="any-combination" class="anchor" aria-hidden="true" href="#any-combination"></a>Any
+      combination
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/emotes?collectionCategory=on-chain,base
+</code></pre>
+    <h3>
+      <a
+        id="filter-wearables-emotes-by-text"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-wearables-emotes-by-text"
+      ></a
+      >Filter WEARABLES/EMOTES by text
+    </h3>
+    <p>The user will be able to filter the wearables/emotes by text.</p>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229763852-181a0afb-1b34-486b-9df0-1fb249e71e87.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to do it, we will need to add a new parameter to the existing endpoints
+      that will be used to specify a text and return the list of wearables that match with that
+      text. The new parameter will be called <code>textFilter</code> and will be a string that will
+      accept any value.
+    </p>
+    <p>
+      In order to be able to manage this filter, we will need an endpoint (the same described in the
+      previous sections) where we can specify a text and return the list of wearables that match
+      with that text.
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples:</h4>
+    <h5>
+      <a
+        id="filter-any-combination-of-wearables-by-text"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-any-combination-of-wearables-by-text"
+      ></a
+      >Filter any combination of wearables by text
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=on-chain,base-wearable,third-party&amp;collectionIds=urn:decentraland:matic:collections-thirdparty:cryptoavatars,urn:decentraland:matic:collections-thirdparty:kollectiff&amp;name=aviator
+</code></pre>
+    <h5>
+      <a
+        id="filter-any-combination-of-emotes-by-text"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-any-combination-of-emotes-by-text"
+      ></a
+      >Filter any combination of emotes by text
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/emotes?collectionCategory=on-chain,base-wearable&amp;name=chic
+</code></pre>
+    <h3>
+      <a
+        id="filter-wearables-by-category"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-wearables-by-category"
+      ></a
+      >Filter WEARABLES by category
+    </h3>
+    <p>The user will be able to filter the wearables by category.</p>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229797308-983f7ef8-df3c-4f2c-a528-50fae4cb7b7d.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to manage this filter, we will need an endpoint (the same described in the
+      previous sections) where we can specify the category and return the list of wearables that
+      match with that category.
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples:</h4>
+    <h5>
+      <a
+        id="filter-any-combination-of-wearables-by-category"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-any-combination-of-wearables-by-category"
+      ></a
+      >Filter any combination of wearables by category
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=on-chain,base-wearable,third-party&amp;collectionIds=urn:decentraland:matic:collections-thirdparty:cryptoavatars,urn:decentraland:matic:collections-thirdparty:kollectiff&amp;categories=hat
+</code></pre>
+    <h3>
+      <a
+        id="sort-wearables-emotes"
+        class="anchor"
+        aria-hidden="true"
+        href="#sort-wearables-emotes"
+      ></a
+      >Sort WEARABLES/EMOTES
+    </h3>
+    <p>
+      The user will be able to sort the wearables/emotes by different criteria:
+      <b>newest/oldest</b>, <b>rarest/less rare</b> or <b>name A-Z/name Z-A</b>.
+    </p>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229763267-0bbfc68a-0066-46d3-9d50-bd8addcc508f.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to manage this sorting, we will need an endpoint (the same described in
+      the previous sections) where we can specify the sorting criteria and return the list of
+      wearables sorted by that criteria. The sorting parameter will be a string that will accept the
+      following values:
+    </p>
+    <ul>
+      <li><code>newest</code></li>
+      <li><code>oldest</code></li>
+      <li><code>rarest</code></li>
+      <li><code>less_rare</code></li>
+      <li><code>name_a_z</code></li>
+      <li><code>name_z_a</code></li>
+    </ul>
+    <p>
+      In cases where wearables or emotes dont have minted timestamps, they should be added at the
+      bottom of the list.
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples:</h4>
+    <h5>
+      <a
+        id="sort-any-combination-of-wearables-by-rarest"
+        class="anchor"
+        aria-hidden="true"
+        href="#sort-any-combination-of-wearables-by-rarest"
+      ></a
+      >Sort any combination of wearables by rarest
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/wearables?collectionCategory=on-chain,base-wearable,third-party&amp;collectionIds=urn:decentraland:matic:collections-thirdparty:cryptoavatars,urn:decentraland:matic:collections-thirdparty:kollectiff&amp;orderBy=rarity&amp;direction=ASC
+</code></pre>
+    <h5>
+      <a
+        id="filter-any-combination-of-emotes-by-name-a-z"
+        class="anchor"
+        aria-hidden="true"
+        href="#filter-any-combination-of-emotes-by-name-a-z"
+      ></a
+      >Filter any combination of emotes by name A-Z
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/emotes?collectionCategory=on-chain,base&amp;orderBy=name&amp;direction=ASC
+</code></pre>
+    <h3>
+      <a
+        id="get-wearable-market-details-new-endpoint"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-wearable-market-details-new-endpoint"
+      ></a
+      >Get wearable market details (NEW ENDPOINT)
+    </h3>
+    <p>The user will be able to click on a wearable and open a modal with some details as:</p>
+    <ul>
+      <li><b>Creator (optional)</b>: Name and image of the creator of the wearable.</li>
+      <li>
+        <b>Collection (optional)</b>: Name and image of the collection where the wearable belongs
+        to.
+      </li>
+      <li><b>Network</b>: Network where the wearable is deployed.</li>
+      <li><b>Contract address</b>: Address of the contract where the wearable is deployed.</li>
+      <li>
+        <b>Latest sales</b>: List of the latest sales of the wearable. It would be a list of the
+        following information:
+        <ul>
+          <li><b>From</b>: Name and image of the seller.</li>
+          <li><b>To</b>: Name and image of the buyer.</li>
+          <li><b>Type</b>: Type of the transaction (Transfered or Minted).</li>
+          <li><b>When</b>: Date of the transaction.</li>
+          <li><b>Price</b>: Price of the transaction.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Minting number and total scarcity (optional)</b>: Minted number + total amount of NFTs of
+        this wearable.
+      </li>
+    </ul>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229763478-9fdadddd-4137-431a-8df4-49fbc30f5f95.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      To be able to request this information, the client will have to use the minted id instead of
+      the generic id. This information is available when querying the wearables. In order to be able
+      to get this info, we will need to create a new endpoint that will return the details of a
+      specific wearable:
+    </p>
+    <h4><a id="example" class="anchor" aria-hidden="true" href="#example"></a>Example:</h4>
+    <h5>
+      <a
+        id="get-market-details-of-a-specific-wearable"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-market-details-of-a-specific-wearable"
+      ></a
+      >Get market details of a specific wearable
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:wearableId/market-details
+</code></pre>
+    <h3>
+      <a
+        id="get-a-random-list-of-equipped-wearables-new-endpoint"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-a-random-list-of-equipped-wearables-new-endpoint"
+      ></a
+      >Get a random list of equipped wearables (NEW ENDPOINT)
+    </h3>
+    <p>
+      The user will be able to click on a [RANDOMIZE] button and equip a random list of wearables on
+      his avatar.
+    </p>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229765018-95715b20-d55a-4296-b795-fe0d7f5b95e4.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      In order to be able to do it, we will need to create a new endpoint that will return a random
+      list of wearable ids from the owned wearables of the user. The wearables must be from each
+      category, avoiding conflicts with hides and replaces whenever possible.
+    </p>
+    <h4><a id="example" class="anchor" aria-hidden="true" href="#example"></a>Example:</h4>
+    <h5>
+      <a
+        id="get-random-wearables-of-a-specific-user"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-random-wearables-of-a-specific-user"
+      ></a
+      >Get random wearables of a specific user
+    </h5>
+    <pre><code>/&lt;lambdasEndPoint&gt;/:userAddress/random-wearables
+</code></pre>
+    <h3><a id="outfits" class="anchor" aria-hidden="true" href="#outfits"></a>Outfits</h3>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229866578-4a39e202-03d8-407c-907b-aaf5509f21eb.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      The outfit information needs to be multi-platform support so it will be stored in the user
+      profile.
+    </p>
+    <p>
+      Regarding to the outfit image previews, they can be generated in the client when saving the
+      outfit. There is no need to store the images in the back-end.
+    </p>
+    <p>
+      We may encounter the need of checking that the wearables in the outfit are valid for the
+      current user. (What happens if the user does not have the wearable anymore?)
+    </p>
+    <h3>
+      <a
+        id="equip-save-wearables"
+        class="anchor"
+        aria-hidden="true"
+        href="#equip-save-wearables"
+      ></a
+      >Equip/save wearables
+    </h3>
+    <p>
+      <img
+        src="https://user-images.githubusercontent.com/64659061/229867289-dafd7612-c4bd-4d71-a1a0-e02746290187.png"
+        alt="image"
+      />
+    </p>
+    <p>
+      We though about several alternatives to avoid performance issues by saving the profile every
+      time you equip an item:
+    </p>
+    <ol>
+      <li>
+        Equip all the items and only when the backpack is closed, make the request to save the
+        profile.
+      </li>
+      <li>
+        The profile will be updated/saved in intervals of 20 seconds (to be defined) or whenever the
+        user closes the backpack.
+      </li>
+      <li>Save the profile when the user equips a wearable.</li>
+    </ol>
+    <p>
+      Saving the profile would mean that the nearby users will be able to see the changes as soon as
+      possible.
+    </p>
+    <p>
+      The chosen option is the number 1, taking in consideration that we can't save the profile when
+      the user quits the application. It will only be saved when closing the backpack, just like the
+      &quot;save&quot; button worked before.
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <h3>
+      <a
+        id="functional-requirements"
+        class="anchor"
+        aria-hidden="true"
+        href="#functional-requirements"
+      ></a
+      >Functional requirements
+    </h3>
+    <p>
+      By summarizing the requirements described above, we need to implement an endpoint that
+      complies with the following:
+    </p>
+    <p>Filter criteria:</p>
+    <ol>
+      <li>Owner address (implicit in the URL as a path param).</li>
+      <li>
+        Collection Type (multiselect):
+        <ul>
+          <li>Off-chain (base-wearables)</li>
+          <li>On-chain (The Graph Ethereum and Matic)</li>
+          <li>ThirdParty (one API for each Third Party)</li>
+        </ul>
+      </li>
+      <li>Name: “contains”, case insensitive.</li>
+      <li>Category[]: included in categories.</li>
+    </ol>
+    <p>Sorting criteria: 5. Date:</p>
+    <ul>
+      <li>On-chain: use transferredAt field.</li>
+      <li>
+        ThirdParty/BaseWearables: use the deploy timestamp of the entity stored in the Content
+        Server .
+      </li>
+    </ul>
+    <ol start="6">
+      <li>
+        Rarity (rarest / least_rare): consider Third Party as the rarest and Base Wearables as the
+        least rarest.
+      </li>
+      <li>Name.</li>
+    </ol>
+    <h3>
+      <a id="analyzed-solutions" class="anchor" aria-hidden="true" href="#analyzed-solutions"></a
+      >Analyzed solutions
+    </h3>
+    <h4>
+      <a
+        id="option-1-single-endpoint-to-fulfill-ui"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-1-single-endpoint-to-fulfill-ui"
+      ></a
+      >Option 1 - Single endpoint to fulfill UI
+    </h4>
+    <p>
+      Create a single endpoint that is capable of returning a paginated collection of all wearable
+      types unified. This includes base wearables, on-chain wearables and third-party wearables. It
+      allows the required filtering criteria: category, name and collection type. And also the
+      sorting criteria: date, rarity and name. This aligns 100% with what the new UI design
+      requires. However it has many API design issues that should not be added to an endpoint that
+      becomes part of the DCL protocol. The main issues are:
+    </p>
+    <ul>
+      <li>
+        The return elements in the collection are of different kinds. It’s a heterogeneous
+        collection consisting of 3 types: base, on-chain and third party wearables.
+      </li>
+      <li>Each type has different data.</li>
+      <li>Some of the filtering criteria are valid for some types but not the others.</li>
+      <li>Some sorting criteria are valid for some types but not the others.</li>
+    </ul>
+    <p>
+      The issues above should be sufficient for avoiding going that way. But also, the nature of the
+      issue (different types of entities treated as if they were the same) also permeates to the
+      client, where depending on the type there will be different options available. For example,
+      for on-chain items it makes sense to show marketplace transactions, but not for the other two
+      types. Third party and base wearables don’t have rarity, so a compromise needs to be made
+      regarding where to display them when sorting by rarity. Whatever is chosen can make sense for
+      UI but not for a general purpose endpoint exposed by the Catalyst. The root cause of the issue
+      comes from trying to treat different wearable types as if they were the same, when they are
+      actually quite different. The forcing of this into similar-looking elements adds a lot of
+      complexity to implementation and maintenance of the UI also.
+    </p>
+    <h4>
+      <a
+        id="option-2-multiple-endpoints-front-end-code-unifies"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-2-multiple-endpoints-front-end-code-unifies"
+      ></a
+      >Option 2 - Multiple endpoints - Front end code unifies
+    </h4>
+    <p>
+      Leverage the existing endpoints created for passport, enhancing them with filtering and
+      sorting capabilities. Change would be backwards compatible, it only adds specification for
+      filtering and sorting criteria, but still behaves the same when nothing is specified. This
+      solution doesn’t serve exactly what the new UI design suggests, but the endpoints can still be
+      used to provide the same approach (unified view) by implementing the unification in the client
+      side. The main advantages of this approach are:
+    </p>
+    <ul>
+      <li>Clean API design.</li>
+      <li>
+        Very fast API dev time, as the endpoints already exist and work only involves adding support
+        for filtering / sorting.
+      </li>
+    </ul>
+    <p>
+      The disadvantage is that the UI needs to either implement the unification by consuming the
+      existing endpoints + adding a layer of merging the different sources into a single collection.
+    </p>
+    <h4>
+      <a
+        id="option-3-multiple-endpoints-ui-changes-to-show-items-separately"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-3-multiple-endpoints-ui-changes-to-show-items-separately"
+      ></a
+      >Option 3 - Multiple endpoints - UI changes to show items separately
+    </h4>
+    <p>
+      This option is similar to Option 2 in regards to the API endpoints: enhancing existing
+      endpoints with filtering / sorting capabilities. The difference would be that the UI changes
+      to show the 3 types of wearables separately. So this makes the nature of the different types
+      of wearables (which have different behavior) become visible to the user, rather than trying to
+      hide it. The UI should be iterated and adapted so it doesn’t try to force the unified view of
+      entities of different kinds. It will be easier for users to understand what is happening. It
+      will be easier for UI developers to develop and maintain in the future. For e.g. users may
+      wonder: why can’t I see transactions for this wearable (being a third party one)? Why are base
+      wearables at the beginning / end when sorting by date? Or other things that make no sense in
+      one type but do in others.
+    </p>
+    <h4>
+      <a
+        id="option-4-unified-intermediate-service"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-4-unified-intermediate-service"
+      ></a
+      >Option 4 - Unified intermediate service
+    </h4>
+    <p>
+      This option aims to have an intermediary service, out of the Decentraland protocol, and enable
+      use cases for our reference client. In this approach we would be using the endpoints resulting
+      from Option 3 in the service for wearables and doing the merge of the three while paginating
+      the results to the client. In this case the solution in the frontend side would be similar to
+      Option 1, having a single endpoint for paginating all kinds of wearables. It remains to be
+      analyzed where this intermediate service would be hosted, whether inside or outside the
+      Catalysts.
+    </p>
+    <h2><a id="conclusion" class="anchor" aria-hidden="true" href="#conclusion"></a>Conclusion</h2>
+    <p>
+      After discussing the different solutions between Platform, Renderer and Product team, we
+      agreed to go with the <b>Option 4</b> since it has the best effort/benefit balance.
+    </p>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Santi Andrade</li>
+      <li>Nico Lorusso</li>
+      <li>Davide Jensen</li>
+      <li>Matias Pentreath</li>
+      <li>Pedro Tamborindeguy</li>
+      <li>Mariano Goldman</li>
+      <li>Miguel Oliva</li>
+    </ul>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

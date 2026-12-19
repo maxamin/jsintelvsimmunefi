@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CRDT protocol for scenes &amp; foundations for SDK7</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-117" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-117" />
+    <meta property="og:title" content="CRDT protocol for scenes &amp; foundations for SDK7" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-117: CRDT protocol for scenes &amp; foundations for SDK7</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-12T00:00:00.000Z">2022-11-12</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-117"
+              >https://adr.decentraland.org/adr/ADR-117</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/gonpombo8">gonpombo8</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/leanmendoza">leanmendoza</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-117-CRDT-protocol.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-117-CRDT-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-117-CRDT-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes the protocol used to broadcast, synchronize and reach consensus about
+      scenes' entities and components across differents part of the Decentraland explorer e.g.
+      Renderer, Kernel and the Scene itself. A CRDT (stands for
+      <em>conflict-free replicated data type</em>) is a combination of algorithms that ensures two
+      actors will reach the same conflict-free state after processing the same set of messages.
+      Regardless of the ordering.
+    </p>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <!--
+Why is this ADR needed? Briefly describe the need motivating this proposed artifact to be created or work be done. What problem does it solve?
+-->
+    <p>
+      As of SDK 1 to 6, imperative messages were sent from the scenes to the renderer. Those
+      messages were assured to be ordered and complete (all of them are guaranteed to be delivered).
+      Moreover, the imperative nature of that message generation required a high level of coupling
+      between the scene and its runtime, including the state of the renderer.
+    </p>
+    <h3>
+      <a
+        id="limitations-of-current-design"
+        class="anchor"
+        aria-hidden="true"
+        href="#limitations-of-current-design"
+      ></a
+      >Limitations of current design
+    </h3>
+    <p>
+      Other problems arised from this implementation, notably the lack of optimization of those
+      messages. Since every message was unique, there was no simple way to &quot;skip&quot; messages
+      when new messages were in the queue of processing. And that is due to the imperative nature of
+      the messages and the statefulness of the design of the ECS itself at that moment. As an
+      ilustration, the following messages require a state machine to be processed, i.e. we could not
+      <code>AttachEntityComponent(E1, C1)</code> if both <code>Entity(E1)</code> and
+      <code>Component(C1)</code> are not created and available.
+    </p>
+    <pre><code class="language-yaml"><span class="hljs-bullet">-</span> <span class="hljs-string">CreateEntity(E1)</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">AddEntityComponent(E1,</span> <span class="hljs-string">&quot;transform&quot;</span><span class="hljs-string">,</span> <span class="hljs-string">componentData)</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">CreateDisposableComponent(C1)</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">UpdateDisposableComponent(C1,</span> <span class="hljs-string">data)</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">AttachEntityComponent(E1,</span> <span class="hljs-string">C1)</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">RemoveEntityComponent(E1,</span> <span class="hljs-string">&quot;transform&quot;</span><span class="hljs-string">)</span>
+</code></pre>
+    <p>
+      That problem magnifies the &quot;queue optimization&quot; problem of the interpreter of
+      messages, knowing which message can be dropped is a stateful process and thus, it requires
+      almost the same computational capacity as processing the message directly.
+    </p>
+    <h3>
+      <a
+        id="impossible-use-cases"
+        class="anchor"
+        aria-hidden="true"
+        href="#impossible-use-cases"
+      ></a
+      >Impossible use cases
+    </h3>
+    <h2>
+      <a
+        id="static-scenes-load-parcels"
+        class="anchor"
+        aria-hidden="true"
+        href="#static-scenes-load-parcels"
+      ></a
+      >Static Scenes &amp; Load Parcels
+    </h2>
+    <p>
+      Besides the limitation of the messages being sent, another one we faced was how the static
+      scenes were implemented and how badly they performed. No matter what kind of scene you have,
+      for this scene to work in Decentraland, we need to download the game.js and eval that code to
+      run it. Even though if it's only a static house with some trees or an empty road. With the new
+      approach of CRDTs, we can deploy a file containing the relation between the entities and
+      components (CRDT State) and download only that file with the models instead of downloading the
+      game.js and doing an eval of the code. This way we can load parcels at a distance, without the
+      need of the code, and when you are getting closer to the scene start running the code.
+    </p>
+    <h2>
+      <a
+        id="synchronization-of-state-over-network"
+        class="anchor"
+        aria-hidden="true"
+        href="#synchronization-of-state-over-network"
+      ></a
+      >Synchronization of state over network
+    </h2>
+    <p>
+      SDK6 had a limitation when synchronizing components over the network for two reasons. The
+      first was the limitation on messages and their poor implementation. The second was the
+      resolution of conflicts when a component was modified on multiple clients. All scenes run
+      locally on each client, so to synchronize a component over the network, you will need to
+      implement a way to send messages between clients and resolve conflicts if two clients modify
+      the same component. All clients MUST see the same thing. So, how did we solve these conflicts?
+      CRDTs are the answer. A conflict-free replicated data type (CRDT) is a combination of
+      algorithms that ensures two actors will reach the same conflict-free state after processing
+      the same set of messages, regardless of the ordering. The main issue that CRDT tackles is the
+      synchronization of state. SDK7 and CRDTs implementation solve these issues out of the box, so
+      the content creators don't have to worry about them. With CRDTs, we can ensure a consistent
+      state will be reached, regardless of the order of messages, as long as they arrive. SDK7 will
+      send and synchronize components through the wire without conflicts in the background out of
+      the box.
+    </p>
+    <blockquote>
+      <p>TODO: Edition mode</p>
+    </blockquote>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <!--
+Discuss and go into detail about the subject in question. Make sure you cover:
+- Why is this decision important
+- The urgency of the decision
+- Datapoints and related background information
+- Vocabulary and key terms
+-->
+    <p>
+      To serve content creators, enabling new use cases like State synchronization over network and
+      overal great performance improvements, it was decided to look for an alternative to unleash
+      the SDK from the statefulness of the protocol in a way that more tooling can be created
+      independently from the implementation of the runtime and renderer.
+    </p>
+    <p>
+      A successful example that is used as datapoint is what can be created with the Builder. It is
+      a wrapper on top of the SDK that stores entities in a JSON file. That JSON file represents the
+      entities and components of the scene, enabling easy manipulation of the file. Then the builder
+      creates the corresponding SDK <code>game.js</code> based on that tree of entities. One of the
+      goals of this new CRDT protocol is to enable a state synchronization mechanism that enables
+      the builder to be connected to a scene and the renderer (or remote renderer) without being an
+      extra layer. That is so, to enable the creation of real-time edition tools on top of the SDK.
+    </p>
+    <p>For this new design, some hard assumptions (or definitions) are considered:</p>
+    <ul>
+      <li>
+        The whole SDK will be data oriented, implemented using an ECS -
+        <a href="https://www.dataorienteddesign.com/dodbook/"
+          >https://www.dataorienteddesign.com/dodbook/</a
+        >
+      </li>
+      <li>Entities are only numeric identifiers, not classes</li>
+      <li>Components (and therefore entities) MUST be synchronizable</li>
+      <li>
+        Each instance of the runtime may have its own non-synchronized Components, i.e. some
+        game-specific components like &quot;CurrentTarget&quot; or &quot;Speed&quot;
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <!--
+### Sources of truth, introducing the transactor
+
+Since CRDTs don't require consensus, a constant stream of operations needs to be synchronized among peers. Including initial states and partial states. That yields an exponential amount of "merge operations" and bottlenecks identifying the deltas. Those problems are multiplied by the amount of nodes that are synchronized. To prevent those errors, a "transactor" actor is added to the system. The "transactor" is a service that listens to changes of all peers, apply changes, compress them and then broadcasts changes to all peers. The "transactor" stores the snapshots of the states of the nodes.
+
+- https://hal.inria.fr/file/index/docid/555588/filename/techreport.pdf
+- https://docs.datomic.com/on-prem/overview/transactor.html
+- https://crdt.tech/resources
+-->
+    <h3><a id="crdt" class="anchor" aria-hidden="true" href="#crdt"></a>CRDT</h3>
+    <p>
+      CRDTs (conflict-free replicated data types) are data types on which the same set of operations
+      yields the same outcome, regardless of order of execution and duplication of operations. This
+      allows data convergence without the need for consensus between replicas. In turn, this allows
+      for easier implementation (no consensus protocol implementation) as well as lower latency (no
+      wait-time for consensus).
+    </p>
+    <p>
+      Operations on CRDTs need to adhere
+      <a href="http://book.mixu.net/distsys/eventual.html">to the following rules</a>:
+    </p>
+    <ul>
+      <li>Associativity <code>(a+(b+c)=(a+b)+c)</code>, so that grouping doesn't matter.</li>
+      <li>Commutativity <code>(a+b=b+a)</code>, so that order of application doesn't matter.</li>
+      <li>Idempotence <code>(a+a=a)</code>, so that duplication doesn't matter.</li>
+    </ul>
+    <p>
+      Data types as well as operations have to be specifically crafted to meet these rules. CRDTs
+      have known implementations for counters, registers, sets, graphs, and others. Roshi implements
+      a set data type, specifically the Last Writer Wins element set (LWW-element-set).
+    </p>
+    <p>This is an intuitive description of the LWW-element-set:</p>
+    <ul>
+      <li>An element is in the set, if its most-recent operation was an add.</li>
+      <li>An element is not in the set, if its most-recent operation was a remove.</li>
+    </ul>
+    <p>
+      A more formal description of a LWW-element-set, as informed by
+      <a href="https://hal.inria.fr/inria-00555588">Shapiro</a>, is as follows: a set S is
+      represented by two internal sets, the add set A and the remove set R. To add an element e to
+      the set S, add a tuple t with the element and the current timestamp t=(e, now()) to A. To
+      remove an element from the set S, add a tuple t with the element and the current timestamp
+      t=(e, now()) to R. To check if an element e is in the set S, check if it is in the add set A
+      and not in the remove set R with a higher timestamp.
+    </p>
+    <p>
+      Roshi implements the above definition, but extends it by applying a sort of instant garbage
+      collection. When inserting an element E to the logical set S, check if E is already in the add
+      set A or the remove set R. If so, check the existing timestamp. If the existing timestamp is
+      <b>lower</b> than the incoming timestamp, the write succeeds: remove the existing (element,
+      timestamp) tuple from whichever set it was found in, and add the incoming (element, timestamp)
+      tuple to the add set A. If the existing timestamp is higher than the incoming timestamp, the
+      write is a no-op.
+    </p>
+    <p>
+      Below are all possible combinations of add and remove operations. A(elements...) is the state
+      of the add set. R(elements...) is the state of the remove set. An element is a tuple with
+      (value, timestamp). add(element) and remove(element) are the operations.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Original state</th>
+          <th>Operation</th>
+          <th>Resulting state</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>add(a,0)</td>
+          <td>A(a,1) R()</td>
+        </tr>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>add(a,1)</td>
+          <td>A(a,1) R()</td>
+        </tr>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>add(a,2)</td>
+          <td>A(a,2) R()</td>
+        </tr>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>remove(a,0)</td>
+          <td>A(a,1) R()</td>
+        </tr>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>remove(a,1)</td>
+          <td>A(a,1) R()</td>
+        </tr>
+        <tr>
+          <td>A(a,1) R()</td>
+          <td>remove(a,2)</td>
+          <td>A() R(a,2)</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>add(a,0)</td>
+          <td>A() R(a,1)</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>add(a,1)</td>
+          <td>A(a,1) R()</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>add(a,2)</td>
+          <td>A(a,2) R()</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>remove(a,0)</td>
+          <td>A() R(a,1)</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>remove(a,1)</td>
+          <td>A() R(a,1)</td>
+        </tr>
+        <tr>
+          <td>A() R(a,1)</td>
+          <td>remove(a,2)</td>
+          <td>A() R(a,2)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      For LWW-element-set, an element will always be in either the add or the remove set
+      exclusively, but never in both and never more than once. This means that the logical set S is
+      the same as the add set A.
+    </p>
+    <p>Every key represents a set. Each set is its own LWW-element-set.</p>
+    <p>For more information on CRDTs, the following resources might be helpful:</p>
+    <ul>
+      <li>
+        <a href="http://book.mixu.net/distsys/eventual.html">The chapter on CRDTs</a> in
+        &quot;Distributed Systems for Fun and Profit&quot; by Mixu
+      </li>
+      <li>
+        &quot;<a href="https://hal.inria.fr/inria-00555588"
+          >A comprehensive study of Convergent and Commutative Replicated Data Types</a
+        >&quot; by Mark Shapiro et al. 2011
+      </li>
+    </ul>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <p>
+      The decided implementation is a LWW-Element-Set. In which the keys to identify the elements of
+      the set is composed of <code>entityId+componentId</code> and the elements themselves are the
+      serialized values of the components, that value serialization falls outside the scope of this
+      ADR and it can be read <a href="https://adr.decentraland.org/adr/ADR-123">the ADR-123</a>.
+    </p>
+    <h3>
+      <a id="entity-definition" class="anchor" aria-hidden="true" href="#entity-definition"></a
+      >Entity definition
+    </h3>
+    <p>
+      As <code>entityId</code> MUST BE unequivocal ids, their space of numbers has to be bounded, to
+      avoid leaks. With a limited set of numbers, we need to version them without limiting the
+      capacity of creating/destroying a major number of entities. Number and version would compound
+      the <code>entityId</code> enabling the unequivocal id, the version avoids leaking and old
+      reference to old entities. With this, the proposed definition for the entity is:
+    </p>
+    <ol>
+      <li>A 32-bit unsigned number</li>
+      <li>The 16-bit most significant (highest part) is the <code>version</code>.</li>
+      <li>The 16-bit less significant (lowest part) is the <code>number</code>.</li>
+    </ol>
+    <p><code>[31..16][15..0] = [entity-version][entity-number]</code></p>
+    <p>The functions to compound or decompound (in typescript):</p>
+    <pre><code class="language-ts"><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">MAX_U16</span> = <span class="hljs-number">0xffff</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">MASK_UPPER_16_ON_32</span> = <span class="hljs-number">0xff00</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">fromEntityId</span>(<span class="hljs-params"><span class="hljs-attr">entityId</span>: u32</span>) {
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">number</span>: (entity &amp; <span class="hljs-variable constant_">MAX_U16</span>) &gt;&gt;&gt; <span class="hljs-number">0</span>,
+    <span class="hljs-attr">version</span>: (((entity &amp; <span class="hljs-variable constant_">MASK_UPPER_16_ON_32</span>) &gt;&gt; <span class="hljs-number">16</span>) &amp; <span class="hljs-variable constant_">MAX_U16</span>) &gt;&gt;&gt; <span class="hljs-number">0</span>
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">toEntityId</span>(<span class="hljs-params"><span class="hljs-attr">entityNumber</span>: u16, <span class="hljs-attr">entityVersion</span>: u16</span>): <span class="hljs-title class_">Entity</span> {
+  <span class="hljs-keyword">return</span> ((entityNumber &amp; <span class="hljs-variable constant_">MAX_U16</span>) | ((entityVersion &amp; <span class="hljs-variable constant_">MAX_U16</span>) &lt;&lt; <span class="hljs-number">16</span>)) &gt;&gt;&gt; <span class="hljs-number">0</span>
+}
+</code></pre>
+    <p>
+      For specifying the old entities, a <code>Grow-only Set</code> is introduced with the operation
+      <code>delete_entity(entityId)</code> which means a <code>add</code> to the mentioned G-Set.
+      This operation automatically cleans the state in the LWW map, and if there is a query later
+      for the given <code>entityId</code> the state is deduced (and not stored) as null, no matter
+      the Lamport timestamp. As consequence, operations to LWW with <code>entityId</code> deleted
+      (this means, which is <code>inside the G-set</code>) MUST BE ignored, resulting a null data
+      for each component (again, not stored but deduced from <code>G-set</code>).
+    </p>
+    <h3>
+      <a
+        id="schema-serialization"
+        class="anchor"
+        aria-hidden="true"
+        href="#schema-serialization"
+      ></a
+      >Schema &amp; Serialization
+    </h3>
+    <p>
+      A flat serialization for these <code>CrdtMessages</code> is chosen, this enables a fast
+      solution in combination with Transform flat serialized, which is the most synched component
+      candidate.
+    </p>
+    <p>The <code>c++</code> struct hast to be understood as contiguous:</p>
+    <pre><code class="language-cpp"><span class="hljs-keyword">enum class</span> <span class="hljs-title class_">CrdtMessageType</span>: <span class="hljs-type">uint32_t</span> {
+  PUT_COMPONENT = <span class="hljs-number">1</span>,    <span class="hljs-comment">// LWW-element-set</span>
+  DELETE_COMPONENT = <span class="hljs-number">2</span>, <span class="hljs-comment">// LWW-element-set</span>
+  DELETE_ENTITY = <span class="hljs-number">3</span>,
+  APPEND_COMPONENT = <span class="hljs-number">4</span>  <span class="hljs-comment">// GrowOnly-Value-Set</span>
+};
+
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">CrdtMessageHeader</span> {
+  <span class="hljs-type">uint32_t</span> length;
+  CrdtMessageType type;
+};
+
+<span class="hljs-keyword">union</span> <span class="hljs-title class_">Entity</span> {
+  <span class="hljs-type">uint32_t</span> id;
+  <span class="hljs-keyword">struct</span> {
+    <span class="hljs-type">uint16_t</span> version;
+    <span class="hljs-type">uint16_t</span> number;
+  } d;
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">PutComponentMessageBody</span> {
+  <span class="hljs-comment">// key</span>
+  Entity entity;
+  <span class="hljs-type">uint32_t</span> componentId;
+  <span class="hljs-comment">// timestamp</span>
+  <span class="hljs-type">uint32_t</span> lamport_timestamp;
+
+  <span class="hljs-type">uint32_t</span> data_length;
+
+  <span class="hljs-comment">// ... bytes[] with data_length size</span>
+};
+
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">AppendComponentMessageBody</span> {
+  <span class="hljs-comment">// key</span>
+  Entity entity;
+  <span class="hljs-type">uint32_t</span> componentId;
+  <span class="hljs-comment">// timestamp</span>
+  <span class="hljs-type">uint32_t</span> lamport_timestamp;
+
+  <span class="hljs-type">uint32_t</span> data_length;
+
+  <span class="hljs-comment">// ... bytes[] with data_length size</span>
+};
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">DeleteComponentMessageBody</span> {
+  <span class="hljs-comment">// key</span>
+  Entity entity;
+  <span class="hljs-type">uint32_t</span> componentId;
+  <span class="hljs-comment">// timestamp</span>
+  <span class="hljs-type">uint32_t</span> lamport_timestamp;
+};
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">DeleteEntityMessageBody</span> {
+  Entity entity;
+};
+</code></pre>
+    <h4>
+      <a
+        id="command-query-responsibility-segregation"
+        class="anchor"
+        aria-hidden="true"
+        href="#command-query-responsibility-segregation"
+      ></a
+      >Command Query Responsibility Segregation
+    </h4>
+    <p>
+      In more than one case, it is required to get information from and back to the renderer i.e.
+      Raycast. To do so, and to preserve the data-oriented approach, queries, commands and responses
+      will be encoded as Components of the entities. Allowing the CRDT protocol to synchronize the
+      state of the queries and at the same time, writing back the response of the query as other
+      component of the same entity. That way, the renderer can take any amount of time to process
+      the query since the whole process will be entirely decoupled in time by the CRDT protocol. On
+      the ECS's end (the scene) a regular system may run every update tick to check if the response
+      arrived and trigger the desired code path once it is there.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant S as Scene
+  participant R as Renderer
+
+  S-&gt;&gt;S: Raycast {entity=1,dir=xyz}\nSetComponent(Entity(1), Raycast(xyz))
+  S--&gt;&gt;R: PutComponent(1, Raycast(xyz))
+  R-&gt;&gt;R: PutComponent(Entity(1), Raycast(xyz))
+  R-&gt;&gt;R: RaycastSystemUpdate()\nSetComponent(Entity(1), RaycastResultComponent(xyz))
+  R--&gt;&gt;S: PutComponent(1, RaycastResultComponent(xyz))
+  S-&gt;&gt;S: PutComponent(Entity(1), RaycastResultComponent(xyz))
+  S-&gt;&gt;S: RaycastSystemUpdate()\nRaycast(xyz).Resolve(RaycastResultComponent(xyz))
+</code></pre>
+    <h4>
+      <a
+        id="synchronization-rules-for-lww-element-set"
+        class="anchor"
+        aria-hidden="true"
+        href="#synchronization-rules-for-lww-element-set"
+      ></a
+      >Synchronization rules for LWW-element-set
+    </h4>
+    <p>
+      At the end of the day, a CRDT implementation is dead-simple. At it's core it has a function
+      that decides which message is going to be processed against the current state. The proposed
+      solution looks like this:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Entity</span> = <span class="hljs-built_in">number</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ComponentId</span> = <span class="hljs-built_in">number</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Components</span> = <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">ComponentId</span>, <span class="hljs-title class_">ComponentStorage</span>&gt;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ComponentStorage</span> = {
+  <span class="hljs-attr">data</span>: <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">Entity</span>, <span class="hljs-title class_">Uint8Array</span>&gt; <span class="hljs-comment">// serialization of the component value</span>
+  <span class="hljs-attr">timestamps</span>: <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">Entity</span>, <span class="hljs-built_in">number</span>&gt; <span class="hljs-comment">// lamport timestamps</span>
+}
+
+<span class="hljs-comment">// simplified CRDT wire messages</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">CrdtPutMessage</span> = {
+  <span class="hljs-attr">componentId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">entityId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">data</span>: <span class="hljs-title class_">Uint8Array</span>
+  <span class="hljs-attr">timestamp</span>: numver
+}
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">CrdtDeleteMessage</span> = {
+  <span class="hljs-attr">componentId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">entityId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">timestamp</span>: numver
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">deletedEntitiesGrowOnlySet</span>: <span class="hljs-title class_">Set</span>&lt;<span class="hljs-built_in">number</span>&gt; = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>()
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">processLwwUpdate</span>(<span class="hljs-params"><span class="hljs-attr">message</span>: <span class="hljs-title class_">CrdtPutMessage</span> | <span class="hljs-title class_">CrdtDeleteMessage</span></span>) {
+  <span class="hljs-comment">// if an entities is deleted, it is safe to ignore any update</span>
+  <span class="hljs-keyword">if</span> (deletedEntitiesGrowOnlySet.<span class="hljs-title function_">has</span>(entity)) {
+    <span class="hljs-keyword">return</span>
+  }
+
+  <span class="hljs-comment">// first look for the component&#x27;s internal storage</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">component</span>: <span class="hljs-title class_">ComponentStorage</span> = components.<span class="hljs-title function_">get</span>(message.<span class="hljs-property">componentId</span>)
+
+  <span class="hljs-comment">// and then decide what to do</span>
+  <span class="hljs-keyword">const</span> whatToDo = <span class="hljs-title function_">crdtRuleForCurrentState</span>(message, component)
+  <span class="hljs-comment">/**
+   * Options are
+   * enum CrdtStateCompare {
+   *   StateUpdatedData        &lt;- incoming data wins over local
+   *   StateUpdatedTimestamp   &lt;- incoming timestamp wins over local
+   *   StateOutdatedData       &lt;- local data wins over incoming
+   *   StateOutdatedTimestamp  &lt;- local timestamp wins over incoming
+   *   NoChanges               &lt;- noop
+   * }
+   */</span>
+
+  <span class="hljs-keyword">switch</span> (whatToDo) {
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateUpdatedData</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateUpdatedTimestamp</span>: {
+      <span class="hljs-comment">// change accepted locally</span>
+      component.<span class="hljs-property">timestamps</span>.<span class="hljs-title function_">set</span>(message.<span class="hljs-property">entityId</span>, message.<span class="hljs-property">timestamp</span>)
+      <span class="hljs-keyword">if</span> (message <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">CrdtPutMessage</span>) {
+        component.<span class="hljs-property">data</span>.<span class="hljs-title function_">set</span>(message.<span class="hljs-property">entityId</span>, message.<span class="hljs-property">data</span>)
+      } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (message <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">CrdtDeleteMessage</span>) {
+        component.<span class="hljs-property">data</span>.<span class="hljs-title function_">remove</span>(message.<span class="hljs-property">entityId</span>)
+      }
+    }
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateOutdatedTimestamp</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateOutdatedData</span>: {
+      <span class="hljs-comment">// do not accept the change, send the corrective Put or Delete CRDT message based on the local state</span>
+      <span class="hljs-keyword">const</span> timestamp = component.<span class="hljs-property">timestamps</span>.<span class="hljs-title function_">get</span>(message.<span class="hljs-property">entityId</span>)
+      <span class="hljs-keyword">if</span> (component.<span class="hljs-property">data</span>.<span class="hljs-title function_">has</span>(message.<span class="hljs-property">entityId</span>)) {
+        <span class="hljs-keyword">const</span> data = component.<span class="hljs-property">data</span>.<span class="hljs-title function_">get</span>(message.<span class="hljs-property">entityId</span>)
+        <span class="hljs-title function_">sendPutUpdate</span>(message.<span class="hljs-property">entityId</span>, message.<span class="hljs-property">componentId</span>, data, timestamp)
+      } <span class="hljs-keyword">else</span> {
+        <span class="hljs-title function_">sendDeleteUpdate</span>(message.<span class="hljs-property">entityId</span>, message.<span class="hljs-property">componentId</span>, timestamp)
+      }
+    }
+  }
+}
+
+<span class="hljs-comment">/**
+ * This function compares lexicographically all bytes of both arrays.
+ * If both arrays are the same, pick the bigger one in bytes.
+ * <span class="hljs-doctag">@returns</span> 0 if is the same data, 1 if left &gt; right, -1 if right &gt; left
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">compareData</span>(<span class="hljs-params"><span class="hljs-attr">left</span>: <span class="hljs-title class_">Uint8Array</span>, <span class="hljs-attr">right</span>: <span class="hljs-title class_">Uint8Array</span></span>) {
+  <span class="hljs-comment">// At reference level</span>
+  <span class="hljs-keyword">if</span> (left === right) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">if</span> (left === <span class="hljs-literal">null</span> &amp;&amp; right !== <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+  <span class="hljs-keyword">if</span> (left !== <span class="hljs-literal">null</span> &amp;&amp; right === <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+
+  <span class="hljs-comment">// then short circuit by data size</span>
+  <span class="hljs-keyword">if</span> (left.<span class="hljs-property">byteLength</span> &gt; right.<span class="hljs-property">byteLength</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+  <span class="hljs-keyword">if</span> (left.<span class="hljs-property">byteLength</span> &lt; right.<span class="hljs-property">byteLength</span>) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+
+  <span class="hljs-comment">// lastly compare lexicographically</span>
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">res</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; a.<span class="hljs-property">byteLength</span>; i++) {
+    res = a[i] - b[i]
+    <span class="hljs-keyword">if</span> (res !== <span class="hljs-number">0</span>) {
+      <span class="hljs-keyword">return</span> res &gt; <span class="hljs-number">0</span> ? <span class="hljs-number">1</span> : -<span class="hljs-number">1</span>
+    }
+  }
+
+  <span class="hljs-comment">// equal content</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">crdtRuleForCurrentState</span>(<span class="hljs-params">
+  <span class="hljs-attr">message</span>: <span class="hljs-title class_">CrdtPutMessage</span> | <span class="hljs-title class_">CrdtDeleteMessage</span>,
+  <span class="hljs-attr">component</span>: <span class="hljs-title class_">ComponentStorage</span>
+</span>): <span class="hljs-title class_">CrdtStateCompare</span> {
+  <span class="hljs-keyword">const</span> { entityId, timestamp } = message
+  <span class="hljs-keyword">const</span> currentTimestamp = component.<span class="hljs-property">timestamps</span>.<span class="hljs-title function_">get</span>(entityId <span class="hljs-keyword">as</span> <span class="hljs-title class_">Entity</span>)
+
+  <span class="hljs-comment">// The received message is &gt; than our current value, update our state.components.</span>
+  <span class="hljs-keyword">if</span> (currentTimestamp === <span class="hljs-literal">undefined</span> || currentTimestamp &lt; timestamp) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateUpdatedTimestamp</span>
+  }
+
+  <span class="hljs-comment">// Outdated Message. Resend our state message through the wire.</span>
+  <span class="hljs-keyword">if</span> (currentTimestamp &gt; timestamp) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateOutdatedTimestamp</span>
+  }
+
+  <span class="hljs-keyword">const</span> haveLocalData = component.<span class="hljs-property">data</span>.<span class="hljs-title function_">has</span>(entityId)
+
+  <span class="hljs-comment">// Deletes are idempotent</span>
+  <span class="hljs-keyword">if</span> (message.<span class="hljs-property">type</span> <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">CrdtDeleteMessage</span> &amp;&amp; !haveLocalData) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">NoChanges</span>
+  }
+
+  <span class="hljs-keyword">const</span> localData = component.<span class="hljs-property">data</span>.<span class="hljs-title function_">get</span>(engityId)
+  <span class="hljs-keyword">const</span> dataCompareResult = <span class="hljs-title function_">dataCompare</span>(localData, message.<span class="hljs-property">data</span>)
+
+  <span class="hljs-keyword">if</span> (dataCompareResult === <span class="hljs-number">0</span>) {
+    <span class="hljs-comment">// Same data, same timestamp.</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">NoChanges</span>
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (dataCompareResult &gt; <span class="hljs-number">0</span>) {
+    <span class="hljs-comment">// Local data wins over incoming</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateOutdatedData</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-comment">// Incoming data wins over local</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">CrdtStateCompare</span>.<span class="hljs-property">StateUpdatedData</span>
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sendPutUpdate</span>(<span class="hljs-params">entity, componentId, value, timestamp</span>) {
+  <span class="hljs-comment">// sends a corrective CRDT message with a PUT operation</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sendDeleteUpdate</span>(<span class="hljs-params">entity, componentId, value, timestamp</span>) {
+  <span class="hljs-comment">// sends a corrective CRDT message with a DELETE operation</span>
+}
+
+<span class="hljs-comment">// this function is called upon receiving a DELETE_ENTITY message</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">processDeleteEntity</span>(<span class="hljs-params">entity</span>) {
+  deletedEntitiesGrowOnlySet.<span class="hljs-title function_">add</span>(entity)
+  <span class="hljs-title function_">removeAllComponentsFromEntity</span>(entity)
+  <span class="hljs-title function_">deleteEntity</span>(entity)
+}
+</code></pre>
+    <h4>
+      <a
+        id="synchronization-rules-for-growonly-value-set-components"
+        class="anchor"
+        aria-hidden="true"
+        href="#synchronization-rules-for-growonly-value-set-components"
+      ></a
+      >Synchronization rules for GrowOnly-Value-Set components
+    </h4>
+    <p>
+      GrowOnly-Value-Set components are used to send notifications from and to different actors of
+      the CRDT system. An example of this are the &quot;input commands&quot; sent from the renderer
+      to the scene. Even though the name says GrowOnly-Value-Set, there is no initial rule of
+      synchronization, that means every component starts as an empty set. And thanks to this
+      property, each actor of the system can &quot;clean up&quot; old values from the set. For that
+      purpose, a &quot;timestamp&quot; field is suggested in the value.
+    </p>
+    <p>
+      Thanks to the inherited properties of the Set, there are no conflict resolution rules for the
+      GrowOnly-Value-Set, since duplicated elements are considered only once (idempotent) and order
+      is not important (commutative).
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Entity</span> = <span class="hljs-built_in">number</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ComponentId</span> = <span class="hljs-built_in">number</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Components</span> = <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">ComponentId</span>, <span class="hljs-title class_">ComponentStorage</span>&gt;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ComponentStorage</span> = {
+  <span class="hljs-attr">data</span>: <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">Entity</span>, <span class="hljs-title class_">Set</span>&lt;<span class="hljs-title class_">Uint8Array</span>&gt;&gt; <span class="hljs-comment">// serialization of the component value</span>
+  <span class="hljs-attr">timestamps</span>: <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">Entity</span>, <span class="hljs-built_in">number</span>&gt; <span class="hljs-comment">// lamport timestamps</span>
+}
+
+<span class="hljs-comment">// simplified CRDT wire messages</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">CrdtAppendMessage</span> = {
+  <span class="hljs-attr">componentId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">entityId</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">data</span>: <span class="hljs-title class_">Uint8Array</span>
+  <span class="hljs-attr">timestamp</span>: numver
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-attr">deletedEntitiesGrowOnlySet</span>: <span class="hljs-title class_">Set</span>&lt;<span class="hljs-built_in">number</span>&gt; = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>()
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">processAppendUpdate</span>(<span class="hljs-params"><span class="hljs-attr">message</span>: <span class="hljs-title class_">CrdtAppendMessage</span></span>) {
+  <span class="hljs-comment">// if an entities is deleted, it is safe to ignore any update</span>
+  <span class="hljs-keyword">if</span> (deletedEntitiesGrowOnlySet.<span class="hljs-title function_">has</span>(entity)) {
+    <span class="hljs-keyword">return</span>
+  }
+
+  <span class="hljs-comment">// first look for the component&#x27;s internal storage</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">component</span>: <span class="hljs-title class_">ComponentStorage</span> = components.<span class="hljs-title function_">get</span>(message.<span class="hljs-property">componentId</span>)
+
+  <span class="hljs-comment">// Add the appended message to the list of received values</span>
+  <span class="hljs-comment">// this pseudocode is simplified, assuming the set will check for</span>
+  <span class="hljs-comment">// duplicates by value and not by reference</span>
+  component.<span class="hljs-property">data</span>.<span class="hljs-title function_">get</span>(message.<span class="hljs-property">entityId</span>).<span class="hljs-title function_">add</span>(message.<span class="hljs-property">data</span>)
+
+  <span class="hljs-comment">// optionally, cleanup old messages to not grow in memory indefinitely</span>
+  <span class="hljs-title function_">cleanupOldMessages</span>(component)
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">processDeleteEntity</span>(<span class="hljs-params">entity</span>) {
+  deletedEntitiesGrowOnlySet.<span class="hljs-title function_">add</span>(entity)
+  <span class="hljs-title function_">removeAllComponentsFromEntity</span>(entity)
+  <span class="hljs-title function_">deleteEntity</span>(entity)
+}
+</code></pre>
+    <h4>
+      <a
+        id="special-notes-for-deleted-entities-growonlyset"
+        class="anchor"
+        aria-hidden="true"
+        href="#special-notes-for-deleted-entities-growonlyset"
+      ></a
+      >Special notes for &quot;Deleted entities&quot; GrowOnlySet
+    </h4>
+    <p>
+      Even though the DeletedEntities behaves like a GrowOnlySet, due to the fact that it can store
+      up to 4BN values, the implementation can be optimized as a LWW-Element-Set thanks to:
+    </p>
+    <ul>
+      <li>The entityVersion corresponds to a single entityNumber</li>
+      <li>
+        The entityVersion is a monotonic number, ensuring all the values lesser than the current are
+        already deleted
+      </li>
+    </ul>
+    <p>
+      In practice the following two CRDT have the same result, and the storage of the first can grow
+      up to <code>u32.MAX * sizeof(EntityID)</code>, and the storage of the second is up to
+      <code>u16.MAX * sizeof(EntityVersion)</code>.
+    </p>
+    <pre><code>GrowOnlySet &quot;deleted entities&quot;:
+  data: Set&lt;EntityID&gt;
+  operation add(entityId: EntityID): void {
+    data.add(entityId)
+  }
+  operation has(entityId: EntityID): boolean {
+    return data.has(entityId)
+  }
+</code></pre>
+    <pre><code>LWW-Element-Set &quot;deleted entities&quot;:
+  data: Map&lt;EntityNumber, EntityVersion&gt;
+  operation add(entityId: EntityID): void {
+    // store the greatest deleted version for each entityNumber
+    if (data.get(entityId.entityNumber) &lt; entityId.entityVersion)
+      data.set(entityId, entityId.entityVersion)
+  }
+  operation has(entityId): boolean {
+    // return true if the deleted version is greater or equal the
+    return data.get(entityId.entityNumber) &gt;= entityId.entityVersion
+  }
+</code></pre>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

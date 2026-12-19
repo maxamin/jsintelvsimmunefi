@@ -1,0 +1,65 @@
+{
+  "pages_probed": 2,
+  "forms_found": 2,
+  "forms_submitted": 0,
+  "discovered_endpoints": [],
+  "pages": [
+    {
+      "url": "https://analytics.metronome.io/matomo/",
+      "forms": [
+        {
+          "action": "https://analytics.metronome.io/matomo/?module=Login",
+          "method": "post",
+          "enctype": "application/x-www-form-urlencoded",
+          "fields": [
+            "form_login",
+            "form_nonce",
+            "form_redirect",
+            "form_password",
+            "form_rememberme"
+          ],
+          "result": {
+            "action": "https://analytics.metronome.io/matomo/?module=Login",
+            "method": "POST",
+            "submitted": false,
+            "reason": "fill-only (submit disabled)",
+            "fields": {
+              "form_login": "james.sato74@example.com",
+              "form_nonce": "7cbe9323ec0ce1920f9d8187deb495bf",
+              "form_redirect": "",
+              "form_password": "<16 chars>",
+              "form_rememberme": "1"
+            }
+          }
+        },
+        {
+          "action": "https://analytics.metronome.io/matomo/",
+          "method": "post",
+          "enctype": "application/x-www-form-urlencoded",
+          "fields": [
+            "form_nonce",
+            "form_login",
+            "form_password",
+            "form_password_bis",
+            "module",
+            "action"
+          ],
+          "result": {
+            "action": "https://analytics.metronome.io/matomo/",
+            "method": "POST",
+            "submitted": false,
+            "reason": "fill-only (submit disabled)",
+            "fields": {
+              "form_nonce": "7cbe9323ec0ce1920f9d8187deb495bf",
+              "form_login": "omar.patel971@example.com",
+              "form_password": "<16 chars>",
+              "form_password_bis": "<15 chars>",
+              "module": "Login",
+              "action": "resetPassword"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

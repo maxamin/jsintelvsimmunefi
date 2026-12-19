@@ -1,0 +1,26 @@
+2026-10-14T04:26:39Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T04:26:39Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T04:26:39Z [INFO] Crawl scope anchored to authorized scope: bridge.wepiggy.com
+2026-10-14T04:26:40Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-14T04:26:42Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/assets/services.txt
+2026-10-14T04:26:42Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T04:26:43Z [INFO] Seed https://bridge.wepiggy.com resolved to https://bridge.wepiggy.com/
+2026-10-14T04:26:43Z [INFO] Crawl scope (registered domains): bridge.wepiggy.com
+2026-10-14T04:26:43Z [INFO] Crawling with katana (depth 5)
+2026-10-14T04:26:43Z [INFO] Verbose crawl of: https://bridge.wepiggy.com/
+2026-10-14T04:27:02Z [INFO] Crawler saw 7 total URLs before asset filtering
+2026-10-14T04:27:03Z [INFO] Crawler discovered 2 candidate assets
+2026-10-14T04:27:03Z [INFO] Classified 3 assets
+2026-10-14T04:27:06Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/reports/assets.json
+2026-10-14T04:27:21Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/reports
+2026-10-14T04:27:23Z [INFO] Discovery round 1: fetched 4 new in-scope asset(s)
+2026-10-14T04:27:43Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/reports
+2026-10-14T04:27:44Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-14T04:27:44Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T04:27:45Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-14T04:27:50Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bridge.wepiggy.com)
+2026-10-14T04:33:12Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/reports/fuzz.json
+2026-10-14T04:33:12Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bridge.wepiggy.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T04:33:16Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bridge.wepiggy.com/reports (see triage.html)

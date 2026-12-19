@@ -1,0 +1,42 @@
+2026-10-13T22:53:15Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T22:53:15Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T22:53:15Z [INFO] Crawl scope anchored to authorized scope: bob.test.threshold.network
+2026-10-13T22:53:15Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T22:53:18Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/assets/services.txt
+2026-10-13T22:53:18Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T22:53:19Z [WARN] Seed https://bob.test.threshold.network redirects off-scope to https://app.threshold.network/ — NOT following; crawling https://bob.test.threshold.network in-scope
+2026-10-13T22:53:19Z [INFO] Crawl scope (registered domains): bob.test.threshold.network
+2026-10-13T22:53:19Z [INFO] Crawling with katana (depth 5)
+2026-10-13T22:53:19Z [INFO] Verbose crawl of: https://bob.test.threshold.network
+2026-10-13T22:53:34Z [INFO] Crawler saw 7 total URLs before asset filtering
+  crawled: https://bob.test.threshold.network
+  crawled: https://app.threshold.network/browser-compat.js
+  crawled: https://app.threshold.network/assets/vendor-react-P-W19g2R.js
+  crawled: https://app.threshold.network/site.webmanifest
+  crawled: https://app.threshold.network/assets/index-B-KAnWEq.css
+  crawled: https://app.threshold.network/assets/vendor-wagmi-BIX7rgES.js
+  crawled: https://app.threshold.network/assets/index-D13ubdDC.js
+2026-10-13T22:53:34Z [INFO] Crawler discovered 0 candidate assets
+2026-10-13T22:53:34Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-13T22:53:34Z [INFO] Classified 0 assets
+2026-10-13T22:53:35Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T22:53:35Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/reports
+2026-10-13T22:53:35Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T22:53:35Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T22:53:36Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T22:53:40Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bob.test.threshold.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network [scope=['bob.test.threshold.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/reports/fuzz.json
+2026-10-13T22:53:41Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/reports/fuzz.json
+2026-10-13T22:53:41Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bob.test.threshold.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-13T22:53:42Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bob.test.threshold.network/reports (see triage.html)

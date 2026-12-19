@@ -1,0 +1,131 @@
+2026-10-15T00:42:38Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T00:42:38Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T00:42:38Z [INFO] Crawl scope anchored to authorized scope: checkout.wpengine.com
+2026-10-15T00:42:38Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-15T00:42:40Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/assets/services.txt
+2026-10-15T00:42:41Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T00:42:41Z [INFO] Seed https://checkout.wpengine.com resolved to https://checkout.wpengine.com/
+2026-10-15T00:42:41Z [INFO] Crawl scope (registered domains): checkout.wpengine.com
+2026-10-15T00:42:41Z [INFO] Crawling with katana (depth 5)
+2026-10-15T00:42:41Z [INFO] Verbose crawl of: https://checkout.wpengine.com/
+2026-10-15T00:43:18Z [INFO] Crawler saw 97 total URLs before asset filtering
+  crawled: https://checkout.wpengine.com/
+  crawled: https://checkout.wpengine.com/cms/3/cms.js
+  crawled: https://checkout.wpengine.com/api/cms/v2/sites/cms-templates
+  crawled: https://checkout.wpengine.com/nlrum/nlRUM.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/shopping_1.js?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/languages/shopping_en_US.js
+  crawled: https://checkout.wpengine.com/search
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/public/shopping.environment.ssp?lang=en_US&cur=&X-SC-Touchpoint=shopping&t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/services/ShoppingUserEnvironment.Service.ss?lang=en_US&cur=&X-SC-Touchpoint=shoppingEXPR
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/services/ShoppingUserEnvironment.Service.ss?lang=en_US&cur=&X-SC-Touchpoint=shopping
+  crawled: https://checkout.wpengine.com/wishlist/$(0)
+  crawled: https://checkout.wpengine.com/wishlist/$(1)
+  crawled: https://checkout.wpengine.com/ordershistory/view/$(0)
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/languages/$(0)
+  crawled: https://checkout.wpengine.com/api/cms/v2/merchzones/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/public/shopping.environment.shortcache.ssp?X-SC-Touchpoint=shopping&t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/shopping_1.css?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/types
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/shopping.js?t=1683648090669
+  crawled: https://checkout.wpengine.com/node_modules/@types/underscore/index.d.ts
+  crawled: https://checkout.wpengine.com/node_modules/@types/jquery/index.d.ts
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/shopping-templates_1.js
+  crawled: https://checkout.wpengine.com/app/site/backend/syncidentity.nl?vid=bi5PSnl8A27rAll1&chrole=17&ck=Hcd6DXl8A2PrAkBy&cktime=228473
+  crawled: https://checkout.wpengine.com/app/center/nlvisitor.nl
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?is=login&origin=customercenter&whence=
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?is=login&login=T
+  crawled: https://checkout.wpengine.com/s.nl
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?is=checkout
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?is=register&login=T&reset=T&newcust=T
+  crawled: https://checkout.wpengine.com/nlrum/session-status.json
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?is=login&amp
+  crawled: https://checkout.wpengine.com///enable
+  crawled: https://checkout.wpengine.com///Utility
+  crawled: https://checkout.wpengine.com///timeout
+  crawled: https://checkout.wpengine.com/?logoff=T&amp
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/.js?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/services/CheckoutEnvironment.Service.ss?lang=en_US&cur=USD&X-SC-Touchpoint=checkoutEXPR&t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.ssp?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/checkout_1.js
+  crawled: https://checkout.wpengine.com/checkout_
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/logOut.ssp?logoff=T&ckabandon=8uAnR3l8AzPrAspf
+  crawled: https://checkout.wpengine.com/?logoff=T&ckinvalidate=T&whence=
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/languages
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/checkout.environment.shortcache.ssp?X-SC-Touchpoint=checkout&t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/checkout.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22stores/details/%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/wishlist/$%280%29%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22stores/all%5C%22
+  crawled: https://checkout.wpengine.com/%5C.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/wishlist%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/checkout_1.css?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/wishlist/%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/search%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/checkout-templates_1.js?t=1683648090669
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22/cart%5C%22
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/%5C%22$%280%29%5C%22
+  crawled: https://checkout.wpengine.com/api/cms/v2/merchzones/EXPR
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/product/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/stores/details/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/javascript/sass.worker.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/s7.addthis.com/js/300/addthis_widget.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/cds/services/url.ss
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/&&
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/cds/services/page.ss
+  crawled: https://checkout.wpengine.com/sass.sync.js
+  crawled: https://checkout.wpengine.com/product/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/wishlist/
+  crawled: https://checkout.wpengine.com/sass.worker.js
+  crawled: https://checkout.wpengine.com/wishlist/
+  crawled: https://checkout.wpengine.com/reviews/new
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/.test
+  crawled: https://checkout.wpengine.com/sass.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/default/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/tooltip.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/product/
+  crawled: https://checkout.wpengine.com/cms/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/_ss2/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/site/
+  crawled: https://checkout.wpengine.com/cms.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/sass.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/bootstrap-datepicker.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/bignumber.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/true/
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/backbone-validation.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/ecommerce.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/nlRUM.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/gtm.js
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/jQuery.html
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/javascript/'+o(e.url,
+  crawled: https://checkout.wpengine.com/api/cacheable/items
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/extensions/github.com/necolas/normalize.css
+  crawled: https://checkout.wpengine.com/sca-dev-2023-1-0/customFieldsMetadata.ssp?t=1683648090669
+2026-10-15T00:43:18Z [INFO] Crawler discovered 44 candidate assets
+2026-10-15T00:43:19Z [INFO] Classified 68 assets
+2026-10-15T00:43:24Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T00:43:26Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/reports
+2026-10-15T00:43:26Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-15T00:43:26Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T00:43:27Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-15T00:43:33Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: checkout.wpengine.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com [scope=['checkout.wpengine.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/reports/fuzz.json
+2026-10-15T00:43:34Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/reports/fuzz.json
+2026-10-15T00:43:34Z [INFO] Active form stage (fill + trigger JS/XHR; scope: checkout.wpengine.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-15T00:43:37Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/checkout.wpengine.com/reports (see triage.html)

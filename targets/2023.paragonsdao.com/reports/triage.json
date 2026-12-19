@@ -1,0 +1,80 @@
+[
+  {
+    "host": "2023.paragonsdao.com",
+    "risk_score": 1995,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1979,
+      "endpoints": 16,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "high": 6,
+      "medium": 123,
+      "low": 3
+    },
+    "finding_count": 137,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 141 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...3940 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...4083 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 30 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 37 (len 19)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...fQ0C (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZQOD (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...+4zq (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...BhdG (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4zMz (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 65,
+    "sensitive_endpoints": [
+      "/graphql",
+      "/v1/auth/nonce",
+      "/v1/auth/verify",
+      "/v1/register/notifications"
+    ]
+  }
+]

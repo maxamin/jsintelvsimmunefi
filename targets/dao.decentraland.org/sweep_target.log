@@ -1,0 +1,77 @@
+2026-10-17T08:05:45Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T08:05:45Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T08:05:45Z [INFO] Crawl scope anchored to authorized scope: dao.decentraland.org
+2026-10-17T08:05:46Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-17T08:05:48Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/assets/services.txt
+2026-10-17T08:05:48Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T08:05:51Z [WARN] Seed https://dao.decentraland.org redirects off-scope to https://decentraland.org/dao/ — NOT following; crawling https://dao.decentraland.org in-scope
+2026-10-17T08:05:51Z [INFO] Crawl scope (registered domains): dao.decentraland.org
+2026-10-17T08:05:51Z [INFO] Crawling with katana (depth 5)
+2026-10-17T08:05:51Z [INFO] Verbose crawl of: https://dao.decentraland.org
+/root/jsintel/modules/crawler.sh: line 170: 3122359 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-17T08:10:55Z [INFO] Crawler saw 41 total URLs before asset filtering
+  crawled: https://dao.decentraland.org
+  crawled: https://decentraland.org/
+  crawled: https://cdn.decentraland.org/@dcl/dao-site/2.4.2/manifest.json
+  crawled: https://decentraland.org/governance/
+  crawled: https://cdn.decentraland.org/@dcl/dao-site/2.4.2/assets/index-91c0f16c.css
+  crawled: https://cdn.decentraland.org/@dcl/governance-site/2.5.3/manifest.json
+  crawled: https://cdn.decentraland.org/@dcl/dao-site/2.4.2/assets/index-14242856.js
+  crawled: https://cdn.decentraland.org/@dcl/governance-site/2.5.3/assets/index-e565e5ca.css
+  crawled: https://cdn.decentraland.org/@dcl/governance-site/2.5.3/assets/index-13a6e0ea.js
+  crawled: https://decentraland.org/sitemap.xml
+  crawled: https://decentraland.org/sitemap-blog.xml
+  crawled: https://decentraland.org/sitemap-events.xml
+  crawled: https://decentraland.org/sitemap-pages.xml
+  crawled: https://decentraland.org/sitemap-places.xml
+  crawled: https://decentraland.org/blog/announcements/the-ultimate-guide-to-metaverse-fashion-week-2025
+  crawled: https://decentraland.org/blog/announcements/refer-friends-get-rewarded-in-decentraland
+  crawled: https://decentraland.org/blog/announcements/get-paid-to-create-in-decentraland-awards-of-up-to-usd2-2k-for-virtual-art
+  crawled: https://decentraland.org/blog/announcements/get-paid-to-create-at-decentraland-music-festival-usd10k-in-awards-up-for
+  crawled: https://decentraland.org/blog/announcements/fueling-the-flywheel-decentralands-2025-mid-year-recap
+  crawled: https://decentraland.org/blog/about-decentraland/why-watching-together-still-matters-online
+  crawled: https://decentraland.org/blog/announcements/marketplace-credits-earn-weekly-rewards-to-power-up-your-look
+  crawled: https://decentraland.org/blog/announcements/announcing-decentraland-prom-and-pride-pj-party-plus-new-wearables-contest
+  crawled: https://decentraland.org/blog/announcements/announcing-decentraland-career-quest-win-a-usd12k-bootcamp-or-usd800-web3
+  crawled: https://decentraland.org/blog/about-decentraland/10-fun-things-to-do-in-decentraland-when-youre-not-at-an-event
+  crawled: https://decentraland.org/blog/about-decentraland/how-to-make-friends-in-virtual-worlds
+  crawled: https://decentraland.org/blog/about-decentraland/18-casual-games-to-play-in-decentraland-plus-a-multiplayer-arena
+  crawled: https://decentraland.org/blog/announcements/ultimate-guide-to-career-quest-2025
+  crawled: https://decentraland.org/blog/announcements/ultimate-guide-to-decentraland-prom-and-pride-pj-party
+  crawled: https://decentraland.org/blog/about-decentraland/an-introduction-to-the-decentraland-mana-ecosystem
+  crawled: https://decentraland.org/blog/announcements/dcl-regenesis-labs-hackathon-bring-your-vibe
+  crawled: https://decentraland.org/blog/announcements/play-with-friends-fridays-casual-multiplayer-social-first
+  crawled: https://decentraland.org/blog/announcements/decentraland-game-night-24-hours-of-mayhem-prizes-and-pure-fun
+  crawled: https://decentraland.org/blog/announcements/marketplace-credits-season-2-bigger-rewards-start-august-11
+  crawled: https://decentraland.org/blog/announcements/making-videos-in-decentraland-tips-and-tricks
+  crawled: https://decentraland.org/blog/announcements/introducing-communities-in-decentraland
+  crawled: https://decentraland.org/blog/announcements/introducing-dcl-regenesis-labs
+  crawled: https://decentraland.org/blog/announcements/decentraland-updates-fresh-features-and-fixes
+  crawled: https://decentraland.org/blog/about-decentraland/how-to-keep-your-digital-assets-safe-in-the-metaverse
+  crawled: https://decentraland.org/blog/announcements/get-paid-to-create-for-fright-night-usd4k-in-awards-to-be-won
+  crawled: https://decentraland.org/blog/announcements/ultimate-guide-to-art-week-2025
+  crawled: https://decentraland.org/blog/about-decentraland/how-to-make-and-run-an-event-in-decentraland
+2026-10-17T08:10:55Z [INFO] Crawler discovered 0 candidate assets
+2026-10-17T08:10:55Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-17T08:10:55Z [INFO] Classified 0 assets
+2026-10-17T08:10:58Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T08:10:58Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/reports
+2026-10-17T08:10:59Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-17T08:10:59Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T08:10:59Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-17T08:11:09Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: dao.decentraland.org)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org [scope=['dao.decentraland.org']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/reports/fuzz.json
+2026-10-17T08:11:10Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/reports/fuzz.json
+2026-10-17T08:11:10Z [INFO] Active form stage (fill + trigger JS/XHR; scope: dao.decentraland.org)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-17T08:11:13Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/dao.decentraland.org/reports (see triage.html)

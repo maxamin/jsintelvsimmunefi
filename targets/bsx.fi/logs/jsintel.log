@@ -1,0 +1,29 @@
+2026-10-14T06:33:01Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T06:33:01Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T06:33:01Z [INFO] Crawl scope anchored to authorized scope: bsx.fi
+2026-10-14T06:33:03Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-14T06:33:09Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bsx.fi/assets/services.txt
+2026-10-14T06:33:09Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T06:33:11Z [INFO] Seed https://bsx.fi resolved to https://bsx.fi/
+2026-10-14T06:33:11Z [INFO] Crawl scope (registered domains): bsx.fi
+2026-10-14T06:33:11Z [INFO] Crawling with katana (depth 5)
+2026-10-14T06:33:11Z [INFO] Verbose crawl of: https://bsx.fi/
+2026-10-14T06:34:01Z [INFO] Crawler saw 12209 total URLs before asset filtering
+2026-10-14T06:34:01Z [INFO] Crawler discovered 437 candidate assets
+2026-10-14T06:34:03Z [INFO] Classified 486 assets
+2026-10-14T06:34:31Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports/assets.json
+2026-10-14T06:35:46Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports
+2026-10-14T06:40:39Z [INFO] Discovery round 1: fetched 21 new in-scope asset(s)
+2026-10-14T06:41:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports
+2026-10-14T06:43:54Z [INFO] Discovery round 2: fetched 31 new in-scope asset(s)
+2026-10-14T06:44:48Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports
+2026-10-14T06:49:03Z [INFO] Discovery round 3: fetched 44 new in-scope asset(s)
+2026-10-14T06:49:48Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports
+2026-10-14T06:49:48Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T06:49:48Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-14T06:49:56Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bsx.fi)
+2026-10-14T07:29:57Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports/fuzz.json
+2026-10-14T07:29:57Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bsx.fi)
+{"pages_probed": 257, "forms_found": 257, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T07:30:29Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bsx.fi/reports (see triage.html)

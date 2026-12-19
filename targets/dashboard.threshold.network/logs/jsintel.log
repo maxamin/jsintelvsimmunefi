@@ -1,0 +1,25 @@
+2026-10-17T10:16:51Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T10:16:51Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T10:16:52Z [INFO] Crawl scope anchored to authorized scope: dashboard.threshold.network
+2026-10-17T10:16:52Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-17T10:16:54Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/dashboard.threshold.network/assets/services.txt
+2026-10-17T10:16:54Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T10:16:58Z [WARN] Seed https://dashboard.threshold.network redirects off-scope to https://app.threshold.network/ — NOT following; crawling https://dashboard.threshold.network in-scope
+2026-10-17T10:16:58Z [INFO] Crawl scope (registered domains): dashboard.threshold.network
+2026-10-17T10:16:58Z [INFO] Crawling with katana (depth 5)
+2026-10-17T10:16:58Z [INFO] Verbose crawl of: https://dashboard.threshold.network
+2026-10-17T10:17:17Z [INFO] Crawler saw 7 total URLs before asset filtering
+2026-10-17T10:17:17Z [INFO] Crawler discovered 0 candidate assets
+2026-10-17T10:17:17Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-17T10:17:18Z [INFO] Classified 0 assets
+2026-10-17T10:17:19Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/dashboard.threshold.network/reports/assets.json
+2026-10-17T10:17:20Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/dashboard.threshold.network/reports
+2026-10-17T10:17:20Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-17T10:17:20Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T10:17:21Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-17T10:17:30Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: dashboard.threshold.network)
+2026-10-17T10:17:31Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/dashboard.threshold.network/reports/fuzz.json
+2026-10-17T10:17:31Z [INFO] Active form stage (fill + trigger JS/XHR; scope: dashboard.threshold.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-17T10:17:37Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/dashboard.threshold.network/reports (see triage.html)

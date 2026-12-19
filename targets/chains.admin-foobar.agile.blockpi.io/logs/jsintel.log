@@ -1,0 +1,24 @@
+2026-10-14T23:41:45Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T23:41:45Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T23:41:45Z [INFO] Crawl scope anchored to authorized scope: chains.admin-foobar.agile.blockpi.io
+2026-10-14T23:41:45Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-14T23:41:48Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/chains.admin-foobar.agile.blockpi.io/assets/services.txt
+2026-10-14T23:41:48Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T23:41:51Z [INFO] Seed https://chains.admin-foobar.agile.blockpi.io resolved to https://chains.admin-foobar.agile.blockpi.io/
+2026-10-14T23:41:51Z [INFO] Crawl scope (registered domains): chains.admin-foobar.agile.blockpi.io
+2026-10-14T23:41:51Z [INFO] Crawling with katana (depth 5)
+2026-10-14T23:41:52Z [INFO] Verbose crawl of: https://chains.admin-foobar.agile.blockpi.io/
+2026-10-14T23:42:04Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-14T23:42:04Z [INFO] Crawler discovered 1 candidate assets
+2026-10-14T23:42:06Z [INFO] Classified 1 assets
+2026-10-14T23:42:19Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/chains.admin-foobar.agile.blockpi.io/reports/assets.json
+2026-10-14T23:42:20Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/chains.admin-foobar.agile.blockpi.io/reports
+2026-10-14T23:42:21Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-14T23:42:21Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T23:42:22Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-14T23:42:30Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: chains.admin-foobar.agile.blockpi.io)
+2026-10-14T23:42:30Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/chains.admin-foobar.agile.blockpi.io/reports/fuzz.json
+2026-10-14T23:42:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: chains.admin-foobar.agile.blockpi.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T23:42:35Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/chains.admin-foobar.agile.blockpi.io/reports (see triage.html)

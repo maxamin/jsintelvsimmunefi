@@ -1,0 +1,26 @@
+2026-10-12T04:46:42Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T04:46:42Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T04:46:42Z [INFO] Crawl scope anchored to authorized scope: arena.illuvium.io
+2026-10-12T04:46:42Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T04:46:44Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/assets/services.txt
+2026-10-12T04:46:44Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T04:46:45Z [INFO] Seed https://arena.illuvium.io resolved to https://arena.illuvium.io/
+2026-10-12T04:46:45Z [INFO] Crawl scope (registered domains): arena.illuvium.io
+2026-10-12T04:46:45Z [INFO] Crawling with katana (depth 5)
+2026-10-12T04:46:45Z [INFO] Verbose crawl of: https://arena.illuvium.io/
+2026-10-12T04:48:52Z [INFO] Crawler saw 413 total URLs before asset filtering
+2026-10-12T04:48:52Z [INFO] Crawler discovered 34 candidate assets
+2026-10-12T04:48:52Z [INFO] Classified 59 assets
+2026-10-12T04:48:55Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/reports/assets.json
+2026-10-12T04:49:30Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/reports
+2026-10-12T04:50:31Z [INFO] Discovery round 1: fetched 10 new in-scope asset(s)
+2026-10-12T04:51:10Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/reports
+2026-10-12T04:51:10Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-12T04:51:10Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T04:51:11Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T04:51:15Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: arena.illuvium.io)
+2026-10-12T05:28:39Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/reports/fuzz.json
+2026-10-12T05:28:39Z [INFO] Active form stage (fill + trigger JS/XHR; scope: arena.illuvium.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T05:28:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/arena.illuvium.io/reports (see triage.html)

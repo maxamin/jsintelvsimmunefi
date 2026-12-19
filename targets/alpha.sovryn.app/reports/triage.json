@@ -1,0 +1,77 @@
+[
+  {
+    "host": "alpha.sovryn.app",
+    "risk_score": 662,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 658,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 8,
+      "medium": 12,
+      "low": 6
+    },
+    "finding_count": 28,
+    "top_findings": [
+      {
+        "type": "taint_to_sink",
+        "severity": "critical",
+        "value": "loca...ne 2 (len 42)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...V213 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZDB0 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...T05D (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tnwK (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tf+p (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...pp5+ (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 19,
+    "sensitive_endpoints": [
+      "/graphql"
+    ]
+  }
+]

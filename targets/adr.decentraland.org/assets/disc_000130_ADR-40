@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DCL UI dependencies upgrades</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-40" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-40" />
+    <meta property="og:title" content="DCL UI dependencies upgrades" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-40: DCL UI dependencies upgrades</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-08-27T00:00:00.000Z">2021-08-27</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-40"
+              >https://adr.decentraland.org/adr/ADR-40</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-40-ui-dependencies-upgrades.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-40-ui-dependencies-upgrades.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-40-ui-dependencies-upgrades.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      The organization has several UI apps and libraries and of them have different React versions,
+      causing issues whenever we want to consume them. To remove these problems, and to keep every
+      app updated, we need to move to React 17 in every UI app and lib, specially in the UI
+      repository that contains most of our shared UI components.
+    </p>
+    <p>
+      Updating the UI repository to the latest version of React implies updating
+      <code>react-semantic-ui</code> to its latest version, ending up in
+      <a href="https://github.com/Semantic-Org/Semantic-UI-React/pull/4008"
+        >a major change that removed the <code>Responsive</code> component</a
+      >, a widely used component dedicated to conditionally rendering different components based on
+      their display. Removing this component will cause a breaking change in our current
+      <a href="https://github.com/decentraland/ui">UI library</a> and will imply everyone to get on
+      board of this breaking change, but a different strategy can be chosen by keeping the
+      <code>Responsive</code> component by copying it from the library until everyone gets on board
+      with an alternative.
+    </p>
+    <p>
+      We need to provide, alongside this update, an alternative library to the
+      <code>Responsive</code> component, providing a similar or a better API for rendering
+      components according to device sizes.
+    </p>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered options
+    </h2>
+    <h3>
+      <a
+        id="options-on-how-to-proceed-with-the-breaking-change"
+        class="anchor"
+        aria-hidden="true"
+        href="#options-on-how-to-proceed-with-the-breaking-change"
+      ></a
+      >Options on how to proceed with the breaking change
+    </h3>
+    <ol>
+      <li>
+        Do a breaking change, updating <code>react-semantic-ui</code> in our
+        <a href="https://github.com/decentraland/ui">UI library</a>, removing
+        the <code>Responsive</code> component and forcing everyone that wants to use our
+        <a href="https://github.com/decentraland/ui">UI library</a> to change their code.
+      </li>
+      <li>
+        Keep an exact copy of the <code>Responsive</code> component in our
+        <a href="https://github.com/decentraland/ui">UI library</a>, without forcing a breaking
+        change and provide an alternative to migrate the components easily.
+      </li>
+    </ol>
+    <h4><a id="advantages" class="anchor" aria-hidden="true" href="#advantages"></a>Advantages</h4>
+    <ul>
+      <li>
+        Removing <code>Responsive</code> in a breaking change can ensure a non-prolonged onboarding
+        of the alternative.
+      </li>
+    </ul>
+    <h4>
+      <a id="disadvantages" class="anchor" aria-hidden="true" href="#disadvantages"></a
+      >Disadvantages
+    </h4>
+    <ul>
+      <li>
+        The breaking change might cause a blocker if there are repositories that want to be
+        onboarded on the new version of DCL UI but don't have the time to make the full upgrade.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="options-on-how-to-replace-the-responsive-component"
+        class="anchor"
+        aria-hidden="true"
+        href="#options-on-how-to-replace-the-responsive-component"
+      ></a
+      >Options on how to replace the Responsive component
+    </h3>
+    <ol>
+      <li>
+        The recommended by <code>react-semantic-ui</code>,
+        <code>[@artsy/fresnel](https://github.com/artsy/fresnel)</code> library.
+      </li>
+      <li>
+        An alternative (but widely used) library like
+        <code>[react-responsive](https://github.com/contra/react-responsive)</code>.
+      </li>
+    </ol>
+    <h4>
+      <a
+        id="first-alternative-artsy-fresnel"
+        class="anchor"
+        aria-hidden="true"
+        href="#first-alternative-artsy-fresnel"
+      ></a
+      >First alternative (@artsy/fresnel)
+    </h4>
+    <h5><a id="advantages" class="anchor" aria-hidden="true" href="#advantages"></a>Advantages</h5>
+    <ul>
+      <li>Support for SSR.</li>
+    </ul>
+    <h5>
+      <a id="disadvantages" class="anchor" aria-hidden="true" href="#disadvantages"></a
+      >Disadvantages
+    </h5>
+    <ul>
+      <li>
+        The <code>@artsy/fresnel</code> works by using a ContextProvider component that wraps the
+        whole application, coupling the media query solution to this library.
+      </li>
+      <li>Doesn't have hooks support.</li>
+    </ul>
+    <h4>
+      <a
+        id="second-alternative-react-semantic-ui"
+        class="anchor"
+        aria-hidden="true"
+        href="#second-alternative-react-semantic-ui"
+      ></a
+      >Second alternative (react-semantic-ui)
+    </h4>
+    <h5><a id="advantages" class="anchor" aria-hidden="true" href="#advantages"></a>Advantages</h5>
+    <ul>
+      <li>
+        The libary doesn't require a provider or something previously set in an application to use
+        it (non-coupling dependency).
+      </li>
+      <li>
+        Provides hooks and component solutions for rendering components with different media
+        queries, providing a versatile that allows us to render different components or part of the
+        components by using the hooks.
+      </li>
+    </ul>
+    <h5>
+      <a id="disadvantages" class="anchor" aria-hidden="true" href="#disadvantages"></a
+      >Disadvantages
+    </h5>
+    <ul>
+      <li>Bad SSR support.</li>
+    </ul>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      The option to keep the an exact copy of the <code>Responsive</code> component (from the old
+      <code>react-semantic-ui</code> lib version) was chosen in order to have a frictionless upgrade
+      of the library.
+    </p>
+    <p>The procedure in which we'll be handling the upgrade is the following:</p>
+    <ol>
+      <li>
+        A non breaking change upgrade will be provided to our
+        <a href="https://github.com/decentraland/ui">UI library</a>, keeping the
+        <code>Responsive</code> component as a deprecated component and an alternative (describe
+        below) will be provided to replace it.
+      </li>
+      <li>
+        A breaking change upgrade will be applied to our
+        <a href="https://github.com/decentraland/ui">UI library</a>, whenever all of our
+        dependencies are updated, removing the <code>Responsive</code> component.
+      </li>
+    </ol>
+    <p>
+      We’ll be providing, alongside the <code>Responsive</code> component a set of components and
+      hooks to replace it, using the <code>react-responsive</code>, library. This library was chosen
+      in favor of the recommended <code>@artsy/fresnel</code> mainly because of its versatility. The
+      need of having to set a provider at the application's root level, (coupling the users of this
+      dependency to <code>@artsy/fresnel</code>) to have better SSR support that we don't currently
+      need, made us decide not to go with it.
+    </p>
+    <p>
+      The components built with the <code>react-responsive</code> and exposed to the consumers of
+      our <a href="https://github.com/decentraland/ui">UI library</a> will be the following:
+    </p>
+    <ul>
+      <li><b>Desktop</b> (for devices with <code>min width: 992</code>)</li>
+      <li><b>Tablet</b> (for devices with <code>min width: 768 and max width: 991</code>)</li>
+      <li>
+        <b>TabletAndBelow</b> (for devices with <code>max width: 991</code>, that is taking into
+        consideration tablets and mobile devices)
+      </li>
+      <li><b>Mobile</b> (for devices with <code>max width: 767</code>)</li>
+      <li>
+        <b>NotMobile</b> (for devices that don't comply with the requirements specified in Mobile)
+      </li>
+    </ul>
+    <p>
+      These components describe a conditional rendering based on the media the page in being
+      rendered.
+    </p>
+    <p>Where we had:</p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">return</span> (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Responsive</span> <span class="hljs-attr">as</span>=<span class="hljs-string">{Menu}</span> <span class="hljs-attr">secondary</span> <span class="hljs-attr">stackable</span> <span class="hljs-attr">minWidth</span>=<span class="hljs-string">{Responsive.onlyTablet.minWidth}</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://decentraland.org&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Logo</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    {this.renderLeftMenu()}
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Responsive</span>&gt;</span></span>
+)
+</code></pre>
+    <pre><code class="language-tsx"><span class="hljs-keyword">return</span> (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Responsive</span> {<span class="hljs-attr">...Responsive.onlyMobile</span>} <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-mobile-menu&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://decentraland.org&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Logo</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Header</span>
+      <span class="hljs-attr">size</span>=<span class="hljs-string">&quot;small&quot;</span>
+      <span class="hljs-attr">className</span>=<span class="hljs-string">{</span>`<span class="hljs-attr">dcl</span> <span class="hljs-attr">active-page</span> ${<span class="hljs-attr">this.state.toggle</span> ? &quot;<span class="hljs-attr">caret-up</span>&quot; <span class="hljs-attr">:</span> &quot;<span class="hljs-attr">caret-down</span>&quot;}`}
+      <span class="hljs-attr">onClick</span>=<span class="hljs-string">{this.handleToggle}</span>
+    &gt;</span>
+      {activePage}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Header</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Responsive</span>&gt;</span></span>
+)
+</code></pre>
+    <p>We now have:</p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">return</span> (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">NotMobile</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Menu</span> <span class="hljs-attr">secondary</span> <span class="hljs-attr">stackable</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://decentraland.org&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Logo</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      {this.renderLeftMenu()}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Menu</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">NotMobile</span>&gt;</span></span>
+)
+</code></pre>
+    <pre><code class="language-tsx"><span class="hljs-keyword">return</span> (
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Mobile</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-mobile-menu&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;dcl navbar-logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://decentraland.org&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Logo</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Header</span>
+        <span class="hljs-attr">size</span>=<span class="hljs-string">&quot;small&quot;</span>
+        <span class="hljs-attr">className</span>=<span class="hljs-string">{</span>`<span class="hljs-attr">dcl</span> <span class="hljs-attr">active-page</span> ${<span class="hljs-attr">this.state.toggle</span> ? &quot;<span class="hljs-attr">caret-up</span>&quot; <span class="hljs-attr">:</span> &quot;<span class="hljs-attr">caret-down</span>&quot;}`}
+        <span class="hljs-attr">onClick</span>=<span class="hljs-string">{this.handleToggle}</span>
+      &gt;</span>
+        {activePage}
+      <span class="hljs-tag">&lt;/<span class="hljs-name">Header</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Mobile</span>&gt;</span></span>
+)
+</code></pre>
+    <p>
+      And, alongside these components, as explained before, we're exposing the following set of
+      hooks:
+    </p>
+    <ul>
+      <li><b>useDesktopMediaQuery</b></li>
+      <li><b>useTabletMediaQuery</b></li>
+      <li><b>useTabletAndBelowMediaQuery</b></li>
+      <li><b>useMobileMediaQuery</b></li>
+      <li><b>useNotMobileMediaQuery</b></li>
+    </ul>
+    <p>Which return true if the device is the one defined as the name of the hook.</p>
+    <p>
+      These types of hooks will provide us with newer functionality, being able to customize small
+      portions of our code instead of forking our components into two.
+    </p>
+    <p>As an example, we can apply certain styles by simply:</p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">const</span> isMobile = <span class="hljs-title function_">useMobileMediaQuery</span>()
+<span class="hljs-keyword">const</span> classes = isMobile ? <span class="hljs-string">&quot;dcl mobile&quot;</span> : <span class="hljs-string">&quot;dcl&quot;</span>
+<span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">{classes}</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+</code></pre>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client. The React-based UI dependencies described here are no longer
+      applicable, as the new explorer client (decentraland/unity-explorer) uses native Unity UI
+      instead of React.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

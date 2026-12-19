@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Explorer Settings Panel Architecture</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-20" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-20" />
+    <meta property="og:title" content="Explorer Settings Panel Architecture" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-20: Explorer Settings Panel Architecture</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-12-11T00:00:00.000Z">2020-12-11</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-20"
+              >https://adr.decentraland.org/adr/ADR-20</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-20-explorer-settings-panel-architecture.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-20-explorer-settings-panel-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-20-explorer-settings-panel-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="motivation" class="anchor" aria-hidden="true" href="#motivation"></a>Motivation</h2>
+    <p>
+      The idea is to replace the implementation of the old <code>SettingsHUD</code> with a new
+      architecture based on 4 independent concepts: <b>Panel</b>, <b>Sections</b>,
+      <b>Widgets</b> and <b>Controls</b>.
+    </p>
+    <ul>
+      <li>
+        There will only exists one <code>PANEL</code> and will contain one or more
+        <code>SECTIONS</code>.
+      </li>
+      <li>A <code>SECTION</code> will contain one or more <code>WIDGETS</code>.</li>
+      <li>A <code>WIDGET</code> will contain one or more <code>CONTROLS</code>.</li>
+    </ul>
+    <p>This new philosophy would lead to the following advantages:</p>
+    <ul>
+      <li>Making it easier to create new settings into the HUD.</li>
+      <li>Making it easier to change the sorting of the settings in the HUD.</li>
+      <li>Making it easier to test the different settings features.</li>
+      <li>
+        Standardizing the implementation of all settings and make the code scalable and easier to
+        understand.
+      </li>
+    </ul>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>The new Settings ecosystem is divided into the modules defined in the next example image:</p>
+    <p><img src="resources/ADR-20/NewSettingsScheme.png" alt="image" /></p>
+    <h2><a id="modules" class="anchor" aria-hidden="true" href="#modules"></a>Modules</h2>
+    <h3>
+      <a
+        id="dcl.settingspanelhud.panel"
+        class="anchor"
+        aria-hidden="true"
+        href="#dcl.settingspanelhud.panel"
+      ></a
+      >DCL.SettingsPanelHUD.Panel
+    </h3>
+    <p>
+      There will be only one <code>PANEL</code> module (it will be the own
+      <code>SettingsPanelHUD</code>) and will represent the container for all the
+      <code>SECTIONS</code> that will exist as children.
+    </p>
+    <h4>
+      <a id="responsibilities" class="anchor" aria-hidden="true" href="#responsibilities"></a
+      >Responsibilities
+    </h4>
+    <ul>
+      <li>
+        Instantiate and configure all the menu buttons (as a vertical layout) into the HUD menu.
+      </li>
+      <li>Instantiate all the <code>SECTION</code> associated with each menu button.</li>
+      <li>Manage the visibility of the <code>SECTIONS</code>.</li>
+    </ul>
+    <h3>
+      <a id="main-classes" class="anchor" aria-hidden="true" href="#main-classes"></a>Main classes
+    </h3>
+    <ul>
+      <li><b>SettingsPanelModel</b> : ScriptableObject</li>
+      <li><b>SettingsPanelHUDView</b> : MonoBehaviour</li>
+      <li><b>SettingsPanelHUDController</b> : IHUD, ISettingsPanelHUDController</li>
+      <li><b>ISettingsPanelHUDController</b></li>
+    </ul>
+    <h3>
+      <a
+        id="dcl.settingspanelhud.sections"
+        class="anchor"
+        aria-hidden="true"
+        href="#dcl.settingspanelhud.sections"
+      ></a
+      >DCL.SettingsPanelHUD.Sections
+    </h3>
+    <p>
+      There could be several <code>SECTION</code> modules and will represent the container for all
+      the <code>WIDGETS</code> that will exist as children.
+    </p>
+    <h4>
+      <a id="responsibilities" class="anchor" aria-hidden="true" href="#responsibilities"></a
+      >Responsibilities
+    </h4>
+    <ul>
+      <li>
+        Instantiate all the <code>WIDGETS</code> (as a vertical layout) into each
+        <code>SECTION</code>.
+      </li>
+    </ul>
+    <h4>
+      <a id="main-classes" class="anchor" aria-hidden="true" href="#main-classes"></a>Main classes
+    </h4>
+    <ul>
+      <li><b>SettingsSectionModel</b> : ScriptableObject</li>
+      <li><b>SettingsButtonEntry</b> : MonoBehaviour</li>
+      <li><b>SettingsSectionView</b> : MonoBehaviour, ISettingsSectionView</li>
+      <li><b>ISettingsSectionView</b></li>
+      <li><b>SettingsSectionController</b> : ScriptableObject, ISettingsSectionController</li>
+      <li><b>ISettingsSectionController</b></li>
+    </ul>
+    <h3>
+      <a
+        id="dcl.settingspanelhud.widgets"
+        class="anchor"
+        aria-hidden="true"
+        href="#dcl.settingspanelhud.widgets"
+      ></a
+      >DCL.SettingsPanelHUD.Widgets
+    </h3>
+    <p>
+      There could be several <code>WIDGET</code> modules and will represent the container for all
+      the <code>CONTROLS</code> modules that will exist as children.
+    </p>
+    <h4>
+      <a id="responsibilities" class="anchor" aria-hidden="true" href="#responsibilities"></a
+      >Responsibilities
+    </h4>
+    <ul>
+      <li>
+        Instantiate and initialize all the <code>CONTROLS</code> (in several vertical layouts) into
+        each <code>WIDGET</code>.
+      </li>
+    </ul>
+    <h4>
+      <a id="main-classes" class="anchor" aria-hidden="true" href="#main-classes"></a>Main classes
+    </h4>
+    <ul>
+      <li><b>SettingsWidgetModel</b> : ScriptableObject</li>
+      <li><b>SettingsWidgetView</b> : MonoBehaviour, ISettingsWidgetView</li>
+      <li><b>ISettingsSectionView</b></li>
+      <li><b>SettingsWidgetController</b> : ScriptableObject, ISettingsWidgetController</li>
+      <li><b>ISettingsWidgetController</b></li>
+    </ul>
+    <h3>
+      <a
+        id="dcl.settingspanelhud.controls"
+        class="anchor"
+        aria-hidden="true"
+        href="#dcl.settingspanelhud.controls"
+      ></a
+      >DCL.SettingsPanelHUD.Controls
+    </h3>
+    <p>
+      There could be several <code>CONTROL</code> modules and will represent the implementations of
+      each specific setting (for example: a slider for a volume, a checkbox for activate/deactivate
+      some option, etc.).
+    </p>
+    <h4>
+      <a id="responsibilities" class="anchor" aria-hidden="true" href="#responsibilities"></a
+      >Responsibilities
+    </h4>
+    <ul>
+      <li>Execute the specific logic of each settings control.</li>
+    </ul>
+    <h4>
+      <a id="main-classes" class="anchor" aria-hidden="true" href="#main-classes"></a>Main classes
+    </h4>
+    <ul>
+      <li><b>SettingsControlModel</b> : ScriptableObject</li>
+      <li><b>SettingsControlView</b> : MonoBehaviour, ISettingsControlView</li>
+      <li><b>ISettingsControlView</b></li>
+      <li><b>SettingsControlController</b> : ScriptableObject</li>
+    </ul>
+    <h2>
+      <a
+        id="configuration-for-the-end-user"
+        class="anchor"
+        aria-hidden="true"
+        href="#configuration-for-the-end-user"
+      ></a
+      >Configuration for the end-user
+    </h2>
+    <p>
+      Finally the whole configuration of the <code>SettingsPanelHUD</code> involves the next
+      Scriptable Objects:
+    </p>
+    <h3>
+      <a
+        id="settings-panel-configuration-so-only-one-asset"
+        class="anchor"
+        aria-hidden="true"
+        href="#settings-panel-configuration-so-only-one-asset"
+      ></a
+      >Settings Panel configuration SO (only one asset)
+    </h3>
+    <p>
+      It includes a list of <code>SECTIONS</code> (represented by the “SettingsSectionModel” model)
+      that will be part of the settings main panel. These <code>SECTIONS</code> will be
+      automatically instantiated into the HUD at the beginning of its life-cycle.
+    </p>
+    <h3>
+      <a
+        id="sections-configuration-so-s-there-may-be-several-asset"
+        class="anchor"
+        aria-hidden="true"
+        href="#sections-configuration-so-s-there-may-be-several-asset"
+      ></a
+      >Sections configuration SO’s (there may be several asset)
+    </h3>
+    <p>
+      It includes all the needed information for a <code>SECTION</code> and a list of
+      <code>WIDGETS</code> (represented by the “SettingsWidgetModel” model) that will be part of
+      this <code>SECTION</code>. These widgets will be automatically instantiated into the HUD at
+      the beginning of its life-cycle.
+    </p>
+    <h3>
+      <a
+        id="widget-configuration-so-s-there-may-be-several-asset"
+        class="anchor"
+        aria-hidden="true"
+        href="#widget-configuration-so-s-there-may-be-several-asset"
+      ></a
+      >Widget configuration SO’s (there may be several asset)
+    </h3>
+    <p>
+      It includes all the needed information for a <code>WIDGET</code> and a list of
+      <code>CONTROLS</code> (represented by the “SettingsControlModel” model) that will be part of
+      this <code>WIDGET</code>. These <code>CONTROLS</code> will be automatically instantiated into
+      the HUD at the beginning of its life-cycle.
+    </p>
+    <h3>
+      <a
+        id="control-configuration-so-s-there-may-be-several-asset"
+        class="anchor"
+        aria-hidden="true"
+        href="#control-configuration-so-s-there-may-be-several-asset"
+      ></a
+      >Control configuration SO’s (there may be several asset)
+    </h3>
+    <p>It includes all the needed information for a <code>CONTROL</code>.</p>
+    <h2>
+      <a id="uml-diagram" class="anchor" aria-hidden="true" href="#uml-diagram"></a>UML Diagram
+    </h2>
+    <p>
+      <img
+        src="resources/ADR-20/NewSettingsHUD_UML.svg"
+        alt="resources/ADR-20/NewSettingsHUD_UML.svg"
+      />
+    </p>
+    <h2><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h2>
+    <p>The main benefits of this architecture are:</p>
+    <ul>
+      <li>We will be able to develop settings <code>CONTROLS</code> faster.</li>
+      <li>
+        We will be able to change the sorting of each configuration module without the dependency of
+        the art team and without the necessity of changing any visual prefab, because all the
+        configurations are embedded in serialized assets (Scriptable Objects)
+      </li>
+      <li>It will be easier to test each setting feature in an independent way.</li>
+      <li>The system is scalable and flexible enough for future changes in the HUD.</li>
+    </ul>
+    <h2>
+      <a
+        id="how-to-add-a-new-settings-control-in-the-hud"
+        class="anchor"
+        aria-hidden="true"
+        href="#how-to-add-a-new-settings-control-in-the-hud"
+      ></a
+      >How To: Add a new settings control in the HUD
+    </h2>
+    <h3>
+      <a
+        id="1.-create-the-specific-controller"
+        class="anchor"
+        aria-hidden="true"
+        href="#1.-create-the-specific-controller"
+      ></a
+      >1. Create the specific controller
+    </h3>
+    <ul>
+      <li>
+        Go to the folder
+        <code
+          >Assets\Scripts\MainScripts\DCL\Controllers\Settings\SettingsControllers\SpecificControllers</code
+        >
+        and create a new controller class called <code>{control name}ControlController</code>.
+      </li>
+      <li>Make the class inherit from <code>SettingsControlController</code>.</li>
+      <li>
+        Add the header
+        <code
+          >[CreateAssetMenu(menuName = &quot;Settings/Controllers/Controls/{control name}&quot;,
+          fileName = &quot;{control name}ControlController&quot;)]</code
+        >.
+      </li>
+      <li>
+        Override the next mandatory methods from <code>SettingsControlController</code>:
+        <ul>
+          <li>
+            <code>object GetStoredValue()</code>: It should return the stored value of the control.
+            The return value should be a bool (for toggle controls), a float (for slider controls)
+            or an int (for spin-box controls).
+          </li>
+          <li>
+            <code>void UpdateSetting(object newValue)</code>: It should contain the specific logic
+            for the settings control that will be triggered when the its state changes. The received
+            <code>newValue</code> is the new state and can be a bool (for toggle controls), a float
+            (for slider controls) or an int (for spin-box controls).
+          </li>
+        </ul>
+      </li>
+      <li>
+        If you neeed it, you can also override these other optional methods from
+        <code>SettingsControlController</code>:
+        <ul>
+          <li>
+            <code>void Initialize(ISettingsControlView settingsControlView)</code>: This is the
+            place where you will be able to initialize anything you need for the control behaviour.
+          </li>
+          <li>
+            <code>void OnDestroy()</code>: The logic put here will be triggered when the control is
+            destroyed.
+          </li>
+        </ul>
+      </li>
+      <li>
+        Available fields that you can use from <code>SettingsControlController</code>:
+        <ul>
+          <li>
+            <code>currentGeneralSettings</code>: This field will access to the general settings
+            currently stored in the <code>Setting</code> singleton class.
+          </li>
+          <li>
+            <code>currentQualitySetting</code>: This field will access to the quality settings
+            currently stored in the <code>Setting</code> singleton class.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h4><a id="example" class="anchor" aria-hidden="true" href="#example"></a>Example</h4>
+    <pre><code class="language-csharp"><span class="hljs-keyword">using</span> DCL.SettingsController;
+<span class="hljs-keyword">using</span> UnityEngine;
+<span class="hljs-keyword">using</span> UnityEngine.Rendering.Universal;
+
+<span class="hljs-keyword">namespace</span> <span class="hljs-title">DCL.SettingsControls</span>
+{
+    [<span class="hljs-meta">CreateAssetMenu(menuName = <span class="hljs-string">&quot;Settings/Controllers/Controls/Bloom&quot;</span>, fileName = <span class="hljs-string">&quot;BloomControlController&quot;</span>)</span>]
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">BloomControlController</span> : <span class="hljs-title">ToggleSettingsControlController</span>
+    {
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">override</span> <span class="hljs-built_in">object</span> <span class="hljs-title">GetStoredValue</span>()</span>
+        {
+            <span class="hljs-keyword">return</span> currentQualitySetting.bloom;
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">UpdateSetting</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> newValue</span>)</span>
+        {
+            <span class="hljs-comment">// Code related to store the setting value in our Settings class</span>
+            currentQualitySetting.bloom = (<span class="hljs-built_in">bool</span>)newValue;
+
+            <span class="hljs-comment">// Code related to apply the setting</span>
+            <span class="hljs-keyword">if</span> (QualitySettingsReferences.i.postProcessVolume)
+            {
+                <span class="hljs-keyword">if</span> (QualitySettingsReferences.i.postProcessVolume.profile.TryGet&lt;Bloom&gt;(<span class="hljs-keyword">out</span> Bloom bloom))
+                {
+                    bloom.active = currentQualitySetting.bloom;
+                }
+            }
+        }
+    }
+}
+</code></pre>
+    <h3>
+      <a
+        id="2.-serialize-the-new-controller"
+        class="anchor"
+        aria-hidden="true"
+        href="#2.-serialize-the-new-controller"
+      ></a
+      >2. Serialize the new controller
+    </h3>
+    <ul>
+      <li>Go to the folder <code>SettingsPanelHUD\Resources\Controls</code>.</li>
+      <li>
+        Open the menu
+        <code>Assets -&gt; Create -&gt; Settings -&gt; Controllers -&gt; Controls</code> and choose
+        your new controller created.
+      </li>
+      <li>Put a name to the created asset: <code>{control name}ControlController</code>.</li>
+    </ul>
+    <p><img src="resources/ADR-20/SerializedControlController.png" alt="image" /></p>
+    <h3>
+      <a
+        id="3.-create-the-configuration-asset-of-the-control"
+        class="anchor"
+        aria-hidden="true"
+        href="#3.-create-the-configuration-asset-of-the-control"
+      ></a
+      >3. Create the configuration asset of the control
+    </h3>
+    <ul>
+      <li>Go to the folder <code>SettingsPanelHUD\Configuration\Controls</code>.</li>
+      <li>
+        Open the menu
+        <code>Assets -&gt; Create -&gt; Settings -&gt; Configuration -&gt; Controls</code> and
+        choose one of the available type of controls: Toggle, Slider or Spin-Box.
+      </li>
+      <li>Put a name to the created asset: <code>{control name}ControlConfiguration</code>.</li>
+      <li>
+        Configure the asset with all the needed info for the new control (title, view, controller,
+        etc.)
+      </li>
+    </ul>
+    <p>
+      <img src="resources/ADR-20/ControlConfiguration1.png" alt="image" />
+      <img src="resources/ADR-20/ControlConfiguration2.png" alt="image" />
+    </p>
+    <h3>
+      <a
+        id="4.-add-the-new-control-to-the-settings-panel"
+        class="anchor"
+        aria-hidden="true"
+        href="#4.-add-the-new-control-to-the-settings-panel"
+      ></a
+      >4. Add the new control to the Settings Panel
+    </h3>
+    <ul>
+      <li>Go to the folder <code>SettingsPanelHUD\Configuration\Widgets</code>.</li>
+      <li>Select the <code>WIDGET</code> where you want to put the new control.</li>
+      <li>Add the configuration asset created in the step 3 in the column where you prefeer.</li>
+    </ul>
+    <p>
+      <img src="resources/ADR-20/WidgetConfiguration1.png" alt="image" />
+      <img src="resources/ADR-20/WidgetConfiguration2.png" alt="image" />
+    </p>
+    <p>
+      And it is all! When you run the application, you will notice that the
+      <code>SettingsPanelHUD</code> will have created your new control in the correct place.
+    </p>
+    <p>
+      <b>NOTE</b>: For more examples of controls, you can take a look to all the controllers that we
+      currently have in the folder
+      <code
+        >Assets\Scripts\MainScripts\DCL\Controllers\Settings\SettingsControllers\SpecificControllers</code
+      >.
+    </p>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Santi Andrade</li>
+    </ul>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The ScriptableObject-based Settings Panel
+      architecture described here has been replaced by a new MVC-based UI system in the new explorer
+      client (decentraland/unity-explorer).
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

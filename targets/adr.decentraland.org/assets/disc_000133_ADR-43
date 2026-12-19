@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Catalyst API and Protocol refinement</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-43" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-43" />
+    <meta property="og:title" content="Catalyst API and Protocol refinement" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-43: Catalyst API and Protocol refinement</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-11-09T00:00:00.000Z">2021-11-09</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-43"
+              >https://adr.decentraland.org/adr/ADR-43</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-43-catalyst-api-refinment.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-43-catalyst-api-refinment.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-43-catalyst-api-refinment.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p>
+      The <a href="https://decentraland.github.io/catalyst-api-specs/">Catalyst API</a> has been
+      evolving and adding different functionalities, endpoints and parameters as needed by the
+      evolving platform requirements. Because of this needs, some changes while good decissions at
+      the moment to unblock features, were not thought hollistically or now they may be causing too
+      much unneded Data Transfer cost or have room for perfomance improvement for the Catalysts core
+      processes like Bootstrapping and Synchronization.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      After reviewing the Catalyst API we defined a set of changes to clean up and close a first
+      version of the Catalyst Protocol. The changes that will be described below will enable us to:
+    </p>
+    <ul>
+      <li>
+        Reduce Data Transfer cost by only narrow down the response bodies to only return the needed
+        information
+      </li>
+      <li>
+        Reduce public API complexity by hiding endpoints that are only inteended for
+        troubleshooting, this will also reduce hits to endpoints that should not be used externally
+      </li>
+      <li>
+        Improve the Catalyst bootstrapping and synchronization time by reducing the amount of
+        request and information recieved for the synchronization
+      </li>
+      <li>Do a more efficient use of the DB</li>
+      <li>Open the door to create new Catalyst implementation based on this protocol definition</li>
+    </ul>
+    <p>List of API changes:</p>
+    <p>
+      Deprecated endpoints won't be part of the Catalyst Protocol definition but we may keep some of
+      them as internal troubleshooting tools, these endpoints will require a key in order to be
+      used. Those endpoints that will be removed from the Protocol but remain available for internal
+      use, have the <code>SECURE</code> tag in the change description.
+    </p>
+    <p>Endpoints not mentioned in the following list will not suffer any change.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Deprecate YES/NO</th>
+          <th>Change Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/content/deployments</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: This endpoint consumes DB resources inefficiently as it's
+            equivalent to a SELECT ALL. This endpoint also has a complex UX with the application of
+            many filters and a lot of parameters. We are going to tag this as TROUBLESHOOTING and
+            add 2 new endpoints: one to retrieve the list of all pointers and another to retrieve
+            the history of a given list of pointers. Catalyst synchronization will be done using
+            <code>/snapshots</code> and <code>/pointer-changes</code>.
+          </td>
+        </tr>
+        <tr>
+          <td><code>/content/pointers/{entityType}</code></td>
+          <td>New endpoint</td>
+          <td>
+            Given an entity type (scene, wearables) this endpoint returns the list of all the
+            pointers paginated
+          </td>
+        </tr>
+        <tr>
+          <td><code>/content/pointers/{entityType}/history?pointer=0,0&amp;pointer=1,1</code></td>
+          <td>New endpoint</td>
+          <td>
+            Given a list of pointers of the specified entity type, returns the history of
+            deployments
+          </td>
+        </tr>
+        <tr>
+          <td><code>/contents/{hashId}/active-entities</code></td>
+          <td>NO</td>
+          <td>
+            <code>SECURE</code>: Change resource to <code>/entities</code> and include a parameter
+            to expand it's functionality in order to be able to retrieve inactive entities
+          </td>
+        </tr>
+        <tr>
+          <td><code>/content/failed-deployments</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: This endpoint should be removed from the public API, and only be
+            used with a key for the Catalyst Monitor and for troubleshooting or the auto-fix
+            deployments functionality
+          </td>
+        </tr>
+        <tr>
+          <td><code>/lambdas/health</code></td>
+          <td>NO</td>
+          <td>
+            We need to add more information like the Unhealthy message. Currently you get an
+            unhealthy state and no information about why the service is unhealthy
+          </td>
+        </tr>
+        <tr>
+          <td><code>/lambdas/contentv2/scenes</code></td>
+          <td>YES</td>
+          <td>
+            Do we need the v2? this endpoint should be generic to retrieve the list of scenes of a
+            given coordinates
+          </td>
+        </tr>
+        <tr>
+          <td><code>/lambdas/contentv2/parcel_info</code></td>
+          <td>YES</td>
+          <td>
+            The information provided by this endpoint is presnet in
+            <code>/content/entities/{entityType}?id={cid}</code>. We are going to add some filters
+            to the existing endpoint to help you select which part of the entity you want to
+            retrieve, e.g. content, metadata
+          </td>
+        </tr>
+        <tr>
+          <td><code>/lambdas/contentv2/contents/{cid}</code></td>
+          <td>YES</td>
+          <td>
+            There are old entities v2 that are still requested and may still be valid. We need to
+            see if we can update these entities and deprecate this endpoint
+          </td>
+        </tr>
+        <tr>
+          <td><code>/lambdas/crypto/validate-signature</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: This should be done with a library in the client side. Add a new
+            lambda to return the Graph URL that we are using or add this information to the
+            <code>/lambdas/contracts/servers</code> endpoint
+          </td>
+        </tr>
+        <tr>
+          <td><code>/comms/islands</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: Remove from the public API and add a key to use this information
+            for troubleshooting
+          </td>
+        </tr>
+        <tr>
+          <td><code>/comms/islands/{islandId}</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: Remove from the public API and add a key to use this information
+            for troubleshooting
+          </td>
+        </tr>
+        <tr>
+          <td><code>/comms/peers</code></td>
+          <td>YES</td>
+          <td>
+            <code>SECURE</code>: Remove from the public API and add a key to use this information
+            for troubleshooting
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h1><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h1>
+    <p>Rejected by DAO</p>
+    <h1>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h1>
+    <p>
+      <code>/deployments</code>: We are not aware if this endpoint is being used for anything else
+      besides the Catalyst synchronization and bootstrapping processes.
+    </p>
+    <p>
+      The <code>fetchAllDeployments</code> method from the
+      <a href="https://github.com/decentraland/catalyst-client">Catalyst Client</a> will only be
+      available to be used by the Catalyst Servers in order to sync all the Content Service history.
+    </p>
+    <p>The rest of the changes should not cause any impact on the Catalyst clients</p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Withdrawn
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

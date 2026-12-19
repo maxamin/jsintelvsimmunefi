@@ -1,0 +1,72 @@
+2026-10-12T01:07:55Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T01:07:55Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T01:07:55Z [INFO] Crawl scope anchored to authorized scope: app.superbots.finance
+2026-10-12T01:07:55Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T01:07:58Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/assets/services.txt
+2026-10-12T01:07:58Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T01:07:58Z [INFO] Seed https://app.superbots.finance resolved to https://app.superbots.finance/
+2026-10-12T01:07:58Z [INFO] Crawl scope (registered domains): app.superbots.finance
+2026-10-12T01:07:59Z [INFO] Crawling with katana (depth 5)
+2026-10-12T01:07:59Z [INFO] Verbose crawl of: https://app.superbots.finance/
+/root/jsintel/modules/crawler.sh: line 170: 1026824 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-12T01:14:19Z [INFO] Crawler saw 26 total URLs before asset filtering
+  crawled: https://app.superbots.finance/
+  crawled: https://app.superbots.finance/js/chunk-cbc39826.a8f88f97.js
+  crawled: https://app.superbots.finance/js/SuperVaultDetails.c9d012e9.js
+  crawled: https://app.superbots.finance/js/Tracker.e7e5874b.js
+  crawled: https://app.superbots.finance/css/chunk-129966d0.8fc536e9.css
+  crawled: https://app.superbots.finance/css/Tracker.8e826086.css
+  crawled: https://app.superbots.finance/css/VaultsDetails.82a7b190.css
+  crawled: https://app.superbots.finance/css/SuperVaultDetails.e12b2eae.css
+  crawled: https://app.superbots.finance/css/MonetemPool.f073e927.css
+  crawled: https://app.superbots.finance/js/SuperVault.90a794fd.js
+  crawled: https://app.superbots.finance/js/chunk-129966d0.a8a162a7.js
+  crawled: https://app.superbots.finance/css/BuyUbxn.39ce7c87.css
+  crawled: https://app.superbots.finance/css/chunk-cbc39826.2980224a.css
+  crawled: https://app.superbots.finance/css/Vaults.a3574f12.css
+  crawled: https://app.superbots.finance/css/Staking.d74a9684.css
+  crawled: https://app.superbots.finance/js/BuyUbxn.cb06f1d1.js
+  crawled: https://app.superbots.finance/js/Staking.aa5ef98f.js
+  crawled: https://app.superbots.finance/css/SuperVault.483a69a0.css
+  crawled: https://app.superbots.finance/js/MonetemPool~Staking.731322e3.js
+  crawled: https://app.superbots.finance/js/VaultsDetails.04b9f143.js
+  crawled: https://app.superbots.finance/js/MonetemPool.01b0e744.js
+  crawled: https://app.superbots.finance/js/Vaults.8a17b7ed.js
+  crawled: https://app.superbots.finance/js/app.3b01e501.js
+  crawled: https://app.superbots.finance/js/blockchain-data/mbxn-merkledata/
+  crawled: https://app.superbots.finance/css/app.0fad9ed4.css
+  crawled: https://app.superbots.finance/js/chunk-vendors.eff29c5c.js
+2026-10-12T01:14:19Z [INFO] Crawler discovered 15 candidate assets
+2026-10-12T01:14:20Z [INFO] Classified 28 assets
+2026-10-12T01:14:28Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T01:15:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports
+2026-10-12T01:15:45Z [INFO] Discovery round 1: fetched 12 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T01:16:19Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports
+2026-10-12T01:16:19Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-12T01:16:19Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T01:16:20Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T01:16:24Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.superbots.finance)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance [scope=['app.superbots.finance']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 183 finding(s); 32 in-scope path(s); 18409 candidate(s); 18409 request(s); 3 interesting; 0 error(s).
+INFO   api        8991 candidate(s)
+INFO   directory  1934 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports/fuzz.json
+2026-10-12T01:48:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports/fuzz.json
+2026-10-12T01:48:29Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.superbots.finance)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.superbots.finance", "top_score": 1299}
+2026-10-12T01:48:32Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.superbots.finance/reports (see triage.html)

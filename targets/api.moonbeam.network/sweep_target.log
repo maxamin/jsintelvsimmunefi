@@ -1,0 +1,90 @@
+2026-10-11T14:02:40Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T14:02:40Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T14:02:40Z [INFO] Crawl scope anchored to authorized scope: api.moonbeam.network
+2026-10-11T14:02:40Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T14:02:43Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/assets/services.txt
+2026-10-11T14:02:43Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T14:02:46Z [INFO] Seed https://api.moonbeam.network resolved to https://api.moonbeam.network/
+2026-10-11T14:02:46Z [INFO] Crawl scope (registered domains): api.moonbeam.network
+2026-10-11T14:02:46Z [INFO] Crawling with katana (depth 5)
+2026-10-11T14:02:46Z [INFO] Verbose crawl of: https://api.moonbeam.network/
+2026-10-11T14:03:39Z [INFO] Crawler saw 42 total URLs before asset filtering
+  crawled: https://api.moonbeam.network/
+  crawled: https://api.moonbeam.network/_next/static/chunks/3882djp8lelxr.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/2o96w5n_-pzhb.css
+  crawled: https://api.moonbeam.network/_next/static/chunks/14mrh2-p_w84d.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/turbopack-3o6w2d5r5sukt.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/3yiddnbtmgj46.js
+  crawled: https://api.moonbeam.network/privacy
+  crawled: https://api.moonbeam.network/_next/static/chunks/2gsh85n8gz8mh.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/27jktro2p5rq9.js
+  crawled: https://api.moonbeam.network/news
+  crawled: https://api.moonbeam.network/whitepaper
+  crawled: https://moonbeam.network/og.png%5C
+  crawled: https://api.moonbeam.network/_next/static/chunks/0tg30y8ikleph.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/043omadnm5n6n.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/0-k_nw0ehds_k.js
+  crawled: https://api.moonbeam.network/docs/skills
+  crawled: https://api.moonbeam.network/docs/decoder
+  crawled: https://api.moonbeam.network/docs/adapters
+  crawled: https://api.moonbeam.network/docs/state-machine
+  crawled: https://api.moonbeam.network/docs/assurance
+  crawled: https://api.moonbeam.network/docs
+  crawled: https://api.moonbeam.network/_next/static/chunks/2ufaxycwxr8fu.css
+  crawled: https://api.moonbeam.network/_next/static/chunks/0cz1d0mv5g_q7.js
+  crawled: https://api.moonbeam.network/guidelines
+  crawled: https://api.moonbeam.network/docs/product
+  crawled: https://api.moonbeam.network/docs/partners
+  crawled: https://api.moonbeam.network/_next/static/chunks/2nykiepra7i1k.js
+  crawled: https://api.moonbeam.network/docs/join
+  crawled: https://api.moonbeam.network/docs/sdk
+  crawled: https://api.moonbeam.network/_next/static/chunks/Next.js
+  crawled: https://api.moonbeam.network/api/beacon
+  crawled: https://api.moonbeam.network/_next/static/chunks/2ytzpralncptv.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/2ozxpasgp7amf.js
+  crawled: https://api.moonbeam.network/news/moonbeam-strategic-update-moonbeam-network-relaunches-on-base
+  crawled: https://moonbeam.network/whitepaper/ko
+  crawled: https://api.moonbeam.network/news/moonriver-strategic-update-movr-is-migrating-to-base
+  crawled: https://api.moonbeam.network/_next/static/chunks/1-s-c27nr-cyf.js
+  crawled: https://api.moonbeam.network/_next/static/chunks/13zjb-ie5m62u.js
+  crawled: https://migrate.portal.moonbeam.network/migrator%5Cu003c/a%5Cu003e
+  crawled: https://migrate.portal.moonbeam.network/migrator%5C
+  crawled: https://migrate.portal.moonbeam.network/migrator
+  crawled: https://forum.moonbeam.network
+2026-10-11T14:03:39Z [INFO] Crawler discovered 22 candidate assets
+2026-10-11T14:03:40Z [INFO] Classified 38 assets
+2026-10-11T14:03:47Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T14:03:52Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports
+2026-10-11T14:04:39Z [INFO] Discovery round 1: fetched 21 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T14:04:44Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports
+2026-10-11T14:04:44Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T14:04:44Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T14:04:45Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T14:04:50Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.moonbeam.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network [scope=['api.moonbeam.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+WARNING Candidate cap 20000 reached; spread across 3 host(s)
+INFO Read 753 finding(s); 48 in-scope path(s); 20000 candidate(s); 20000 request(s); 647 interesting; 4312 error(s).
+INFO   api        1613 candidate(s)
+INFO   directory  9000 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4903 candidate(s)
+INFO   js         3000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports/fuzz.json
+2026-10-11T15:08:55Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports/fuzz.json
+2026-10-11T15:08:55Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "api.moonbeam.network", "top_score": 220}
+2026-10-11T15:08:58Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.moonbeam.network/reports (see triage.html)

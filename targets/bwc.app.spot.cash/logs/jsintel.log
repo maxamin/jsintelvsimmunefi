@@ -1,0 +1,24 @@
+2026-10-14T09:09:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T09:09:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T09:09:33Z [INFO] Crawl scope anchored to authorized scope: bwc.app.spot.cash
+2026-10-14T09:09:33Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-14T09:09:36Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bwc.app.spot.cash/assets/services.txt
+2026-10-14T09:09:36Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T09:09:37Z [INFO] Seed https://bwc.app.spot.cash resolved to https://bwc.app.spot.cash/
+2026-10-14T09:09:37Z [INFO] Crawl scope (registered domains): bwc.app.spot.cash
+2026-10-14T09:09:37Z [INFO] Crawling with katana (depth 5)
+2026-10-14T09:09:37Z [INFO] Verbose crawl of: https://bwc.app.spot.cash/
+2026-10-14T09:09:49Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-14T09:09:49Z [INFO] Crawler discovered 1 candidate assets
+2026-10-14T09:09:49Z [INFO] Classified 1 assets
+2026-10-14T09:09:55Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bwc.app.spot.cash/reports/assets.json
+2026-10-14T09:09:55Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bwc.app.spot.cash/reports
+2026-10-14T09:09:56Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-14T09:09:56Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T09:09:57Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-14T09:10:08Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bwc.app.spot.cash)
+2026-10-14T09:10:10Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bwc.app.spot.cash/reports/fuzz.json
+2026-10-14T09:10:10Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bwc.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T09:10:13Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bwc.app.spot.cash/reports (see triage.html)

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Introducing Homora V2 on Optimism, Integrating with Uniswap V3</title>
+    <link rel="stylesheet" href="https://blog.alphaventuredao.io/assets/built/screen.css?v=E-mIQxkma_x9qtqP">
+
+    <link rel="icon" href="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w256h256/2023/04/Alpha-Token-1--2-.png" type="image/png">
+    <link rel="canonical" href="https://blog.alphaventuredao.io/introducing-homora-v2-on-optimism-integrating-with-uniswap-v3/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Alpha Venture DAO (Previously Alpha Finance Lab) ">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Introducing Homora V2 on Optimism, Integrating with Uniswap V3">
+    <meta property="og:description" content="&gt; Homora V2 has officially launched on Optimism! 
+As the first in-house product by Alpha Venture DAO [http://alphaventuredao.io]’s
+Build Arm, Homora V2 is excited to announce its launch on Optimism, being the
+first leveraged liquidity-providing protocol to build on top of Uniswap v3! This
+will be">
+    <meta property="og:url" content="https://blog.alphaventuredao.io/introducing-homora-v2-on-optimism-integrating-with-uniswap-v3/">
+    <meta property="og:image" content="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Artboard-1-1.png">
+    <meta property="article:published_time" content="2022-08-18T09:50:00.000Z">
+    <meta property="article:modified_time" content="2022-08-26T08:29:54.000Z">
+    <meta property="article:tag" content="Homora V2">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introducing Homora V2 on Optimism, Integrating with Uniswap V3">
+    <meta name="twitter:description" content="&gt; Homora V2 has officially launched on Optimism! 
+As the first in-house product by Alpha Venture DAO [http://alphaventuredao.io]’s
+Build Arm, Homora V2 is excited to announce its launch on Optimism, being the
+first leveraged liquidity-providing protocol to build on top of Uniswap v3! This
+will be">
+    <meta name="twitter:url" content="https://blog.alphaventuredao.io/introducing-homora-v2-on-optimism-integrating-with-uniswap-v3/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Artboard-1-2.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alpha Finance Lab">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Homora V2">
+    <meta name="twitter:site" content="@alphaventuredao">
+    <meta name="twitter:creator" content="@alphafinancelab">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Alpha Venture DAO (Previously Alpha Finance Lab) ",
+        "url": "https://blog.alphaventuredao.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2022/04/Alpha-Token-1--2-.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alpha Finance Lab",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2020/09/JwF-qAdf_400x400.png",
+            "width": 201,
+            "height": 201
+        },
+        "url": "https://blog.alphaventuredao.io/author/alpha/",
+        "sameAs": [
+            "https://alphafinance.io",
+            "https://x.com/alphafinancelab"
+        ]
+    },
+    "headline": "Introducing Homora V2 on Optimism, Integrating with Uniswap V3",
+    "url": "https://blog.alphaventuredao.io/introducing-homora-v2-on-optimism-integrating-with-uniswap-v3/",
+    "datePublished": "2022-08-18T09:50:00.000Z",
+    "dateModified": "2022-08-26T08:29:54.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Artboard-1-1.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Homora V2",
+    "description": "\u003e Homora V2 has officially launched on Optimism! \nAs the first in-house product by Alpha Venture DAO [http://alphaventuredao.io]’s\nBuild Arm, Homora V2 is excited to announce its launch on Optimism, being the\nfirst leveraged liquidity-providing protocol to build on top of Uniswap v3! This\nwill be the first time we expand to layer-2 solutions and we can’t wait to share\nwhat we’ve been working on behind the scenes. \n\nDuring the past few months, we have seen significant adoption and growth in L2s,\n",
+    "mainEntityOfPage": "https://blog.alphaventuredao.io/introducing-homora-v2-on-optimism-integrating-with-uniswap-v3/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Alpha Venture DAO (Previously Alpha Finance Lab) " href="https://blog.alphaventuredao.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.alphaventuredao.io/" data-key="db31fd07d0b050858ac54be260" data-api="https://alphafinance.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="db31fd07d0b050858ac54be260" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://alphafinance.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.alphaventuredao.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<style>.katex{font-size: 1.05em;}</style>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BZZ694G0Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8BZZ694G0Y');
+</script>
+</head>
+
+<body class="post-template tag-homora-v2 tag-hash-nick is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    <a class="gh-head-logo" href="https://blog.alphaventuredao.io">
+                            <img src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2022/04/Alpha-Token-1--2-.png" alt="Alpha Venture DAO (Previously Alpha Finance Lab) ">
+                    </a>
+                </div>
+                <button class="gh-search gh-icon-btn" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://blog.alphaventuredao.io/">Home</a></li>
+    <li class="nav-official-website"><a href="https://alphaventuredao.io">Official Website</a></li>
+    <li class="nav-project-document"><a href="https://docs.alphaventuredao.io/alpha-finance-lab/">Project Document</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-homora-v2 tag-hash-nick">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.alphaventuredao.io/tag/homora-v2/">Homora V2</a>
+
+                <h1 class="gh-article-title">Introducing Homora V2 on Optimism, Integrating with Uniswap V3</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alpha/">
+                        <img src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2020/09/JwF-qAdf_400x400.png" alt="Alpha Finance Lab">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alpha/">Alpha Finance Lab</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-08-18">Aug 18, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">5 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/08/Artboard-1-1.png 300w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/08/Artboard-1-1.png 720w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/08/Artboard-1-1.png 960w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Artboard-1-1.png 1200w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/08/Artboard-1-1.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Artboard-1-1.png"
+            alt="Introducing Homora V2 on Optimism, Integrating with Uniswap V3"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <blockquote><strong>Homora V2 has officially launched on Optimism! </strong></blockquote><p>As the first in-house product by <a href="http://alphaventuredao.io/?ref=blog.alphaventuredao.io">Alpha Venture DAO</a>’s Build Arm, Homora V2 is excited to announce its launch on Optimism, being the first leveraged liquidity-providing protocol to build on top of Uniswap v3! This will be the first time we expand to layer-2 solutions and we can’t wait to share what we’ve been working on behind the scenes. </p><p>During the past few months, we have seen significant adoption and growth in L2s, especially with DeFi and protocols focusing on interoperability between chains. Homora V2 has also been eyeing the next promising chain to expand to. </p><p>As of August 2022, Optimism has already surpassed 1 billion TVL, accounting for over 50% TVL in all chains using rollup combined, gaining a lot of momentum and traction. With this, we are ready to join #OPSummer and bring new, innovative yield opportunities to Optimism.</p><h2 id="when-two-innovations-meet">When Two Innovations Meet</h2><p>Ever since Uniswap first launched, Uniswap Labs have continued to bring the best solutions to iterate and improve AMM even further each time with each version. Uniswap v3 has since been considered to be one of the furthest innovations possible for an AMM. Thus, we hope that by integrating with Uniswap v3, we will unlock more potential on how users can interact with Uniswap v3 in terms of capital efficiency and liquidity providing.  <br><br>Homora V2 on Optimism will launch first with pools from Uniswap v3, allowing users to earn even higher trading fees on top of the concentrated liquidity mechanism. We will start off by listing the pool with the fee tier that meets our pool listing guidelines (ie. pools with high liquidity depth and sustainable yields). To open the launch, we will be launching with 3 pools from Uniswap v3 and 3 lending pools (<strong>with LM rewards at launch - more details coming soon</strong>):</p><h3 id="pool-listing">Pool Listing</h3><ul><li>USDC-DAI 0.05%</li><li>wETH-DAI 0.03%</li><li>wETH-USDC 0.05%</li></ul><h3 id="lending-assets">Lending Assets</h3><ul><li>USDC</li><li>DAI</li><li>wETH </li></ul><p>Initial credit limits for leverage will be set at $500K for ETH and $300K each for USDC and DAI and will increase over time based on demand.</p><h2 id="what%E2%80%99s-new-on-homora-v2-with-optimism-launch">What’s New on Homora V2 With Optimism Launch?</h2><p>As Uniswap v3 is not like any other DEX, our team carefully curated a few new features to ensure users can still farm with leverage smoothly without the manual complexity.</p><h3 id="pool-listing-1">Pool Listing</h3><figure class="kg-card kg-image-card"><img src="https://lh4.googleusercontent.com/wL1sJbgrMfMPsqRTtGvdoX_oQ-hPiPSNq5fF7GXdhl9BMvSGsBsJS_UCGWbB2U8cB-eMKHUF3cgZR6arHj3bgAQSJrA5VFTP7UgTFGfPJyXUTY3LFsdAirZ7CHGzhEcdrvb3UU9zW0eSTEY0ggCSPVU" class="kg-image" alt loading="lazy"></figure><p>For the pools listed from Uniswap v3, there will be a slight change to the name. Each listed pool will be attached to the associated fee tier so users will be able to identify the fee tier directly by the pool name.</p><p><em>More details about Multiple Fee Tiers <a href="https://uniswap.org/blog/uniswap-v3?ref=blog.alphaventuredao.io#flexible-fees">here</a></em></p><h3 id="recommended-active-price-range">Recommended Active Price Range</h3><figure class="kg-card kg-image-card"><img src="https://lh6.googleusercontent.com/_XYrJhl2Q_O__mOhg_SFIu29T8GpHkTsvWyg5gSbu2gmBTsCKFkbeVcRn9RCFSQN-M8IXVvdSfY_o2IOmri7tOj8YSxDLs9rzMXuml9fuOGecDVnBkPBpKNfzwFmL7KHlFFjfyOSoMb38C37C4a0Aeo" class="kg-image" alt loading="lazy"></figure><p>In order to improve the UX for Homora V2 users, our research team has identified the optimal set of price ranges for users to farm in. In a sense, we are bringing a certain degree of convenience in exchange for full flexibility. </p><p>Homora V2 offers a middle ground where users will be able to reach higher levels of capital efficiency while maximizing the chance of earning trading fees. Our research has carefully researched the optimal values. Users can read more about what it is and how we came up with them <a href="https://docs.alphaventuredao.io/homora-v2/uniswap-v3-integration/price-ratio-and-active-price-range?ref=blog.alphaventuredao.io">here</a>.</p><p>For all pools, users will be able to pick from one of the three price ranges depending on the user's risk appetite. Each price range is assigned a number unit (price ratio) to calculate the upper and lower bound of the price range:</p><p><strong>Wide price range [low risk with lower capital efficiency]:</strong></p><ul><li>2X for stable-volatile pools</li><li>1.0002X for stable-stable pools</li></ul><p><strong>Medium-wide price range [med risk with medium capital efficiency]:</strong></p><ul><li>1.5X for stable-volatile pools</li><li>1.0005X for stable-stable pools</li></ul><p><strong>Narrow price range [high risk with higher capital efficiency]:</strong></p><ul><li>1.3X for stable-volatile pools</li><li>1.001X for stable-stable pools</li></ul><p><em>To understand better, please read details about the Active Price Range <a href="https://docs.alphaventuredao.io/homora-v2/uniswap-v3-integration/price-ratio-and-active-price-range/how-to-calculate-an-active-price-range-from-price-ratio?ref=blog.alphaventuredao.io">here</a>.</em></p><h3 id="1-click-reinvest-feature">1-Click Reinvest Feature</h3><figure class="kg-card kg-image-card"><img src="https://lh6.googleusercontent.com/M2H4D17XFuKOZknIUKvwa6BSPpvUNbkLCz7iz48PAYggysmR4R66uejnuHyZ5dvYCSqs7mCjMOqVkd2KxFsnT4G6I96PbgyYtZsmYlBy2bzOOgw6jAD-GxgYx6Lrfkd9wTNdPixeAv9a8FYJJi1y8n8" class="kg-image" alt loading="lazy"></figure><p>Since trading fees earned from Uniswap v3 pools are not auto-compounded, we have added an additional feature that allows users to compound accrued fees in one click depending on the frequency needed. </p><p>Since trading fees are not auto-compounded, your debt from the borrowing interest(s) will continue to add up. As such, reinvesting regularly is highly recommended as not only will it help increase your position value (and earn more fees), but it will also help maintain a healthier leveraged position.</p><h2 id="precautions">Precautions</h2><p><a href="https://uniswap.org/blog/uniswap-v3?ref=blog.alphaventuredao.io#concentrated-liquidity">Concentrated liquidity</a> is one of the newly introduced concepts in Uniswap v3 that enabled higher capital efficiency. Uniswap v3 allows you to customize the price range and concentrate where you would like the liquidity to be, as compared to providing liquidity at the price range from 0 to infinity. </p><p>However, in order to earn trading fees, the selected price range must be in an active liquidity state. If the traded price goes outside the selected range, then users will not be earning any trading fees.</p><h2 id="risks-prevention">Risks &amp; Prevention</h2><p>As always, becoming a LPer on AMM comes with the risk of impermanent loss. With Uniswap v3’s new mechanisms, it increases the IL risk even further should the users’ position go outside the active liquidity range in correlation with the risk of liquidation.</p><p><em>For more details, please refer <a href="https://docs.alphaventuredao.io/homora-v2/uniswap-v3-integration/leveraged-liquidity-providing-on-uniswap-v3-pools/how-liquidity-providing-on-homoras-uniswap-v3-pools-differs-from-other-amm-pools?ref=blog.alphaventuredao.io">here</a>.</em></p><p>To help our users mitigate the risks as much as possible, we have added a few adjustments on Homora V2:</p><ol><li>Increase Liquidation Buffer Before Opening Position</li></ol><ul><li>Since it’s much easier to be liquidated as Uniswap V3 LP position is not auto-compounded to user's position, we have adjusted the debt ratio to 85% before opening a position. This will enable a larger buffer for price fluctuation before reaching the liquidation point. In our previous versions, Homora users are able to leverage a maximum of up to 95% debt ratio on default based on the leverage and supplied assets the user input. </li></ul><p>2.  1-Click Reinvest Button</p><ul><li>As the trading fees on Uniswap v3 are not auto-compounded to your LP position as compared to normal v2, the user's debt ratio will only be increasing if the position’s value does not increase accordingly until it reaches 100%. Thus, we have added a reinvest button so users can easily compound their trading fees to lower liquidation risk.</li></ul><h2 id="looking-forward">Looking Forward</h2><p>To kick off the launch, users who participate in lending on Homora V2 Optimism will be eligible for our LM rewards. Once we have gained some organic traction and TVL, we will actively work with the Optimism community and apply for Optimism’s Grant Program afterward. For the next phase, we’d love to hear more from the community to see what other pools we should list or DEXes we should integrate with (Velodrome? BeethovenX? 👀).</p><p>We hope you are as excited as we are about the new launch! Happy farming!</p><div class="kg-card kg-callout-card kg-callout-card-grey"><div class="kg-callout-emoji">💡</div><div class="kg-callout-text">Homora V2, now available on Optimism: <a href="https://homora-v2.alphaventuredao.io/?ref=blog.alphaventuredao.io">https://homora-v2.alphaventuredao.io/</a></div></div><h2 id="homora-news">Homora News</h2><p>Watch our launch trailer here: <a href="https://twitter.com/Alpha_HomoraV2/status/1559899188523331586?ref=blog.alphaventuredao.io">https://twitter.com/Alpha_HomoraV2/status/1559899188523331586</a></p><p>Homora Community:<br>Don't forget to join our <a href="https://discord.gg/8dfjautXj5?ref=blog.alphaventuredao.io">Discord</a> and follow our <a href="https://twitter.com/Alpha_HomoraV2?ref=blog.alphaventuredao.io">Twitter</a>. </p><hr><h3 id="about-alpha-venture-dao-previously-alpha-finance-lab">About Alpha Venture DAO (Previously Alpha Finance Lab)</h3><p>A Builders’ DAO. We explore and innovate at the fringes of Web3 and drive significant value to Web3 users, and ultimately, alpha returns to the Alpha community. </p><p>Join our <a href="https://telegram.alphaventuredao.io/?ref=blog.alphaventuredao.io">Telegram</a>/<a href="https://discord.alphaventuredao.io/?ref=blog.alphaventuredao.io">Discord</a> for the latest updates, follow us on <a href="https://twitter.alphaventuredao.io/?ref=blog.alphaventuredao.io">Twitter</a>, or read more about us on our <a href="https://blog.alphaventuredao.io/">Blog</a> and <a href="https://docs.alphaventuredao.io/?ref=blog.alphaventuredao.io">Document</a>!</p><p><br></p><p><br></p><p><br></p><p><br></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/new-liquidity-mining-period-rewards-for-homora-v2-on-optimism-7/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/12/Banner_AHV2_LM_OP-2-1.jpeg 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/12/Banner_AHV2_LM_OP-2-1.jpeg 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/12/Banner_AHV2_LM_OP-2-1.jpeg 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/12/Banner_AHV2_LM_OP-2-1.jpeg 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/12/Banner_AHV2_LM_OP-2-1.jpeg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/12/Banner_AHV2_LM_OP-2-1.jpeg"
+                    alt="New Liquidity Mining Period &amp; Rewards for Homora V2 on Optimism"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">New Liquidity Mining Period &amp; Rewards for Homora V2 on Optimism</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">I guess Christmas came early this year! The LM program on Optimism has been
+extended and will run from December 15th - January 12th, 2023, splitting into
+two periods.
+
+1st period: December 15 - December 29
+2nd period: December 29 - January 12 
+
+&gt; As always, users can always refer to our gitbook</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2022-12-15">Dec 15, 2022</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/new-liquidity-mining-period-rewards-for-homora-v2-on-optimism-6/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/12/Banner_AHV2_LM_OP-2.jpeg 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/12/Banner_AHV2_LM_OP-2.jpeg 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/12/Banner_AHV2_LM_OP-2.jpeg 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/12/Banner_AHV2_LM_OP-2.jpeg 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/12/Banner_AHV2_LM_OP-2.jpeg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/12/Banner_AHV2_LM_OP-2.jpeg"
+                    alt="New Liquidity Mining Period &amp; Rewards for Homora V2 on Optimism"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">New Liquidity Mining Period &amp; Rewards for Homora V2 on Optimism</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Moving forward, the LM period on Optimism will be determined based on the
+utilization rate. For now, the next period will run from December 8th - December
+15th, 2022. If there are any updates, users can always refer to our gitbook
+[https://docs.alphaventuredao.io/homora-v2/additional-information/liquidity-mining-</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2022-12-08">Dec 8, 2022</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/1-click-automated-leveraged-farming-starting-with-aperture-finance/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/11/HOMORA_AMA_Aperture_Blog-2.jpg"
+                    alt="1-Click Automated Leveraged Farming, Starting with Aperture Finance"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">1-Click Automated Leveraged Farming, Starting with Aperture Finance</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The current market condition has weeded out many protocols in the DeFi space but
+those staying will be coming out stronger with higher resilience and bring new
+yield opportunities to users.
+
+To this, we are excited to announce that Aperture Finance
+[https://aperture.finance/], one of our integration partners, will</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2022-11-29">Nov 29, 2022</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to Alpha Venture DAO (Previously Alpha Finance Lab) </h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-twitter"><a href="https://twitter.com/AlphaVentureDAO">Twitter</a></li>
+    <li class="nav-discord"><a href="https://discord.alphaventuredao.io/">Discord</a></li>
+    <li class="nav-telegram"><a href="https://t.me/AlphaFinanceLab">Telegram</a></li>
+    <li class="nav-announcement-channel"><a href="https://t.me/AlphaAnnouncement">Announcement Channel</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCJBcVFg0Pv-84M0v5f0B3dg">Youtube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    Alpha Venture DAO (Previously Alpha Finance Lab)  © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.alphaventuredao.io/assets/built/main.min.js?v=U6b9hz6LHFtULcTv"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Transform SDK component</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-153" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-153" />
+    <meta property="og:title" content="Transform SDK component" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-153: Transform SDK component</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-12-14T00:00:00.000Z">2022-12-14</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-153"
+              >https://adr.decentraland.org/adr/ADR-153</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-153-transform-sdk-component.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-153-transform-sdk-component.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-153-transform-sdk-component.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes the Transform component for the SDK, which is used to spatially place
+      objects in the Decentraland virtual world. It covers rotation, scaling, positioning, and
+      parenting. The semantics of this component also derive the coordinate system of Decentraland
+      explorers. Transform operations are -<em>as in any of the protocol's CRDT</em>- commutative
+      and idempotent operations.
+    </p>
+    <h2>
+      <a
+        id="component-description"
+        class="anchor"
+        aria-hidden="true"
+        href="#component-description"
+      ></a
+      >Component description
+    </h2>
+    <p>
+      The TransformComponent is a method for instructing the rendering engine how to position,
+      rotate, and scale elements in 3D space. It allows users to provide position, rotation, and
+      scale components, as well as the parent entity, enabling the creation of a hierarchy. Within
+      this hierarchy, the reference system is transformed to assume the zero of coordinates, scale,
+      and rotation as instructed by the parent's Transform component. We call this the &quot;local
+      coordinate system&quot;.
+    </p>
+    <h2>
+      <a id="serialization" class="anchor" aria-hidden="true" href="#serialization"></a
+      >Serialization
+    </h2>
+    <pre><code class="language-yaml"><span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">COMPONENT_ID:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">COMPONENT_NAME:</span> <span class="hljs-string">core::Transform</span>
+  <span class="hljs-attr">CRDT_TYPE:</span> <span class="hljs-string">LastWriteWin-Element-Set</span>
+</code></pre>
+    <p>
+      The Transform component is serialized using a plain-old C struct due to the frequent need for
+      serialization and deserialization. It uses a fixed memory layout, represented as
+      TransformComponent in the following snippet:
+    </p>
+    <pre><code class="language-c++"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Vector3</span> {
+  <span class="hljs-type">float</span> x, y, z;
+};
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Quaternion</span> {
+  <span class="hljs-type">float</span> x, y, z, w;
+};
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">TransformComponent</span> {
+  Vector3 position;
+  Quaternion rotation;
+  Vector3 scale;
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> parentEntityId;
+}
+</code></pre>
+    <p>All fields are encoded in little-endian.</p>
+    <h2><a id="semantics" class="anchor" aria-hidden="true" href="#semantics"></a>Semantics</h2>
+    <p>
+      In any rendering engine, to project three-dimensional points onto a two-dimensional screen,
+      matrix transformations are used. To calculate an entity's &quot;world matrix,&quot; the
+      TransformComponent's position, rotation, and scale components are used, taking into
+      consideration the parent entity's &quot;world matrix&quot;. However, parenting of entities is
+      complex for an ECS-based engine because entities are stored in a flat structure, and trees are
+      a synthetic construct for positioning purposes only.
+    </p>
+    <p>
+      One complexity is that rendering engines typically require an acyclic tree-like structure to
+      calculate all world matrices. Due to the commutative nature of the CRDT messages, there may be
+      scenarios where, during a window of time, the reflected state of the messages contains cycles
+      in the parenting hierarchy.
+    </p>
+    <p>
+      The RECOMMENDED implementation path is to move entities to the root level of the scene while
+      there are parenting cycles, prioritizing the best possible performance for the best-case
+      scenario (state without cycles). If scenes are well programmed, processing all CRDT messages
+      should lead to the scene converging towards a cycle-less DAG starting on the root entity.
+    </p>
+    <p>
+      To elaborate on the parenting process, we must first introduce how vertex projection works in
+      3D engines. It is based on matrix calculations. Starting from an identity matrix, we can
+      translate, scale, or rotate the matrix by multiplying it by a translated identity or rotated
+      scale matrix, as many times as needed.
+    </p>
+    <p>
+      The process of calculating the world matrix allows us to change the reference system for each
+      entity. It is performed by multiplying the parent entity's world matrix by the current
+      entity's world matrix.
+    </p>
+    <p>
+      Matrix operations are multiplications, and matrix multiplication is not commutative
+      <code>(a*b) != (b*a)</code>. This forces every rendering engine to process and traverse the
+      entire tree of entities from the root entity downward, using preorder.
+    </p>
+    <p>
+      Since matrix operations are multiplications, in cases where there is no Transform component,
+      we must assume an <em>identity</em> matrix. Otherwise, it would render every position at the
+      <code>0,0,0</code> coordinates. The Identity values for the TransformComponent are defined as
+      follows:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-comment">// the identity transform</span>
+<span class="hljs-title class_">Transform</span>.<span class="hljs-property">Identity</span> = {
+  <span class="hljs-attr">scale</span>: <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>),
+  <span class="hljs-attr">position</span>: <span class="hljs-title class_">Vector3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>),
+  <span class="hljs-attr">rotation</span>: <span class="hljs-title class_">Quaternion</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>), <span class="hljs-comment">// Identity</span>
+  <span class="hljs-attr">parent</span>: <span class="hljs-variable constant_">ROOT_ENTITY</span> <span class="hljs-comment">// 0</span>
+}
+<span class="hljs-comment">// yields an identity matrix</span>
+<span class="hljs-title class_">Matrix4</span>x4.<span class="hljs-property">Identity</span> = [
+  [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+  [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+  [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>],
+  [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>]
+]
+</code></pre>
+    <p>
+      To perform all calculations consistently, the protocol requires a left-hand coordinate system
+      with the parameters <code>UP=vec3(0,1,0)</code> and <code>FORWARD=vec3(0,0,1)</code>.
+    </p>
+    <p>From this reasoning, we derive a set of rules:</p>
+    <ul>
+      <li>
+        When a <code>Transform</code> component does not exist in an entity, it is assumed that the
+        entity has a <code>scale={1,1,1}</code> and <code>rotation={0,0,0,1}</code>.
+      </li>
+      <li>
+        Thus, it is safe to assume that a missing <code>Transform</code> component has the same
+        rendering semantics as an entity with a <code>Transform.Identity</code>.
+      </li>
+      <li>
+        Since entities are defined by the set of components and do not exist by themselves, it is
+        safe to assume that all entities have a <code>Transform.Identity</code> by default.
+      </li>
+      <li>
+        We can deduce that parenting entity A with parent B (which does not exist because it does
+        not have any components) should have the same semantics as parenting entity A with a valid
+        parent entity B with a <code>Transform.Identity</code> component.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="when-an-entity-a-is-added-to-an-entity-b-but-the-engine-does-not-know-about-entity-b"
+        class="anchor"
+        aria-hidden="true"
+        href="#when-an-entity-a-is-added-to-an-entity-b-but-the-engine-does-not-know-about-entity-b"
+      ></a
+      >When an entity A is added to an entity B, but the engine does not know about entity B
+    </h4>
+    <ul>
+      <li>
+        The engine MUST assume that entity B is valid, even though &quot;it does not exist&quot;
+        because no component is registered to it.
+      </li>
+      <li>
+        The assumption for the <code>Transform</code> component of entity B is that the entity has a
+        <code>Transform.Identity</code> component.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="when-the-engine-is-made-aware-of-the-real-transform-component-of-entity-b"
+        class="anchor"
+        aria-hidden="true"
+        href="#when-the-engine-is-made-aware-of-the-real-transform-component-of-entity-b"
+      ></a
+      >When the engine is made aware of the real Transform component of entity B
+    </h4>
+    <ul>
+      <li>
+        It MUST change the default <code>Transform.Identity</code>, and the change in the matrix
+        calculation of all its children should take it into account.
+      </li>
+    </ul>
+    <h4>
+      <a id="complex-scenario" class="anchor" aria-hidden="true" href="#complex-scenario"></a
+      >Complex scenario
+    </h4>
+    <p>After creating and emparenting entities with explicit transform in the form:</p>
+    <pre><code>ROOT_ENTITY
+  └── A
+      └── B
+          └── C
+              └── D
+                  └── E
+                      └── F
+</code></pre>
+    <ul>
+      <li>
+        After removing the <code>Transform</code> component from entity D, the engine should assume
+        entity D has a <code>Transform.Identity</code> component.
+      </li>
+      <li>
+        Since the <code>Transform.Identity</code> component has <code>parent=ROOT_ENTITY</code>, the
+        rendering tree now looks like:
+      </li>
+    </ul>
+    <pre><code>ROOT_ENTITY
+  ├── A
+  │   └── B
+  │       └── C
+  └── D
+      └── E
+          └── F
+</code></pre>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+2026-10-14T02:46:55Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T02:46:55Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T02:46:55Z [INFO] Crawl scope anchored to authorized scope: brand.wpengine.com
+2026-10-14T02:46:55Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T02:46:57Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/assets/services.txt
+2026-10-14T02:46:57Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T02:47:03Z [INFO] Seed https://brand.wpengine.com resolved to https://brand.wpengine.com/login/
+2026-10-14T02:47:03Z [INFO] Crawl scope (registered domains): brand.wpengine.com
+2026-10-14T02:47:03Z [INFO] Crawling with katana (depth 5)
+2026-10-14T02:47:03Z [INFO] Verbose crawl of: https://brand.wpengine.com/login/
+2026-10-14T02:47:25Z [INFO] Crawler saw 249 total URLs before asset filtering
+  crawled: https://brand.wpengine.com/login/
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=
+  crawled: https://brand.wpengine.com/content/captcha/E2F654A4-8BF3-47BB-98F43C74683ABB55/
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/?redirectToken=
+  crawled: https://brand.wpengine.com/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=06i9n3qLTbAd1qygBUwmlFpFHqj85ryeU9uTHN5gvf%2FmeDYFpRh53sBc26J%2BbkE3J6uR9QkDQHmo8fC%2FUZIiDQ%3D%3D&expiry=1792550824171
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/login/resource.css
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/.test
+  crawled: https://brand.wpengine.com/user/forgotPassword/app.js
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/user/forgotPassword/manifest.json
+  crawled: https://brand.wpengine.com/user/forgotPassword/resource.css
+  crawled: https://brand.wpengine.com/content/captcha/A8574F68-C4F4-4751-B6E1FBFCBE9525AE/
+  crawled: https://brand.wpengine.com/files/tL9
+  crawled: https://brand.wpengine.com/login/?redirectToken=
+  crawled: https://brand.wpengine.com/
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/History.js
+  crawled: https://brand.wpengine.com/user/switchlanguage/
+  crawled: https://brand.wpengine.com/content/captcha/9F3E9AC9-3538-45E5-84D84D5F88268492/
+  crawled: https://brand.wpengine.com/content/captcha/30C019E1-294D-406F-A49CB16C2A30C18C/
+  crawled: https://brand.wpengine.com/content/captcha/A264F906-9650-4BA4-B3126822AE056C45/
+  crawled: https://brand.wpengine.com/v7/idp/sessions/login
+  crawled: https://brand.wpengine.com/login/redirectToken/F7BE1C42-54F8-4F51-8CC3A99B9F242C2B
+  crawled: https://brand.wpengine.com/content/captcha/ADB0F4AE-4102-4C73-8696F3E350C45B6E/
+  crawled: https://brand.wpengine.com/files/82203542-13f9-462e-a5b8-f10d1cb2c832?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=pTPjv8zrrmrHIMAcivorJ2uqCB7QqVPTeUEc3hAPKLIEzSYBbHJMczK9%2BGuql%2FpJJSHkSNfiSppqOrIk8lAADg%3D%3D&expiry=1792550820067
+  crawled: https://brand.wpengine.com/content/captcha/5D4B166D-C3EF-41D1-B91B7D8A61C9F5AF/
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B
+  crawled: https://brand.wpengine.com/content/captcha/1D601741-3B37-4C25-B0456A44614831B3/
+  crawled: https://brand.wpengine.com/content/captcha/D032BEFD-21D6-4F5E-B67F5D7A8C57962D/
+  crawled: https://brand.wpengine.com/content/captcha/C7F13E29-2C0F-4D94-A10AA6F7870D1CAA/
+  crawled: https://brand.wpengine.com/content/captcha/7E1952CF-6D43-4DAD-8309A245D7302DCE/
+  crawled: https://brand.wpengine.com/login/redirectToken/manifest.json
+  crawled: https://brand.wpengine.com/login/redirectToken/app.js
+  crawled: https://brand.wpengine.com/content/captcha/D761A805-32F5-45B3-83DFAE861F40F24E/
+  crawled: https://brand.wpengine.com/login/redirectToken/resource.css
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize?redirect_token=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B
+  crawled: https://brand.wpengine.com/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B
+  crawled: https://brand.wpengine.com/content/captcha/5404764A-CA88-4889-B9DBCD1D63671A13/
+  crawled: https://brand.wpengine.com/content/captcha/B5435D6F-E508-4766-9693E75EB9A2EFBD/
+  crawled: https://brand.wpengine.com/login/redirectToken/F7BE1C42-54F8-4F51-8CC3A99B9F242C2B/
+  crawled: https://brand.wpengine.com/login/?redirectToken=F7BE1C42-54F8-4F51-8CC3A99B9F242C2B
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=resource.css
+  crawled: https://brand.wpengine.com/content/captcha/E57AD051-9D18-4787-9C31954CA5480525/
+  crawled: https://brand.wpengine.com/content/captcha/0AAC1ACB-57D1-4954-A6AE28993A3104F3/
+  crawled: https://brand.wpengine.com/content/captcha/FAFA2E15-71A1-4796-AE17F93C3861DF6F/
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=manifest
+  crawled: https://brand.wpengine.com/content/captcha/32F8BD4B-CDAE-4700-88D789CB9C19B00C/
+  crawled: https://brand.wpengine.com/login/redirectToken/F7BE1C42-54F8-4F51-8CC3A99B9F242C2B/manifest.json
+  crawled: https://brand.wpengine.com/login/redirectToken/F7BE1C42-54F8-4F51-8CC3A99B9F242C2B/resource.css
+  crawled: https://brand.wpengine.com/login/redirectToken/F7BE1C42-54F8-4F51-8CC3A99B9F242C2B/app.js
+  crawled: https://brand.wpengine.com/?redirectToken=manifest
+  crawled: https://brand.wpengine.com/?redirectToken=resource.css
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=app.js
+  crawled: https://brand.wpengine.com/content/captcha/D7E6786F-1F88-47AE-997E44895025933D/
+  crawled: https://brand.wpengine.com/content/captcha/1040328B-855F-4B08-B0446B126ABC4960/
+  crawled: https://brand.wpengine.com/?redirectToken=app.js
+  crawled: https://brand.wpengine.com/content/captcha/9B3C8CE5-2FB8-47B8-B9F57296E5EB1476/
+  crawled: https://brand.wpengine.com/content/captcha/9D5B7968-1293-42B6-B61F8331B0F1AE68/
+  crawled: https://brand.wpengine.com/content/captcha/14563D07-1D29-4582-A8C8AF7AE55A8D14/
+  crawled: https://brand.wpengine.com/content/captcha/3F519E97-7714-4C18-8BAF7B4487619485/
+  crawled: https://brand.wpengine.com/content/captcha/544D6EFC-0FCC-4D62-81CB49B95399B8BD/
+  crawled: https://brand.wpengine.com/login/?redirectToken=manifest
+  crawled: https://brand.wpengine.com/login/?redirectToken=resource.css
+  crawled: https://brand.wpengine.com/?redirectToken=manifest
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=manifest
+  crawled: https://brand.wpengine.com/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=ck95eFkEBMbPfnW3cGN6zOS1aHDiLWqDFR9zuiZpVuH7wkqGvHfRxDqi5iOZaJ8XjKg0yW5YrOGtFeBamW3PBQ%3D%3D&expiry=1792550832237
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://brand.wpengine.com/content/captcha/890F764E-824B-4C57-8B623EFF3307699B/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/login/?redirectToken=manifest
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://2b555212b26f48dc98591a61c5ba0e5a@sentry10.bynder.cloud/14
+  crawled: https://brand.wpengine.com/login/resource.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/?redirectToken=resource.css
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=resource.css
+  crawled: https://brand.wpengine.com/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=oTwx38PyowEnpOFABGrB3qBpo8hyV2NH7lRVOs4C5sD1iY2iQWZHCh8AoZjamifo14oaBoyXcEBfv1svUwXBAA%3D%3D&expiry=1792550832253
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://brand.wpengine.com/content/captcha/5E121D70-245C-4671-83F6C1D0B6C9B42D/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/login/?redirectToken=resource.css
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://2b555212b26f48dc98591a61c5ba0e5a@sentry10.bynder.cloud/14
+  crawled: https://brand.wpengine.com/login/resource.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/content/captcha/CBE9C78E-395F-4CAA-90B1CC5F15E8C0F7/
+  crawled: https://brand.wpengine.com/content/captcha/A497EFC9-9F9B-4A0A-8B985BCBC6B5C21A/
+  crawled: https://brand.wpengine.com/content/captcha/6B0389E7-E4BA-41D2-AFE16FF5636E47AF/
+  crawled: https://brand.wpengine.com/content/captcha/EC8A2E02-6614-47C5-93D460E952C92492/
+  crawled: https://brand.wpengine.com/login/?redirectToken=app.js
+  crawled: https://brand.wpengine.com/?redirectToken=app.js
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+  crawled: https://brand.wpengine.com/user/forgotPassword/?redirectToken=app.js
+  crawled: https://brand.wpengine.com/files/ba884b79-caed-41e0-81b2-0b5f3d897345?version=a0b1ec4b&account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&signature=KdxR%2FRMXbbZYHoyaPSWrcRJJZ4lql1C7cbOxL%2F%2BOaEwhpH7fOR0ARJJVPimgGMl4Xmj5Xj16v9gxJS6%2BhN30Cg%3D%3D&expiry=1792550833252
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://brand.wpengine.com/content/captcha/13F6F1D8-5170-4907-89D409F35AA3BBC4/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/login/?redirectToken=app.js
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://2b555212b26f48dc98591a61c5ba0e5a@sentry10.bynder.cloud/14
+  crawled: https://brand.wpengine.com/login/resource.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/transferbox/initialize/
+  crawled: https://brand.wpengine.com/transferbox/save/
+  crawled: https://brand.wpengine.com/files/24e046db-b9a1-40fc-91d1-a30700cbd65f?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820075&signature=rMKmic9uPJYF9bQpYUvaaIdc8F43RQEMHA5218w%2B6hoHNs4Vmd2KARZU1tl4t09VJUIiF5r87kMDGpnxRpeWBw%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/4a7764ff-d641-463e-af99-309851429d7c?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820084&signature=W3XIAJjkhAaaOgv1msR1zHL5gdZpqlxo8CSU7IThL%2BMslfd158az0lxETL7BLCPmfPUQ2ytNoSYXS1FXQearAA%3D%3D&version=a0b1ec4b
+  crawled: https://brand.wpengine.com/files/99e8b8e5-6407-493a-b033-c13a67155bf1?account_id=4A8DCCFF-6575-48D7-B98C9E1A6E0F42D8&expiry=1792550820091&signature=h%2BFMa4CKfJHz1l0naeaERLT6u1tFtIwKJkOGahtlRY0QJKjZPRdnLleKmjV7zD5znfEfignU5Jd4xohzmzsFDQ%3D%3D&version=a0b1ec4b
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/login/manifest.json
+  crawled: https://brand.wpengine.com/login/app.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/
+  crawled: https://static.bynder.cloud/ui
+  crawled: https://static.bynder.cloud/ui/common/paramount/
+  crawled: https://brand.wpengine.com/v7/header/css/header-admin.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/themes/default.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/css/vendor/font-awesome.min.css
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/modules/base/requireSettings
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/deps/requirejs/require.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/5.0.5/includes/js/vendor/tinymce-4.3.11/tinymce.min.js
+  crawled: https://brand.wpengine.com/includes/node_modules/historyjs/scripts/bundled/html4%2Bhtml5/jquery.history.js
+  crawled: https://d8ejoa1fys2rk.cloudfront.net/frontend/0.1.403/scripts/templates/components.js
+  crawled: https://brand.wpengine.com/v7/idp/sso/saml/c0038cf4-2271-4057-80d7-1a003abe91f2/initialize
+2026-10-14T02:47:25Z [INFO] Crawler discovered 63 candidate assets
+2026-10-14T02:47:25Z [INFO] Classified 69 assets
+2026-10-14T02:47:29Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T02:47:30Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports
+2026-10-14T02:47:54Z [INFO] Discovery round 1: fetched 23 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T02:47:55Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports
+2026-10-14T02:48:01Z [INFO] Discovery round 2: fetched 3 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T02:48:04Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports
+2026-10-14T02:48:06Z [INFO] Discovery round 3: fetched 1 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T02:48:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports
+2026-10-14T02:48:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T02:48:08Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T02:48:12Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: brand.wpengine.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com [scope=['brand.wpengine.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 953 finding(s); 37 in-scope path(s); 20000 candidate(s); 20000 request(s); 2565 interesting; 22 error(s).
+INFO   directory  12500 candidate(s)
+INFO   parameter  7500 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports/fuzz.json
+2026-10-14T03:24:11Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports/fuzz.json
+2026-10-14T03:24:11Z [INFO] Active form stage (fill + trigger JS/XHR; scope: brand.wpengine.com)
+{"pages_probed": 23, "forms_found": 137, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "brand.wpengine.com", "top_score": 219}
+2026-10-14T03:24:20Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/brand.wpengine.com/reports (see triage.html)

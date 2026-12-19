@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to long or short any asset using DeFi lending protocols</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="A guide on longing or shorting any asset supported by decentralized finance protocols such as MakerDAO, Compound and Aave.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://medium.com/@nikola-j/how-to-long-or-short-any-asset-using-defi-lending-protocols-812300c9a640">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to long or short any asset using DeFi lending protocols">
+    <meta property="og:description" content="A guide on longing or shorting any asset supported by decentralized finance protocols such as MakerDAO, Compound and Aave.📈📉">
+    <meta property="og:url" content="https://medium.com/@nikola-j/how-to-long-or-short-any-asset-using-defi-lending-protocols-812300c9a640">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png">
+    <meta property="article:published_time" content="2020-09-29T00:00:00.000Z">
+    <meta property="article:modified_time" content="2023-06-13T14:54:45.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to long or short any asset using DeFi lending protocols">
+    <meta name="twitter:description" content="A guide on longing or shorting any asset supported by decentralized finance protocols such as MakerDAO, Compound and Aave.📈📉">
+    <meta name="twitter:url" content="https://medium.com/@nikola-j/how-to-long-or-short-any-asset-using-defi-lending-protocols-812300c9a640">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "How to long or short any asset using DeFi lending protocols",
+    "url": "https://blog.defisaver.com/how-to-long-or-short-any-asset-using-defi-lending-protocols/",
+    "datePublished": "2020-09-29T00:00:00.000Z",
+    "dateModified": "2023-06-13T14:54:45.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Guides",
+    "description": "A guide on longing or shorting any asset supported by decentralized finance protocols such as MakerDAO, Compound and Aave.📈📉\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/how-to-long-or-short-any-asset-using-defi-lending-protocols/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">How to long or short any asset using DeFi lending protocols</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2020-09-29">Sep 29, 2020</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">7 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">A guide on longing or shorting any asset supported by decentralized finance protocols such as MakerDAO, Compound and Aave.📈📉
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png 300w,
+                    /content/images/size/w720/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png 720w,
+                    /content/images/size/w960/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png 960w,
+                    /content/images/size/w1200/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png 1200w,
+                    /content/images/size/w2000/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-XNAmeDLQcm5Hpfh_BV8t5w.png"
+            alt="How to long or short any asset using DeFi lending protocols"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>Generally speaking, longing and shorting equities is an activity associated with the stock market, where one would take long positions in stocks that they expect will grow in value and short positions in stocks they expect to decline. These terms seem to be used in this sense ever since mid-19 century, if not even earlier.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/0-ey_w-W3Lk8oTmvsN.png" class="kg-image" alt loading="lazy"><figcaption>, Vol. XXVI, Jan-Jun 1852</figcaption></figure><p>In the crypto world the option to long or short different cryptocurrencies and tokens has been commonly available on centralized exchanges. But ever since the onset of decentralized finance, it has been one of the most popular and growth driving activities in the ecosystem.</p><p>As soon as the earliest versions of the DeFi lending protocols showed up, users quickly realized they could utilize them for creating leveraged positions with assets supported by the protocol, with one of the earliest options being MakerDAO, launched <a href="https://blog.makerdao.com/dai-is-now-live/?ref=blog.defisaver.com">in December 2017</a>.</p><figure class="kg-card kg-embed-card"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">On November 14th 2018, the total amount of ETH locked up in <a href="https://twitter.com/MakerDAO?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">@MakerDAO</a> CDPs hit 1 million.<br><br>Just 2 &amp; a half months later, that number now stands at 2 million ETH (~$218 million USD).<br><br>MakerDAO continues to show the incredible power of open finance 🦄 <a href="https://t.co/4h6MQZMERo?ref=blog.defisaver.com">pic.twitter.com/4h6MQZMERo</a></p>&mdash; Anthony Sassano 🦇🔊 (@sassal0x) <a href="https://twitter.com/sassal0x/status/1090839095486558208?ref_src=twsrc%5Etfw&ref=blog.defisaver.com">January 31, 2019</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</figure><p>The main advantage of decentralized finance over more traditional, centralized options is its trustless nature — you never give over your assets to a different entity.</p><p>The concept is fairly simple — one supplies a certain asset, borrows a different one and then uses the borrowed funds to obtain more of the supplied asset to achieve leverage. Doing this creates an amplified upside potential or, put more simply, allows for greater profits if the market moves in the predicted direction.</p><p>Specifically, in the example of MakerDAO, it allowed people to supply ETH and generate DAI stablecoins in return, which they then used to obtain more ETH for their position. This effectively created a Long ETH position where they would eventually have more ETH to walk away with in case it went up in value.</p><p>Nowadays, there are a number of projects that allow users to create long or short positions on different assets and with a greatly improved user experience, so let’s talk about how this can be done with some of the most popular DeFi protocols today.</p><h2 id="makerdao">MakerDAO</h2><p><strong>(Assets supported: ETH, WBTC, BAT, MANA, ZRX, KNC, USDC, USDT, PAXUSD, DAI)</strong></p><p>MakerDAO was one of the first and still remains one of the most popular protocols used for decentralized leveraging of assets.</p><p>However, things have changed since 2017, when even with all the clunkiness of Maker’s original DAI Dashboard (where you even had to manually wrap ETH before proceeding), it didn’t stop people from setting up long ETH positions using the protocol.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/0-VKUhI4ANYQ8gk8Xz.jpg" class="kg-image" alt loading="lazy"><figcaption>A screenshot of the original MakerDAO DAI dashboard launched in 2017.</figcaption></figure><p>Thankfully, today we have much nicer interfaces and a greatly improved overall experience. Additionally, MakerDAO has been upgraded to the Multi-Collateral DAI version of the protocol that since introduced support for many additional collateral types besides ETH.</p><h3 id="longing-assets-with-makerdao">Longing assets with MakerDAO</h3><p>If you want to set up a long position with any of the supported assets in MakerDAO (ETH, WBTC, BAT, MANA, ZRX, KNC), these days it’s just a matter of navigating to our <a href="https://app.defisaver.com/makerdao/?ref=blog.defisaver.com">MakerDAO dashboard</a> and selecting the <a href="https://app.defisaver.com/makerdao/create-cdp?ref=blog.defisaver.com">Create CDP</a> option.</p><p>You will be greeted with the screen shown below where you can select the asset you want to long. The next steps would be to enter the amount of collateral you want to supply, tick the Leveraged checkbox and configure your exposure level by setting your target debt.</p><p>Note: Always be mindful of the collateralization ratio of your position and the minimum collateralization ratio allowed for the used asset. You can find more information about the risk of liquidation and the potential ways to protect yourself in <a href="https://medium.com/defi-saver/liquidations-in-defi-how-they-happen-and-how-to-prevent-them-9caddd52de71?ref=blog.defisaver.com">this post</a>.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-FJn6_wEGsA1Q5xbcRRUy7w.gif" class="kg-image" alt loading="lazy"><figcaption>An example long ETH position created using MakerDAO.</figcaption></figure><p>Once you have everything set as you want it to, you can go ahead and hit the Create button to execute the needed transaction. Depending on if you previously used MakerDAO and which asset you select to use, there may be 1 to maximum 3 transactions needed.</p><h3 id="the-one-case-of-shorting-in-makerdao">The one case of shorting in MakerDAO</h3><p>Given the unique nature of MakerDAO, where you can use different assets, but you always borrow (or rather generate) DAI which is a stablecoin — it makes it impossible to short any of the earlier mentioned assets such as ETH and WBTC.</p><p>However, the one asset that <em>can</em> be shorted using MakerDAO is actually DAI itself. This is an option that was initially introduced after Black Thursday to help get DAI back down to its target 1 USD peg.</p><p>You can short DAI by using USDC or PAXUSD as collateral, as shown in the example below.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-cmhVqdgt2aIaSnqXzqWcGA.png" class="kg-image" alt loading="lazy"></figure><p>This is something you would want to do in case DAI goes high off peg again (e.g. to $1.05+). And if you were to do this, you could walk out with a profit if you close your position once DAI returns to ~$1.00.</p><h3 id="pros-and-cons-of-using-makerdao">Pros and cons of using MakerDAO</h3><p>+Still considered the most secure DeFi protocol by many<br>+1-hour price oracle delay helps prevent liquidation<br>- Highest liquidation penalty (13%)<br>- Can only be used to long assets (except for DAI, which can only be shorted)<br>- Lower LTV allowed for some assets (most notably ETH) than elsewhere</p><h2 id="using-compound">Using Compound</h2><p><strong>(Assets supported: ETH, WBTC, ZRX, BAT, REP, DAI, USDC, USDT)</strong></p><p>With the current, v2 of the Compound protocol launched in May 2019, Compound is definitely also considered as one of the older, original protocols in the DeFi ecosystem.</p><p>One thing Compound has fallen slightly behind MakerDAO in the meantime, though, is the list of supported assets, but this is hopefully something that will change with the recent launch of Compound Governance. For example, there’s currently an <a href="https://compound.finance/governance/proposals/25?ref=blog.defisaver.com">on-going vote to add UNI</a> support that will probably go through with unanimous support.</p><h3 id="longing-assets-with-compound">Longing assets with Compound</h3><p>The process to set up a long position using Compound is only slightly different to one we have for MakerDAO. Once you connect your wallet and navigate to the <a href="https://app.defisaver.com/compound/create?ref=blog.defisaver.com">Create Compound position</a> screen, you will be able to configure the wanted details.</p><p>Since Compound isn’t a one way protocol like Maker, you actually have the choice of using different stablecoins to leverage against — DAI or USDC would be the usual choices.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-9ZoyQPsuFiQquHOyav3OcA.gif" class="kg-image" alt loading="lazy"><figcaption>An example long WBTC position created using Compound.</figcaption></figure><h3 id="shorting-assets-with-compound">Shorting assets with Compound</h3><p>In order to short an asset using Compound, you will need to supply a stablecoin (either DAI or USDC). The concept being that you’re borrowing and the asset you want to short, meaning that once it drops in value your debt will decrease and you will be able to close out your position with a profit.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/1-AC8uQgEUKB4LSJpL-0Qsow.gif" class="kg-image" alt loading="lazy"><figcaption>An example Short BAT position created using Compound.</figcaption></figure><h3 id="pros-and-cons-of-using-compound">Pros and cons of using Compound</h3><p>+Lower liquidation penalty than in MakerDAO (8% vs 13%)<br>+You receive COMP tokens as reward for using the Compound protocol<br>- Most limited asset support out of the three (could change quickly)</p><h2 id="using-aave">Using Aave</h2><p><strong>(Assets supported: ETH, WBTC, LINK, YFI, MKR, SNX, LEND, REN, MANA, KNC, BAT, ZRX, ENJ, REP, DAI, USDC, USDT, TUSD, BUSD, SUSD)</strong></p><p>Aave is the youngest protocol of the three, having only launched onto the mainnet in January this year. But right from the release they made it clear they want to be the most innovative lending protocols, with unique features such as flash loans, and a very long list of supported assets.</p><p>Aave is also our latest integrated protocol, so it doesn’t have the fancy 1-transaction option of creating a leveraged long or short position.</p><p>But the process is still very simple and it includes two steps:</p><ol><li>Supply your wanted collateral</li><li>Boost the pair of that asset and the one you want to leverage against</li></ol><p>For example, if you want to create a long LINK position, you would need to supply LINK and then use Boost for the DAI/LINK or the USDC/LINK pair. This will borrow DAI (or USDC) and instantly use these borrowed funds to buy more LINK and add it to your position.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long-or-short-any-asset-using-DeFi-lending-protocols/0-YcpW_sZcx5Rc1_dY.gif" class="kg-image" alt loading="lazy"><figcaption>An example Boost for the ETH/USDC pair, increasing ETH exposure by taking on debt in a stablecoin.</figcaption></figure><p>Or, alternatively, if you wanted to create a short MKR position, you would need to supply either DAI or USDC and then use Boost for the MKR/DAI or the MKR/USDC pair. Doing this would borrow MKR and instantly sell it for DAI (or USDC) that would be added to your position.</p><h3 id="pros-and-cons-of-using-aave">Pros and cons of using Aave</h3><p>+Supports most assets of the three<br>+Lowest liquidation penalty out of the three (5%)</p><h2 id="additional-notes">Additional notes</h2><p>It’s important to note that this same concept could be applied to any other lending protocol. For example if you wanted to use CREAM finance because of some of the unique assets they support, you certainly could.</p><p>The process would be the same, though you would unfortunately have to take things step by step. You would need to first supply your funds, then borrow the wanted counter asset, and then take those borrowed funds to an exchange to convert into your supplied asset so you can supply those and then repeat the process. Much less convenient, yes, but still certainly doable.</p><p>We hope this post helped clear up some concepts, but if you feel there’s anything else you’d like to check with someone before jumping into this yourself, then definitely feel free to join the DeFi Saver discord. There’s always around and we’ll be very glad to have you!👋</p><p><em>Until next time, stay safe out there!</em></p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a>
+
+</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

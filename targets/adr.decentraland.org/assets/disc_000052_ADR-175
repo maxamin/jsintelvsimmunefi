@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Remove assets from Renderer&#x27;s build. Addressables Integration</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-175" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-175" />
+    <meta
+      property="og:title"
+      content="Remove assets from Renderer&#x27;s build. Addressables Integration"
+    />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-175: Remove assets from Renderer&#x27;s build. Addressables Integration
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-01-16T00:00:00.000Z">2023-01-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-175"
+              >https://adr.decentraland.org/adr/ADR-175</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/ajimenezDCL">ajimenezDCL</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/mikhail-dcl">mikhail-dcl</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-175-remove-assets-from-build-local-addressables.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-175-remove-assets-from-build-local-addressables.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-175-remove-assets-from-build-local-addressables.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes an approach on how to make the reference's client lightweight by
+      streaming the currently embedded assets.
+    </p>
+    <h2><a id="problem" class="anchor" aria-hidden="true" href="#problem"></a>Problem</h2>
+    <p>
+      Every nice UI, sound effect, particle, or material we add to the renderer increases its size.
+      This impacts directly loading times or caching since the client's size will go above the max
+      allowed for it (applied to WebGL, check
+      <a href="https://github.com/2fd/poc-browser-cache">the PoC</a> for details). The idea is to
+      pack textures, audio files, and other assets and stream them in runtime.
+    </p>
+    <h2><a id="solution" class="anchor" aria-hidden="true" href="#solution"></a>Solution</h2>
+    <h3>
+      <a id="pack-the-assets" class="anchor" aria-hidden="true" href="#pack-the-assets"></a>Pack the
+      Assets
+    </h3>
+    <p>
+      Similar to what we are doing with scene assets, we can pack everything into one or multiple
+      (to always be under the cache size limit) asset packs to be consumed by the client. This
+      solution should be part of a different system than the one used for scene assets. Reasons why
+      we can't reuse the system include, but are not limited to:
+    </p>
+    <ul>
+      <li>
+        The existing system is legacy both from the runtime and distribution sides (it is based on
+        &quot;Asset Bundles&quot;). Some parts require special attention, such as refactoring, and
+        some do not, but we are not going to build the new system upon the legacy foundation,
+        neither to address the old issues immediately
+      </li>
+      <li>The system is designed for user-generated content</li>
+      <li>
+        It's designed for a different lifecycle: assets are dynamically released and loaded based on
+        the currently active scenes and other usages. This is redundant for the current purpose, at
+        least for the current iteration
+      </li>
+      <li>
+        It provides mechanisms for loading and handling unprocessed content, whereas the system
+        under consideration is dedicated to compiled assets
+      </li>
+    </ul>
+    <h3>
+      <a href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/index.html"
+        ><a id="addressables" class="anchor" aria-hidden="true" href="#addressables"></a
+        >Addressables</a
+      >
+    </h3>
+    <p>
+      The Addressables system provides tools and scripts to organize and package content for an
+      application and an API to load and release assets at runtime. It's an additional abstraction
+      layer over the Asset Bundles System, but it's not limited to this. &quot;Addressables&quot;
+      gives the flexibility to adjust where to host assets and provides mechanisms for dependency
+      resolution, reference counting, simulation, validation, and diagnostics out of the box.
+    </p>
+    <h3><a id="strategy" class="anchor" aria-hidden="true" href="#strategy"></a>Strategy</h3>
+    <p>In the first iteration, we are going to use the &quot;Local&quot; mode only:</p>
+    <ul>
+      <li>
+        the default addressables profile is suitable for this purpose, so we don't have to introduce
+        our own
+      </li>
+    </ul>
+    <figure>
+      <img src="/resources/ADR-175/AddressableProfiles.png" />
+    </figure>
+    <ul>
+      <li>the remote section of the profile we are going to ignore</li>
+      <li>
+        the local section refers to building and loading assets from the &quot;Streaming
+        Assets&quot; directory
+      </li>
+      <li>
+        on WebGL, &quot;Streaming Assets&quot; are hosted in the same storage where the main binary
+        (wasm) is located and, thus, are loaded via &quot;Web Request&quot;. To use the
+        &quot;Local&quot; configuration, the &quot;Streaming Assets&quot; folder path has to be
+        specified in the config section of <code>loader.ts</code>. This will give the necessary URL
+        needed for Unity to complete the corresponding &quot;Web Request&quot;.
+      </li>
+      <li>
+        on Standalone &quot;Streaming Assets&quot; is a directory alongside a main binary, and,
+        thus, are loaded by reading from disk
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="retrocompatibility-and-versioning"
+        class="anchor"
+        aria-hidden="true"
+        href="#retrocompatibility-and-versioning"
+      ></a
+      >Retrocompatibility and Versioning
+    </h3>
+    <p>
+      Currently, the renderer is a self-contained experience; and as for &quot;Local&quot;
+      Addressables, no dedicated versioning is required:
+    </p>
+    <ul>
+      <li>on WebGL, &quot;Streaming Assets&quot; are a part of the npm package</li>
+      <li>on Standalone, &quot;Streaming Assets&quot; are distributed within the same archive</li>
+    </ul>
+    <h3>
+      <a
+        id="addressables-loading"
+        class="anchor"
+        aria-hidden="true"
+        href="#addressables-loading"
+      ></a
+      >Addressables loading
+    </h3>
+    <p>Depending on the specific case, we will use all possible ways to load assets:</p>
+    <ul>
+      <li>
+        <a href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/Labels.html"
+          >Label</a
+        >
+        (to load a list of similar assets)
+      </li>
+      <li>
+        Address (to load an asset by the hardcoded string)
+        <ul>
+          <li>By default, the address is a path to the file</li>
+        </ul>
+      </li>
+    </ul>
+    <figure>
+      <img src="/resources/ADR-175/AddressableAddress.png" />
+    </figure>
+    <pre><code> - It is desirable to shorten the address and adjust it according to the directories and groups structure. The exact rules of the former will be elaborated on in the production pipeline
+</code></pre>
+    <ul>
+      <li>GUID (to load an asset by &quot;Asset Reference&quot;)</li>
+    </ul>
+    <h3>
+      <a
+        href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/GroupSettings.html"
+        ><a
+          id="groups-configuration"
+          class="anchor"
+          aria-hidden="true"
+          href="#groups-configuration"
+        ></a
+        >Groups configuration</a
+      >
+    </h3>
+    <p>Group settings determine how the assets in a group are treated in content builds.</p>
+    <figure>
+      <img src="/resources/ADR-175/GroupsConfiguration.png" />
+    </figure>
+    <p>
+      We are going to distribute assets in &quot;Addressable Asset Groups&quot; according to the
+      following rules:
+    </p>
+    <ul>
+      <li>
+        &quot;Essentials&quot; corresponds to the assets that are mandatory for the application to
+        function (e.g. Skybox) and can't be excluded
+      </li>
+      <li>
+        Other assets according to the logical designation (e.g. &quot;Fonts&quot;) and usage (e.g.
+        &quot;Window XXX Resources&quot;) fall into different groups; without them, the application
+        can function
+      </li>
+      <li>
+        Assets packed together/separately according to the required loading way: any combination of
+        &quot;Include Addresses in Catalog&quot;, &quot;Include GUIDs in Catalog&quot;, and
+        &quot;Include Labels in Catalog&quot;. Thus, we will reduce the size of the Catalog.
+      </li>
+      <li>
+        Bundle Mode &quot;Pack Together by Label&quot; will be used to differentiate between
+        platforms (WebGL, Standalone) within the same logical group to exclude unused assets (and
+        the related overhead) if needed
+      </li>
+      <li>We may come up with additional rules for our convenience</li>
+    </ul>
+    <p>
+      Check
+      <a
+        href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/AddressableAssetsDevelopmentCycle.html#organizing-addressable-assets"
+        >Unity guidelines</a
+      >
+      for additional information.
+    </p>
+    <h4>
+      <a id="asset-bundle-crc" class="anchor" aria-hidden="true" href="#asset-bundle-crc"></a>Asset
+      Bundle CRC
+    </h4>
+    <p>
+      At the moment, we don't have any sensitive data that requires an integrity check. Moreover,
+      for bigger files, it will cause noticeable overhead on loading. So for the groups, we will
+      disable it.
+    </p>
+    <h3>
+      <a id="resources-handling" class="anchor" aria-hidden="true" href="#resources-handling"></a
+      >Resources handling
+    </h3>
+    <p>We are going to exclude Scenes and Resources from Addressables Catalog:</p>
+    <ul>
+      <li>
+        We don't plan to migrate the &quot;Resources&quot;' API to the corresponding one of
+        &quot;Addressables&quot;
+      </li>
+      <li>
+        We plan to migrate assets currently added to &quot;Resources&quot; to
+        &quot;Addressables&quot; with a proper distribution over time
+      </li>
+    </ul>
+    <figure>
+      <img src="/resources/ADR-175/ResourceHandling.png" />
+    </figure>
+    <h3>
+      <a
+        id="addressables-caching"
+        class="anchor"
+        aria-hidden="true"
+        href="#addressables-caching"
+      ></a
+      >Addressables Caching
+    </h3>
+    <p>
+      &quot;Addressables&quot; uses right the same &quot;Caching&quot; system that &quot;Asset
+      Bundles&quot; does. It works out of the box for all the supported platforms. Even though it is
+      possible to disable caching per group, we will not do it.
+    </p>
+    <h3>
+      <a id="asset-reference" class="anchor" aria-hidden="true" href="#asset-reference"></a>Asset
+      Reference
+    </h3>
+    <p>
+      We are going to utilize
+      <a
+        href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/AssetReferences.html"
+        >&quot;AssetReference&quot;</a
+      >
+      and &quot;AssetLabelReference&quot; instead of &quot;SerializeField&quot; to properly
+      reference Assets that should be a part of a separate Addressable without creating a strong
+      reference to them.
+    </p>
+    <p>We can think of several use cases:</p>
+    <ul>
+      <li>
+        Optional references that are loaded on demand in conditional branches, and, thus, should not
+        be present in memory all the time
+      </li>
+      <li>
+        Avoiding the case of referencing the same assets by strong references (that are included in
+        the build) and including them in the Addressable/Asset Bundle in order to prevent
+        duplication
+      </li>
+    </ul>
+    <p>
+      Real use cases and distribution of such assets in groups will be refined and defined according
+      to the feature production pipeline with performance in mind.
+    </p>
+    <h3>
+      <a
+        id="addressables-disposal"
+        class="anchor"
+        aria-hidden="true"
+        href="#addressables-disposal"
+      ></a
+      >Addressables Disposal
+    </h3>
+    <p>
+      Currently, we don't have a robust mechanism for cleaning up memory from assets. We are not
+      going to introduce it this time either. Thus, we will keep all the Addressables loaded in
+      memory. Considering it's only the &quot;Local&quot; mode, it's not gonna be a problem.
+    </p>
+    <h3><a id="simulation" class="anchor" aria-hidden="true" href="#simulation"></a>Simulation</h3>
+    <p>
+      We will use the &quot;Simulate Groups&quot; mode for loading Addressables in the Editor. It
+      will help us detect and investigate problems earlier. We will prefer it over the &quot;Asset
+      Database&quot; false mode.
+    </p>
+    <p>
+      Simulate Groups mode (BuildScriptVirtualMode) analyzes content for layout and dependencies
+      without creating asset bundles. Assets load from the asset database through the
+      ResourceManager, as if they were loaded through bundles. To see when bundles load or unload
+      during gameplay, view the asset usage in the Addressables Event Viewer window (Window &gt;
+      Asset Management &gt; Addressables &gt; Event Viewer).
+    </p>
+    <p>
+      Simulate Groups mode will help us simulate load strategies and tweak our content groups to
+      find the right balance for a production release.
+    </p>
+    <h3>
+      <a
+        id="addressables-validation"
+        class="anchor"
+        aria-hidden="true"
+        href="#addressables-validation"
+      ></a
+      >Addressables Validation
+    </h3>
+    <p>
+      &quot;Addressables&quot; inherits an issue of assets duplication from the Asset Bundles
+      System. Unity
+      <a
+        href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/ManagingAssets.html#asset-and-assetbundle-dependencies"
+        >thoroughly described the problem and its resolution</a
+      >. &quot;Addressables&quot; provides the
+      <a
+        href="https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/AnalyzeTool.html"
+        >&quot;Analyze Tool&quot;</a
+      >
+      and several built-in presets to help detect and/or mitigate such issues.
+    </p>
+    <p>
+      We have to launch the analysis and fix the issues before pushing Addressables to prevent
+      duplicates and unnecessary implicit references.
+    </p>
+    <figure>
+      <img src="/resources/ADR-175/AddressablesValidation.png" />
+    </figure>
+    <h3><a id="ci-cd" class="anchor" aria-hidden="true" href="#ci-cd"></a>CI/CD</h3>
+    <p>
+      On every build iteration, the addressables get rebuilt and dropped in the &quot;Streaming
+      Assets&quot; folder as per the &quot;Local&quot; configuration. They get built by using the
+      <code>AddressableAssetSettings.BuildPlayerContent()</code> in the
+      <code>BuildCommand.cs</code>. After the build process, those addressables files get copied
+      into a new &quot;Streaming Assets&quot; directory which should be delivered as an artifact
+      within the same package.
+    </p>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

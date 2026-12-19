@@ -1,0 +1,24 @@
+2026-10-10T11:31:46Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T11:31:46Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T11:31:46Z [INFO] Crawl scope anchored to authorized scope: africa.moonbeam.network
+2026-10-10T11:31:47Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-10T11:31:50Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/africa.moonbeam.network/assets/services.txt
+2026-10-10T11:31:50Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T11:31:52Z [INFO] Seed https://africa.moonbeam.network resolved to https://africa.moonbeam.network/
+2026-10-10T11:31:52Z [INFO] Crawl scope (registered domains): africa.moonbeam.network
+2026-10-10T11:31:52Z [INFO] Crawling with katana (depth 5)
+2026-10-10T11:31:52Z [INFO] Verbose crawl of: https://africa.moonbeam.network/
+2026-10-10T11:32:04Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-10T11:32:04Z [INFO] Crawler discovered 1 candidate assets
+2026-10-10T11:32:07Z [INFO] Classified 1 assets
+2026-10-10T11:32:27Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/africa.moonbeam.network/reports/assets.json
+2026-10-10T11:32:28Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/africa.moonbeam.network/reports
+2026-10-10T11:32:29Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-10T11:32:29Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T11:32:31Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-10T11:32:39Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: africa.moonbeam.network)
+2026-10-10T11:32:41Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/africa.moonbeam.network/reports/fuzz.json
+2026-10-10T11:32:41Z [INFO] Active form stage (fill + trigger JS/XHR; scope: africa.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-10T11:32:47Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/africa.moonbeam.network/reports (see triage.html)

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>A quick explainer on Synthetix V3</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <meta name="description" content="Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It&#x27;ll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.">
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A quick explainer on Synthetix V3">
+    <meta property="og:description" content="Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It&#x27;ll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.">
+    <meta property="og:url" content="https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/10/A_Quick_Explainer_on_Synthetix_V3.png">
+    <meta property="article:published_time" content="2023-10-10T16:35:52.000Z">
+    <meta property="article:modified_time" content="2023-10-11T04:14:51.000Z">
+    <meta property="article:tag" content="v3">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A quick explainer on Synthetix V3">
+    <meta name="twitter:description" content="Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It&#x27;ll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.">
+    <meta name="twitter:url" content="https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/10/A_Quick_Explainer_on_Synthetix_V3.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="v3">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "A quick explainer on Synthetix V3",
+    "url": "https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/",
+    "datePublished": "2023-10-10T16:35:52.000Z",
+    "dateModified": "2023-10-11T04:14:51.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/10/A_Quick_Explainer_on_Synthetix_V3.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "v3",
+    "description": "Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It'll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.",
+    "mainEntityOfPage": "https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="43c93e24-8436-4a0d-9f2c-fbb8644bc30a" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-v3 tag-hash-matt is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-v3 tag-hash-matt image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/v3/">v3</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">A quick explainer on Synthetix V3</h1>
+
+            <p class="article-excerpt">Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It&#x27;ll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.</p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2023-10-10">10 Oct 2023</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 6 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2023/10/A_Quick_Explainer_on_Synthetix_V3.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/10/A_Quick_Explainer_on_Synthetix_V3.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/10/A_Quick_Explainer_on_Synthetix_V3.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/10/A_Quick_Explainer_on_Synthetix_V3.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/10/A_Quick_Explainer_on_Synthetix_V3.png"
+                    alt="A quick explainer on Synthetix V3"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p><strong>TL;DR:</strong> Synthetix is set to revolutionize DeFi with its V3 release, enabling users to pool collateral, create onchain financial markets, and power countless new protocols with Synthetix liquidity and infrastructure. In essence, V3 offers a more dynamic and modular approach to onchain derivative creation, liquidity growth, and infrastructure management, expanding the possibilities of what can be built atop the protocol.</p><hr><p>Synthetix stands at the cusp of creating a DeFi revolution with its upcoming V3 release. It'll help to usher in a period of mass innovation throughout the world of onchain derivatives and financial instruments.</p><h2 id="what-is-synthetix-v3-let-me-explain"><strong>What is Synthetix V3? Let me explain.</strong></h2><p>At its core, the entire Synthetix V3 system is a Collateralized Debt Position (CDP) protocol. Similar to MakerDAO/Liquity, you take your collateral (SNX, ETH/wsteth/other LSDs/etc), deposit it into a contract, and then generate a stablecoin. In Synthetix's case, the system-generated stablecoin is sUSD.</p><p>The differentiator for Synthetix is that you can instead delegate your entire CDP, collateral and all, to a larger basket of collateral called a <strong>Pool.</strong></p><p>Pools can be considered a collective CDP, with baskets of collateral used to generate sUSD and allocate liquidity to derivative markets for traders to utilize. Pool owners are the deciders of how liquidity is allocated. Because of this, even though anyone can create and manage a pool, most stakers will likely direct their collateral to more ‘trusted’ pools. For example, the Spartan Council Pool, whose owners are directly elected by SNX token holders.</p><p>Pools then use this collateral and allocate it to derivative <strong>Markets. </strong>Markets are arguably the most important piece of the entire protocol, as they're the logic that turns LP liquidity into onchain financial instruments. Well-designed markets hope to generate delta-neutral fees for LPs - which, in this case, means that the fees earned by liquidity providers are unaffected by perps trader profit and losses, ensuring stable returns regardless of volatility. A recent example of a 'well-designed market' is Synthetix Perps, which has returned <a href="https://x.com/MattLosquadro/status/1709628955165360250?s=20&ref=blog.synthetix.io"><u>$24m+ in fees to Synthetix Stakers</u></a>. Synthetix Perps has built-in risk management designs like <a href="https://blog.synthetix.io/price-impact-function-synthetix-perps/"><u>price-impact</u></a> and <a href="https://blog.synthetix.io/synthetix-perps-dynamic-funding-rates/"><u>dynamic funding rates</u></a>, which work together to keep the market delta neutral.</p><h2 id="lps-pools-markets-traders"><strong>LP's, Pools, Markets &amp; Traders</strong></h2><p>Before we go any further, let's first quickly break down the flow of liquidity in the Synthetix V3 system.</p><p>Liquidity Provider --&gt; Pools --&gt; Markets --&gt; Traders</p><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/cm-i2SAalFNlWn7JA0OTahIOzm2hMEG2vNXXwAZmdLszi4LJfPhY3gNtEjD_EV0KjzRsnFe6zhC0kp18cZuk4EN_1zTlKoIYQKQkmkOC_sDlRNef7TULwDkYbxKwPnEdnPkAUAXm165fF9j3ntd0QAI" class="kg-image" alt="" loading="lazy" width="624" height="109"></figure><p>This is the entire system in a nutshell, with LPs providing the initial collateral, then pools receiving this delegated collateral and using this collateral to generate sUSD and allocate it to markets. Markets deploy this sUSD to provide liquidity for markets like Synthetix Perps, and then traders utilize this liquidity for trading.</p><p>The flow of fees goes the opposite way</p><p>Traders --&gt; Markets --&gt; Pools --&gt; Liquidity Providers</p><p>All pools within the Synthetix V3 system will distribute fees on a pro-rata basis, meaning that those who provide more collateral to the pool will receive more fees. There's one caveat here in that Pool Owners can create a<a href="https://docs.synthetix.io/v/v3/for-liquidity-pool-managers/rewards-distributors?ref=blog.synthetix.io"> <u>rewards distributor</u></a>. This distributor can siphon off a percentage of the generated fees, and distribute them to any address, collateral type, etc., in any way. Additionally, the rewards distributor can receive incentives from an outside source, and distribute these additional rewards to LPs, these can include token rewards, inflationary rewards, etc.</p><p>A rewards distributor, managed by the pool owner, could decide to allocate 10% of all fees to the original creator of the market, or 10% of all fees to SNX stakers. Alternatively, the rewards distributor can distribute additional rewards to LPs in the market - an example is inflationary SNX, which would be distributed through a rewards distributor. It's maximally configurable. To learn more about it, read about it in the official Synthetix<a href="https://docs.synthetix.io/v/v3/?ref=blog.synthetix.io"> <u>V3 docs</u></a>.</p><p>Before delving into markets, let's begin with a broad overview of the entire system. Below is a graphic of the Synthetix V3 system to visualize the structure.</p><figure class="kg-card kg-image-card"><img src="https://lh4.googleusercontent.com/fn3vBNJismegMgEgTQMHyVCCeIwEQwD1DTqx9Ccz9pMOHWoaopPrgUJB6eB_WUOSwVHc8Ug7Feg3MoLEyIXTS9FIGqADyqlYJExP-qpONzSdBMNgH3PyaMZjRvx44ILQ50mHP9dLoyDiqBZTjlqt3OE" class="kg-image" alt="" loading="lazy" width="624" height="307"></figure><p>I am sure you understand the illustration. Now, let's delve deeper into the markets.</p><h2 id="markets-in-development-potential-markets"><strong>Markets in Development &amp; Potential Markets</strong></h2><p>Some additional markets being developed right now include Perps V3 &amp; Spot, which will enable the creation of perpetual futures and spot synthetic assets. Markets are maximally configurable and modular. Developers can create a market for any derivative using any available onchain Oracle. Here's a non-exhaustive list of potential markets from Synthetix Core Contributor Cavalier's <a href="https://mirror.xyz/cavalier.eth/w0pXCYaek7Bz_EfMmfoo6tpKhOUK-xOTcY223xl1JZE?ref=blog.synthetix.io" rel="noopener noreferrer nofollow ugc">recent blog post on Synthetix V3</a>:</p><ol><li>Perpetual Futures / Options / Structured Products: trading using synthetic assets to represent leveraged positions for perpetual futures, including basis trading, and funding rate arbitrage vaults. <em>Example - GMX could be built on Synthetix v3.</em></li><li>NFT-Fi borrowing/perpetuals: Users can borrow synthetic assets collateralized by NFTs or create perpetual contracts speculating on the future value of NFTs, with rewards distributed to Synthetix stakers. <em>For instance,<a href="http://nftperp.xyz/?ref=blog.synthetix.io"><em> <u>nftperp.xyz</u></em></a> could be built on Synthetix v3</em></li><li>Insurance markets: Users can purchase insurance contracts for various risks, collateralized by Pools and governed by smart contracts. <em>Eg. Nexus Mutual could be built on Synthetix v3.</em></li><li>Prediction markets / Binary Options / Sports Bettings: Users can trade shares based on the outcome of events, such as election results or sports games. Eg. <em>Overtime Markets could be built on Synthetix v3.</em></li><li>Games: any game could leverage Synthetix collateral, to provide competitive prizes. <em>Eg.<a href="https://github.com/Synthetixio/lottery-market/?ref=blog.synthetix.io"><em> <u>a lottery</u></em></a> (or no-loss lottery, like <a href="https://pooltogether.com/?ref=blog.synthetix.io"><em><u>PoolTogether</u></em></a>) is easy to implement on Synthetix v3.</em></li><li>Offchain / RWA Markets: Markets could be developed for real-world assets such as art, carbon credits or other offchain assets or instruments. With sufficient oracles and trusted entity verification, this "trust" could generate capital on chain, backed by Synthetix and snxUSD.</li></ol><p>The opportunities are endless. Now, while these market possibilities are intriguing, the key component powering these derivatives is liquidity. Let's delve into how Synthetix V3 addresses the challenge of onchain liquidity.</p><h2 id="liquidity-as-a-service-or-laas"><strong>Liquidity as a Service or LAAS</strong></h2><p>Building onchain derivatives is HARD. Many protocols have tried, and many protocols have died.</p><p>The biggest problem plaguing derivative protocols is commonly referred to as the chicken and egg problem. New derivative protocols can't onboard traders because they have no liquidity, and they can't bring in liquidity because they don’t have traders. It doesn't matter how novel or bespoke your protocol is; if you have no liquidity, you're dead in the water, and that's that.</p><p>That's where Synthetix comes in. <strong>Liquidity as a service.</strong></p><p>Developers build on Synthetix infrastructure and then convince LPs to deposit collateral into pools to funnel liquidity to their derivative markets. Instead of having to reinvent the wheel, you'll instead be within the Synthetix ecosystem, a protocol with a history of supporting innovative ideas and new protocols.</p><p>I imagine most protocols will use a mixture of old-school liquidity growth through token brrr and ask the Spartan Council for an initial seed of liquidity to get them off the ground. This is the benefit of the Synthetix system - you can gather liquidity yourself and work through governance to gather liquidity for your new idea. But Synthetix doesn’t just stop at providing liquidity. It offers a solution to developers by managing backend infrastructure complexities as well.</p><h2 id="infrastructure-as-a-service"><strong>Infrastructure as a service</strong></h2><p>Developers don't need to manage infrastructure specific to liquidity provisioning, leaving them to focus on the two most important parts of their protocols - derivative mechanism design, and a proper frontend to help onboard and educate traders.</p><p>Just imagine the countless hours developers across DeFi have spent building infrastructure that could've been spent on creating a better product. Synthetix V3 will soon abstract all of that pain away.</p><p>Synthetix V3 handles everything, and you don't need to rebuild liquidity management, and reward distributors, for each and every market you build.</p><h2 id="go-deeper"><strong>Go Deeper</strong></h2><p>Here’s a non-exhaustive list of other resources for learning more about Synthetix V3:</p><ul><li><a href="https://docs.synthetix.io/v/v3/?ref=blog.synthetix.io"><u>Synthetix V3 Docs</u></a></li><li><a href="https://docs.synthetix.io/v/v3/v3-frequently-asked-questions-faq?ref=blog.synthetix.io"><u>Synthetix V3 FAQ</u></a></li><li><a href="https://docs.synthetix.io/v/v3/development-progress?ref=blog.synthetix.io"><u>Synthetix V3 Development Progress</u></a></li><li><a href="https://mirror.xyz/cavalier.eth/w0pXCYaek7Bz_EfMmfoo6tpKhOUK-xOTcY223xl1JZE?ref=blog.synthetix.io"><u>Where Synthetix V3 could take us - CC Cavalier</u></a></li><li><a href="https://mirror.xyz/cavalier.eth/nOTmVQcole7f0mnqhF93PHO2qbCMm1Y0JAAdiYX9tjU?ref=blog.synthetix.io"><u>Getting to the Synthetix v3 End Game - CC Cavalier</u></a></li><li><a href="https://mirror.xyz/cavalier.eth/zC1SNu43jUCV7UjudJtDVrv6H74snpDa1hyChPFyYTg?ref=blog.synthetix.io"><u>$500m is waiting for you to #BuildOnSynthetix - CC Cavalier</u></a></li><li><a href="https://mirror.xyz/noahlitvin.eth/ZkqFOBsJP4WX-pDmVVWEJhB2dPoWED_6QqcriKULcME?ref=blog.synthetix.io"><u>Synthetix V3 is on Mainnet - CC Noah</u></a></li><li><a href="https://blog.synthetix.io/the-perps-v3-testnet-trading-competition-on-base-is-live/"><u>Perps V3 Testnet Competition&nbsp;</u></a></li><li><a href="https://mirror.xyz/kain.eth/tAXGVKMTYM8K2gUOQq9JDQ1wyV_5Msdlrn_AtmiCGEI?ref=blog.synthetix.io"><u>“A New hope” - Kain Warwick</u></a></li></ul>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

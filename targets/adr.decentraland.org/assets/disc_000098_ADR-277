@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introducing the Deprecated State for ADRs</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-277" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-277" />
+    <meta property="og:title" content="Introducing the Deprecated State for ADRs" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-277: Introducing the Deprecated State for ADRs</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2024-11-15T00:00:00.000Z">2024-11-15</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-277"
+              >https://adr.decentraland.org/adr/ADR-277</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/aixaCode">aixaCode</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-277-introduce-depracated-state.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-277-introduce-depracated-state.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-277-introduce-depracated-state.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This ADR proposes introducing a new <b>Deprecated</b> status for ADRs that are no longer
+      relevant due to changes in Decentraland’s architecture, protocol, clients, or feature set. The
+      goal is to improve clarity by distinguishing between ADRs that were once implemented and valid
+      but are now outdated, versus those that were never accepted or implemented.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Currently, the available status options include <b>Withdrawn</b> and <b>Stagnant</b>. However,
+      these do not effectively communicate the state of ADRs that were once implemented but have
+      since become obsolete due to changes in technology or product strategy.
+    </p>
+    <p>
+      The <b>Withdrawn</b> status implies that an ADR was abandoned or deemed incorrect before
+      implementation, while <b>Stagnant</b> is used for ADRs that were never finalized or have been
+      inactive for too long. Neither status accurately reflects the state of ADRs that were
+      previously accepted and implemented but are now outdated.
+    </p>
+    <p>Introducing a <b>Deprecated</b> status will:</p>
+    <ul>
+      <li>
+        Clearly identify ADRs that have been rendered obsolete due to changes in protocol or feature
+        sets.
+      </li>
+      <li>
+        Preserve the historical context of past decisions while indicating that they are no longer
+        applicable.
+      </li>
+      <li>
+        Reduce confusion among developers and stakeholders regarding the current relevance of ADRs.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <h3>
+      <a
+        id="option-1-continue-using-the-existing-statuses"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-1-continue-using-the-existing-statuses"
+      ></a
+      >Option 1: Continue Using the Existing Statuses
+    </h3>
+    <ul>
+      <li><b>Pros</b>: No change to the current workflow.</li>
+      <li>
+        <b>Cons</b>: Does not address the confusion between ADRs that were valid but are now
+        outdated versus those that were never fully accepted.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="option-2-introduce-a-new"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-2-introduce-a-new"
+      ></a
+      >Option 2: Introduce a New <b>Deprecated</b> Status (Chosen Solution)
+    </h3>
+    <ul>
+      <li>
+        <b>Pros</b>: Provides clear differentiation between ADRs that were previously implemented
+        and those that were abandoned. Enhances clarity in documentation.
+      </li>
+      <li>
+        <b>Cons</b>: Requires updating existing ADRs and adding a new status to the lifecycle.
+      </li>
+    </ul>
+    <h3>
+      <a id="chosen-solution" class="anchor" aria-hidden="true" href="#chosen-solution"></a>Chosen
+      Solution
+    </h3>
+    <p>
+      Introduce a new <b>Deprecated</b> status for ADRs that are no longer relevant but were once
+      actively used and implemented.
+    </p>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <h3>
+      <a id="updated-adr-states" class="anchor" aria-hidden="true" href="#updated-adr-states"></a
+      >Updated ADR States
+    </h3>
+    <pre><code class="language-mermaid">flowchart TB
+    Draft --&gt; Withdrawn
+    Idea --&gt; Draft
+
+    Draft --&gt; Review
+    Review &lt;--&gt; Living
+    Review &lt;--&gt; LastCall
+    LastCall --&gt; Final
+
+    Review --&gt; Withdrawn
+    LastCall --&gt; Withdrawn
+
+    LastCall &lt;--&gt; Stagnant
+    Review &lt;--&gt; Stagnant
+    Draft &lt;--&gt; Stagnant
+
+    Final --&gt; Deprecated
+    Living --&gt; Deprecated
+</code></pre>
+    <p>The full list of ADR states will now include:</p>
+    <ul>
+      <li><b>Idea</b>: An idea that is pre-draft, not tracked in the ADR repository.</li>
+      <li><b>Draft</b>: The first formally tracked stage of an ADR in development.</li>
+      <li><b>Review</b>: The ADR is ready for peer review.</li>
+      <li><b>Last Call</b>: Final review window before the ADR is marked as Final.</li>
+      <li><b>Final</b>: The ADR is accepted as a standard and is in use.</li>
+      <li>
+        <b>Stagnant</b>: ADRs that are inactive for over 6 months in Draft, Review, or Last Call.
+      </li>
+      <li><b>Withdrawn</b>: The ADR was abandoned or rejected and will not be pursued further.</li>
+      <li>
+        <b>Living</b>: The ADR is designed to be continually updated and does not reach finality
+        (e.g., ADR-1).
+      </li>
+      <li>
+        <b>Deprecated</b>: The ADR was once Final and implemented but is now outdated or no longer
+        relevant due to protocol changes.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="deprecated-state-requirements"
+        class="anchor"
+        aria-hidden="true"
+        href="#deprecated-state-requirements"
+      ></a
+      >Deprecated State Requirements
+    </h3>
+    <ul>
+      <li>
+        An ADR marked as <b>Deprecated</b> MUST include a <b>Deprecation Reason</b> section
+        explaining why it is no longer relevant.
+      </li>
+      <li>If applicable, it should provide links to newer ADRs that supersede it.</li>
+    </ul>
+    <h3>
+      <a
+        id="example-deprecation-notice"
+        class="anchor"
+        aria-hidden="true"
+        href="#example-deprecation-notice"
+      ></a
+      >Example Deprecation Notice
+    </h3>
+    <pre><code class="language-markdown"><span class="hljs-strong">**Notice**</span>: This ADR has been marked as <span class="hljs-strong">**Deprecated**</span> as of 2024-11-15 due to the deprecation of the old Decentraland client. Refer to [<span class="hljs-string">ADR-123: Updated Client Architecture</span>](<span class="hljs-link">/adr/ADR-123</span>) for more information.
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

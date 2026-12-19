@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Explorer packages organization</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-3" />
+    <meta property="og:title" content="Explorer packages organization" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-3: Explorer packages organization</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-10-08T00:00:00.000Z">2020-10-08</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-3"
+              >https://adr.decentraland.org/adr/ADR-3</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-3-explorer-packages-organization.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-3-explorer-packages-organization.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-3-explorer-packages-organization.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>As we grow the functionalities of the explorer, the code complexity grows among with it.</p>
+    <p>Currently the whole explorer codebase is in the decentraland/explorer repository.</p>
+    <p>It is roughly divided in two big chunks:</p>
+    <ul>
+      <li><p>Unity</p></li>
+      <li><p>Kernel</p></li>
+    </ul>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="492pt" height="440pt"
+ viewBox="0.00 0.00 492.00 440.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 436)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-436 488,-436 488,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<polygon fill="lightgrey" stroke="lightgrey" points="8,-152 8,-306.4 162,-306.4 162,-152 8,-152"/>
+<text text-anchor="middle" x="85" y="-289.8" font-family="Times,serif" font-size="14.00">Unity</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<polygon fill="none" stroke="blue" points="170,-8 170,-424 476,-424 476,-8 170,-8"/>
+<text text-anchor="middle" x="323" y="-407.4" font-family="Times,serif" font-size="14.00">Kernel</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_2</title>
+<polygon fill="none" stroke="black" points="388,-314.4 388,-391.2 468,-391.2 468,-314.4 388,-314.4"/>
+<text text-anchor="middle" x="428" y="-374.6" font-family="Times,serif" font-size="14.00">shared</text>
+</g>
+<!-- C# -->
+<g id="node1" class="node">
+<title>C#</title>
+<ellipse fill="white" stroke="white" cx="85" cy="-255.6" rx="27" ry="18"/>
+<text text-anchor="middle" x="85" y="-251.4" font-family="Times,serif" font-size="14.00">C#</text>
+</g>
+<!-- decentraland&#45;renderer -->
+<g id="node2" class="node">
+<title>decentraland&#45;renderer</title>
+<polygon fill="white" stroke="black" points="154.3,-201.4 19.7,-201.4 15.7,-197.4 15.7,-160.2 150.3,-160.2 154.3,-164.2 154.3,-201.4"/>
+<polyline fill="none" stroke="black" points="150.3,-197.4 15.7,-197.4"/>
+<polyline fill="none" stroke="black" points="150.3,-197.4 150.3,-160.2"/>
+<polyline fill="none" stroke="black" points="150.3,-197.4 154.3,-201.4"/>
+<text text-anchor="middle" x="85" y="-185" font-family="Times,serif" font-size="14.00">decentraland&#45;renderer</text>
+<text text-anchor="middle" x="85" y="-168.2" font-family="Times,serif" font-size="14.00">(wasm)</text>
+</g>
+<!-- C#&#45;&gt;decentraland&#45;renderer -->
+<g id="edge1" class="edge">
+<title>C#&#45;&gt;decentraland&#45;renderer</title>
+<path fill="none" stroke="black" d="M85,-237.35C85,-230.09 85,-221.41 85,-213.09"/>
+<polygon fill="black" stroke="black" points="88.5,-213.28 85,-203.28 81.5,-213.28 88.5,-213.28"/>
+</g>
+<!-- entrypoints -->
+<g id="node9" class="node">
+<title>entrypoints</title>
+<ellipse fill="lightgrey" stroke="black" cx="270" cy="-106" rx="54.48" ry="18"/>
+<text text-anchor="middle" x="270" y="-101.8" font-family="Times,serif" font-size="14.00">entrypoints</text>
+</g>
+<!-- decentraland&#45;renderer&#45;&gt;entrypoints -->
+<g id="edge15" class="edge">
+<title>decentraland&#45;renderer&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M136.04,-159.71C163.96,-148.73 198.23,-135.24 225.12,-124.66"/>
+<polygon fill="black" stroke="black" points="226.35,-127.94 234.37,-121.02 223.78,-121.43 226.35,-127.94"/>
+</g>
+<!-- build&#45;ecs -->
+<g id="node3" class="node">
+<title>build&#45;ecs</title>
+<polygon fill="lightgrey" stroke="black" points="377.82,-358.4 314.18,-358.4 310.18,-354.4 310.18,-322.4 373.82,-322.4 377.82,-326.4 377.82,-358.4"/>
+<polyline fill="none" stroke="black" points="373.82,-354.4 310.18,-354.4"/>
+<polyline fill="none" stroke="black" points="373.82,-354.4 373.82,-322.4"/>
+<polyline fill="none" stroke="black" points="373.82,-354.4 377.82,-358.4"/>
+<text text-anchor="middle" x="344" y="-336.2" font-family="Times,serif" font-size="14.00">build&#45;ecs</text>
+</g>
+<!-- ecs -->
+<g id="node5" class="node">
+<title>ecs</title>
+<polygon fill="lightgrey" stroke="black" points="450,-273.6 400,-273.6 396,-269.6 396,-237.6 446,-237.6 450,-241.6 450,-273.6"/>
+<polyline fill="none" stroke="black" points="446,-269.6 396,-269.6"/>
+<polyline fill="none" stroke="black" points="446,-269.6 446,-237.6"/>
+<polyline fill="none" stroke="black" points="446,-269.6 450,-273.6"/>
+<text text-anchor="middle" x="423" y="-251.4" font-family="Times,serif" font-size="14.00">ecs</text>
+</g>
+<!-- build&#45;ecs&#45;&gt;ecs -->
+<g id="edge2" class="edge">
+<title>build&#45;ecs&#45;&gt;ecs</title>
+<path fill="none" stroke="black" d="M369.14,-322.06C375.28,-317.31 381.62,-311.93 387,-306.4 393.87,-299.33 400.47,-290.87 406.11,-282.95"/>
+<polygon fill="black" stroke="black" points="408.83,-285.17 411.59,-274.94 403.05,-281.21 408.83,-285.17"/>
+</g>
+<!-- amd -->
+<g id="node4" class="node">
+<title>amd</title>
+<polygon fill="lightgrey" stroke="black" points="292,-358.4 242,-358.4 238,-354.4 238,-322.4 288,-322.4 292,-326.4 292,-358.4"/>
+<polyline fill="none" stroke="black" points="288,-354.4 238,-354.4"/>
+<polyline fill="none" stroke="black" points="288,-354.4 288,-322.4"/>
+<polyline fill="none" stroke="black" points="288,-354.4 292,-358.4"/>
+<text text-anchor="middle" x="265" y="-336.2" font-family="Times,serif" font-size="14.00">amd</text>
+</g>
+<!-- amd&#45;&gt;ecs -->
+<g id="edge3" class="edge">
+<title>amd&#45;&gt;ecs</title>
+<path fill="none" stroke="black" d="M286.08,-322.13C290.75,-319.08 295.85,-316.28 301,-314.4 337.06,-301.24 353.66,-325.43 387,-306.4 396.29,-301.1 403.82,-292.31 409.55,-283.58"/>
+<polygon fill="black" stroke="black" points="412.41,-285.63 414.48,-275.24 406.38,-282.07 412.41,-285.63"/>
+</g>
+<!-- scene&#45;system -->
+<g id="node13" class="node">
+<title>scene&#45;system</title>
+<polygon fill="lightgrey" stroke="black" points="462.14,-198.8 377.86,-198.8 377.86,-162.8 468.14,-162.8 468.14,-192.8 462.14,-198.8"/>
+<polyline fill="none" stroke="black" points="462.14,-198.8 462.14,-192.8"/>
+<polyline fill="none" stroke="black" points="468.14,-192.8 462.14,-192.8"/>
+<text text-anchor="middle" x="423" y="-176.6" font-family="Times,serif" font-size="14.00">scene&#45;system</text>
+</g>
+<!-- ecs&#45;&gt;scene&#45;system -->
+<g id="edge9" class="edge">
+<title>ecs&#45;&gt;scene&#45;system</title>
+<path fill="none" stroke="black" d="M423,-237.35C423,-229.34 423,-219.6 423,-210.52"/>
+<polygon fill="black" stroke="black" points="426.5,-210.69 423,-200.69 419.5,-210.69 426.5,-210.69"/>
+</g>
+<!-- rpc -->
+<g id="node6" class="node">
+<title>rpc</title>
+<polygon fill="lightgrey" stroke="black" points="378,-273.6 328,-273.6 324,-269.6 324,-237.6 374,-237.6 378,-241.6 378,-273.6"/>
+<polyline fill="none" stroke="black" points="374,-269.6 324,-269.6"/>
+<polyline fill="none" stroke="black" points="374,-269.6 374,-237.6"/>
+<polyline fill="none" stroke="black" points="374,-269.6 378,-273.6"/>
+<text text-anchor="middle" x="351" y="-251.4" font-family="Times,serif" font-size="14.00">rpc</text>
+</g>
+<!-- rpc&#45;&gt;entrypoints -->
+<g id="edge11" class="edge">
+<title>rpc&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M355.55,-237.22C360.18,-215.6 364.66,-178.34 349,-152 341.94,-140.13 330.48,-131.11 318.45,-124.39"/>
+<polygon fill="black" stroke="black" points="320.15,-121.33 309.65,-119.95 317,-127.58 320.15,-121.33"/>
+</g>
+<!-- rpc&#45;&gt;scene&#45;system -->
+<g id="edge10" class="edge">
+<title>rpc&#45;&gt;scene&#45;system</title>
+<path fill="none" stroke="black" d="M368.06,-237.35C376.96,-228.35 388.03,-217.16 397.88,-207.19"/>
+<polygon fill="black" stroke="black" points="400.2,-209.83 404.75,-200.26 395.23,-204.91 400.2,-209.83"/>
+</g>
+<!-- voice -->
+<g id="node7" class="node">
+<title>voice</title>
+<polygon fill="lightgrey" stroke="black" points="468,-124 465,-128 444,-128 441,-124 414,-124 414,-88 468,-88 468,-124"/>
+<text text-anchor="middle" x="441" y="-101.8" font-family="Times,serif" font-size="14.00">voice</text>
+</g>
+<!-- unity -->
+<g id="node11" class="node">
+<title>unity</title>
+<polygon fill="lightgrey" stroke="black" points="390,-52 342,-52 342,-16 396,-16 396,-46 390,-52"/>
+<polyline fill="none" stroke="black" points="390,-52 390,-46"/>
+<polyline fill="none" stroke="black" points="396,-46 390,-46"/>
+<text text-anchor="middle" x="369" y="-29.8" font-family="Times,serif" font-size="14.00">unity</text>
+</g>
+<!-- voice&#45;&gt;unity -->
+<g id="edge7" class="edge">
+<title>voice&#45;&gt;unity</title>
+<path fill="none" stroke="black" d="M423.2,-87.7C414.72,-79.45 404.41,-69.43 395.07,-60.35"/>
+<polygon fill="black" stroke="black" points="397.54,-57.86 387.93,-53.4 392.66,-62.88 397.54,-57.86"/>
+</g>
+<!-- ui -->
+<g id="node8" class="node">
+<title>ui</title>
+<polygon fill="lightgrey" stroke="black" points="333.71,-198.8 250.29,-198.8 250.29,-162.8 339.71,-162.8 339.71,-192.8 333.71,-198.8"/>
+<polyline fill="none" stroke="black" points="333.71,-198.8 333.71,-192.8"/>
+<polyline fill="none" stroke="black" points="339.71,-192.8 333.71,-192.8"/>
+<text text-anchor="middle" x="295" y="-176.6" font-family="Times,serif" font-size="14.00">UI + Avatars</text>
+</g>
+<!-- ui&#45;&gt;entrypoints -->
+<g id="edge4" class="edge">
+<title>ui&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M289.08,-162.55C286.26,-154.36 282.83,-144.36 279.65,-135.11"/>
+<polygon fill="black" stroke="black" points="283.02,-134.13 276.46,-125.81 276.4,-136.41 283.02,-134.13"/>
+</g>
+<!-- entrypoints&#45;&gt;unity -->
+<g id="edge14" class="edge">
+<title>entrypoints&#45;&gt;unity</title>
+<path fill="none" stroke="black" d="M292.46,-89.12C305.07,-80.2 321.06,-68.9 335.15,-58.93"/>
+<polygon fill="black" stroke="black" points="337.16,-61.8 343.31,-53.17 333.12,-56.08 337.16,-61.8"/>
+</g>
+<!-- preview -->
+<g id="node15" class="node">
+<title>preview</title>
+<polygon fill="lightgrey" stroke="black" points="239.59,-52 184.41,-52 184.41,-16 245.59,-16 245.59,-46 239.59,-52"/>
+<polyline fill="none" stroke="black" points="239.59,-52 239.59,-46"/>
+<polyline fill="none" stroke="black" points="245.59,-46 239.59,-46"/>
+<text text-anchor="middle" x="215" y="-29.8" font-family="Times,serif" font-size="14.00">preview</text>
+</g>
+<!-- entrypoints&#45;&gt;preview -->
+<g id="edge12" class="edge">
+<title>entrypoints&#45;&gt;preview</title>
+<path fill="none" stroke="black" d="M256.69,-88.05C250.36,-80.01 242.66,-70.2 235.61,-61.23"/>
+<polygon fill="black" stroke="black" points="238.44,-59.17 229.51,-53.47 232.93,-63.49 238.44,-59.17"/>
+</g>
+<!-- builder -->
+<g id="node16" class="node">
+<title>builder</title>
+<polygon fill="lightgrey" stroke="black" points="312.66,-52 263.34,-52 263.34,-16 318.66,-16 318.66,-46 312.66,-52"/>
+<polyline fill="none" stroke="black" points="312.66,-52 312.66,-46"/>
+<polyline fill="none" stroke="black" points="318.66,-46 312.66,-46"/>
+<text text-anchor="middle" x="291" y="-29.8" font-family="Times,serif" font-size="14.00">builder</text>
+</g>
+<!-- entrypoints&#45;&gt;builder -->
+<g id="edge13" class="edge">
+<title>entrypoints&#45;&gt;builder</title>
+<path fill="none" stroke="black" d="M275.19,-87.7C277.43,-80.24 280.1,-71.32 282.61,-62.97"/>
+<polygon fill="black" stroke="black" points="285.91,-64.14 285.43,-53.55 279.21,-62.13 285.91,-64.14"/>
+</g>
+<!-- loader -->
+<g id="node10" class="node">
+<title>loader</title>
+<polygon fill="lightgrey" stroke="black" points="390,-124 342,-124 342,-88 396,-88 396,-118 390,-124"/>
+<polyline fill="none" stroke="black" points="390,-124 390,-118"/>
+<polyline fill="none" stroke="black" points="396,-118 390,-118"/>
+<text text-anchor="middle" x="369" y="-101.8" font-family="Times,serif" font-size="14.00">loader</text>
+</g>
+<!-- loader&#45;&gt;unity -->
+<g id="edge5" class="edge">
+<title>loader&#45;&gt;unity</title>
+<path fill="none" stroke="black" d="M369,-87.7C369,-80.41 369,-71.73 369,-63.54"/>
+<polygon fill="black" stroke="black" points="372.5,-63.62 369,-53.62 365.5,-63.62 372.5,-63.62"/>
+</g>
+<!-- gif -->
+<g id="node12" class="node">
+<title>gif</title>
+<polygon fill="lightgrey" stroke="black" points="226,-198.8 178,-198.8 178,-162.8 232,-162.8 232,-192.8 226,-198.8"/>
+<polyline fill="none" stroke="black" points="226,-198.8 226,-192.8"/>
+<polyline fill="none" stroke="black" points="232,-192.8 226,-192.8"/>
+<text text-anchor="middle" x="205" y="-176.6" font-family="Times,serif" font-size="14.00">gif</text>
+</g>
+<!-- gif&#45;&gt;entrypoints -->
+<g id="edge6" class="edge">
+<title>gif&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M220.4,-162.55C228.53,-153.44 238.66,-142.1 247.64,-132.05"/>
+<polygon fill="black" stroke="black" points="250.1,-134.55 254.15,-124.76 244.87,-129.88 250.1,-134.55"/>
+</g>
+<!-- scene&#45;system&#45;&gt;entrypoints -->
+<g id="edge8" class="edge">
+<title>scene&#45;system&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M386.35,-162.36C363.51,-151.49 334.08,-137.49 310.54,-126.29"/>
+<polygon fill="black" stroke="black" points="312.08,-123.15 301.55,-122.01 309.07,-129.47 312.08,-123.15"/>
+</g>
+<!-- sagas -->
+<g id="node14" class="node">
+<title>sagas</title>
+<ellipse fill="lightgrey" stroke="black" cx="428" cy="-340.4" rx="31.91" ry="18"/>
+<text text-anchor="middle" x="428" y="-336.2" font-family="Times,serif" font-size="14.00">sagas</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <p>
+      Create a new top-level directory named &quot;website&quot; or &quot;shell&quot; in the
+      explorer repository and slowly start moving browser specific code to it.
+    </p>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="1040pt" height="548pt"
+ viewBox="0.00 0.00 1040.00 548.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 544)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-544 1036,-544 1036,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<polygon fill="lightgrey" stroke="lightgrey" points="8,-300.8 8,-455.2 162,-455.2 162,-300.8 8,-300.8"/>
+<text text-anchor="middle" x="85" y="-438.6" font-family="Times,serif" font-size="14.00">Unity</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<polygon fill="none" stroke="blue" points="170,-152 170,-532 620,-532 620,-152 170,-152"/>
+<text text-anchor="middle" x="395" y="-515.4" font-family="Times,serif" font-size="14.00">Kernel</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_3</title>
+<polygon fill="none" stroke="black" points="628,-8 628,-228.8 1024,-228.8 1024,-8 628,-8"/>
+<text text-anchor="middle" x="826" y="-212.2" font-family="Times,serif" font-size="14.00">website/shell</text>
+</g>
+<!-- C# -->
+<g id="node1" class="node">
+<title>C#</title>
+<ellipse fill="white" stroke="white" cx="85" cy="-404.4" rx="27" ry="18"/>
+<text text-anchor="middle" x="85" y="-400.2" font-family="Times,serif" font-size="14.00">C#</text>
+</g>
+<!-- decentraland&#45;renderer -->
+<g id="node2" class="node">
+<title>decentraland&#45;renderer</title>
+<polygon fill="white" stroke="black" points="154.3,-350.2 19.7,-350.2 15.7,-346.2 15.7,-309 150.3,-309 154.3,-313 154.3,-350.2"/>
+<polyline fill="none" stroke="black" points="150.3,-346.2 15.7,-346.2"/>
+<polyline fill="none" stroke="black" points="150.3,-346.2 150.3,-309"/>
+<polyline fill="none" stroke="black" points="150.3,-346.2 154.3,-350.2"/>
+<text text-anchor="middle" x="85" y="-333.8" font-family="Times,serif" font-size="14.00">decentraland&#45;renderer</text>
+<text text-anchor="middle" x="85" y="-317" font-family="Times,serif" font-size="14.00">(wasm)</text>
+</g>
+<!-- C#&#45;&gt;decentraland&#45;renderer -->
+<g id="edge1" class="edge">
+<title>C#&#45;&gt;decentraland&#45;renderer</title>
+<path fill="none" stroke="black" d="M85,-386.15C85,-378.89 85,-370.21 85,-361.89"/>
+<polygon fill="black" stroke="black" points="88.5,-362.08 85,-352.08 81.5,-362.08 88.5,-362.08"/>
+</g>
+<!-- entrypoints -->
+<g id="node9" class="node">
+<title>entrypoints</title>
+<ellipse fill="lightgrey" stroke="black" cx="447" cy="-254.8" rx="54.48" ry="18"/>
+<text text-anchor="middle" x="447" y="-250.6" font-family="Times,serif" font-size="14.00">entrypoints</text>
+</g>
+<!-- decentraland&#45;renderer&#45;&gt;entrypoints -->
+<g id="edge15" class="edge">
+<title>decentraland&#45;renderer&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M139.08,-308.61C148,-305.73 157.2,-303 166,-300.8 239.99,-282.32 326.92,-269.77 384.28,-262.71"/>
+<polygon fill="black" stroke="black" points="384.69,-266.19 394.2,-261.51 383.85,-259.24 384.69,-266.19"/>
+</g>
+<!-- build&#45;ecs -->
+<g id="node3" class="node">
+<title>build&#45;ecs</title>
+<polygon fill="lightgrey" stroke="black" points="609.82,-499.2 546.18,-499.2 542.18,-495.2 542.18,-463.2 605.82,-463.2 609.82,-467.2 609.82,-499.2"/>
+<polyline fill="none" stroke="black" points="605.82,-495.2 542.18,-495.2"/>
+<polyline fill="none" stroke="black" points="605.82,-495.2 605.82,-463.2"/>
+<polyline fill="none" stroke="black" points="605.82,-495.2 609.82,-499.2"/>
+<text text-anchor="middle" x="576" y="-477" font-family="Times,serif" font-size="14.00">build&#45;ecs</text>
+</g>
+<!-- ecs -->
+<g id="node5" class="node">
+<title>ecs</title>
+<polygon fill="lightgrey" stroke="black" points="602,-422.4 552,-422.4 548,-418.4 548,-386.4 598,-386.4 602,-390.4 602,-422.4"/>
+<polyline fill="none" stroke="black" points="598,-418.4 548,-418.4"/>
+<polyline fill="none" stroke="black" points="598,-418.4 598,-386.4"/>
+<polyline fill="none" stroke="black" points="598,-418.4 602,-422.4"/>
+<text text-anchor="middle" x="575" y="-400.2" font-family="Times,serif" font-size="14.00">ecs</text>
+</g>
+<!-- build&#45;ecs&#45;&gt;ecs -->
+<g id="edge2" class="edge">
+<title>build&#45;ecs&#45;&gt;ecs</title>
+<path fill="none" stroke="black" d="M575.77,-462.85C575.65,-454.26 575.51,-443.67 575.38,-433.92"/>
+<polygon fill="black" stroke="black" points="578.88,-434.12 575.25,-424.17 571.88,-434.21 578.88,-434.12"/>
+</g>
+<!-- amd -->
+<g id="node4" class="node">
+<title>amd</title>
+<polygon fill="lightgrey" stroke="black" points="524,-499.2 474,-499.2 470,-495.2 470,-463.2 520,-463.2 524,-467.2 524,-499.2"/>
+<polyline fill="none" stroke="black" points="520,-495.2 470,-495.2"/>
+<polyline fill="none" stroke="black" points="520,-495.2 520,-463.2"/>
+<polyline fill="none" stroke="black" points="520,-495.2 524,-499.2"/>
+<text text-anchor="middle" x="497" y="-477" font-family="Times,serif" font-size="14.00">amd</text>
+</g>
+<!-- amd&#45;&gt;ecs -->
+<g id="edge3" class="edge">
+<title>amd&#45;&gt;ecs</title>
+<path fill="none" stroke="black" d="M524.36,-466.13C529.49,-462.9 534.62,-459.21 539,-455.2 546.39,-448.44 553.2,-439.95 558.86,-431.9"/>
+<polygon fill="black" stroke="black" points="561.69,-433.97 564.32,-423.7 555.86,-430.08 561.69,-433.97"/>
+</g>
+<!-- scene&#45;system -->
+<g id="node12" class="node">
+<title>scene&#45;system</title>
+<polygon fill="lightgrey" stroke="black" points="606.14,-347.6 521.86,-347.6 521.86,-311.6 612.14,-311.6 612.14,-341.6 606.14,-347.6"/>
+<polyline fill="none" stroke="black" points="606.14,-347.6 606.14,-341.6"/>
+<polyline fill="none" stroke="black" points="612.14,-341.6 606.14,-341.6"/>
+<text text-anchor="middle" x="567" y="-325.4" font-family="Times,serif" font-size="14.00">scene&#45;system</text>
+</g>
+<!-- ecs&#45;&gt;scene&#45;system -->
+<g id="edge9" class="edge">
+<title>ecs&#45;&gt;scene&#45;system</title>
+<path fill="none" stroke="black" d="M573.1,-386.15C572.22,-378.14 571.15,-368.4 570.16,-359.32"/>
+<polygon fill="black" stroke="black" points="573.65,-359.04 569.08,-349.49 566.69,-359.81 573.65,-359.04"/>
+</g>
+<!-- rpc -->
+<g id="node6" class="node">
+<title>rpc</title>
+<polygon fill="lightgrey" stroke="black" points="530,-422.4 480,-422.4 476,-418.4 476,-386.4 526,-386.4 530,-390.4 530,-422.4"/>
+<polyline fill="none" stroke="black" points="526,-418.4 476,-418.4"/>
+<polyline fill="none" stroke="black" points="526,-418.4 526,-386.4"/>
+<polyline fill="none" stroke="black" points="526,-418.4 530,-422.4"/>
+<text text-anchor="middle" x="503" y="-400.2" font-family="Times,serif" font-size="14.00">rpc</text>
+</g>
+<!-- rpc&#45;&gt;entrypoints -->
+<g id="edge11" class="edge">
+<title>rpc&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M504.8,-386.11C506.24,-364.91 506.22,-328.4 493,-300.8 489.13,-292.72 483.17,-285.29 476.82,-278.9"/>
+<polygon fill="black" stroke="black" points="479.51,-276.62 469.79,-272.4 474.76,-281.76 479.51,-276.62"/>
+</g>
+<!-- rpc&#45;&gt;scene&#45;system -->
+<g id="edge10" class="edge">
+<title>rpc&#45;&gt;scene&#45;system</title>
+<path fill="none" stroke="black" d="M518.17,-386.15C525.92,-377.33 535.52,-366.41 544.15,-356.59"/>
+<polygon fill="black" stroke="black" points="546.75,-358.94 550.72,-349.12 541.49,-354.32 546.75,-358.94"/>
+</g>
+<!-- voice -->
+<g id="node7" class="node">
+<title>voice</title>
+<polygon fill="lightgrey" stroke="black" points="484,-347.6 481,-351.6 460,-351.6 457,-347.6 430,-347.6 430,-311.6 484,-311.6 484,-347.6"/>
+<text text-anchor="middle" x="457" y="-325.4" font-family="Times,serif" font-size="14.00">voice</text>
+</g>
+<!-- voice&#45;&gt;entrypoints -->
+<g id="edge7" class="edge">
+<title>voice&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M454.63,-311.35C453.53,-303.34 452.19,-293.6 450.95,-284.52"/>
+<polygon fill="black" stroke="black" points="454.42,-284.11 449.59,-274.68 447.49,-285.06 454.42,-284.11"/>
+</g>
+<!-- ui -->
+<g id="node8" class="node">
+<title>ui</title>
+<polygon fill="lightgrey" stroke="black" points="405.71,-347.6 322.29,-347.6 322.29,-311.6 411.71,-311.6 411.71,-341.6 405.71,-347.6"/>
+<polyline fill="none" stroke="black" points="405.71,-347.6 405.71,-341.6"/>
+<polyline fill="none" stroke="black" points="411.71,-341.6 405.71,-341.6"/>
+<text text-anchor="middle" x="367" y="-325.4" font-family="Times,serif" font-size="14.00">UI + Avatars</text>
+</g>
+<!-- ui&#45;&gt;entrypoints -->
+<g id="edge4" class="edge">
+<title>ui&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M385.96,-311.35C396.34,-301.9 409.37,-290.04 420.72,-279.71"/>
+<polygon fill="black" stroke="black" points="422.84,-282.52 427.88,-273.2 418.13,-277.34 422.84,-282.52"/>
+</g>
+<!-- preview -->
+<g id="node13" class="node">
+<title>preview</title>
+<polygon fill="lightgrey" stroke="black" points="460.59,-196 405.41,-196 405.41,-160 466.59,-160 466.59,-190 460.59,-196"/>
+<polyline fill="none" stroke="black" points="460.59,-196 460.59,-190"/>
+<polyline fill="none" stroke="black" points="466.59,-190 460.59,-190"/>
+<text text-anchor="middle" x="436" y="-173.8" font-family="Times,serif" font-size="14.00">preview</text>
+</g>
+<!-- entrypoints&#45;&gt;preview -->
+<g id="edge12" class="edge">
+<title>entrypoints&#45;&gt;preview</title>
+<path fill="none" stroke="black" d="M444.45,-236.45C443.19,-227.86 441.63,-217.27 440.19,-207.52"/>
+<polygon fill="black" stroke="black" points="443.68,-207.14 438.76,-197.75 436.75,-208.15 443.68,-207.14"/>
+</g>
+<!-- builder -->
+<g id="node14" class="node">
+<title>builder</title>
+<polygon fill="lightgrey" stroke="black" points="533.66,-196 484.34,-196 484.34,-160 539.66,-160 539.66,-190 533.66,-196"/>
+<polyline fill="none" stroke="black" points="533.66,-196 533.66,-190"/>
+<polyline fill="none" stroke="black" points="539.66,-190 533.66,-190"/>
+<text text-anchor="middle" x="512" y="-173.8" font-family="Times,serif" font-size="14.00">builder</text>
+</g>
+<!-- entrypoints&#45;&gt;builder -->
+<g id="edge13" class="edge">
+<title>entrypoints&#45;&gt;builder</title>
+<path fill="none" stroke="black" d="M466.92,-237.72C470.08,-234.87 473.21,-231.84 476,-228.8 482.49,-221.73 488.87,-213.47 494.41,-205.74"/>
+<polygon fill="black" stroke="black" points="497.23,-207.81 500.06,-197.6 491.48,-203.82 497.23,-207.81"/>
+</g>
+<!-- unity -->
+<g id="node15" class="node">
+<title>unity</title>
+<polygon fill="lightgrey" stroke="black" points="612,-196 562,-196 558,-192 558,-160 608,-160 612,-164 612,-196"/>
+<polyline fill="none" stroke="black" points="608,-192 558,-192"/>
+<polyline fill="none" stroke="black" points="608,-192 608,-160"/>
+<polyline fill="none" stroke="black" points="608,-192 612,-196"/>
+<text text-anchor="middle" x="585" y="-173.8" font-family="Times,serif" font-size="14.00">unity</text>
+</g>
+<!-- entrypoints&#45;&gt;unity -->
+<g id="edge14" class="edge">
+<title>entrypoints&#45;&gt;unity</title>
+<path fill="none" stroke="black" d="M498.4,-248.45C515.57,-244.84 534.1,-238.83 549,-228.8 557.65,-222.98 564.94,-214.34 570.65,-205.89"/>
+<polygon fill="black" stroke="black" points="573.55,-207.86 575.82,-197.51 567.59,-204.18 573.55,-207.86"/>
+</g>
+<!-- loader -->
+<g id="node10" class="node">
+<title>loader</title>
+<polygon fill="lightgrey" stroke="black" points="298,-347.6 250,-347.6 250,-311.6 304,-311.6 304,-341.6 298,-347.6"/>
+<polyline fill="none" stroke="black" points="298,-347.6 298,-341.6"/>
+<polyline fill="none" stroke="black" points="304,-341.6 298,-341.6"/>
+<text text-anchor="middle" x="277" y="-325.4" font-family="Times,serif" font-size="14.00">loader</text>
+</g>
+<!-- loader&#45;&gt;entrypoints -->
+<g id="edge5" class="edge">
+<title>loader&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M297.13,-311.18C302.1,-307.42 307.57,-303.7 313,-300.8 338.17,-287.35 368.12,-276.83 393.32,-269.36"/>
+<polygon fill="black" stroke="black" points="394.07,-272.79 402.71,-266.66 392.13,-266.06 394.07,-272.79"/>
+</g>
+<!-- gif -->
+<g id="node11" class="node">
+<title>gif</title>
+<polygon fill="lightgrey" stroke="black" points="226,-347.6 178,-347.6 178,-311.6 232,-311.6 232,-341.6 226,-347.6"/>
+<polyline fill="none" stroke="black" points="226,-347.6 226,-341.6"/>
+<polyline fill="none" stroke="black" points="232,-341.6 226,-341.6"/>
+<text text-anchor="middle" x="205" y="-325.4" font-family="Times,serif" font-size="14.00">gif</text>
+</g>
+<!-- gif&#45;&gt;entrypoints -->
+<g id="edge6" class="edge">
+<title>gif&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M224.15,-311.32C229.33,-307.37 235.13,-303.54 241,-300.8 286.28,-279.68 341.84,-268.29 383.84,-262.26"/>
+<polygon fill="black" stroke="black" points="384.09,-265.76 393.53,-260.94 383.15,-258.82 384.09,-265.76"/>
+</g>
+<!-- scene&#45;system&#45;&gt;entrypoints -->
+<g id="edge8" class="edge">
+<title>scene&#45;system&#45;&gt;entrypoints</title>
+<path fill="none" stroke="black" d="M538.26,-311.16C521.37,-300.92 499.9,-287.89 482.03,-277.05"/>
+<polygon fill="black" stroke="black" points="483.91,-274.1 473.54,-271.9 480.28,-280.08 483.91,-274.1"/>
+</g>
+<!-- app -->
+<g id="node17" class="node">
+<title>app</title>
+<ellipse fill="none" stroke="black" cx="750" cy="-106" rx="68.34" ry="18"/>
+<text text-anchor="middle" x="750" y="-101.8" font-family="Times,serif" font-size="14.00">app &amp; preview</text>
+</g>
+<!-- preview&#45;&gt;app -->
+<g id="edge22" class="edge">
+<title>preview&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M459.94,-159.52C464.75,-156.64 469.89,-153.96 475,-152 538.71,-127.57 615.68,-116.4 671.97,-111.3"/>
+<polygon fill="black" stroke="black" points="672.13,-114.8 681.79,-110.45 671.53,-107.82 672.13,-114.8"/>
+</g>
+<!-- unity&#45;&gt;app -->
+<g id="edge21" class="edge">
+<title>unity&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M610.11,-159.74C614.63,-156.97 619.38,-154.27 624,-152 646.58,-140.91 672.6,-131.15 695.11,-123.58"/>
+<polygon fill="black" stroke="black" points="696.01,-126.97 704.41,-120.52 693.82,-120.32 696.01,-126.97"/>
+</g>
+<!-- css -->
+<g id="node16" class="node">
+<title>css</title>
+<ellipse fill="none" stroke="black" cx="989" cy="-178" rx="27" ry="18"/>
+<text text-anchor="middle" x="989" y="-173.8" font-family="Times,serif" font-size="14.00">css</text>
+</g>
+<!-- css&#45;&gt;app -->
+<g id="edge16" class="edge">
+<title>css&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M972.23,-163.34C966.43,-159.18 959.69,-154.93 953,-152 911.68,-133.91 862.33,-122.76 822.63,-116.08"/>
+<polygon fill="black" stroke="black" points="823.37,-112.66 812.94,-114.52 822.25,-119.57 823.37,-112.66"/>
+</g>
+<!-- website -->
+<g id="node22" class="node">
+<title>website</title>
+<ellipse fill="none" stroke="black" cx="713" cy="-34" rx="40.57" ry="18"/>
+<text text-anchor="middle" x="713" y="-29.8" font-family="Times,serif" font-size="14.00">website</text>
+</g>
+<!-- app&#45;&gt;website -->
+<g id="edge23" class="edge">
+<title>app&#45;&gt;website</title>
+<path fill="none" stroke="black" d="M740.85,-87.7C736.72,-79.87 731.73,-70.44 727.13,-61.73"/>
+<polygon fill="black" stroke="black" points="730.26,-60.17 722.49,-52.96 724.07,-63.44 730.26,-60.17"/>
+</g>
+<!-- preview.js -->
+<g id="node23" class="node">
+<title>preview.js</title>
+<ellipse fill="none" stroke="black" cx="823" cy="-34" rx="50.99" ry="18"/>
+<text text-anchor="middle" x="823" y="-29.8" font-family="Times,serif" font-size="14.00">preview.js</text>
+</g>
+<!-- app&#45;&gt;preview.js -->
+<g id="edge24" class="edge">
+<title>app&#45;&gt;preview.js</title>
+<path fill="none" stroke="black" d="M767.3,-88.41C776.46,-79.63 787.87,-68.69 797.97,-59"/>
+<polygon fill="black" stroke="black" points="800.19,-61.72 804.98,-52.28 795.34,-56.67 800.19,-61.72"/>
+</g>
+<!-- redux -->
+<g id="node18" class="node">
+<title>redux</title>
+<ellipse fill="none" stroke="black" cx="911" cy="-178" rx="33.05" ry="18"/>
+<text text-anchor="middle" x="911" y="-173.8" font-family="Times,serif" font-size="14.00">redux</text>
+</g>
+<!-- redux&#45;&gt;app -->
+<g id="edge17" class="edge">
+<title>redux&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M890.46,-163.8C883.76,-159.75 876.19,-155.46 869,-152 847.65,-141.71 823.29,-132.14 802.2,-124.49"/>
+<polygon fill="black" stroke="black" points="803.52,-121.25 792.93,-121.19 801.17,-127.84 803.52,-121.25"/>
+</g>
+<!-- react -->
+<g id="node19" class="node">
+<title>react</title>
+<ellipse fill="none" stroke="black" cx="830" cy="-178" rx="29.59" ry="18"/>
+<text text-anchor="middle" x="830" y="-173.8" font-family="Times,serif" font-size="14.00">react</text>
+</g>
+<!-- react&#45;&gt;app -->
+<g id="edge18" class="edge">
+<title>react&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M813.81,-162.83C803.38,-153.7 789.54,-141.6 777.43,-131"/>
+<polygon fill="black" stroke="black" points="779.95,-128.55 770.12,-124.6 775.34,-133.82 779.95,-128.55"/>
+</g>
+<!-- sagas -->
+<g id="node20" class="node">
+<title>sagas</title>
+<ellipse fill="none" stroke="black" cx="750" cy="-178" rx="31.91" ry="18"/>
+<text text-anchor="middle" x="750" y="-173.8" font-family="Times,serif" font-size="14.00">sagas</text>
+</g>
+<!-- sagas&#45;&gt;app -->
+<g id="edge19" class="edge">
+<title>sagas&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M750,-159.7C750,-152.41 750,-143.73 750,-135.54"/>
+<polygon fill="black" stroke="black" points="753.5,-135.62 750,-125.62 746.5,-135.62 753.5,-135.62"/>
+</g>
+<!-- web3 -->
+<g id="node21" class="node">
+<title>web3</title>
+<ellipse fill="none" stroke="black" cx="668" cy="-178" rx="31.91" ry="18"/>
+<text text-anchor="middle" x="668" y="-173.8" font-family="Times,serif" font-size="14.00">web3</text>
+</g>
+<!-- web3&#45;&gt;app -->
+<g id="edge20" class="edge">
+<title>web3&#45;&gt;app</title>
+<path fill="none" stroke="black" d="M684.99,-162.5C695.64,-153.41 709.61,-141.48 721.88,-131"/>
+<polygon fill="black" stroke="black" points="723.95,-133.84 729.29,-124.68 719.41,-128.51 723.95,-133.84"/>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <p>Staged execution:</p>
+    <ol>
+      <li><p>Build kernel artifacts and publish to NPM</p></li>
+      <li>
+        <p>
+          Move react code to new &quot;website&quot; folder continuing consuming files from kernel
+        </p>
+      </li>
+      <li>
+        <p>
+          (future stages) slowly move sagas and browser specific code to the new website/shell
+          folder
+        </p>
+      </li>
+    </ol>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li><p>Agustin Mendez</p></li>
+      <li><p>Brian Amadori</p></li>
+      <li><p>Ezequiel Camino</p></li>
+      <li><p>Marcos Nuñez Cortés</p></li>
+      <li><p>Pablo de Haro</p></li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Withdrawn
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

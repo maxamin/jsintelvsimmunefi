@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Resolving component numbers for the scripting of the SDK</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-165" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-165" />
+    <meta property="og:title" content="Resolving component numbers for the scripting of the SDK" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-165: Resolving component numbers for the scripting of the SDK
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-01-04T00:00:00.000Z">2023-01-04</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-165"
+              >https://adr.decentraland.org/adr/ADR-165</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-165-resolving-component-numbers.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-165-resolving-component-numbers.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-165-resolving-component-numbers.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This RFC describes the non-functional issues to solve about the component numbers of the SDK.
+      It presents synchronization, usability, and ergonomic problems behind the technical
+      requirements for the performance. It extends alternatives as a journey to add context to the
+      decisions. The document is still not conclusive.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Assuming a deterministic and compiled file (game.js) and a set of well-known ECS components
+      for rendering (Transform, Gltf, Material, MeshRenderer), it is easy to think about
+      synchronizing either two instances of game.js#1 and game.js#2, or broadcasting visual updates
+      back-and-forth with a renderer. In this case, all components between all actors share a stable
+      numeric identifier (component number), allowing ultra-fast synchronization and CRDT semantics,
+      which were hard technical requirements at the design stage.
+    </p>
+    <p>
+      But there is more to it than just technical requirements. Storing the state in a
+      human-readable way is essential for the product, enabling artists and developers to
+      collaborate and create a polished final experience. A key element of iterating an experience
+      (using either a text or WYSIWYG editor) is the evolution of assets, including the data stored
+      in the entities' components.
+    </p>
+    <p>
+      As of the moment of writing this essay, components are identified by a user-defined number
+      pointing to a schema. And that works perfectly for the use cases described in the first
+      paragraph and from a technical perspective. But it is very short-sighted for the big
+      non-functional requirements like enabling evolution, collaboration, and reusability/DRY:
+    </p>
+    <ul>
+      <li>Component numbers are defined in code by developers</li>
+      <li>
+        Third-party providers (like physics libraries) may use the same component numbers,
+        generating a conflict
+      </li>
+      <li>
+        There is no way to name components for a human-readable or diffable format, i.e. reading
+        <code>188:[1,1,1],189:[1,1,1]</code> is not as good as
+        <code>position:{x:1,y:1,z:1},scale:{x:1,y:1,z:1}</code>
+      </li>
+    </ul>
+    <p>
+      And due to the imperative code nature, defining components (and their schemas) makes it
+      difficult to statically analyze the environment to extract information from it to create
+      better tools. It would be highly beneficial to &quot;analyze&quot; a project to assess its
+      components rather than &quot;run&quot; the code to extract its information.
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution space exploration
+    </h2>
+    <p>
+      The solution space exploration will evaluate three big problems,
+      <b>defining the component number</b>, <b>coding ergonomics</b>, and <b>static reflection</b>.
+    </p>
+    <p>
+      By <b>defining the component number</b>, the stability and speed of the internal protocols
+      will be the main factor. Among using third-party libraries without component collisions.
+    </p>
+    <p>
+      With <b>coding ergonomics</b>, how the developers <em>define</em> and <em>use</em> the
+      components will be evaluated.
+    </p>
+    <p>
+      And lastly, <b>static reflection</b> contemplates the ability of the approach to extract
+      information from the original assets of the project (and its libraries) to enable better
+      creation tools and static representations of the scenes and composites.
+    </p>
+    <h3>
+      <a id="ideal-solution" class="anchor" aria-hidden="true" href="#ideal-solution"></a>Ideal
+      solution
+    </h3>
+    <p>
+      The ideal solution is a <em>nominal</em> collection of components, in which their
+      <em>names</em> are used to identify the schemas.
+    </p>
+    <p>Characteristics:</p>
+    <ul>
+      <li>Developers will never see the component number under normal circumstances.</li>
+      <li>
+        The fully qualified name (FQN), defined as
+        <code>package-name/route/to/component/Component</code> is used to derivate the deterministic
+        component number.
+      </li>
+      <li>
+        Component numbers have no collisions. A Hash algorithm without collisions should be used to
+        reduce the domain of the <code>Hash(FQN) -&gt; integer</code>.
+      </li>
+      <li>
+        Components are imported from their files which defined them, using native TypeScript
+        imports.
+      </li>
+      <li>
+        The tooling is able to traverse and analyze all the component definitions, extract their FQN
+        and schema, to produce static information to render the editor UI and text (de)serializers.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="calculating-the-component-number"
+        class="anchor"
+        aria-hidden="true"
+        href="#calculating-the-component-number"
+      ></a
+      >Calculating the component number
+    </h4>
+    <p>
+      For the rest of the document, we can assume that the component number will be derived using a
+      hash of the FQN. The caveat is that the image of the function will be limited to
+      <code>int32</code>, and that greatly increases the chances of collisions. This will mostly
+      cover the <b>defining the component number</b> dimension, focusing the domain of the problem
+      to how to define the FQN.
+    </p>
+    <p>
+      For the sake of simplicity in implementation and distribution of hashes, a regular CRC32 will
+      be used to calculate the component number using a function like this:
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// components with fixed numbers, used for the rendering for performance</span>
+<span class="hljs-comment">// reasons</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">MAX_RESERVED_COMPONENT_NUMBER</span> = <span class="hljs-number">2048</span>
+<span class="hljs-comment">// <span class="hljs-doctag">NOTE:</span> this function will always return uint32</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">computeComponentNumber</span>(<span class="hljs-params"><span class="hljs-attr">fullyQualifiedName</span>: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">return</span> (<span class="hljs-title function_">unsignedCRC32</span>(fullyQualifiedName) + <span class="hljs-number">2048</span>) &amp; <span class="hljs-number">0xffff_ffff</span>
+}
+</code></pre>
+    <h3>
+      <a id="alternative-1" class="anchor" aria-hidden="true" href="#alternative-1"></a>Alternative
+      1
+    </h3>
+    <p>
+      Using a convention over configuration approach, components are defined in a well-known folder,
+      using a constrained type to prevent imperative code and race conditions.
+    </p>
+    <p>
+      All the components will be stored as separate files in the root folder &quot;components&quot;.
+      The FQN will be derived from the <code>packageName::FileName</code>, and the component name
+      will be only defined by its filename.
+    </p>
+    <p>
+      Each file exports an <code>export default declareComponent(schema)</code> value to be
+      statically analyzed by simply importing the file with any JS runtime. The tooling also detects
+      other side effects of importing the file to help/prevent the developers from tinting the
+      component files with unrelated code.
+    </p>
+    <p>
+      The resolution of FQN in the current <em>scene</em> and its dependencies is deterministic by
+      traversing the dependencies, detecting the convention, and then importing each component.
+    </p>
+    <p>
+      For developers to use the components, the tooling generates a source file materializing them
+      with an added name. The generated code looks like this:
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// components.generated.ts</span>
+<span class="hljs-comment">//! THIS FILE IS AUTOGENERATED, DO NOT EDIT</span>
+<span class="hljs-keyword">import</span> { engine } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/ecs&quot;</span>
+
+<span class="hljs-comment">// third party components</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">RotatorComponentDeclaration</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;rotator-library/components/Velocity&quot;</span>
+
+<span class="hljs-comment">// own components</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">VelocityComponentDeclaration</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./components/Velocity&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">AccelerationComponentDeclaration</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./components/Acceleration&quot;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title class_">Rotator</span> = engine.<span class="hljs-title function_">addComponent</span>(<span class="hljs-title class_">RotatorComponentDeclaration</span>)
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title class_">Velocity</span> = engine.<span class="hljs-title function_">addComponent</span>(<span class="hljs-title class_">VelocityComponentDeclaration</span>)
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title class_">Acceleration</span> = engine.<span class="hljs-title function_">addComponent</span>(<span class="hljs-title class_">AccelerationComponentDeclaration</span>)
+</code></pre>
+    <p>This approach has many limitations and problems.</p>
+    <ul>
+      <li>
+        Repeated component names are not possible besides having non-repeated FQN. A
+        <code>./components/Velocity</code> would collide with <code>physics-lib/Velocity</code>.
+      </li>
+      <li>
+        Generating code adds an extra step to the development flow, playing against the ergonomics
+        of the static analyzers and tools like GitHub's &quot;go-to reference&quot;, always
+        requiring some external implementation to fully interpret the code.
+      </li>
+      <li>
+        Adding convention over configuration reduces the flexibility of the code and limits emerging
+        (and maybe better) implicit conventions between teams.
+      </li>
+    </ul>
+    <h3>
+      <a id="alternative-2" class="anchor" aria-hidden="true" href="#alternative-2"></a>Alternative
+      2
+    </h3>
+    <p>
+      The idea has evolved from the previous alternative by making all components nominal and
+      referenced by their name/symbol in TypeScript. They are then exported as constants in a single
+      file <code>./components.ts</code>, which allows the tooling to analyze only one file like
+      before, but with the removal of the entire code generation stage.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// components.ts</span>
+<span class="hljs-keyword">export</span> { <span class="hljs-title class_">Velocity</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./components/Velocity&quot;</span>
+<span class="hljs-keyword">export</span> { <span class="hljs-title class_">Acceleration</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./components/random-file&quot;</span>
+</code></pre>
+    <p>
+      Third-party components are imported directly from their libraries in the file that they are
+      going to be used.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Rotator</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;rotator-library/components&quot;</span>
+</code></pre>
+    <p>
+      In this approach, no automatic convention is available to resolve their number or FQN, and
+      thus the definition of the components themselves would need a manual FQN.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// components/Velocity.ts</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title class_">Velocity</span> = <span class="hljs-title function_">declareComponent</span>(<span class="hljs-string">&quot;my-scene::Velocity&quot;</span>, {
+  <span class="hljs-attr">x</span>: <span class="hljs-title class_">Schemas</span>.<span class="hljs-property">Float</span>,
+  <span class="hljs-attr">y</span>: <span class="hljs-title class_">Schemas</span>.<span class="hljs-property">Float</span>,
+  <span class="hljs-attr">z</span>: <span class="hljs-title class_">Schemas</span>.<span class="hljs-property">Float</span>
+})
+</code></pre>
+    <p>
+      This approach will also enable the tooling to load and run diverse files to, as statically as
+      possible, know their exposed components and the components used internally to be hidden from
+      the editor or other tools.
+    </p>
+    <p>A naive component loader would look like this:</p>
+    <pre><code class="language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">loadAllComponents</span>(<span class="hljs-params"><span class="hljs-attr">workDir</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">const</span> { dependencies } = <span class="hljs-title function_">readPackageJson</span>(workDir)
+
+  <span class="hljs-comment">// load dependencies with components</span>
+  <span class="hljs-keyword">const</span> componentFilesToLoad = dependencies.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">dep</span>) =&gt;</span> <span class="hljs-title function_">resolveFile</span>(dep, <span class="hljs-string">&quot;/components.js&quot;</span>))
+
+  <span class="hljs-comment">// load current project</span>
+  componentFilesToLoad.<span class="hljs-title function_">push</span>(<span class="hljs-title function_">resolveFile</span>(workDir, <span class="hljs-string">&quot;/components.js&quot;</span>))
+
+  <span class="hljs-comment">// reduce results</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">loadedComponents</span>: <span class="hljs-title class_">ComponentDefinition</span>[] = []
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> file <span class="hljs-keyword">of</span> loadedComponents) {
+    loadedComponents.<span class="hljs-title function_">push</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">values</span>(<span class="hljs-built_in">require</span>(file)))
+  }
+  <span class="hljs-comment">// validate</span>
+  <span class="hljs-title function_">validateComponents</span>(loadedComponents)
+  <span class="hljs-keyword">return</span> loadedComponents
+}
+</code></pre>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

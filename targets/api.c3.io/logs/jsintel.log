@@ -1,0 +1,24 @@
+2026-10-11T13:46:39Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T13:46:39Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T13:46:39Z [INFO] Crawl scope anchored to authorized scope: api.c3.io
+2026-10-11T13:46:39Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T13:46:41Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.c3.io/assets/services.txt
+2026-10-11T13:46:41Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T13:46:45Z [INFO] Seed https://api.c3.io resolved to https://api.c3.io/
+2026-10-11T13:46:45Z [INFO] Crawl scope (registered domains): api.c3.io
+2026-10-11T13:46:45Z [INFO] Crawling with katana (depth 5)
+2026-10-11T13:46:45Z [INFO] Verbose crawl of: https://api.c3.io/
+2026-10-11T13:46:55Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-11T13:46:55Z [INFO] Crawler discovered 1 candidate assets
+2026-10-11T13:46:56Z [INFO] Classified 1 assets
+2026-10-11T13:47:05Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.c3.io/reports/assets.json
+2026-10-11T13:47:05Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.c3.io/reports
+2026-10-11T13:47:06Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T13:47:06Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T13:47:07Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T13:47:11Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.c3.io)
+2026-10-11T13:47:12Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.c3.io/reports/fuzz.json
+2026-10-11T13:47:12Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.c3.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T13:47:14Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.c3.io/reports (see triage.html)

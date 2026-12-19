@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<!-- All three faces render above the fold on every route (Book = body,
+		     Medium = headings/labels, Bold = font-semibold/bold accents); preload
+		     so text paints styled instead of swapping after CSS parse. The
+		     crossorigin attribute is required even same-origin — font requests use
+		     CORS mode, and a mismatch makes the browser fetch each file twice. -->
+		<link rel="preload" href="/fonts/PPNeueMontreal-Book.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<script>
+			// Browser shim for legacy wallet libs (e.g. WalletConnect v1) that
+			// reference Node's `global` at module init. Safer than vite's
+			// `define: { global: 'globalThis' }`, which does AST substitution
+			// that can stomp on local identifiers.
+			if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
+				window.global = window;
+			}
+		</script>
+		<!--12qhfyh--><link rel="icon" type="image/png" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/> <link rel="apple-touch-icon" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/><!----><!--1bpnej--><meta name="robots" content="noindex, nofollow"/><!----><!--5oqt2y--><meta name="description" content="Pools where liquidity providers choose the price range they want to earn fees in."/><!----><title>Concentrated Liquidity · Products · Pact Docs</title>
+		<link href="../../_app/immutable/assets/0.IXHl8lxV.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/3.wVnKuon-.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><!--[0--><!--[--><div class="docs-root min-h-screen"><header class="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-[color:var(--color-bg)]/85 backdrop-blur"><div class="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 sm:px-6"><button type="button" class="-ml-1 rounded-md p-1.5 text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)] lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="docs-drawer"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><!--[-1--><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"></path><!--]--></svg></button> <a href="/docs" class="flex shrink-0 items-center gap-3"><img src="/brand/Pact_BrandKit_HorizontalLockup_White.png" alt="Pact" class="h-5 w-auto"/> <span class="h-4 w-px bg-[color:var(--color-border-strong)]" aria-hidden="true"></span> <span class="text-sm font-medium text-[color:var(--color-text-bright)]">Docs</span></a> <div class="ml-auto w-full max-w-xs sm:max-w-sm lg:ml-10 lg:max-w-md"><div class="relative w-full"><label class="sr-only" for="docs-search">Search docs</label> <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[color:var(--color-text-subtle)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="m14 14 4 4" stroke-linecap="round"></path></svg> <input value="" id="docs-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search docs" role="combobox" aria-expanded="false" aria-controls="docs-search-results" class="h-9 w-full rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] pr-12 pl-9 text-sm text-[color:var(--color-text-bright)] placeholder:text-[color:var(--color-text-subtle)] focus:border-[color:var(--color-accent-ring)] focus:ring-0 focus:outline-none"/> <kbd class="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-[color:var(--color-border-strong)] px-1.5 text-[0.65rem] text-[color:var(--color-text-subtle)] sm:block">/</kbd> <!--[-1--><!--]--></div><!----></div> <a href="/" class="ml-auto hidden shrink-0 items-center gap-1 rounded-md border border-[color:var(--color-border-strong)] px-3 py-1.5 text-sm text-[color:var(--color-text-bright)] transition-colors hover:border-[color:var(--color-accent-ring)] hover:text-[color:var(--color-accent)] md:inline-flex">Launch app <span aria-hidden="true">→</span></a></div></header> <div class="mx-auto flex max-w-[90rem]"><aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-[color:var(--color-border)] px-3 py-8 lg:block"><nav aria-label="Documentation" class="flex flex-col gap-6 text-sm"><ul><li><a href="/docs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Introduction</a></li></ul> <!--[--><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Products</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/products/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Factory</a></li><li><a href="/docs/products/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/products/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Weighted Pools</a></li><li><a href="/docs/products/concentrated-liquidity" class="block rounded-md px-3 py-1.5 text-sm transition-colors bg-[color:var(--color-accent-soft)] font-medium text-[color:var(--color-accent)]" aria-current="page">Concentrated Liquidity</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Developers</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/developers/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Factory</a></li><li><a href="/docs/developers/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/developers/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Weighted Pools</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">References</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/references/glossary" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Glossary</a></li><li><a href="/docs/references/fees" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Fees</a></li><li><a href="/docs/references/arc-56-specs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">ARC-56 specs</a></li><!--]--></ul></div><!--]--></nav><!----></aside> <!--[-1--><!--]--> <div class="min-w-0 flex-1"><!--[--><div class="flex"><article class="min-w-0 flex-1 px-4 py-10 sm:px-8 lg:px-12"><div class="mx-auto max-w-3xl"><header class="mb-10"><p class="mb-3 text-sm font-medium text-[color:var(--color-accent)]">Products</p> <h1 class="text-3xl font-semibold tracking-tight text-balance text-[color:var(--color-text-bright)] sm:text-4xl">Concentrated Liquidity</h1> <!--[0--><p class="mt-3 text-lg leading-relaxed text-pretty text-[color:var(--color-text-muted)]">Pools where liquidity providers choose the price range they want to earn fees in.</p><!--]--></header> <div class="docs-prose"><!----><div class="docs-callout docs-callout-note" role="note"><p class="docs-callout-title">Note</p><p>Concentrated liquidity is in testing on Algorand TestNet. Details on this page may change before launch.</p>
+</div>
+<h2 id="the-idea">The idea<a class="docs-anchor" href="#the-idea" aria-label="Link to this section">#</a></h2>
+<p>In a <a href="/docs/products/weighted-pools">weighted pool</a>, your liquidity is spread across every possible price, from almost zero to almost infinite. Most of those prices never happen, so most of your tokens sit there doing nothing.</p>
+<p>A concentrated liquidity pool lets you choose a <strong>price range</strong>. Your tokens only work while the price is inside that range, so the same amount of money provides much deeper liquidity, and earns a bigger share of fees, than it would spread thinly across all prices.</p>
+<h2 id="price-ranges-and-ticks">Price ranges and ticks<a class="docs-anchor" href="#price-ranges-and-ticks" aria-label="Link to this section">#</a></h2>
+<p>The possible prices are divided into small steps called <strong>ticks</strong>. A position covers a run of ticks, from a lower price to an upper price.</p>
+<ul>
+<li><strong>Price inside your range</strong>: your liquidity is used by traders and earns fees. You hold a mix of both tokens.</li>
+<li><strong>Price outside your range</strong>: traders have converted your position entirely into one of the two tokens (which one depends on the direction the price left). It earns nothing until the price comes back into range.</li>
+</ul>
+<p>A narrow range earns more while the price stays in it, but goes out of range sooner. A wide range earns less per dollar but stays active longer.</p>
+<h2 id="adding-liquidity">Adding liquidity<a class="docs-anchor" href="#adding-liquidity" aria-label="Link to this section">#</a></h2>
+<p>You pick a range and how much to deposit. The app works out how much of each token that range needs at today&#39;s price and sends exactly that.</p>
+<div class="docs-callout docs-callout-warning" role="note"><p class="docs-callout-title">Warning</p><p>The pool only credits the amounts your range actually needs. If a deposit sends more than that, the extra is <strong>not</strong> returned. Use the amounts the app calculates rather than sending tokens manually.</p>
+</div>
+<h2 id="fees">Fees<a class="docs-anchor" href="#fees" aria-label="Link to this section">#</a></h2>
+<p>Every swap pays the pool&#39;s swap fee on what&#39;s sent in. The protocol takes its share, and the rest goes to the liquidity in the range the trade used.</p>
+<p>Your share of fees is <strong>added to your position automatically</strong>. There&#39;s nothing to claim: fees compound into your liquidity as they&#39;re earned.</p>
+<h2 id="withdrawing">Withdrawing<a class="docs-anchor" href="#withdrawing" aria-label="Link to this section">#</a></h2>
+<p>Withdrawing removes your <strong>whole position</strong> in the chosen range and returns both tokens, including the fees it earned. Partial withdrawals aren&#39;t available yet.</p>
+<h2 id="how-trades-work">How trades work<a class="docs-anchor" href="#how-trades-work" aria-label="Link to this section">#</a></h2>
+<p>A trade moves the price through ticks. If the current tick runs out of liquidity, the trade continues into the next one, and so on until it&#39;s filled. Very large trades through thin ranges can stop early and be cancelled, rather than filling at extreme prices.</p>
+<p>Just like weighted pools, tokens are held by the <a href="/docs/products/vault">Vault</a>, and every trade is all-or-nothing: if you&#39;d receive less than your minimum, nothing happens.</p>
+<h2 id="risks-to-know">Risks to know<a class="docs-anchor" href="#risks-to-know" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Out of range.</strong> Outside your range you earn nothing and hold only one token.</li>
+<li><strong>Impermanent loss</strong> is larger than in a weighted pool, because your liquidity is concentrated.</li>
+<li><strong>Smart contract risk.</strong> This product is still in testing.</li>
+</ul>
+<!----></div> <!--[-1--><!--]--> <!--[0--><nav aria-label="Pagination" class="mt-16 grid gap-3 border-t border-[color:var(--color-border)] pt-8 sm:grid-cols-2"><!--[0--><a href="/docs/products/weighted-pools" class="group flex flex-col gap-1 rounded-md border border-[color:var(--color-border)] px-4 py-3 transition-colors hover:border-[color:var(--color-accent-ring)]"><span class="text-xs text-[color:var(--color-text-subtle)]">← Previous</span> <span class="text-sm font-medium text-[color:var(--color-text-bright)] group-hover:text-[color:var(--color-accent)]">Weighted Pools</span></a><!--]--> <!--[0--><a href="/docs/developers/factory" class="group flex flex-col gap-1 rounded-md border border-[color:var(--color-border)] px-4 py-3 transition-colors hover:border-[color:var(--color-accent-ring)] sm:items-end sm:text-right"><span class="text-xs text-[color:var(--color-text-subtle)]">Next →</span> <span class="text-sm font-medium text-[color:var(--color-text-bright)] group-hover:text-[color:var(--color-accent)]">Factory</span></a><!--]--></nav><!--]--><!----></div></article> <aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto py-10 pr-6 xl:block"><!--[0--><nav aria-label="On this page" class="text-sm"><p class="mb-3 text-xs font-semibold tracking-wide text-[color:var(--color-text-bright)]">On this page</p> <ul class="flex flex-col border-l border-[color:var(--color-border)]"><!--[--><li><a href="#the-idea" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">The idea</a></li><li><a href="#price-ranges-and-ticks" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Price ranges and ticks</a></li><li><a href="#adding-liquidity" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Adding liquidity</a></li><li><a href="#fees" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Fees</a></li><li><a href="#withdrawing" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Withdrawing</a></li><li><a href="#how-trades-work" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">How trades work</a></li><li><a href="#risks-to-know" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Risks to know</a></li><!--]--></ul></nav><!--]--><!----></aside></div><!--]--><!----></div></div></div><!--]--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_9px1au = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						env: {"PUBLIC_HAYSTACK_REFERRER_ADDRESS":"W3Y27TI4AAVNXKMG6ZU4JSY5HW3UUR2HAD7NLFDGK66TZCZXOEINLGTLNU","PUBLIC_HAYSTACK_API_KEY":"400e04fc-1549-40f7-96cb-02c58558735b"}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.ClDBtmuf.js"),
+						import("../../_app/immutable/entry/app.Bpkl1kub.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3, 30],
+							data: [null,null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

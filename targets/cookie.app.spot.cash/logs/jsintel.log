@@ -1,0 +1,24 @@
+2026-10-16T06:18:06Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T06:18:06Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T06:18:06Z [INFO] Crawl scope anchored to authorized scope: cookie.app.spot.cash
+2026-10-16T06:18:07Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-16T06:18:09Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/cookie.app.spot.cash/assets/services.txt
+2026-10-16T06:18:09Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T06:18:12Z [INFO] Seed https://cookie.app.spot.cash resolved to https://cookie.app.spot.cash/
+2026-10-16T06:18:12Z [INFO] Crawl scope (registered domains): cookie.app.spot.cash
+2026-10-16T06:18:12Z [INFO] Crawling with katana (depth 5)
+2026-10-16T06:18:12Z [INFO] Verbose crawl of: https://cookie.app.spot.cash/
+2026-10-16T06:18:23Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-16T06:18:23Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T06:18:23Z [INFO] Classified 1 assets
+2026-10-16T06:18:29Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/cookie.app.spot.cash/reports/assets.json
+2026-10-16T06:18:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/cookie.app.spot.cash/reports
+2026-10-16T06:18:29Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T06:18:29Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T06:18:30Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-16T06:18:33Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: cookie.app.spot.cash)
+2026-10-16T06:18:34Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/cookie.app.spot.cash/reports/fuzz.json
+2026-10-16T06:18:34Z [INFO] Active form stage (fill + trigger JS/XHR; scope: cookie.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-16T06:18:36Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/cookie.app.spot.cash/reports (see triage.html)

@@ -1,0 +1,49 @@
+[
+  {
+    "host": "bridge.wepiggy.com",
+    "risk_score": 260,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 260,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 1,
+      "medium": 2
+    },
+    "finding_count": 5,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "critical",
+        "value": "loca...ne 1 (len 42)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 1 (len 43)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 38)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 5,
+    "sensitive_endpoints": []
+  }
+]

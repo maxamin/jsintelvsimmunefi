@@ -1,0 +1,24 @@
+2026-10-16T01:05:39Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T01:05:39Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T01:05:39Z [INFO] Crawl scope anchored to authorized scope: colibri.moonbeam.network
+2026-10-16T01:05:40Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-16T01:05:45Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/colibri.moonbeam.network/assets/services.txt
+2026-10-16T01:05:45Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T01:05:48Z [INFO] Seed https://colibri.moonbeam.network resolved to https://colibri.moonbeam.network/
+2026-10-16T01:05:48Z [INFO] Crawl scope (registered domains): colibri.moonbeam.network
+2026-10-16T01:05:48Z [INFO] Crawling with katana (depth 5)
+2026-10-16T01:05:48Z [INFO] Verbose crawl of: https://colibri.moonbeam.network/
+2026-10-16T01:06:02Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-16T01:06:03Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T01:06:08Z [INFO] Classified 1 assets
+2026-10-16T01:06:24Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/colibri.moonbeam.network/reports/assets.json
+2026-10-16T01:06:25Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/colibri.moonbeam.network/reports
+2026-10-16T01:06:26Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T01:06:26Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T01:06:28Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-16T01:06:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: colibri.moonbeam.network)
+2026-10-16T01:06:37Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/colibri.moonbeam.network/reports/fuzz.json
+2026-10-16T01:06:37Z [INFO] Active form stage (fill + trigger JS/XHR; scope: colibri.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-16T01:06:45Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/colibri.moonbeam.network/reports (see triage.html)

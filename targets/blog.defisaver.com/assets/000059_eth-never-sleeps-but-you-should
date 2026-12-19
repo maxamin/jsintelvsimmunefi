@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver case study: ETH never sleeps, but you should</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Meet Joe: an ETH bull with a leveraged Aave position who wants to accumulate more ETH-without constantly watching the market. Follow Joe through a week of manual position management, then see how the exact same strategy performs when executed automatically with DeFi Saver.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/eth-never-sleeps-but-you-should/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver case study: ETH never sleeps, but you should">
+    <meta property="og:description" content="Meet Joe: an ETH bull with a leveraged Aave position who wants to accumulate more ETH-without constantly watching the market. Follow Joe through a week of manual position management, then see how the exact same strategy performs when executed automatically with DeFi Saver.">
+    <meta property="og:url" content="https://blog.defisaver.com/eth-never-sleeps-but-you-should/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg">
+    <meta property="article:published_time" content="2026-07-30T09:35:19.000Z">
+    <meta property="article:modified_time" content="2026-07-30T09:36:49.000Z">
+    <meta property="article:tag" content="News">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver case study: ETH never sleeps, but you should">
+    <meta name="twitter:description" content="Meet Joe: an ETH bull with a leveraged Aave position who wants to accumulate more ETH-without constantly watching the market. Follow Joe through a week of manual position management, then see how the exact same strategy performs when executed automatically with DeFi Saver.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/eth-never-sleeps-but-you-should/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="defi_milos">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="News">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "defi_milos",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2026/04/J58A1659-1.jpg",
+            "width": 1200,
+            "height": 1680
+        },
+        "url": "https://blog.defisaver.com/author/milos/",
+        "sameAs": []
+    },
+    "headline": "DeFi Saver case study: ETH never sleeps, but you should",
+    "url": "https://blog.defisaver.com/eth-never-sleeps-but-you-should/",
+    "datePublished": "2026-07-30T09:35:19.000Z",
+    "dateModified": "2026-07-30T09:36:49.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg",
+        "width": 1200,
+        "height": 676
+    },
+    "keywords": "News",
+    "description": "Meet Joe: an ETH bull with a leveraged Aave position who wants to accumulate more ETH-without constantly watching the market. Follow Joe through a week of manual position management, then see how the exact same strategy performs when executed automatically with DeFi Saver.",
+    "mainEntityOfPage": "https://blog.defisaver.com/eth-never-sleeps-but-you-should/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-news is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-news">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/news/">News</a>
+
+                <h1 class="gh-article-title">DeFi Saver case study: ETH never sleeps, but you should</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/milos/">
+                        <img src="https://blog.defisaver.com/content/images/2026/04/J58A1659-1.jpg" alt="defi_milos">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/milos/">defi_milos</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-07-30">Jul 30, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">6 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Meet Joe: an ETH bull with a leveraged Aave position who wants to accumulate more ETH-without constantly watching the market. Follow Joe through a week of manual position management, then see how the exact same strategy performs when executed automatically with DeFi Saver.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg 300w,
+                    /content/images/size/w720/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg 720w,
+                    /content/images/size/w960/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg 960w,
+                    /content/images/size/w1200/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg 1200w,
+                    /content/images/size/w2000/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/07/Manual-vs.-Automated-DeFi-Trading---DFS-Blog-3.jpg"
+            alt="DeFi Saver case study: ETH never sleeps, but you should"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>On July 6, 2026, ETH opened at $1,786 and closed at $1,800. A difference of just $14 - an Open → Close move of roughly 0.78%.</p><p>Looking only at those numbers, one could be forgiven for thinking it was a relatively uneventful day. Nothing particularly dramatic happened. Just another modest green daily candle.</p><p>But ETH never sleeps.</p><p>During those same 24 hours, ETH traded as high as $1,834 and as low as $1,729.</p><p>So despite closing only 0.78% above where it opened, ETH still moved through a $105 intraday range - nearly 5.9% from low to high.</p><p>That's enough movement to trigger automated trades, create buying opportunities for long-term bulls, or significantly change the risk profile of a leveraged position. Yet anyone who only glanced at the daily candle would see little more than a quiet $14 gain.</p><p>In fact, over the past 365 days, ETH's average Open → Close move was 2.49%. But its average High → Low intraday range was 5.00%. The median tells a similar story: 1.92% Open → Close, compared to a 4.32% intraday range.</p><p>So the path ETH takes during the day is often roughly twice as large as the move you see by simply comparing the open and close.</p><p>Percentages are useful, but they can also feel a bit abstract.</p><p>If ETH is trading at $2,000, an average 2.5% Open → Close move translates to roughly $50. That's the difference most people notice when they glance at a daily candle or compare yesterday's close to today's.</p><p>But the average 5% intraday range tells a different story. At the same $2,000 price, ETH would typically trade within a $100 range during the day before finally settling at whatever price it closes.</p><p>In other words, the closing price rarely tells the full story. The path ETH takes throughout the day is often far more eventful than where it ultimately ends up.</p><p>The opportunity isn't the difficult part.</p><p>The difficult part is actually being there when it happens. ETH doesn't wait until you're done with work, wake up, finish dinner, or get home from the gym before it decides to move.</p><p>And if your goal is to accumulate more ETH by buying pullbacks and selling rallies, manually checking the chart quickly becomes a full-time commitment.</p><p>What does this mean for someone with a leveraged ETH position in a lending protocol?</p><h2 id="meet-joe"><strong>Meet Joe</strong></h2><p>Joe works at an IT company and loves tennis. He also enjoys the simpler things in life - dinner with friends, a good night's sleep, and disconnecting after work. More importantly, Joe is an ETH bull.</p><p>He isn't trying to perfectly predict every top and bottom. His goal is much simpler:</p><p>Own more ETH over time.</p><p>He has an Aave position:</p><p><strong>Initial purchase</strong></p><ul><li>10 ETH at $1,250</li></ul><p><strong>After months of boosting</strong></p><ul><li>20.0 ETH collateral</li><li>20,000 USDC debt</li></ul><p>Current ETH price: ~$1,630</p><p>Safety Ratio: 142.73%</p><p>Liquidation price: ~$1,156</p><p>Joe has enough room before liquidation to actively manage the position.</p><p>His strategy is simple.</p><p>When ETH pulls back, he performs a Boost. He borrows more USDC, swaps it into ETH, and deposits that ETH back into Aave - all in one transaction.</p><p>When ETH rallies, he performs a Repay. He sells a portion of ETH, repays part of his debt, and keeps the remaining ETH exposure inside the position.</p><p>He envisions a comfortable trading range.</p><p>Around $1,550 he'd like to Boost.</p><p>Around $1,700 he'd like to Repay.</p><p>Wide enough that he shouldn't need to stare at charts every minute of every day.</p><p>At least... that's the plan.</p><h3 id="june-29"><strong>June 29</strong></h3><p>After rallying to roughly $1,630 around 7 PM UTC, ETH begins to pull back.</p><p>Bit by bit, it approaches Joe's target of $1,550, but it's still trading above $1,600 at 1 AM. Joe decides it's time for bed.</p><h3 id="june-30"><strong>June 30</strong></h3><p>Joe wakes up to ETH sitting around $1,575.</p><p>"So close."</p><p>Around 3:30 PM, ETH finally reaches $1,550.</p><p>Unfortunately, Joe's tennis lesson started half an hour earlier.</p><p>"No worries," he thinks. "It's only an hour."</p><p>By the time he checks his phone at 4 PM, ETH has already bounced back to $1,577.</p><p>In just thirty minutes, the opportunity came and went.</p><p>A little annoyed, Joe decides to wait for another dip.</p><p>He heads home after tennis, checks the chart again around 5:15 PM, and sees ETH back around $1,563. Promising.</p><p>But it never quite reaches his target again.</p><p>By 10 PM, ETH is trading around $1,582. Joe decides he'll simply Boost at whatever looks like the day's low before heading to bed.</p><p>Around 1 AM, ETH touches $1,565.</p><p>Close enough.</p><p>Joe generates 2,347.5 USDC of debt, buys 1.5 ETH, supplies it back into Aave, and finally goes to sleep.</p><p>Not ecstatic.</p><p>But satisfied enough.</p><h3 id="july-1"><strong>July 1</strong></h3><p>His morning coffee quickly turns sour.</p><p>While he was asleep, ETH dipped all the way to $1,552 before rallying back above $1,600.</p><p>Joe can't help himself.</p><p><em>"Man... if I'd Boosted at $1,552 and sold at $1,600, I could've locked in another 0.045 ETH while sleeping."</em></p><p>Still, he reminds himself he entered close enough. Now it's time to wait for the Repay.</p><p>Throughout the day, ETH ebbs and flows before rallying sharply in the afternoon.</p><p>Joe spends more time switching between the ETH chart and his work laptop than he'd like to admit. One tab is his team's weekly sync. The other is TradingView. Unsurprisingly, only one of them has his full attention.</p><p>Late that night, ETH pushes toward $1,645.</p><p>"It's ripping."</p><p>Joe decides staying awake a little longer might be worth it. After all, maybe tonight is finally the night it reaches $1,700.</p><p>Instead, ETH falls nearly $50 over the next couple of hours.</p><p>Looks like tonight isn't the night after all.</p><p>Joe finally gives up and heads to bed.</p><h3 id="july-2"><strong>July 2</strong></h3><p>ETH wakes up before Joe does.</p><p>By the time he checks his phone, it has already revisited the $1,640 range while he was asleep.</p><p>The morning continues higher.</p><p>By lunchtime, ETH is pressing toward $1,650.</p><p>"It's getting to $1,700 today. I know it."</p><p>At around 3:30 PM, ETH finally breaks above $1,700.</p><p>Joe, however, is sitting in a one-on-one meeting with his manager.</p><p>Doing his best impression of Eckhart Tolle, he stays present in the conversation while occasionally wondering what the chart looks like.</p><p>The meeting finishes.</p><p>Joe reaches for his phone almost instinctively.</p><p>$1,696.</p><p>Close enough to his target that he starts debating with himself.</p><p><em>"This is where I wanted to Repay... but what if it keeps going?"</em></p><p>His long-term conviction gets the better of him.</p><p>Maybe $1,800 isn't that far away after all.</p><p>ETH spends the rest of the day moving sideways, giving Joe just enough hope to carry into Friday.</p><h3 id="july-3"><strong>July 3</strong></h3><p>Friday begins quietly.</p><p>ETH has been climbing overnight, and Joe feels increasingly confident that waiting was the right decision.</p><p>That evening, another rally begins.</p><p>From around 9:15 PM to 10:45 PM, ETH climbs from roughly $1,738 to $1,776.</p><p>Joe is out for after-work drinks, but his attention keeps drifting away from the table and toward the chart.</p><p>By the time he gets home after midnight, ETH has settled around $1,760.</p><p>Tomorrow is Saturday.</p><p>One more hour awake won't hurt.</p><p>Surely $1,800 is coming tonight.</p><p>Instead, ETH slips back toward $1,747.</p><p>Another late night.</p><p>Another missed night's sleep.</p><h3 id="july-4"><strong>July 4</strong></h3><p>Joe wakes up to find ETH sitting comfortably around $1,760.</p><p>Encouraging.</p><p>His tennis lesson starts at 4:30 PM, and ETH is trading near $1,770 beforehand.</p><p>He tries to focus on his forehand, but a small part of him can't stop wondering if ETH will finally break $1,800 while he's on the court.</p><p>When the lesson ends, he immediately checks his phone.</p><p>$1,795.</p><p>Painfully close.</p><p>Not disappointed, but frustrated he wasn't concentrating during tennis, Joe packs up and drives straight to dinner with his friends. During the drive, and shortly after arriving, ETH slowly retraces after taking one more swing at $1,800.</p><p>The conversations are good.</p><p>The food is great.</p><p>But Joe keeps finding excuses to glance at his phone.</p><p>Around 8 PM, ETH finally breaks above $1,800.</p><p>Almost instinctively, Joe excuses himself from the table and locks onto the chart.</p><p>A few minutes later, ETH begins pulling back.</p><p>Already exhausted from spending the entire week thinking about the market, Joe finally opens DeFi Saver and Repays.</p><p>His 2,347.5 USDC debt disappears after selling 1.307 ETH.</p><p>Profit locked:</p><p><strong>0.193 ETH.</strong></p><h1 id="joe-vs-auto-joe"><strong>Joe vs. Auto-Joe</strong></h1><p>We don't need an overly detailed breakdown to understand which approach performed better.</p><p><strong>Joe</strong></p><p><strong>0.193 ETH</strong></p><p><strong>Auto-Joe</strong></p><p><strong>0.268906 ETH</strong></p><p>By utilizing Boost and Repay on target price automations, Auto-Joe accumulated nearly <strong>40% more ETH</strong> than Joe, who managed every trade manually.</p><p>But the bigger difference wasn't measured in ETH.</p><p>Joe spent the week constantly checking charts, staying awake for rallies that never came, second-guessing his targets, wondering if he should wait for just another $50, and splitting his attention between the market and the people around him. His work meetings, tennis lessons, dinners with friends, and even his sleep all became secondary to what ETH might do over the next few minutes.</p><p>Auto-Joe made his decisions once.</p><p>After defining his trading ranges, he simply let the automation do exactly what he had already decided was the right move. When the price reached his targets, the trades happened whether he was asleep, working, playing tennis, or enjoying dinner with friends. Instead of trying to fit his life around the market, he let the market fit around his life.</p><p>ETH never sleeps.</p><p>Fortunately, you can.<br><br><br><br><br><strong>Stay connected:</strong></p><p>🌍:&nbsp;<a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬:&nbsp;<a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢:&nbsp;<a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/morpho-midnight-is-live-on-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 300w,
+                            /content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 720w,
+                            /content/images/size/w960/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 960w,
+                            /content/images/size/w1200/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 1200w,
+                            /content/images/size/w2000/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg"
+                    alt="Morpho Midnight is live on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Morpho Midnight is live on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Morpho Midnight is up and running on DeFi Saver, and today, we’re taking you through how it works, what it brings to the table, and everything you can do with Midnight, via DFS.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-08-28">Aug 28, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

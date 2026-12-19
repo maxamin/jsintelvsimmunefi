@@ -1,0 +1,35 @@
+2026-10-16T02:03:44Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T02:03:44Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T02:03:44Z [INFO] Crawl scope anchored to authorized scope: comet4.moonbeam.network
+2026-10-16T02:03:45Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-16T02:03:47Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/assets/services.txt
+2026-10-16T02:03:47Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T02:03:53Z [INFO] Seed https://comet4.moonbeam.network resolved to https://comet4.moonbeam.network/
+2026-10-16T02:03:53Z [INFO] Crawl scope (registered domains): comet4.moonbeam.network
+2026-10-16T02:03:53Z [INFO] Crawling with katana (depth 5)
+2026-10-16T02:03:53Z [INFO] Verbose crawl of: https://comet4.moonbeam.network/
+2026-10-16T02:04:05Z [INFO] Crawler saw 1 total URLs before asset filtering
+  crawled: https://comet4.moonbeam.network/
+2026-10-16T02:04:05Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T02:04:05Z [INFO] Classified 1 assets
+2026-10-16T02:04:13Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-16T02:04:14Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/reports
+2026-10-16T02:04:14Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T02:04:14Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T02:04:15Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-16T02:04:24Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: comet4.moonbeam.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network [scope=['comet4.moonbeam.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/reports/fuzz.json
+2026-10-16T02:04:24Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/reports/fuzz.json
+2026-10-16T02:04:24Z [INFO] Active form stage (fill + trigger JS/XHR; scope: comet4.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-16T02:04:27Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/comet4.moonbeam.network/reports (see triage.html)

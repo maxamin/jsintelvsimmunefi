@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Explorer repositories decoupling</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-25" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-25" />
+    <meta property="og:title" content="Explorer repositories decoupling" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-25: Explorer repositories decoupling</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-04-16T00:00:00.000Z">2021-04-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-25"
+              >https://adr.decentraland.org/adr/ADR-25</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-25-explorer-repositories-decoupling-.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-25-explorer-repositories-decoupling-.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-25-explorer-repositories-decoupling-.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      We are planning to support desktop clients along with the web implementation, and currently
+      our codebase is tightly coupled to the browsers.
+    </p>
+    <p>
+      When aiming for different platforms we face new development streamlines and independent
+      release lifecycles. Also, code duplication should be minimized.
+    </p>
+    <p>
+      With those constraints in mind, this document proposes the initial steps towards a project
+      reorganization that fulfills those needs.
+    </p>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <ul>
+      <li>
+        Reaching a project structure that easily enables cross-platform development for Explorer
+        minimizing duplication of code.
+      </li>
+      <li>
+        This structure should allow individual development lifecycles (SDLC) for each platform.
+      </li>
+      <li>
+        As this project is beginning to scale, we are going to need more contributors. If Unity’s
+        project is easier to set up onboarding will be faster and collaboration encouraged.
+      </li>
+    </ul>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>
+      To truly enable cross platform development, all the platform-specific code should be separated
+      from the generic business logic. Currently, the Kernel and Unity codebases are tightly coupled
+      to the fact we are targeting browsers. Initial efforts were made with the
+      <code>Website</code> component, but currently this component build system and internal logic
+      is tightly coupled to Kernel.
+    </p>
+    <p>
+      Also, our current web3 ethereum provider isn’t properly decoupled from the project. When
+      targeting desktop platforms, we have the need to use a specialized ethereum provider.
+    </p>
+    <p>
+      If we have Kernel and Unity as platform agnostic components, the concept of platform-specific
+      shells is enabled. Each shell will have the responsibility of instancing and adding the glue
+      for each component for the target platform.
+    </p>
+    <p>
+      By going for this approach, supporting new platforms will be just a matter of building new
+      shell repositories that instance specific components. As these shells will have their own
+      CI/CD pipelines, we can have independent versioning and lines of work for maintaining each
+      project.
+    </p>
+    <h2>
+      <a
+        id="architecture-overview"
+        class="anchor"
+        aria-hidden="true"
+        href="#architecture-overview"
+      ></a
+      >Architecture Overview
+    </h2>
+    <p>The Explorer repository will end up divided in different repositories:</p>
+    <h3>
+      <a id="renderer-repository" class="anchor" aria-hidden="true" href="#renderer-repository"></a
+      >Renderer Repository
+    </h3>
+    <p>Contains the current Explorer’s Unity project.</p>
+    <p>
+      The CI/CD of this repository will output the decentraland-renderer npm package publication to
+      be consumed by the web shell repo (more on this later)
+    </p>
+    <p>
+      Also, this repository will have its own package.json file. Effectively converting it to a UPM
+      Package that will be consumed by the desktop shell repo (more on this later)
+    </p>
+    <h3>
+      <a id="kernel-repository" class="anchor" aria-hidden="true" href="#kernel-repository"></a
+      >Kernel Repository
+    </h3>
+    <p>
+      The Kernel repo contains all the typescript code that manages the lifecycle of the worker
+      scenes, comms, SDK glue, etc.
+    </p>
+    <p>
+      An important detail is that the Unity Interface will only be contained in abstract form. As
+      different implementations of the Unity Interface will be needed for web and desktop.
+    </p>
+    <p>
+      The CI/CD of this repository will output a npm package to be consumed by the platform specific
+      shells (more on this later).
+    </p>
+    <p>
+      <img
+        src="resources/ADR-25-explorer-repositories-decoupling/image-1.svg"
+        alt="resources/ADR-25-explorer-repositories-decoupling/image-1.svg"
+      />
+    </p>
+    <h3>
+      <a
+        id="web-shell-repository-f.k.a.-website"
+        class="anchor"
+        aria-hidden="true"
+        href="#web-shell-repository-f.k.a.-website"
+      ></a
+      >Web Shell Repository (f.k.a. Website)
+    </h3>
+    <p>
+      All the code bound to a web browser is contained exclusively inside this shell, not kernel
+      anymore.
+    </p>
+    <p>
+      The CI/CD of this repository is going to output internal and production releases for
+      play.decentraland.zone and play.decentraland.org respectively.
+    </p>
+    <ul>
+      <li><p>Contains React and the entry point that instantiates Renderer and Kernel.</p></li>
+      <li>
+        <p>
+          The typescript project will also be responsible for creating the Ethereum provider and
+          passing it as a parameter to Kernel.
+        </p>
+      </li>
+      <li>
+        <p>
+          The typescript project contains a thin layer with the <code>unity-interface</code> and all
+          the code that is directly related to the browser renderer (GIFs, mouse events wrapper,
+          audio, video, etc).
+        </p>
+      </li>
+      <li>
+        <p>
+          An independent Unity project contains the Renderer Package, the web-specific entry point
+          (InitialScene + Main + etc), and any web-specific components that may be needed.
+        </p>
+      </li>
+    </ul>
+    <p>
+      <img
+        src="resources/ADR-25-explorer-repositories-decoupling/image-2.svg"
+        alt="resources/ADR-25-explorer-repositories-decoupling/image-2.svg"
+      />
+    </p>
+    <h3>
+      <a
+        id="desktop-shell-repository"
+        class="anchor"
+        aria-hidden="true"
+        href="#desktop-shell-repository"
+      ></a
+      >Desktop Shell Repository
+    </h3>
+    <p>Contains all the components to run a desktop version of Decentraland.</p>
+    <p>
+      The CI/CD of this repository is going to be bound to internal and production releases that
+      will be served from a link in the download section of our landing pages (TBD).
+    </p>
+    <ul>
+      <li>
+        <p>
+          The Unity executable will be run by a native JS virtual machine (i.e. NodeJS) to run the
+          scenes and some parts of the kernel. This will be done via a shell command, which means
+          two processes will be running at this stage. The JS project will communicate with the
+          Unity process using IPC (Exact definition TBD) or FFI linking. In the future, different
+          executables will be generated for each desktop platform (win, mac, Linux).
+        </p>
+      </li>
+      <li>
+        <p>
+          A Desktop Unity project containing the renderer’s package and specific platform components
+          (i.e. sign-in/sign-up screens, terms of service, desktop Ethereum provider, and any
+          communication glue for the Native JS Project)
+        </p>
+      </li>
+      <li>
+        <p>
+          On the Native JS Project, a thin TS layer with the <code>unity-interface</code> desktop
+          implementation and all the code that is directly related to the desktop renderer will be
+          included. This implementation will have the specifics of the IPC communication needed.
+        </p>
+      </li>
+    </ul>
+    <p>
+      <img
+        src="resources/ADR-25-explorer-repositories-decoupling/image-3.svg"
+        alt="resources/ADR-25-explorer-repositories-decoupling/image-3.svg"
+      />
+    </p>
+    <h2>
+      <a id="staged-plan" class="anchor" aria-hidden="true" href="#staged-plan"></a>Staged plan
+    </h2>
+    <ul>
+      <li>
+        <p>
+          Separate a copy of the explorer repo into a decentraland/renderer repository. Keep
+          Explorer working.
+        </p>
+      </li>
+      <li>
+        <p>
+          In isolation, work on the decentraland/renderer repository to make CI work and expose
+          interfaces to be used by the kernel in the future.
+        </p>
+      </li>
+      <li>
+        <p>
+          After a checkpoint (TBD) start using the new build in decentraland/explorer, synchronize
+          changes and delete unity files from the original repository.
+        </p>
+      </li>
+      <li>
+        <p>After stable release, repeat the same process to separate the website and kernel.</p>
+      </li>
+    </ul>
+    <h2><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h2>
+    <p>
+      This approach decouples the kernel repository from any business logic tied to the web
+      browsers, moving that part directly to the web shell repository. It not only enables better
+      testing tools (NodeJS) but also makes the code more portable, following the objective of
+      reusing parts of the <code>kernel</code> in the desktop distribution.
+    </p>
+    <p>
+      Unity build now has an independent release cycle making the CI and iteration cycle faster. It
+      also enables us to scale the project using modules that can be reused by many implementations
+      of Decentraland.
+    </p>
+    <p>
+      Having all the repositories separated will enable faster onboardings to specific areas of the
+      project. Helping not only our new team members but also the open source community. Making
+      local testing an easier task with less dependencies, both for Unity teams and for Kernel teams
+      (goodbye make watch).
+    </p>
+    <p>
+      Inevitably, some testing helpers would need to be set in place to enable the success of this
+      plan, for instance: a testing entry point in kernel that mocks the website and enables unity
+      devs to execute kernel from the editor and vice versa.
+    </p>
+    <p>
+      All the repositories would manage their own versioning using semantic versioning to control
+      compatibility.
+    </p>
+    <p>
+      Protocol changes would require now two PR in different repositories (i.e. kernel and
+      renderer). That is a known issue that was not ignored during the planning of this process.
+      Even though changes in the protocol are less and less common over time, it would require an
+      extra work of coordination and verification.
+    </p>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client. The repository split into Renderer/Kernel/Web Shell/Desktop Shell
+      described here is no longer applicable. The new explorer client (decentraland/unity-explorer)
+      is a unified repository that has replaced the old architecture.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

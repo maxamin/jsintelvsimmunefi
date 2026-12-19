@@ -1,0 +1,241 @@
+2026-10-12T01:54:03Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T01:54:03Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T01:54:03Z [INFO] Crawl scope anchored to authorized scope: app.wombat.exchange
+2026-10-12T01:54:03Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T01:54:06Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/assets/services.txt
+2026-10-12T01:54:06Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T01:54:07Z [INFO] Seed https://app.wombat.exchange resolved to https://app.wombat.exchange/swap
+2026-10-12T01:54:07Z [INFO] Crawl scope (registered domains): app.wombat.exchange
+2026-10-12T01:54:07Z [INFO] Crawling with katana (depth 5)
+2026-10-12T01:54:07Z [INFO] Verbose crawl of: https://app.wombat.exchange/swap
+/root/jsintel/modules/crawler.sh: line 170: 1035663 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-12T01:59:35Z [INFO] Crawler saw 193 total URLs before asset filtering
+  crawled: https://app.wombat.exchange/swap
+  crawled: https://app.wombat.exchange/_next/static/tsnUkVwNc3SaT5e1wmxYi/_ssgManifest.js
+  crawled: https://app.wombat.exchange/_next/static/tsnUkVwNc3SaT5e1wmxYi/_buildManifest.js
+  crawled: https://app.wombat.exchange/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwombat_logo_trans_2.8bd817b0.svg&w=384&q=75
+  crawled: https://app.wombat.exchange/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwombat_logo_trans_no_text.e98bb191.svg&w=64&q=75
+  crawled: https://app.wombat.exchange/_next/static/chunks/7426-d3ffc4944174d82f.js
+  crawled: https://app.wombat.exchange/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fbutton-close.9a5d86db.svg&w=48&q=75
+  crawled: https://app.wombat.exchange/_next/image?url=https%3A%2F%2Fraw.githubusercontent.com%2Flifinance%2Ftypes%2Fmain%2Fsrc%2Fassets%2Ficons%2Fchains%2Fbsc.svg&w=48&q=75
+  crawled: https://app.wombat.exchange/_next/static/chunks/433-48e0b5257496f7ad.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/wagmi-ee79e3001fd7d139.js
+  crawled: https://app.wombat.exchange/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fblank-page.bc3f9550.svg&w=32&q=75
+  crawled: https://app.wombat.exchange/_next/static/css/081a11e5af204ee9.css
+  crawled: https://app.wombat.exchange/_next/static/chunks/ui-502e442a3e312747.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/7028-1478d021d919031c.js
+  crawled: https://app.wombat.exchange/manifest.json
+  crawled: https://app.wombat.exchange/_next/static/chunks/redux-94781b6ff075cbe6.js
+  crawled: https://app.wombat.exchange/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanalytics.00b68ec8.svg&w=32&q=75
+  crawled: https://app.wombat.exchange/yield-hunter
+  crawled: https://app.wombat.exchange/dust-eliminator
+  crawled: https://app.wombat.exchange/_next/static/chunks/main-109c8e4d70eddfcb.js
+  crawled: https://app.wombat.exchange/gauge-voting
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/swap-9c02b2c0651c2fda.js
+  crawled: https://app.wombat.exchange/_next/static/tsnUkVwNc3SaT5e1wmxYi/static/chunks/6577-6b318c9b3e1e631b.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/1404-6e702529fe1c695a.js
+  crawled: https://app.wombat.exchange/_app
+  crawled: https://app.wombat.exchange/boost
+  crawled: https://app.wombat.exchange/_next/static/chunks/polyfills-42372ed130431b0a.js
+  crawled: https://app.wombat.exchange/_next/static/css/26526d30e590d41d.css
+  crawled: https://app.wombat.exchange/_next/static/chunks/framework-d3763f11d93fd8fb.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/1871-64923b296ec6860e.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/webpack-75433cce27bbc1f9.js
+  crawled: https://app.wombat.exchange/token-withdrawal
+  crawled: https://app.wombat.exchange/_next/static/chunks/viem-db4279272760472d.js
+  crawled: https://app.wombat.exchange/terms
+  crawled: https://docs.wombat.exchange
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/_app-f143deacdd23a4f1.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/1337-91e009fb047c74e2.js
+  crawled: https://app.wombat.exchange/dashboard
+  crawled: https://app.wombat.exchange/fiat-onramp
+  crawled: https://app.wombat.exchange/pool
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/dust-eliminator-3262519a8d9b8e8d.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/404-802804ca80e94006.js
+  crawled: https://app.wombat.exchange/_next/static/css/51a9e4e5560b1dfe.css
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/yield-hunter-e1c7983d811cf3c7.js
+  crawled: https://app.wombat.exchange/bribe
+  crawled: https://app.wombat.exchange/bridge
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/gauge-voting-aeba07b35c928e72.js
+  crawled: https://app.wombat.exchange/coingecko-verification
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/boost-1205c12aaf1d4bcb.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/dashboard-3d70371ada3ea48b.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/token-withdrawal-df2470554029f37c.js
+  crawled: https://app.wombat.exchange/_next/static/css/cf09bee2971d872b.css
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/terms-eed6545609a170de.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/135-7c849fce5e7e0eab.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/pool-56ba592e764dee2a.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/6577-6b318c9b3e1e631b.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/8658-621db3f8db1bd832.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/9336-9bedaa1e00578a4c.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/fiat-onramp-757e8c84f6fd8fee.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/3902-02be1bc9adbfea13.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/bribe-ced1baf1d4a29697.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/bridge-f94c830fc245f4c4.js
+  crawled: https://app.wombat.exchange/_next/static/css/2cdea3fd3cb44609.css
+  crawled: https://app.wombat.exchange/_next/static/css/3fd11f65f73074f2.css
+  crawled: https://app.wombat.exchange/_next/static/chunks/vendors-a1ad2d9e21032adc.js
+  crawled: https://app.wombat.exchange/analytics
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/analytics-1bd93d79f36d53c9.js
+  crawled: https://app.wombat.exchange/_error
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/coingecko-verification-9e99b0a0cb21283a.js
+  crawled: https://docs.wombat.exchange/concepts/fees/deposit-gain-and-withdrawal-fee
+  crawled: https://app.wombat.exchange/_next/image
+  crawled: https://app.wombat.exchange/coingecko-verification/[chain]
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/_error-af94401002ea14ca.js
+  crawled: https://app.wombat.exchange/index/
+  crawled: https://app.wombat.exchange/api/analytics
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/index-e559ac66385edb6a.js
+  crawled: https://app.wombat.exchange/_next/static/chunks/pages/coingecko-verification/%5Bchain%5D-614fa50b41f6fc1f.js
+  crawled: https://app.wombat.exchange/api/info
+  crawled: https://app.wombat.exchange/api/lifi/chains
+  crawled: https://subgraph-proxy.wombat.exchange/op/data
+  crawled: https://app.wombat.exchange/sw.js
+  crawled: https://app.wombat.exchange/api/orderbook?ticker_id=
+  crawled: https://app.wombat.exchange/api/prices
+  crawled: https://app.wombat.exchange/api/tickers/arbitrum
+  crawled: https://app.wombat.exchange/api/sparkline
+  crawled: https://app.wombat.exchange/api/tickers/
+  crawled: https://app.wombat.exchange/api/tickers
+  crawled: https://docs.wombat.exchange/static/chunks/7886-5b4a33873613bf97.js
+  crawled: https://docs.wombat.exchange/static/chunks/2335-812336844be53c77.js
+  crawled: https://docs.wombat.exchange/llms.txt%5C
+  crawled: https://docs.wombat.exchange/overview.md%5C
+  crawled: https://docs.wombat.exchange/static/chunks/2502-06d06af89c6f2f1f.js
+  crawled: https://docs.wombat.exchange/static/chunks/9071f66d-65831af376c95d36.js
+  crawled: https://docs.wombat.exchange/static/chunks/f5718501-c718f5cf4a667c2b.js
+  crawled: https://docs.wombat.exchange/static/chunks/8925-fc82b5bf6a6d3c99.js?dpl=p-a0c1bdf58ef554c21b2ea18899f573\
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/vewom.md
+  crawled: https://docs.wombat.exchange/static/chunks/app/global-error-444082c3323728b1.js
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/voter.md
+  crawled: https://docs.wombat.exchange/static/chunks/9246-30e02f67a3865098.js
+  crawled: https://docs.wombat.exchange/developers/integration-guideline.md
+  crawled: https://docs.wombat.exchange/static/chunks/6213-fcd8f601a9fdf399.js
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/masterwombatv2.md
+  crawled: https://docs.wombat.exchange/developers/contracts/base.md
+  crawled: https://docs.wombat.exchange/developers/contracts/arbitrum.md
+  crawled: https://docs.wombat.exchange/developers/contracts/bnb-chain.md
+  crawled: https://docs.wombat.exchange/developers/contracts/ethereum.md
+  crawled: https://docs.wombat.exchange/developers/contracts/avalanche.md
+  crawled: https://docs.wombat.exchange/developers/contracts/optimism.md
+  crawled: https://docs.wombat.exchange/static/chunks/26-67cffa38fb696323.js
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/asset.md
+  crawled: https://docs.wombat.exchange/developers/contracts.md
+  crawled: https://docs.wombat.exchange/static/chunks/5275-43750636697a8806.js?dpl=p-a0c1bdf58ef554c21b2ea18899f573\
+  crawled: https://docs.wombat.exchange/developers/bug-bounty.md
+  crawled: https://docs.wombat.exchange/resources/community-resources.md
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/masterwombatv3.md
+  crawled: https://docs.wombat.exchange/developers/contracts/scroll.md
+  crawled: https://docs.wombat.exchange/static/chunks/9935-16b1633a58b7aa05.js?dpl=p-a0c1bdf58ef554c21b2ea18899f573\
+  crawled: https://docs.wombat.exchange/static/chunks/277-88701a4b9538a9f6.js
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/router.md
+  crawled: https://docs.wombat.exchange/developers/integration-guideline/pool.md
+  crawled: https://docs.wombat.exchange/static/chunks/6811-b5a1327b6b81e44f.js?dpl=p-a0c1bdf58ef554c21b2ea18899f573\
+  crawled: https://docs.wombat.exchange/layout-b5268dc9c4c3940d.js
+  crawled: https://docs.wombat.exchange/resources/links.md
+  crawled: https://docs.wombat.exchange/resources/brand-assets.md
+  crawled: https://docs.wombat.exchange/tokenomics/about-wom/where-to-buy-usdwom.md
+  crawled: https://docs.wombat.exchange/concepts/fees/deposit-gain-and-withdrawal-fee.md
+  crawled: https://docs.wombat.exchange/tokenomics/about-wom.md
+  crawled: https://docs.wombat.exchange/concepts/fees/fee-distribution.md
+  crawled: https://docs.wombat.exchange/resources/whitepapers.md
+  crawled: https://docs.wombat.exchange/resources/security-audits.md
+  crawled: https://docs.wombat.exchange/concepts/pool-configuration.md
+  crawled: https://docs.wombat.exchange/concepts/fees/haircut-swap-fee.md
+  crawled: https://docs.wombat.exchange/concepts/coverage-ratio.md
+  crawled: https://docs.wombat.exchange/concepts/cross-chain.md
+  crawled: https://docs.wombat.exchange/concepts/fees/coverage-ratio-fee.md
+  crawled: https://docs.wombat.exchange/concepts/global-equilibrium-coverage-ratio.md
+  crawled: https://docs.wombat.exchange/governance/governance-framework.md
+  crawled: https://docs.wombat.exchange/concepts/dynamic-pool.md
+  crawled: https://docs.wombat.exchange/getting-started/risks.md
+  crawled: https://docs.wombat.exchange/getting-started/emission-allocation.md
+  crawled: https://docs.wombat.exchange/getting-started/security.md
+  crawled: https://docs.wombat.exchange/tokenomics/about-wom/vewom.md
+  crawled: https://docs.wombat.exchange/governance/gauge-voting/vote-and-claim.md
+  crawled: https://docs.wombat.exchange/governance/gauge-voting.md
+  crawled: https://docs.wombat.exchange/concepts/fees.md
+  crawled: https://docs.wombat.exchange/concepts/invariant-curve.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-boosting/acquire-wom.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-farming.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-boosting.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-boosting/lock-wom.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-boosting/unlock-wom.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-farming/claim.md
+  crawled: https://docs.wombat.exchange/getting-started/analytics.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-farming/providing-liquidity.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-farming/stake.md
+  crawled: https://docs.wombat.exchange/getting-started/fee-sharing.md
+  crawled: https://docs.wombat.exchange/getting-started/yield-boosting/extend-lock.md
+  crawled: https://docs.wombat.exchange/getting-started/swap/swap-guide-for-crosschain-pool.md
+  crawled: https://docs.wombat.exchange/getting-started/swap.md
+  crawled: https://docs.wombat.exchange/roadmap.md
+  crawled: https://docs.wombat.exchange/investors.md
+  crawled: https://docs.wombat.exchange/getting-started/connect-your-wallet.md
+  crawled: https://docs.wombat.exchange/getting-started/swap/swap-guide.md
+  crawled: https://docs.wombat.exchange/the-team.md
+  crawled: https://docs.wombat.exchange/static/chunks/app/global-error-444082c3323728b1.js?dpl=p-a0c1bdf58ef554c21b2ea18899f573\
+  crawled: https://docs.wombat.exchange/rocket-loader.min.js
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=400&dpr=3&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=400&dpr=1&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=768&dpr=1&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=400&dpr=2&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=768&dpr=2&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252F1saDw0nJthJv7v3KF0t3%252Fimage.png%3Falt%3Dmedia%26token%3Db0c01040-3847-433e-b5d3-2e1a2f380cea&width=768&dpr=3&quality=100&sign=d972cf510d26b3cfa6de34e5b9e65095&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Ficon%252FLxWpXry1qxQ0oaweT24w%252FICON_400x400.jpeg%3Falt%3Dmedia%26token%3D1b9804b7-76d3-4ff1-a989-8095bf34d379&width=32&dpr=2&quality=100&sign=dc5c5fd193590d2d1ae941d0645ec3eb&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=400&dpr=2&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=768&dpr=1&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=400&dpr=1&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Ficon%252FLxWpXry1qxQ0oaweT24w%252FICON_400x400.jpeg%3Falt%3Dmedia%26token%3D1b9804b7-76d3-4ff1-a989-8095bf34d379&width=32&dpr=1&quality=100&sign=dc5c5fd193590d2d1ae941d0645ec3eb&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=400&dpr=3&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Ficon%252FLxWpXry1qxQ0oaweT24w%252FICON_400x400.jpeg%3Falt%3Dmedia%26token%3D1b9804b7-76d3-4ff1-a989-8095bf34d379&width=32&dpr=3&quality=100&sign=dc5c5fd193590d2d1ae941d0645ec3eb&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Ficon%252FLxWpXry1qxQ0oaweT24w%252FICON_400x400.jpeg%3Falt%3Dmedia%26token%3D1b9804b7-76d3-4ff1-a989-8095bf34d379&width=180&height=180&sign=dc5c5fd193590d2d1ae941d0645ec3eb&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=768&dpr=2&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Ficon%252FLxWpXry1qxQ0oaweT24w%252FICON_400x400.jpeg%3Falt%3Dmedia%26token%3D1b9804b7-76d3-4ff1-a989-8095bf34d379&width=48&height=48&sign=dc5c5fd193590d2d1ae941d0645ec3eb&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook/site-index
+  crawled: https://docs.wombat.exchange/~gitbook/image?url=https%3A%2F%2F1070885964-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FThPvPT9swMojRVetwOjW%252Fuploads%252FDadWLAGzkbaTrY3CjJ4h%252FWombat_AMA%2520ArbritrumLaunchMegaThread-01.jpg%3Falt%3Dmedia%26token%3D7051314f-b70d-4842-b995-a0f5fc545c6a&width=768&dpr=3&quality=100&sign=b25533a4f925734f7fc692ad7ee95894&sv=3
+  crawled: https://docs.wombat.exchange/~gitbook//
+  crawled: https://docs.wombat.exchange/developers/integration-guideline
+  crawled: https://docs.wombat.exchange/developers/contracts
+  crawled: https://docs.wombat.exchange/resources/community-resources
+  crawled: https://docs.wombat.exchange/~gitbook/g
+  crawled: https://docs.wombat.exchange/developers/bug-bounty
+  crawled: https://docs.wombat.exchange/resources/links
+  crawled: https://docs.wombat.exchange/~gitbook/n
+  crawled: https://docs.wombat.exchange/resources/brand-assets
+2026-10-12T01:59:35Z [INFO] Crawler discovered 62 candidate assets
+2026-10-12T01:59:36Z [INFO] Classified 105 assets
+2026-10-12T01:59:43Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T02:00:24Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/reports
+2026-10-12T02:00:24Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T02:00:24Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T02:00:25Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T02:00:32Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.wombat.exchange)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange [scope=['app.wombat.exchange']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 3146 finding(s); 167 in-scope path(s); 20000 candidate(s); 20000 request(s); 16027 interesting; 8 error(s).
+INFO   api        3283 candidate(s)
+INFO   directory  402 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    5831 candidate(s)
+INFO   js         6000 candidate(s)
+INFO   parameter  3000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/reports/fuzz.json
+2026-10-12T02:37:15Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/reports/fuzz.json
+2026-10-12T02:37:15Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.wombat.exchange)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.wombat.exchange", "top_score": 2295}
+2026-10-12T02:37:20Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.wombat.exchange/reports (see triage.html)

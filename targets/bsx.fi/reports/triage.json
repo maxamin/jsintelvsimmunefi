@@ -1,0 +1,382 @@
+[
+  {
+    "host": "bsx.fi",
+    "risk_score": 340,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 340,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "medium": 14
+    },
+    "finding_count": 16,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 9 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 17 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 25 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 33 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 30)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 31,
+    "sensitive_endpoints": []
+  },
+  {
+    "host": "loan.bsx.fi",
+    "risk_score": 278,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 250,
+      "endpoints": 28,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 3,
+      "medium": 3
+    },
+    "finding_count": 7,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...b3rb (len 92)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...b3rb (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 27,
+    "sensitive_endpoints": [
+      "/AccountId.js",
+      "/AccountIndex.js",
+      "/AccountSelector.scss",
+      "/GraphQLError.mjs",
+      "/account.js",
+      "/accounts/index.js",
+      "/graphql"
+    ]
+  },
+  {
+    "host": "docs.bsx.fi",
+    "risk_score": 226,
+    "max_severity": "medium",
+    "score_breakdown": {
+      "findings": 186,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "medium": 12,
+      "low": 22
+    },
+    "finding_count": 34,
+    "top_findings": [
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 325,
+    "sensitive_endpoints": [
+      "/accounts",
+      "/cn/create_account",
+      "/cn/img/create-account/create_account.jpg",
+      "/cn/img/create-account/metadata.jpg",
+      "/cn/tokenomics",
+      "/create_account",
+      "/de/create_account",
+      "/de/img/create-account/create_account.jpg",
+      "/de/img/create-account/metadata.jpg",
+      "/de/img/tokenomics/distribution.jpg",
+      "/de/img/tokenomics/vestings.jpg",
+      "/de/tokenomics",
+      "/es/create_account",
+      "/es/img/create-account/create_account.jpg",
+      "/es/img/create-account/metadata.jpg",
+      "/es/tokenomics",
+      "/fr/create_account",
+      "/fr/img/create-account/create_account.jpg",
+      "/fr/img/create-account/metadata.jpg",
+      "/fr/tokenomics",
+      "/img/create-account/create_account.jpg",
+      "/img/create-account/metadata.jpg",
+      "/img/tokenomics/distribution.jpg",
+      "/img/tokenomics/vestings.jpg",
+      "/ru/create_account",
+      "/ru/img/create-account/create_account.jpg",
+      "/ru/img/create-account/metadata.jpg",
+      "/ru/tokenomics",
+      "/tokenomics"
+    ]
+  },
+  {
+    "host": "rustdocs.bsx.fi",
+    "risk_score": 60,
+    "max_severity": "medium",
+    "score_breakdown": {
+      "findings": 20,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "medium": 2
+    },
+    "finding_count": 2,
+    "top_findings": [
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 1239,
+    "sensitive_endpoints": [
+      "../../../settings.html",
+      "../../basilisk_runtime/struct.GenesisConfig.html",
+      "../../common_runtime/type.AccountId.html",
+      "../../dyn_clone/sealed/struct.Private.html",
+      "../../frame_system_rpc_runtime_api/trait.AccountNonceApi.html",
+      "../../memory_db/struct.HashKey.html",
+      "../../sc_client_api/backend/struct.KeyIterator.html",
+      "../../sc_keystore/enum.Error.html",
+      "../../sc_service/config/struct.Configuration.html",
+      "../../settings.html",
+      "../../sp_consensus_aura/sr25519/type.AuthorityId.html",
+      "../../sp_keystore/type.SyncCryptoStorePtr.html",
+      "../../sp_session/trait.SessionKeys.html",
+      "../../sp_storage/struct.StorageKey.html",
+      "../../sp_storage/struct.TrackedStorageKey.html",
+      "../../src/sc_service/config.rs.html",
+      "../../testing_basilisk_runtime/struct.GenesisConfig.html",
+      "../implementors/frame_system_rpc_runtime_api/trait.AccountNonceApi.js",
+      "../implementors/hash_db/trait.MaybeDebug.js",
+      "../implementors/memory_db/trait.MaybeDebug.js",
+      "../implementors/sp_session/trait.SessionKeys.js",
+      "../sc_network_common/config/struct.MultiaddrWithPeerId.html",
+      "../settings.html",
+      "../sp_core/crypto/struct.KeyTypeId.html",
+      "../sp_keystore/index.html",
+      "../sp_runtime/traits/trait.IdentifyAccount.html",
+      "../sp_session/index.html",
+      "../sp_staking/type.SessionIndex.html",
+      "../src/sp_keystore/lib.rs.html",
+      "../src/sp_session/lib.rs.html",
+      "../struct.StorageKey.html",
+      "../testing/struct.UintAuthorityId.html",
+      "../type.StorageKey.html",
+      "./settings.html",
+      "./static.files/settings-af96d9e2fc13e081.css",
+      "./static.files/settings-bebeae96e00e4617.js",
+      "chain_spec/constant.TOKEN_DECIMALS.html",
+      "chain_spec/constant.TOKEN_SYMBOL.html",
+      "chain_spec/fn.basilisk_parachain_config.html",
+      "chain_spec/fn.benchmarks_development_config.html",
+      "chain_spec/fn.get_account_id_from_seed.html",
+      "chain_spec/fn.get_vesting_config_for_test.html",
+      "chain_spec/fn.karura_testnet_parachain_config.html",
+      "chain_spec/fn.kusama_staging_parachain_config.html",
+      "chain_spec/fn.local_parachain_config.html",
+      "chain_spec/fn.parachain_development_config.html",
+      "chain_spec/fn.rococo_parachain_config.html",
+      "chain_spec/fn.testnet_parachain_config.html",
+      "chain_spec/type.AccountPublic.html",
+      "constant.TOKEN_DECIMALS.html",
+      "constant.TOKEN_SYMBOL.html",
+      "enum.KeystoreConfig.html",
+      "enum.SecretStringError.html",
+      "fn.basilisk_parachain_config.html",
+      "fn.benchmarks_development_config.html",
+      "fn.get_account_id_from_seed.html",
+      "fn.get_vesting_config_for_test.html",
+      "fn.k8s_testnet_parachain_config.html",
+      "fn.karura_testnet_parachain_config.html",
+      "fn.kusama_staging_parachain_config.html",
+      "fn.local_parachain_config.html",
+      "fn.moonbase_parachain_config.html",
+      "fn.parachain_development_config.html",
+      "fn.rococo_parachain_config.html",
+      "fn.testnet_parachain_config.html",
+      "struct.AccountId32.html",
+      "struct.ChildTrieParentKeyId.html",
+      "struct.Configuration.html",
+      "struct.DatabaseSettings.html",
+      "struct.GenesisConfig.html",
+      "struct.KeyIterator.html",
+      "struct.KeystoreContainer.html",
+      "struct.NetworkConfiguration.html",
+      "struct.OffchainWorkerConfig.html",
+      "struct.PrefixedKey.html",
+      "struct.PrefixedStorageKey.html",
+      "struct.PrometheusConfig.html",
+      "struct.StorageKey.html",
+      "testing_chain_spec/constant.TOKEN_DECIMALS.html",
+      "testing_chain_spec/constant.TOKEN_SYMBOL.html",
+      "testing_chain_spec/fn.get_account_id_from_seed.html",
+      "testing_chain_spec/fn.get_vesting_config_for_test.html",
+      "testing_chain_spec/fn.k8s_testnet_parachain_config.html",
+      "testing_chain_spec/fn.local_parachain_config.html",
+      "testing_chain_spec/fn.moonbase_parachain_config.html",
+      "testing_chain_spec/fn.parachain_development_config.html",
+      "testing_chain_spec/type.AccountPublic.html",
+      "trait.AccountNonceApi.html",
+      "trait.IdentifyAccount.html",
+      "trait.MaybeDebug.html",
+      "trait.SessionKeys.html",
+      "type.AccountPublic.html",
+      "type.AssetRegistryConfig.html",
+      "type.AuraConfig.html",
+      "type.AuraExtConfig.html",
+      "type.BalancesConfig.html",
+      "type.CollatorSelectionConfig.html",
+      "type.CouncilConfig.html",
+      "type.DusterConfig.html",
+      "type.ElectionsConfig.html",
+      "type.MultiTransactionPaymentConfig.html",
+      "type.ParachainInfoConfig.html",
+      "type.PolkadotXcmConfig.html",
+      "type.SessionConfig.html",
+      "type.SudoConfig.html",
+      "type.SystemConfig.html",
+      "type.TechnicalCommitteeConfig.html",
+      "type.TokensConfig.html",
+      "type.TreasuryConfig.html",
+      "type.VestingConfig.html",
+      "type.XYKLiquidityMiningConfig.html",
+      "type.XYKWarehouseLMConfig.html"
+    ]
+  }
+]

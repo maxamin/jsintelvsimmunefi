@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementing flexbox-based UI for scenes</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-124" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-124" />
+    <meta property="og:title" content="Implementing flexbox-based UI for scenes" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-124: Implementing flexbox-based UI for scenes</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-05-11T00:00:00.000Z">2022-05-11</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-124"
+              >https://adr.decentraland.org/adr/ADR-124</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-124-flexbox-based-ui-for-scenes.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-124-flexbox-based-ui-for-scenes.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-124-flexbox-based-ui-for-scenes.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes the approach used to implement UI components and semantics for the SDK
+      version 7. Flexbox is used due to its market adoption and availability of implementations and
+      documentation and expertise. This change breaks compatibility with SDK6 and there is no way to
+      create an adaptation layer for both SDKs.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      The current UI elements have proven themselves useful, but those are bound to Unity's
+      assumptions for UI elements i.e. anchor points. And those assumptions not only make the
+      current UI components hard to port to other engines, they require the creators to understand
+      the limitations and design decisions of Unity to produce usable UIs.
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>
+      The new UI layouting system of the SDK for the Decentraland Protocol will be based out of
+      FlexBox. That is a bold change that will break compatibility with previous versions of the UI
+      for better portability and standardization.
+    </p>
+    <p>
+      Flexbox is the next-gen layouting system used mainly in web applications, it is an open and
+      mature standard that is not only used by web browsers but also by native applications and even
+      operative systems. i.e. ReactNative and
+      <a href="https://docs.unity3d.com/Manual/UIE-LayoutEngine.html">Unity's UI Toolkit</a> use
+      flexbox for its layouts.
+    </p>
+    <p>
+      A big win for this decision is that moving away from the legacy Unity-based layouts will
+      enable easier portability of the renderer to other technologies thanks to
+      <a
+        href="https://yogalayout.com/playground/?eyJ3aWR0aCI6NTAwLCJoZWlnaHQiOjUwMCwibWluV2lkdGgiOm51bGwsIm1pbkhlaWdodCI6bnVsbCwibWF4V2lkdGgiOm51bGwsIm1heEhlaWdodCI6bnVsbCwiYWxpZ25JdGVtcyI6MSwicGFkZGluZyI6eyJ0b3AiOiIyMCIsInJpZ2h0IjoiMjAiLCJib3R0b20iOiIyMCIsImxlZnQiOiIyMCJ9LCJwb3NpdGlvbiI6eyJ0b3AiOm51bGwsInJpZ2h0IjpudWxsLCJib3R0b20iOm51bGwsImxlZnQiOm51bGx9LCJjaGlsZHJlbiI6W3sid2lkdGgiOjEwMCwiaGVpZ2h0IjoxMDAsIm1pbldpZHRoIjpudWxsLCJtaW5IZWlnaHQiOm51bGwsIm1heFdpZHRoIjpudWxsLCJtYXhIZWlnaHQiOm51bGwsInBvc2l0aW9uIjp7InRvcCI6bnVsbCwicmlnaHQiOm51bGwsImJvdHRvbSI6bnVsbCwibGVmdCI6bnVsbH19LHsid2lkdGgiOiIxMDAlIiwiaGVpZ2h0IjoiMTAwJSIsIm1pbldpZHRoIjpudWxsLCJtaW5IZWlnaHQiOm51bGwsIm1heFdpZHRoIjpudWxsLCJtYXhIZWlnaHQiOm51bGwsImp1c3RpZnlDb250ZW50IjoxLCJhbGlnbkl0ZW1zIjoyLCJhbGlnblNlbGYiOjIsImFsaWduQ29udGVudCI6MiwibWFyZ2luIjp7InJpZ2h0IjoiMjAiLCJsZWZ0IjoiMjAifSwicG9zaXRpb24iOnsidG9wIjoiNSUiLCJyaWdodCI6bnVsbCwiYm90dG9tIjoiMTAlIiwibGVmdCI6bnVsbH0sImZsZXhHcm93IjoiMSJ9LHsid2lkdGgiOjEwMCwiaGVpZ2h0IjoxMDAsIm1pbldpZHRoIjpudWxsLCJtaW5IZWlnaHQiOm51bGwsIm1heFdpZHRoIjpudWxsLCJtYXhIZWlnaHQiOm51bGwsInBvc2l0aW9uIjp7InRvcCI6bnVsbCwicmlnaHQiOm51bGwsImJvdHRvbSI6bnVsbCwibGVmdCI6bnVsbH19XX0="
+        >yoga layout</a
+      >, an open-source library that implements everything needed.
+    </p>
+    <p>
+      Unlike the legacy UI components, the new UI will be implemented using entities with a special
+      <code>UiTransform</code> component.
+    </p>
+    <p>
+      The renderer systems must ignore in the 3D camera every entity containing a
+      <code>UiTransform</code> component. Also, all the descendant entities of those with a
+      <code>UiTransform</code> must be filtered out from the 3D camera.
+    </p>
+    <p>
+      For simplicity and speed, the <code>RootEntity</code> will be used as parent for all the
+      <code>UiTransform</code> entities, this entity is the analogous of the
+      <code>document.body</code> for webpages.
+    </p>
+    <p>
+      The <code>RootEntity</code> will act as &quot;root node&quot; and will not accept a
+      <code>UiTransform</code> component, its size will be equivalent to the full viewport of the
+      Rendering engine, enabling its children to occupy &quot;100%&quot; width and height, as well
+      relative and absolute positioning in the corners.
+    </p>
+    <p>
+      Given the difficulty of creating UIs with custom viewport and pixel density sizes present on
+      the SDK6, the <code>UiTransform</code> will represent pixels scaled by the current pixel
+      density of the device screen (<code>devicePixelRatio</code>). Meaning one screen pixel will be
+      one <code>UiTransform</code> pixel on a pixel density of 1 (low DPI display) and it will be
+      adjusted to the current configuration in high DPI displays like the ones present in modern
+      laptops (e.g. retina display). This should not limit the capabilities of the SDK to create UIs
+      that are reactive to the size of the screens, because percentages are available as units of
+      measurement and the new <code>UiCanvasInformation</code> fills in the gaps of information.
+      This behavior mimics the <code>devicePixelRatio</code> of web browsers, in which a pixel is
+      always represented as a pixel in CSS, besides being adjusted to 2(device)pixels in a retina
+      display (<code>devicePixelRatio=2</code>).
+    </p>
+    <p>
+      <code>UiCanvasInformation</code> serves a purpose of providing information to the secene for
+      custom layouting based on <code>devicePixelRatio</code>, device orientation and canvas sizes
+      are in exclusive charge of the implementation of the SDK libraries themselves. Removing any
+      layouting responsibility from the renderer for the sake of keeping the semantics simple and
+      backwards compatible. This will create an inversion of control in which the scene will decide
+      everything in relation to the scene UI.
+    </p>
+    <p>The new UI system will also be separated in two types of components:</p>
+    <ul>
+      <li>
+        Layout components, to position things in the canvas:
+        <ul>
+          <li><code>UiTransform</code></li>
+        </ul>
+      </li>
+      <li>
+        Rendering components:
+        <ul>
+          <li><code>UiBackground</code> to define a background color or image</li>
+          <li><code>UiLabel</code> to render text</li>
+          <li><code>UiInput</code> to create text inputs</li>
+          <li><code>UiButton</code> to create buttons</li>
+          <li>Other components to be added.</li>
+        </ul>
+      </li>
+      <li>
+        Informational components:
+        <ul>
+          <li>
+            <code>UiCanvasInformation</code> will be added to the RootEntity of the scene by the
+            renderer
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p>
+      Rendering components may encapsulate logic for the renderer like styles for different states
+      like Active or Hover, delegating the position and size of the component to the
+      <code>UiTransform</code>
+    </p>
+    <p>
+      Another big advantage of this new model is that eventually, a playground (<a
+        href="https://yogalayout.com/playground/?eyJ3aWR0aCI6NTAwLCJoZWlnaHQiOjUwMCwibWluV2lkdGgiOm51bGwsIm1pbkhlaWdodCI6bnVsbCwibWF4V2lkdGgiOm51bGwsIm1heEhlaWdodCI6bnVsbCwiYWxpZ25JdGVtcyI6MSwicGFkZGluZyI6eyJ0b3AiOiIyMCIsInJpZ2h0IjoiMjAiLCJib3R0b20iOiIyMCIsImxlZnQiOiIyMCJ9LCJwb3NpdGlvbiI6eyJ0b3AiOm51bGwsInJpZ2h0IjpudWxsLCJib3R0b20iOm51bGwsImxlZnQiOm51bGx9LCJjaGlsZHJlbiI6W3sid2lkdGgiOjEwMCwiaGVpZ2h0IjoxMDAsIm1pbldpZHRoIjpudWxsLCJtaW5IZWlnaHQiOm51bGwsIm1heFdpZHRoIjpudWxsLCJtYXhIZWlnaHQiOm51bGwsInBvc2l0aW9uIjp7InRvcCI6bnVsbCwicmlnaHQiOm51bGwsImJvdHRvbSI6bnVsbCwibGVmdCI6bnVsbH19LHsid2lkdGgiOiIxMDAlIiwiaGVpZ2h0IjoiMTAwJSIsIm1pbldpZHRoIjpudWxsLCJtaW5IZWlnaHQiOm51bGwsIm1heFdpZHRoIjpudWxsLCJtYXhIZWlnaHQiOm51bGwsImp1c3RpZnlDb250ZW50IjoxLCJhbGlnbkl0ZW1zIjoyLCJhbGlnblNlbGYiOjIsImFsaWduQ29udGVudCI6MiwibWFyZ2luIjp7InJpZ2h0IjoiMjAiLCJsZWZ0IjoiMjAifSwiYm9yZGVyIjp7InRvcCI6IiJ9LCJwb3NpdGlvbiI6eyJ0b3AiOiI1JSIsInJpZ2h0IjpudWxsLCJib3R0b20iOiIxMCUiLCJsZWZ0IjpudWxsfSwiZmxleEdyb3ciOiIxIn0seyJ3aWR0aCI6MTAwLCJoZWlnaHQiOjEwMCwibWluV2lkdGgiOm51bGwsIm1pbkhlaWdodCI6bnVsbCwibWF4V2lkdGgiOm51bGwsIm1heEhlaWdodCI6bnVsbCwicG9zaXRpb24iOnsidG9wIjpudWxsLCJyaWdodCI6bnVsbCwiYm90dG9tIjpudWxsLCJsZWZ0IjpudWxsfX1dfQ=="
+        >like yoga's</a
+      >) can be created to rapidly prototype new UIs and it is nowadays a common technology among
+      web developers, reducing drastically the entry barrier.
+    </p>
+    <p>
+      Another interesting use case is a visual debugger/inspector. In early stages of development,
+      to test that all features work as expected, a web debugger should be created to render
+      side-by-side code and the generated layout using the CRDT protocol.
+    </p>
+    <h3>
+      <a id="react-based-ui" class="anchor" aria-hidden="true" href="#react-based-ui"></a
+      >React-based UI
+    </h3>
+    <p>
+      Since entities and components can be mapped 1-1 with a DOM-like tree. The new SDK implements a
+      React-based UI adapter. It will behave like ReactNative, creating the element tree in JS and
+      sending the commands over the wire to the renderer process.
+    </p>
+    <p>
+      The implementation heavily relies on react-reconciler to mutate the ECS entities in the scene
+      runtime in a way that changes can be broadcasted automatically by the CRDT protocol (<a
+        href="/adr/ADR-117"
+        >ADR-117</a
+      >).
+    </p>
+    <p>
+      To not overload all scenes, react is bundled for Decentraland in a new package
+      <code>@dcl/react-ecs</code> (<a
+        href="https://github.com/decentraland/js-sdk-toolchain/tree/main/packages/@dcl/react-ecs"
+        >GitHub repo</a
+      >)
+    </p>
+    <h3>
+      <a
+        id="parenting-and-ordering-ui-elements"
+        class="anchor"
+        aria-hidden="true"
+        href="#parenting-and-ordering-ui-elements"
+      ></a
+      >Parenting and ordering UI elements
+    </h3>
+    <p>
+      In an ECS-based system, all entities are stored in a flat structure, usually a sparse set.
+      That forces the implementation to create hieararchy of elements using components, i.e. using a
+      <code>ParentComponent(otherEntity)</code>.
+    </p>
+    <p>
+      Since parenting is only used to compute the final position of entities, the
+      <code>parentEntity</code> is a field of the <code>Transform</code> component for 3D entities,
+      and <code>UiTransform</code> of the UI entities.
+    </p>
+    <p>
+      3D entities childrens don't have a specific order inside the parent entity. On the contrary,
+      the order is important for Flexbox algorithms, since it changes the layouting of all the
+      elements, including the parent.
+    </p>
+    <p>The evaluated alternatives to order the elements were:</p>
+    <ul>
+      <li>
+        An &quot;order&quot; field may be added to the UITransform, then a
+        <a
+          href="https://docs.unity3d.com/ScriptReference/UIElements.VisualElement.Hierarchy.Sort.html"
+          >sorting method</a
+        >
+        can be used in the renderer to always re-order the children of an entity
+      </li>
+      <li>
+        Another simple solution is to send <code>rightOf</code> to mimic the react fiber internals
+        which uses linked lists to represent the DOM
+      </li>
+    </ul>
+    <p>
+      The decision was to send a <code>rightOf</code> field in each <code>UiTransform</code> because
+      it provides the same level of functionality as the &quot;order&quot; field but it sends more
+      bits of information with the same amount of transferred bytes and provide other state
+      optimization like inserting one UiElement at the beginning of a list of elements and not
+      changing all the <code>.order</code> to increment by one.
+    </p>
+    <h3>
+      <a
+        id="schema-of-the-component"
+        class="anchor"
+        aria-hidden="true"
+        href="#schema-of-the-component"
+      ></a
+      >Schema of the component
+    </h3>
+    <p>
+      The proposed <code>UiTransform</code> adopts the most widely used and implemented flexbox
+      properties, including the ones implemented by UiToolkit (unity), CSS (web browsers) and Yoga
+      (C library)
+    </p>
+    <pre><code class="language-protobuf">syntax = <span class="hljs-string">&quot;proto3&quot;</span>;
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGPositionType</span> {
+  YGPT_STATIC = <span class="hljs-number">0</span>;
+  YGPT_RELATIVE = <span class="hljs-number">1</span>;
+  YGPT_ABSOLUTE = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGAlign</span> {
+  YGA_AUTO = <span class="hljs-number">0</span>;
+  YGA_FLEX_START = <span class="hljs-number">1</span>;
+  YGA_CENTER = <span class="hljs-number">2</span>;
+  YGA_FLEX_END = <span class="hljs-number">3</span>;
+  YGA_STRETCH = <span class="hljs-number">4</span>;
+  YGA_BASELINE = <span class="hljs-number">5</span>;
+  YGA_SPACE_BETWEEN = <span class="hljs-number">6</span>;
+  YGA_SPACE_AROUND = <span class="hljs-number">7</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGUnit</span> {
+  YGU_UNDEFINED = <span class="hljs-number">0</span>;
+  YGU_POINT = <span class="hljs-number">1</span>;
+  YGU_PERCENT = <span class="hljs-number">2</span>;
+  YGU_AUTO = <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGDirection</span> {
+  YGD_INHERIT = <span class="hljs-number">0</span>;
+  YGD_LTR = <span class="hljs-number">1</span>;
+  YGD_RTL = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGFlexDirection</span> {
+  YGFD_COLUMN = <span class="hljs-number">0</span>;
+  YGFD_COLUMN_REVERSE = <span class="hljs-number">1</span>;
+  YGFD_ROW = <span class="hljs-number">2</span>;
+  YGFD_ROW_REVERSE = <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGWrap</span> {
+  YGW_NO_WRAP = <span class="hljs-number">0</span>;
+  YGW_WRAP = <span class="hljs-number">1</span>;
+  YGW_WRAP_REVERSE = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGJustify</span> {
+  YGJ_FLEX_START = <span class="hljs-number">0</span>;
+  YGJ_CENTER = <span class="hljs-number">1</span>;
+  YGJ_FLEX_END = <span class="hljs-number">2</span>;
+  YGJ_SPACE_BETWEEN = <span class="hljs-number">3</span>;
+  YGJ_SPACE_AROUND = <span class="hljs-number">4</span>;
+  YGJ_SPACE_EVENLY = <span class="hljs-number">5</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGOverflow</span> {
+  YGO_VISIBLE = <span class="hljs-number">0</span>;
+  YGO_HIDDEN = <span class="hljs-number">1</span>;
+  YGO_SCROLL = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGDisplay</span> {
+  YGD_FLEX = <span class="hljs-number">0</span>;
+  YGD_NONE = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">YGEdge</span> {
+  YGE_LEFT = <span class="hljs-number">0</span>;
+  YGE_TOP = <span class="hljs-number">1</span>;
+  YGE_RIGHT = <span class="hljs-number">2</span>;
+  YGE_BOTTOM = <span class="hljs-number">3</span>;
+  YGE_START = <span class="hljs-number">4</span>;
+  YGE_END = <span class="hljs-number">5</span>;
+  YGE_HORIZONTAL = <span class="hljs-number">6</span>;
+  YGE_VERTICAL = <span class="hljs-number">7</span>;
+  YGE_ALL = <span class="hljs-number">8</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">PBUiTransform</span> {
+  <span class="hljs-type">int32</span> parent = <span class="hljs-number">79</span>;
+  <span class="hljs-type">int32</span> right_of = <span class="hljs-number">80</span>;
+
+  YGPositionType position_type = <span class="hljs-number">1</span>;
+
+  YGAlign align_content = <span class="hljs-number">2</span>;
+  YGAlign align_items = <span class="hljs-number">3</span>;
+  YGAlign align_self = <span class="hljs-number">4</span>;
+  YGFlexDirection flex_direction = <span class="hljs-number">5</span>;
+  YGWrap flex_wrap = <span class="hljs-number">6</span>;
+  YGJustify justify_content = <span class="hljs-number">7</span>;
+
+  YGOverflow overflow = <span class="hljs-number">8</span>;
+  YGDisplay display = <span class="hljs-number">9</span>;
+  YGDirection direction = <span class="hljs-number">10</span>;
+
+  <span class="hljs-type">float</span> flex = <span class="hljs-number">11</span>;
+
+  YGUnit flex_basis_unit = <span class="hljs-number">13</span>;
+  <span class="hljs-type">float</span> flex_basis = <span class="hljs-number">14</span>;
+
+  <span class="hljs-type">float</span> flex_grow = <span class="hljs-number">15</span>;
+  <span class="hljs-type">float</span> flex_shrink = <span class="hljs-number">16</span>;
+
+  YGUnit width_unit = <span class="hljs-number">17</span>;
+  <span class="hljs-type">float</span> width = <span class="hljs-number">18</span>;
+  YGUnit height_unit = <span class="hljs-number">19</span>;
+  <span class="hljs-type">float</span> height = <span class="hljs-number">20</span>;
+
+  YGUnit min_width_unit = <span class="hljs-number">21</span>;
+  <span class="hljs-type">float</span> min_width = <span class="hljs-number">22</span>;
+  YGUnit min_height_unit = <span class="hljs-number">23</span>;
+  <span class="hljs-type">float</span> min_height = <span class="hljs-number">24</span>;
+
+  YGUnit max_width_unit = <span class="hljs-number">31</span>;
+  <span class="hljs-type">float</span> max_width = <span class="hljs-number">32</span>;
+  YGUnit max_height_unit = <span class="hljs-number">33</span>;
+  <span class="hljs-type">float</span> max_height = <span class="hljs-number">34</span>;
+
+  <span class="hljs-comment">// non-standard</span>
+  reserved <span class="hljs-number">40</span>; <span class="hljs-comment">// float aspect_ratio = 40;</span>
+
+  YGUnit position_left_unit = <span class="hljs-number">41</span>;
+  <span class="hljs-type">float</span> position_left = <span class="hljs-number">42</span>;
+  YGUnit position_top_unit = <span class="hljs-number">43</span>;
+  <span class="hljs-type">float</span> position_top = <span class="hljs-number">44</span>;
+  YGUnit position_right_unit = <span class="hljs-number">45</span>;
+  <span class="hljs-type">float</span> position_right = <span class="hljs-number">46</span>;
+  YGUnit position_bottom_unit = <span class="hljs-number">47</span>;
+  <span class="hljs-type">float</span> position_bottom = <span class="hljs-number">48</span>;
+
+  <span class="hljs-comment">// margin</span>
+  YGUnit margin_left_unit = <span class="hljs-number">51</span>;
+  <span class="hljs-type">float</span> margin_left = <span class="hljs-number">52</span>;
+  YGUnit margin_top_unit = <span class="hljs-number">53</span>;
+  <span class="hljs-type">float</span> margin_top = <span class="hljs-number">54</span>;
+  YGUnit margin_right_unit = <span class="hljs-number">55</span>;
+  <span class="hljs-type">float</span> margin_right = <span class="hljs-number">56</span>;
+  YGUnit margin_bottom_unit = <span class="hljs-number">57</span>;
+  <span class="hljs-type">float</span> margin_bottom = <span class="hljs-number">58</span>;
+
+  YGUnit padding_left_unit = <span class="hljs-number">61</span>;
+  <span class="hljs-type">float</span> padding_left = <span class="hljs-number">62</span>;
+  YGUnit padding_top_unit = <span class="hljs-number">63</span>;
+  <span class="hljs-type">float</span> padding_top = <span class="hljs-number">64</span>;
+  YGUnit padding_right_unit = <span class="hljs-number">65</span>;
+  <span class="hljs-type">float</span> padding_right = <span class="hljs-number">66</span>;
+  YGUnit padding_bottom_unit = <span class="hljs-number">67</span>;
+  <span class="hljs-type">float</span> padding_bottom = <span class="hljs-number">68</span>;
+
+  reserved <span class="hljs-number">71</span>; <span class="hljs-comment">// YGUnit border_left_unit = 71;</span>
+  <span class="hljs-type">float</span> border_left = <span class="hljs-number">72</span>;
+  reserved <span class="hljs-number">73</span>; <span class="hljs-comment">// YGUnit border_top_unit = 73;</span>
+  <span class="hljs-type">float</span> border_top = <span class="hljs-number">74</span>;
+  reserved <span class="hljs-number">75</span>; <span class="hljs-comment">// YGUnit border_right_unit = 75;</span>
+  <span class="hljs-type">float</span> border_right = <span class="hljs-number">76</span>;
+  reserved <span class="hljs-number">77</span>; <span class="hljs-comment">// YGUnit border_bottom_unit = 77;</span>
+  <span class="hljs-type">float</span> border_bottom = <span class="hljs-number">78</span>;
+}
+</code></pre>
+    <h2>
+      <code
+        ><a
+          id="uicanvasinformation"
+          class="anchor"
+          aria-hidden="true"
+          href="#uicanvasinformation"
+        ></a
+        >UiCanvasInformation</code
+      >
+      component
+    </h2>
+    <p>
+      This component is added to the RootEntity of the scene by the renderer. It is REQUIRED that
+      every renderer sends this component to the scene if the UI features are enabled.
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">UiCanvasInformation</span> {
+  <span class="hljs-comment">// informs the scene about the resolution used for the UI rendering</span>
+  <span class="hljs-type">float</span> device_pixel_ratio = <span class="hljs-number">1</span>;
+  <span class="hljs-comment">// informs about the width of the canvas</span>
+  <span class="hljs-type">int32</span> width = <span class="hljs-number">2</span>;
+  <span class="hljs-comment">// informs about the height of the canvas</span>
+  <span class="hljs-type">int32</span> height = <span class="hljs-number">3</span>;
+  <span class="hljs-comment">// informs the sdk about the interactable area. Some implementations may change this area depending on the HUD that is being shown. This value may change at any time by the Renderer to create reactive UIs.</span>
+  Rect interactable_area = <span class="hljs-number">4</span>;
+}
+</code></pre>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+    <h2>
+      <a id="external-links" class="anchor" aria-hidden="true" href="#external-links"></a>External
+      links
+    </h2>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/sdk/issues/304"
+          >https://github.com/decentraland/sdk/issues/304</a
+        >
+        initial issue - flexbox
+      </li>
+      <li>
+        <a href="https://github.com/decentraland/sdk/issues/397"
+          >https://github.com/decentraland/sdk/issues/397</a
+        >
+        initial issue - ordering issues
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

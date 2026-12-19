@@ -1,0 +1,53 @@
+2026-10-15T04:40:12Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T04:40:12Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T04:40:13Z [INFO] Crawl scope anchored to authorized scope: claim-weth.illuvium.io
+2026-10-15T04:40:13Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-15T04:40:15Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/assets/services.txt
+2026-10-15T04:40:15Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T04:40:16Z [INFO] Seed https://claim-weth.illuvium.io resolved to https://claim-weth.illuvium.io/
+2026-10-15T04:40:16Z [INFO] Crawl scope (registered domains): claim-weth.illuvium.io
+2026-10-15T04:40:16Z [INFO] Crawling with katana (depth 5)
+2026-10-15T04:40:16Z [INFO] Verbose crawl of: https://claim-weth.illuvium.io/
+2026-10-15T04:42:51Z [INFO] Crawler saw 8 total URLs before asset filtering
+  crawled: https://claim-weth.illuvium.io/
+  crawled: https://claim-weth.illuvium.io/static/js/main.285a74dc.chunk.js
+  crawled: https://claim-weth.illuvium.io/static/js/
+  crawled: https://claim-weth.illuvium.io/static/css/2.0fe343e5.chunk.css
+  crawled: https://claim-weth.illuvium.io/static/js/2.3b6ac2ce.chunk.js
+  crawled: https://claim-weth.illuvium.io/static/css/github.com/necolas/normalize.css
+  crawled: https://claim-weth.illuvium.io/static/js/images/icons/
+  crawled: https://claim-weth.illuvium.io/static/js/images/wallets/
+2026-10-15T04:42:51Z [INFO] Crawler discovered 6 candidate assets
+2026-10-15T04:42:51Z [INFO] Classified 8 assets
+2026-10-15T04:42:55Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T04:45:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports
+2026-10-15T04:45:58Z [INFO] Discovery round 1: fetched 35 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T04:46:33Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports
+2026-10-15T04:46:34Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-15T04:46:34Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T04:46:35Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-15T04:46:42Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: claim-weth.illuvium.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io [scope=['claim-weth.illuvium.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 1060 finding(s); 38 in-scope path(s); 19909 candidate(s); 19909 request(s); 3951 interesting; 161 error(s).
+INFO   api        8991 candidate(s)
+INFO   directory  3434 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports/fuzz.json
+2026-10-15T05:23:36Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports/fuzz.json
+2026-10-15T05:23:36Z [INFO] Active form stage (fill + trigger JS/XHR; scope: claim-weth.illuvium.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "claim-weth.illuvium.io", "top_score": 523}
+2026-10-15T05:23:39Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/claim-weth.illuvium.io/reports (see triage.html)

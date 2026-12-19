@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SDK Playground</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-115" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-115" />
+    <meta property="og:title" content="SDK Playground" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-115: SDK Playground</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-01T00:00:00.000Z">2022-11-01</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-115"
+              >https://adr.decentraland.org/adr/ADR-115</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nearnshaw">nearnshaw</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-115-sdk-playground.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-115-sdk-playground.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-115-sdk-playground.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document presents the Playground, a new learning tool for SDK users, focused on learning
+      by doing. It’s a light web editor where you can quickly write and iterate code and see its
+      effects side by side. Users don’t need to install or set up anything, removing all friction.
+      No file management, saving or deploying, it’s meant for prototyping code and throwing it away,
+      or then pasting somewhere else.
+    </p>
+    <h1><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h1>
+    <p>
+      Learning to use the SDK is tricky, and there’s a lot of friction up front until you have
+      everything set up and ready to actually run code and see its effects. If you’re new to the
+      Decentraland SDK, you don’t know if you’ll feel comfortable and capable enough to use the
+      tools, and if all that set up will even be worth it. So it’s good to get a taste of what it’s
+      like to use our SDK before you start the setup. When we release SDK7, all the developers in
+      our community will have to learn a new syntax, and in many cases a new programming style (Data
+      Oriented Programming). It will be a challenge to get them to transition to this new version,
+      anything that can help them learn faster is valuable.
+    </p>
+    <p>
+      To experienced users of the SDK, this is also super valuable. When you encounter a new
+      feature, or when you have a doubt about some corner case, you currently have three options:
+    </p>
+    <ul>
+      <li>
+        You stick to just reading the docs and you make assumptions about how things work in
+        different scenarios. You might never have that <em>aha!</em> moment where you fully
+        understand the mechanic, so you blindly copy snippets you don’t understand.
+      </li>
+      <li>
+        You go through the trouble of setting up a new project and run tests there. This is time
+        consuming, and takes plenty of initiative. You also end up with dozens of junk projects with
+        little experiments (I have a folder named “horrible tests” currently holding 136 projects
+        like that!).
+      </li>
+      <li>
+        You mess around with your real projects and risk braking them, or accidentally leaving some
+        test when you ship to production. You also likely need to put up with longer load times
+        between tests, just to load the rest of your content. If something doesn’t go as expected,
+        you’ll also have a harder time debugging with everything else that’s going on in the scene.
+      </li>
+    </ul>
+    <p>
+      Thanks to this playground, if any doubt comes to your mind, you’re a click away from jumping
+      into a safe and easy test environment.
+    </p>
+    <p>
+      Developing an initial version of this tool would not take much extra effort, given that
+      something similar is already being built for internal testing of the SDK7. The effort put into
+      this is also likely reusable as part of the
+      <a href="https://github.com/decentraland/editor">Decentraland Editor</a>, a much more
+      ambitious tool meant for creating fully-fledged content.
+    </p>
+    <h1><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h1>
+    <p>
+      This tool will be similar to other existing developer playgrounds. In other playgrounds,
+      there’s a code <b>input</b> panel on the left, and a <b>visual output</b> on the right.
+      There’s a <em>Play</em> or <em>Run</em> button, to convert the code into visual output, and
+      that’s essentially all there is to it.
+    </p>
+    <p>You should be able to start up the playground with different initial states:</p>
+    <ul>
+      <li>
+        Write code from scratch, starting off from a template scene that includes some very basic
+        code (like the cube template scene).
+      </li>
+      <li>
+        Every code snippet in our docs site should include a link to the playground, where you’ll
+        find that same code pre-populated. Then you can make tweaks to that snippet, or change it
+        entirely.
+      </li>
+      <li>Fetch any example scene from the awesome repository, and start working from there.</li>
+    </ul>
+    <h1><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h1>
+    <p>
+      Learning by doing is a LOT more effective. By reducing the friction it takes to try things,
+      developers will try out a lot more things, and will learn a lot faster. It’s a game-changer
+      feature for the experience of using our documentation.
+    </p>
+    <p>
+      For new users, they can have an easy and frictionless first experience writing code with the
+      Decentraland SDK, before they set up everything to start building their own scenes. That way
+      they might feel more reassured that all that setup and learning is worth the effort.
+    </p>
+    <p>
+      For users that might be on the fence about transitioning their work to SDK7, this can be a
+      huge help to make them more confident that they can get there.
+    </p>
+    <p>
+      The tool we’re planning to build follows a pattern that is familiar and well known to
+      developers in other platforms. It’s similar to
+      <a href="https://www.w3schools.com/tryit/">w3Shools</a>,
+      <a href="https://playground.babylonjs.com/">Babylon Playground</a>, or Mulesoft’s
+      <a href="https://developer.mulesoft.com/learn/dataweave/playground">DataWeave</a>. These tools
+      are all loved by the dev communities that use them, we expect our playground to also be very
+      valued by our content creators.
+    </p>
+    <h1>
+      <a id="competition" class="anchor" aria-hidden="true" href="#competition"></a>Competition
+    </h1>
+    <p>Alternatives:</p>
+    <ul>
+      <li>
+        <p>Rely purely on documentation and examples</p>
+        <p>
+          We absolutely need to have good documentation and examples, but these will always cover
+          limited ground. Allowing the imagination of users to run free and try their own variations
+          on examples is always going to be valuable.
+        </p>
+      </li>
+      <li>
+        <p>Focus work directly on the Decentraland Editor</p>
+        <p>
+          The Decentraland Editor will take a long time to be developed. Initial versions of the
+          Decentraland Editor will likely still not be a single-install product, they’ll surely have
+          a bunch of dependencies and hurdles (node, OS permissions, launching via command line).
+          Once the editor is finalized, it’ll be a huge help to onboard more users to SDK7, but we
+          can’t wait till then. Even after the release of the Decentraland Editor, the playground
+          will remain useful. Using the Playground will always have less friction than the Editor,
+          as it’ll require no installation, it will open faster, and not bother with creating
+          projects, folders, etc. Also, as mentioned, a similar tool to the playground is already in
+          development, making it a relatively low hanging fruit to develop.
+        </p>
+      </li>
+    </ul>
+    <h1><a id="non-goals" class="anchor" aria-hidden="true" href="#non-goals"></a>Non-goals</h1>
+    <ul>
+      <li>
+        This will be built for SDK7, not for older versions of the SDK, as that would imply extra
+        work.
+      </li>
+      <li>
+        This tool is not meant to be an editor for creating finalized content. Creators might use it
+        as a place to prototype and then copy code over to their work environment, but there will be
+        no save or deploy capabilities within the playground.
+      </li>
+    </ul>
+    <h1>
+      <a
+        id="key-dependencies-and-open-questions"
+        class="anchor"
+        aria-hidden="true"
+        href="#key-dependencies-and-open-questions"
+      ></a
+      >Key Dependencies and Open Questions
+    </h1>
+    <p>
+      <em
+        >What are the open questions that may need to be explored? Be explicit and honest about any
+        “elephants in the room”.</em
+      >
+    </p>
+    <ul>
+      <li>
+        How easy could it be to automatically add links to the playground from all snippets in our
+        docs?
+      </li>
+      <li>
+        What about 3D models and other assets like sound files? Would the tool be able to load
+        example scenes that include these? Maybe it can have a base catalog with a handful of models
+        from the Builder, just for testing? Or would it be restricted to just working with primitive
+        shapes?
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

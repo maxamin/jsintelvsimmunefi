@@ -1,0 +1,77 @@
+[
+  {
+    "host": "app.marsecosystem.com",
+    "risk_score": 312,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 308,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 4,
+      "medium": 3,
+      "low": 6
+    },
+    "finding_count": 14,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...0tLS (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ureL (len 60)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[ass...0tLS (len 68)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...ne 2 (len 63)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...RVKV (len 70)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...s\"]} (len 32)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 31,
+    "sensitive_endpoints": [
+      "/internal"
+    ]
+  }
+]

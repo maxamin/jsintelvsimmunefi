@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Enable searching entities by URN Third Party Collections</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-76" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-76" />
+    <meta property="og:title" content="Enable searching entities by URN Third Party Collections" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-76: Enable searching entities by URN Third Party Collections
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-04-04T00:00:00.000Z">2022-04-04</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-76"
+              >https://adr.decentraland.org/adr/ADR-76</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pedrotambo">pedrotambo</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-76-urn-prefix-search.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-76-urn-prefix-search.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-76-urn-prefix-search.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      The Third Party Project requires the ability to display all items in a collection. The
+      proposed solution addresses this requirement by providing a way to list all entities in
+      Content Server that have pointers that belong to the Third Party Collection.
+    </p>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered options
+    </h2>
+    <ul>
+      <li>Expose the filter in Lambdas Server</li>
+      <li>Expose the filter in Content Server</li>
+    </ul>
+    <p>
+      The decision is to solve this at Content Server Level as the approach of the filter can be
+      done directly at database level.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      The creation of a
+      <a href="https://github.com/decentraland/catalyst-api-specs/pull/21"
+        >new endpoint in the Content Server</a
+      >:
+    </p>
+    <h4><a id="request" class="anchor" aria-hidden="true" href="#request"></a>REQUEST</h4>
+    <p><code>GET /content/entities/active/collections/{collectionUrn}</code></p>
+    <h4><a id="response" class="anchor" aria-hidden="true" href="#response"></a>RESPONSE</h4>
+    <pre><code class="language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;entityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreidtudd3elgkwojklsfr7w4rrrnswcsnwexpchy4raqnvfwiid52mm&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pointer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-thirdparty:woodies:0x134460d32fc66a6d84487c20dcd9fdcf92316017:0&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;entityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bafkreiendurkhozosr2np6vswta745jjnbvym65oiow5yqss4eed2oanuy&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pointer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-thirdparty:woodies:0x134460d32fc66a6d84487c20dcd9fdcf92316017:1&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+    <p>
+      That returns a list with all active <code>entityId</code>s whose urn are part of the
+      <code>collectionUrn</code> given as a path param in the request.
+    </p>
+    <p>
+      The <code>collectionUrn</code> format must follow the one defined in
+      <a
+        href="https://github.com/decentraland/urn-resolver#:~:text=supported%20on%20polygon-,decentraland%3A%7Bprotocol%7D%3Acollections%2Dthirdparty%3A%7BthirdPartyName%7D%3A%7BcollectionId%7D,-%3A%20Resolves%20the%20ethereum"
+        >URN Repository</a
+      >
+      which is:
+      <code
+        >decentraland:{protocol}:collections-thirdparty:{thirdPartyName}:{collectionId}:{itemId}</code
+      >.
+    </p>
+    <p>
+      This filter can be used at thirdPartyName, collectionId or itemId level. All of them will work
+      returning all wearables in the content server for the third party, all wearables in the given
+      collection and the wearable with the item ID respectively.
+    </p>
+    <p>
+      No other format or filter will be allowed in this endpoint as that could lead to a performance
+      degradation of the Content Server Database.
+    </p>
+    <p>Issue: <a href="https://github.com/decentraland/catalyst/issues/878">@catalyst#878</a></p>
+    <h3>
+      <a
+        id="content-server-technical-solution"
+        class="anchor"
+        aria-hidden="true"
+        href="#content-server-technical-solution"
+      ></a
+      >Content Server Technical Solution
+    </h3>
+    <p>
+      Created a new table <code>active_pointers</code> to store the information of the active
+      entities per pointer (instead of using the pointers field in the database). This new table has
+      as a key the pointer and the other column is the entityId. Modified the deployments of
+      entities to update the row of the modified pointer to store the latest version. Also, removes
+      the row of the table when a deleter deployment is done.
+    </p>
+    <h2><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h2>
+    <p>Done</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <h3>
+      <a
+        id="don-t-accept-wearables-deployments-with-more-than-one-pointer-urn"
+        class="anchor"
+        aria-hidden="true"
+        href="#don-t-accept-wearables-deployments-with-more-than-one-pointer-urn"
+      ></a
+      >Don't accept wearables deployments with more than one pointer (URN)
+    </h3>
+    <p>
+      Catalyst Issue:
+      <a href="https://github.com/decentraland/catalyst/issues/884">@catalyst#884</a>
+    </p>
+    <p>
+      To support the sync of Base and L1 wearables the check of resolving to the same URN was added,
+      that's okay for those, but it's not accurate for L2 (Polygon) wearables. So, for new wearable
+      deployments exactly one pointer is allowed.
+    </p>
+    <p>
+      As the filter for urn prefix matches exactly a string, and doesn't have any semantic logic to
+      know if two urn prefixes solve to the same urn or not, as is not responsability of the urn
+      prefix search, no new deployment should be done with more than one pointer.
+    </p>
+    <p>
+      PR:
+      <a href="https://github.com/decentraland/content-validator/pull/42">@content-validator#42</a>
+    </p>
+    <h3>
+      <a
+        id="delete-old-invalid-scene-deployments"
+        class="anchor"
+        aria-hidden="true"
+        href="#delete-old-invalid-scene-deployments"
+      ></a
+      >Delete old invalid scene deployments
+    </h3>
+    <p>
+      In the context of the content server, pointers are unique. This means that it's impossible to
+      have the same pointer (urn) for two entity types. Anyway, there wasn't a check for that which
+      resulted in some scene and profile deployments sharing the pointer (<code>default1</code>,
+      <code>default2</code>, <code>default3</code>, etc).
+    </p>
+    <p>
+      In <a href="https://github.com/decentraland/catalyst/pull/969">this PR</a>, there is a
+      migration that deletes from the database scene deployments that don't correspond to a valid
+      Parcel the entity IDs are:
+    </p>
+    <pre><code>(  &#x27;Qma8DraR8JPfMfa9v9Eeh1fFkJpJ8iXYLTWPMg9xcRHW61&#x27;,
+  &#x27;QmWWtbpt632GkuUjX3yzdYB1FrNCYAU2fU2thFtEJPWi36&#x27;,
+  &#x27;QmfFpN49XtjmcsCFchqmjyXXNX4t3d8URE2i9QA9NuzULE&#x27;,
+  &#x27;QmTtjevvkarvaww3v7a9QXuSxkuc8YJyiX9VKW3Tmcg1qz&#x27;,
+  &#x27;QmSdgEPNT1CdEacagdTjqPgPGFnQXXVpgVmVeYQNC8JYDz&#x27;,
+  &#x27;QmS4m3BPZKAbdpuqCPy9ag1oeSvTXgL1CNNnjq7Gj8hAjb&#x27;,
+  &#x27;QmXe1AFCEeTdR4HispiiW9Dkx7QcSyFBVA4AyvJuVnVswV&#x27;,
+  &#x27;QmZWDaegoUhr4oMuB4Vd8FwPrAahjkqPB3RrtPJGmZCvMX&#x27;,
+  &#x27;QmfNVq56ucaCcgXg7fBLacrm9M6Td5rP7HkTt27SK2wGic&#x27;,
+  &#x27;QmbxtmCNzCtAwPt6sg9XGgkcuf4Ugoa7NYf1Bqb2FZxYnQ&#x27;,
+  &#x27;QmdxZnvwdrpN5T7k7qQDeKBoaSnckB8moMAgQJUtaXh8D3&#x27;,
+  &#x27;QmT6EVGKs4xGQWp3XXioZJCThf8ebFopdhRCpbGG7P3iz9&#x27;,
+  &#x27;QmPjVyfo4euciWPt4H6ABVVaFfmadb5fTQt92GfZBwFVH1&#x27;,
+  &#x27;QmasZ5WL4TvtRfoWB4CJ9BHo75G7uFh2bGTpphFi8WcHao&#x27;,
+  &#x27;QmYgsjNDKzoCLtmhGfWnoXHbKtpJ3hjsqSktKwSN14NGRt&#x27;,
+  &#x27;Qmex6oPwGLQTPuLERuMzx3uBsz3T6kieSV2foxVH3HRQ3N&#x27;,
+  &#x27;QmSrstKVzaYA4NFPCcRxwgnsmqbr7Z9D7qWiMmCZz8mCb8&#x27;,
+  &#x27;QmTN4VzJYnabWAafkgqScnvqeQ3VD3hj9W7jnxBN6e2gdJ&#x27;,
+  &#x27;QmecbenQT8VJHHg86pLvr6khHrEFaCwK6T2jMHFg85eLAR&#x27;,
+  &#x27;QmR9SXZHvUVTYLnRsnTyHaovRBq4cTtoudYapKtErhmaB3&#x27;,
+  &#x27;QmfBQHZUaGmcGtpy8bbq9gFK4iXdWdpikWt61VcgA25kW3&#x27;,
+  &#x27;QmZDsE3zwmhin3p4DP5niQDGHxXBXJ4YZsDehj8K751JHi&#x27;,
+  &#x27;QmbPu37FBPQVWWmKoCUZf11HrzDvuaKXYJ3dXeK8SzhvfZ&#x27;,
+  &#x27;QmXGmrqWiicDGxgJgonfzfpvegeACYxdqauc5NFykC9JRi&#x27;,
+  &#x27;QmX5HsazaYxox9NmCYHMKwRwMRiXDC7qWsrySXMid5gdTH&#x27;,
+  &#x27;Qmd2nKrPjSZB4FWsXEWSwkRJJ37iEEVr7NoGnqkdcacVNe&#x27;,
+  &#x27;QmVtZMLjqh5NarHno6dua9mbLWC6ZzFuTJLHvp1hXmYD39&#x27;,
+  &#x27;QmfVr3wwfqiKqVbA8yW4buMqD215kPRdQrAFhhoQ8RENtY&#x27;,
+  &#x27;QmUN62XUhMuZb5GeviCZ3v9H3H1ZE3cbYJASqH4Fdh1hSP&#x27;,
+  &#x27;QmRJhrvSRWYx2WD9yWcwNekCgRSaoSMfWcubDS4pSi1tJR&#x27;,
+  &#x27;Qmccax3RmwcBMyzUiAGDXLiNJ11BgJke2RZEBqTxjrNDfu&#x27;,
+  &#x27;QmQJJA5rVujKKqvYdCfxUJUUYJ1AckW2AQCEhM7ARUynME&#x27;,
+  &#x27;QmQnYCXDfwhRGzbSbBGZe74cbq9J6EqHGSicfDQQeDwSNk&#x27;,
+  &#x27;Qmf37Pxcb8eARo8g95ewmZfaWcRvTXSPoTfYsQ9cYfXVhD&#x27;,
+  &#x27;Qmcv1XgwxXJLdL446zJ47fLxejtZD4YBBRBn3xoc8y91nG&#x27;,
+  &#x27;QmRSZm14GtxRA2zTdRVVJfty636SWEGXtmnn1TvxXBKH5f&#x27;,
+  &#x27;QmfYK2ahm6G3vaddsQJx1u3hGJPPjAe2F2fQdhuCLM5xej&#x27;,
+  &#x27;Qmf1KgiErAcEEMAxCpGYjn2rm2aLcqCHrax2ex2HykWj3W&#x27;,
+  &#x27;QmfYt8cDcNHqrdLYSNPZCCeQF9sj2n9qPTxQhSY16Srow5&#x27;,
+  &#x27;QmSCR66NTA79DrjojcHf1sRHjHqH4RLWPK1jSrnxrYufqa&#x27;)
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

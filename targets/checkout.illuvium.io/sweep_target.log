@@ -1,0 +1,38 @@
+2026-10-15T00:41:23Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T00:41:23Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T00:41:23Z [INFO] Crawl scope anchored to authorized scope: checkout.illuvium.io
+2026-10-15T00:41:23Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-15T00:41:26Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/assets/services.txt
+2026-10-15T00:41:26Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T00:41:29Z [INFO] Seed https://checkout.illuvium.io resolved to https://checkout.illuvium.io/
+2026-10-15T00:41:29Z [INFO] Crawl scope (registered domains): checkout.illuvium.io
+2026-10-15T00:41:29Z [INFO] Crawling with katana (depth 5)
+2026-10-15T00:41:29Z [INFO] Verbose crawl of: https://checkout.illuvium.io/
+2026-10-15T00:41:42Z [INFO] Crawler saw 4 total URLs before asset filtering
+  crawled: https://checkout.illuvium.io/
+  crawled: https://checkout.illuvium.io/cdn-cgi/challenge-platform/scripts/precursor/main.js
+  crawled: https://checkout.illuvium.io/cdn-cgi/challenge-platform/h/g/scripts/precursor/4df4a60fa397/main.js?
+  crawled: https://checkout.illuvium.io/main%5C.js
+2026-10-15T00:41:42Z [INFO] Crawler discovered 3 candidate assets
+2026-10-15T00:41:43Z [INFO] Classified 5 assets
+2026-10-15T00:41:46Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T00:41:49Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/reports
+2026-10-15T00:41:49Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-15T00:41:49Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T00:41:51Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-15T00:41:56Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: checkout.illuvium.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io [scope=['checkout.illuvium.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/reports/fuzz.json
+2026-10-15T00:41:57Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/reports/fuzz.json
+2026-10-15T00:41:57Z [INFO] Active form stage (fill + trigger JS/XHR; scope: checkout.illuvium.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "checkout.illuvium.io", "top_score": 20}
+2026-10-15T00:42:01Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/checkout.illuvium.io/reports (see triage.html)

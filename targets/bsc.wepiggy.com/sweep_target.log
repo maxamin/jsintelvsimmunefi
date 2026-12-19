@@ -1,0 +1,42 @@
+2026-10-14T05:49:05Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T05:49:05Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T05:49:05Z [INFO] Crawl scope anchored to authorized scope: bsc.wepiggy.com
+2026-10-14T05:49:06Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T05:49:08Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/assets/services.txt
+2026-10-14T05:49:08Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T05:49:09Z [WARN] Seed https://bsc.wepiggy.com redirects off-scope to https://app.wepiggy.com/ — NOT following; crawling https://bsc.wepiggy.com in-scope
+2026-10-14T05:49:09Z [INFO] Crawl scope (registered domains): bsc.wepiggy.com
+2026-10-14T05:49:09Z [INFO] Crawling with katana (depth 5)
+2026-10-14T05:49:09Z [INFO] Verbose crawl of: https://bsc.wepiggy.com
+2026-10-14T05:49:28Z [INFO] Crawler saw 7 total URLs before asset filtering
+  crawled: https://bsc.wepiggy.com
+  crawled: https://static.wepiggy.com/app/umi.4a428536.css
+  crawled: https://wepiggy.com
+  crawled: https://static.wepiggy.com/app/umi.70a96cda.js
+  crawled: https://static.wepiggy.com/umi.ec40a1e4.css
+  crawled: https://static.wepiggy.com/umi.80cfd531.js
+  crawled: https://static.wepiggy.com/app/qLc/
+2026-10-14T05:49:28Z [INFO] Crawler discovered 0 candidate assets
+2026-10-14T05:49:28Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-14T05:49:29Z [INFO] Classified 0 assets
+2026-10-14T05:49:30Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T05:49:31Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/reports
+2026-10-14T05:49:31Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-14T05:49:31Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T05:49:33Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T05:49:40Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bsc.wepiggy.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com [scope=['bsc.wepiggy.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/reports/fuzz.json
+2026-10-14T05:49:41Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/reports/fuzz.json
+2026-10-14T05:49:41Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bsc.wepiggy.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-14T05:49:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bsc.wepiggy.com/reports (see triage.html)

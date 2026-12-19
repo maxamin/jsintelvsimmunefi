@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>Synthetix V3 is live on Arbitrum</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <meta name="description" content="Synthetix V3 has launched on Arbitrum, with LTIP rewards available for liquidity providers. The phased deployment will enable Perps trading, introduce an Arbitrum-native stablecoin, and expand collateral options to solidify Synthetix&#x27;s presence on the network.">
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/synthetix-v3-deployment-on-arbitrum/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Synthetix V3 is live on Arbitrum">
+    <meta property="og:description" content="Synthetix V3 has launched on Arbitrum, with LTIP rewards available for liquidity providers. The phased deployment will enable Perps trading, introduce an Arbitrum-native stablecoin, and expand collateral options to solidify Synthetix&#x27;s presence on the network.">
+    <meta property="og:url" content="https://blog.synthetix.io/synthetix-v3-deployment-on-arbitrum/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2024/06/Synthetix_on_Base_Andromeda_Release.png">
+    <meta property="article:published_time" content="2024-06-18T22:06:36.000Z">
+    <meta property="article:modified_time" content="2024-06-18T22:07:46.000Z">
+    <meta property="article:tag" content="v3">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Synthetix V3 is live on Arbitrum">
+    <meta name="twitter:description" content="Synthetix V3 has launched on Arbitrum, with LTIP rewards available for liquidity providers. The phased deployment will enable Perps trading, introduce an Arbitrum-native stablecoin, and expand collateral options to solidify Synthetix&#x27;s presence on the network.">
+    <meta name="twitter:url" content="https://blog.synthetix.io/synthetix-v3-deployment-on-arbitrum/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2024/06/Synthetix_on_Base_Andromeda_Release.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="v3">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "Synthetix V3 is live on Arbitrum",
+    "url": "https://blog.synthetix.io/synthetix-v3-deployment-on-arbitrum/",
+    "datePublished": "2024-06-18T22:06:36.000Z",
+    "dateModified": "2024-06-18T22:07:46.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2024/06/Synthetix_on_Base_Andromeda_Release.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "v3",
+    "description": "Synthetix V3 has launched on Arbitrum, with LTIP rewards available for liquidity providers. The phased deployment will enable Perps trading, introduce an Arbitrum-native stablecoin, and expand collateral options to solidify Synthetix's presence on the network.",
+    "mainEntityOfPage": "https://blog.synthetix.io/synthetix-v3-deployment-on-arbitrum/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="5a72e650-b27c-466c-abf8-8ca0f2503e2a" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-v3 is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-v3 image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/v3/">v3</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Synthetix V3 is live on Arbitrum</h1>
+
+            <p class="article-excerpt">Synthetix V3 has launched on Arbitrum, with LTIP rewards available for liquidity providers. The phased deployment will enable Perps trading, introduce an Arbitrum-native stablecoin, and expand collateral options to solidify Synthetix&#x27;s presence on the network.</p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2024-06-18">18 Jun 2024</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 3 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2024/06/Synthetix_on_Base_Andromeda_Release.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2024/06/Synthetix_on_Base_Andromeda_Release.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2024/06/Synthetix_on_Base_Andromeda_Release.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2024/06/Synthetix_on_Base_Andromeda_Release.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2024/06/Synthetix_on_Base_Andromeda_Release.png"
+                    alt="Synthetix V3 is live on Arbitrum"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <div class="kg-card kg-callout-card kg-callout-card-blue"><div class="kg-callout-emoji">💡</div><div class="kg-callout-text">Starting at 9pm EST on June 18th (1am UTC, June 19th), users can earn LTIP rewards by depositing USDC, ETH, and ARB as collateral on <a href="https://liquidity.synthetix.eth.limo/?ref=blog.synthetix.io" rel="noreferrer">Synthetix V3 on Arbitrum</a>. </div></div><p>Synthetix has launched on Arbitrum, bringing <a href="https://blog.synthetix.io/a-quick-explainer-on-synthetix-v3/" rel="noreferrer">V3 to the network</a>. This is the first of many stages to fully integrate Synthetix's liquidity layer and support Synthetix-powered Perps V3 &amp; derivatives on Arbitrum.</p><p>V3 on Arbitrum offers users several areas to earn rewards, contribute collateral to the network, and borrow against their collateral:</p><ul><li>Earn ARB rewards by <a href="https://liquidity.synthetix.eth.limo/?ref=blog.synthetix.io" rel="noreferrer">providing collateral</a> (ETH, ARB, and USDC at launch), with trading fees earned once Perps trading is live.<ul><li>Ethena sUSDe/USDe, Etherfi weETH, Lido wsteth, and AAVE lending tokens to follow soon after.</li></ul></li><li>Mint (borrow) an Arbitrum-native Synthetix stablecoin against deposited collateral.</li><li>Earn additional ARB incentives for trading Perps and providing liquidity for the Arbitrum-native stablecoin USDx on supported Arbitrum DEXs.</li></ul><h2 id="liquidity-provision-and-incentives"><strong>Liquidity Provision and Incentives</strong></h2><p>Starting at 9pm EST on June 18th (1am UTC, June 19th), users can earn LTIP rewards by depositing USDC, ETH, and ARB as collateral. Additional yield-generating collateral options, such as Ethena's sUSDe/USDe, will be enabled soon. </p><p>Depositors can directly mint USDx, Synthetix's new Arbitrum-native stablecoin, through the liquidity frontend.</p><p>Collateral Depositing (aka LPing) is live, and Liquidity Provider incentives begin today. Perps trading will be enabled once specific LP milestones are reached, as detailed in the Deployment &amp; Growth Plan below.</p><h2 id="deployment-growth-plan"><strong>Deployment &amp; Growth Plan</strong></h2><p>The deployment will progress through three key milestones:</p><h3 id="milestone-1-lp-ramp-up-liquidity-launch-week-1"><strong>Milestone 1: LP Ramp-up &amp; Liquidity Launch (Week 1)</strong></h3><ul><li>Synthetix will focus on attracting a critical mass of LP collateral on ARB, USDC, and ETH.</li><li>Once total LP collateral scales to 10-20m, the platform will be ready to launch perps trading.</li></ul><h3 id="milestone-2-ethena-asset-support-week-2-3"><strong>Milestone 2: Ethena Asset Support (Week 2-3)</strong></h3><ul><li>Enabling Ethena assets sUSDe &amp; USDe as collateral.</li><li>Support additional yield-generating collateral from Lido, Etherfi, and AAVE.</li></ul><h3 id="milestone-3-enabling-synthetix-perps-yield-generating-collateral-week-3-4"><strong>Milestone 3: Enabling Synthetix Perps &amp; Yield-Generating Collateral (Week 3-4)</strong></h3><ul><li>Contingent on LP scaling, Synthetix will enable the Synthetix Perps market.</li><li>Trading rebates will begin in 4-6 weeks, gradually enabling trading activities with limited open interest to manage risk.</li></ul><h2 id="key-differences-for-the-arbitrum-deployment"><strong>Key Differences for the Arbitrum Deployment</strong></h2><h3 id="multiple-collateral-types"><strong>Multiple Collateral Types</strong></h3><p>The Arbitrum deployment will utilize a variety of collateral types, including USDC, ETH, ARB, sUSDE (Ethena), USDe (Ethena), and yield-generating collateral (e.g., Aave lending tokens). Initially, users can deposit the following assets as collateral:</p><ul><li>ETH</li><li>USDC</li><li>ARB</li></ul><p>In the coming weeks, additional collateral types like Ethena sUSDe/USDe, Etherfi weETH, Lido LSTs, and Aave lending tokens will be added, showcasing Synthetix V3's potential to support any ERC-20 token with an oracle, approved by governance.</p><h2 id="borrowing-the-arbitrum-native-stablecoinusdx"><strong>Borrowing &amp; The Arbitrum Native Stablecoin - USDx</strong></h2><p>Since Synthetix V3 is, at its core, a CDP system, users can borrow the Arbitrum-native stablecoin (USDx) against their collateral. Users can use this stablecoin to interact with Synthetix Perps, provide liquidity on Arbitrum DEX protocols (liquidity integration coming soon), and participate in lending protocols. Traders will need to obtain this stablecoin when interacting with Synthetix Perps. By borrowing against their collateral, users can access additional capital while earning rewards from their collateral in the Synthetix V3 system.</p><p><strong>Note:</strong> USDx is an Arbitrum-native stablecoin isolated to the V3 deployment on Arbitrum. It is not fungible with the sUSD used in the Synthetix V2x system on Optimism and Ethereum Mainnet.</p><h2 id="incentives-and-fee-distribution"><strong>Incentives and Fee Distribution</strong></h2><p>Synthetix will offer substantial incentives from its <a href="https://forum.arbitrum.foundation/t/synthetix-ltipp-application-final/22023/14?u=mattl&ref=blog.synthetix.io" rel="noreferrer">LTIP grant</a> to support the growth of Synthetix V3 on Arbitrum:</p><ul><li>1m ARB for LP incentives, starting today</li><li>900k ARB for trading fee rebates</li><li>100k ARB for stablecoin liquidity incentives</li></ul><p>The fee distribution for the Synthetix Perps v3 deployment on Arbitrum is as follows:</p><ul><li>Liquidity providers will earn 40% of the fees generated by Perps + 100% of LP incentives from the ARB LTIP program.</li><li>Integrators will earn a 20% fee for trades processed through their integration.</li><li>The remaining 40% will be sent to the SNX buyback and burn contract.</li></ul><h2 id="synthetix-perps-v3-on-arbitrum"><strong>Synthetix Perps V3 on Arbitrum</strong></h2><p>Synthetix Perps is a fully on-chain, decentralized, and delta-neutral perpetual futures trading platform. It utilizes off-chain oracles from Pyth for accurate pricing. It has proven its robustness, generating over $50 billion in trading volume on Optimism and Base, resulting in tens of millions in delta-neutral fees for liquidity providers.</p><p>Once <a href="https://sips.synthetix.io/sips/sip-383/?ref=blog.synthetix.io" rel="noreferrer">multi-collateral Perps margin</a> is enabled, Synthetix Perps can support yield-generating collateral and cryptocurrencies such as Ethena sUSDe/USDe, WBTC, ETH, and more as a margin. This feature will provide traders with increased capital efficiency and flexibility.</p><p>On Arbitrum, Synthetix Perps will launch once a critical mass of LP collateral is achieved, ensuring the platform can quickly support deep open interest for crypto assets.</p><h2 id="conclusion"><strong>Conclusion</strong></h2><p>The Synthetix V3 deployment on Arbitrum marks an important milestone in expanding the protocol's multi-chain strategy. By offering multiple collateral types, introducing an Arbitrum-native stablecoin, providing significant incentives, and launching LP incentives today, Synthetix aims to solidify its presence and utility for users on Arbitrum.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

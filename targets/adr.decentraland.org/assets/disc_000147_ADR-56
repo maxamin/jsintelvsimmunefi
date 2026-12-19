@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Plugin pattern for Renderer features</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-56" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-56" />
+    <meta property="og:title" content="Plugin pattern for Renderer features" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-56: Plugin pattern for Renderer features</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-01-26T00:00:00.000Z">2022-01-26</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-56"
+              >https://adr.decentraland.org/adr/ADR-56</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/BrianAmadori">BrianAmadori</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-56-plugin-system.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-56-plugin-system.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-56-plugin-system.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a id="problem-statement" class="anchor" aria-hidden="true" href="#problem-statement"></a
+      >Problem Statement
+    </h2>
+    <p>
+      Right now, the Explorer features don't follow any standarized structure.
+      <code>HUDController</code> is used as a sort of service locator/factory mix-up.
+      <code>Bridges</code> that correspond to specific features are scattered over the project.
+      <code>DataStore</code> modules that correspond to specific features are very centralized.
+    </p>
+    <p>
+      Some order was put with the <code>Environment</code> service locator implementation, but this
+      class is aimed to contain the services linked to the world runtime and is not useful for the
+      UI features.
+    </p>
+    <h2>
+      <b><a id="needs" class="anchor" aria-hidden="true" href="#needs"></a>Needs</b>
+    </h2>
+    <ul>
+      <li>
+        Put order by using a common design and guidelines over the way the features are implemented.
+      </li>
+      <li>Organize features in a way that feature toggling is easy as possible.</li>
+      <li>
+        Organize features in a way that they can be removed, added or moved to another repository
+        with an atomic operation.
+      </li>
+      <li>
+        Making easier to new collaborators to contribute to the project, and new
+        <code>unity-renderer</code> forks. If all the features are toggleable and modularized, a
+        fork may be just a new configuration of existing features with some new ones added on top
+        using the same framework.
+      </li>
+      <li>
+        Making easier to composite <code>unity-renderer</code> by using external upm packages to
+        inject new features. This enables better scalability and opens the possibility of making the
+        Explorer just a collection of toggleable features.
+      </li>
+    </ul>
+    <h2>
+      <b><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</b>
+    </h2>
+    <p>A single plugin can contain:</p>
+    <ul>
+      <li>Bridges: The in/out implementations for kernel &lt;&gt; unity messages.</li>
+      <li>
+        DataStore: Reactive data that is on the global scope. Data Store is the chosen way when
+        inter-feature communication is required.
+      </li>
+      <li>HUDs / UI: Any UI elements needed by the feature, commonly implemented by using MVC.</li>
+      <li>
+        Feature Services: Finally, the code of the feature that doesn't fit into any other
+        categories.
+      </li>
+    </ul>
+    <p>
+      The idea is to define what a plugin is and define a common plugin container. As all plugins
+      contain Bridges, DataStore and HUDs, we are going to leverage this knowledge and try to group
+      these in the same container for each feature.
+    </p>
+    <p>
+      The proposed approach consists of leveraging our current
+      <a
+        href="https://github.com/decentraland/unity-renderer/blob/e79be6fbdfa25d3ef15d8cd004943e10676dde59/unity-renderer/Assets/Scripts/MainScripts/DCL/Controllers/FeatureController/PluginSystem.cs#L13"
+        >PluginSystem</a
+      >
+      implementation to identify and properly encapsulate all our features.
+    </p>
+    <p><img src="resources/ADR-56/Untitled.png" alt="Untitled" /></p>
+    <p>A single plugin roughly should look like this (pseudo-code):</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ISomePlugin</span>, <span class="hljs-title">IPlugin</span>
+{
+    SomeHUD someHud { <span class="hljs-keyword">get</span>; }
+    SomeBridge someBridge { <span class="hljs-keyword">get</span>; }
+    DataStore_Some someDataStore { <span class="hljs-keyword">get</span>; }
+    SomeSubsystem subsystem { <span class="hljs-keyword">get</span>; }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">SomePlugin</span> : <span class="hljs-title">ISomePlugin</span>
+{
+    <span class="hljs-comment">// Members need to be virtual to be able to mock them with Substitute.ForPartsOf()</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">virtual</span> ISomeHUD someHud { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">virtual</span> ISomeBridge someBridge { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">virtual</span> ISomeSubsystem subsystem { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+
+    <span class="hljs-comment">// DataStore doesn&#x27;t have interfaces because it has stubs, </span>
+    <span class="hljs-comment">// stubs are objects with mocked data. </span>
+    <span class="hljs-comment">// Mocked data can be created straight away without the need of mocking.</span>
+    <span class="hljs-keyword">public</span> DataStore_Some someDataStore { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">private</span> DataStore store;
+
+    <span class="hljs-comment">// DI and initialization is directly handled in the constructor</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">SomeFeature</span>(<span class="hljs-params">DataStore store</span>)</span>
+    {
+        <span class="hljs-keyword">this</span>.store = store;
+        store.RegisterStore&lt;DataStore_Some&gt;();
+        subsystem = <span class="hljs-keyword">new</span> SomeSubsystem(<span class="hljs-keyword">this</span>);
+        someHud = <span class="hljs-keyword">new</span> SomeHUD(<span class="hljs-keyword">this</span>);
+        someBridge = <span class="hljs-keyword">new</span> SomeBridge(<span class="hljs-keyword">this</span>);
+    }
+
+    <span class="hljs-comment">// Enabling and disabling of feature without deallocating resources</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Enable</span>()</span> {}
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Disable</span>()</span> {}
+    
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Update</span>()</span> {}
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">LateUpdate</span>()</span> {}
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Dispose</span>()</span>
+    {
+        subsystem.Dispose();
+        someHud.Dispose();
+        someBridge.Dispose();
+        store.UnregisterStore&lt;DataStore_Some&gt;();
+    }
+}
+</code></pre>
+    <p>Let's look at some of the implications:</p>
+    <p>
+      <b><code>DataStore</code> is not a collection of static classes anymore</b>
+    </p>
+    <p>
+      To give the ownership of the feature to the <code>IPlugin</code> implementation, the feature's
+      store is injected to a very simple service locator. The data service locator is named
+      <code>DataStore</code> .
+    </p>
+    <p><b>Bridges are now contained in the feature</b></p>
+    <p>
+      In the current state, all bridges are scattered at the root level of the project hierarchy.
+      This makes it hard to identify which bridge correspond to which feature, and this issue will
+      get harder the more features are added to the client.
+    </p>
+    <p>
+      To fix this design issue, feature specific bridges are contained inside of each
+      <code>IPlugin</code> implementation. This will help to identify which bridges correspond to
+      which feature.
+    </p>
+    <p>
+      As Bridges are now <code>MonoBehaviour</code>, it would be most likely that the code would
+      have to be<code>Main.i.gameObject.AddComponent&lt;SomeBridge&gt;()</code> for the time being.
+      However, the idea is to eventually get rid of <code>MonoBehaviour</code> bridges.
+    </p>
+    <p>
+      Bridges will be the single source of truth for messages that go and come from Kernel, and will
+      follow the pattern already designed on renderer-protocol (<a
+        href="https://github.com/decentraland/renderer-protocol/blob/main/src/tutorial.proto"
+        >example</a
+      >).
+    </p>
+    <p><b>HUDs are now contained in the feature</b></p>
+    <p>
+      This basically means that <code>HUDController</code> will be dumped. <code>HUDs</code> will be
+      created and implemented through <code>IPlugin</code> classes. The entry points (preview,
+      explorer, etc.) will enable different configurations of plugins instead of HUD elements.
+    </p>
+    <p><b>Any other feature specific subsystems are contained in the feature</b></p>
+    <p>
+      Right now, a feature can be a collection of subsystems that are either scattered through the
+      project, or unified in the global <code>Environment</code> service locator. With this new
+      design, the <code>IPlugin</code> will contain the relevant systems for the feature, and adding
+      the systems to <code>Environment</code> will not be needed anymore.
+    </p>
+    <p>
+      With this change, adding systems to <code>Environment</code> is not strictly needed anymore
+      for initializing a system, as the system will just be contained within a feature.
+    </p>
+    <p>
+      <b><code>IPlugin</code> Instance is injected in the feature subsystems</b>
+    </p>
+    <p>
+      As <code>Environment</code> is not being used anymore for communication between same-feature
+      systems, the service locator of the feature scope should be the
+      <code>IPlugin</code> implementation itself. All the feature subsystems that look to reference
+      each other should use the plugin instance as a hub.
+    </p>
+    <blockquote>
+      <p>
+        💡 As a guideline, a <code>IPlugin</code> implementation should act as a feature container.
+        It shouldn't have any kind of business logic. This would allow a new-comer (or future you)
+        to easily understand which are the pieces used by the feature, and plug/unplug new pieces as
+        needed.
+      </p>
+    </blockquote>
+    <h3>
+      <a id="the-future-of" class="anchor" aria-hidden="true" href="#the-future-of"></a>The future
+      of <code>Environment</code>
+    </h3>
+    <p>
+      The <code>Environment</code> class proved to be very useful for keeping a stable state between
+      tests and access to global services, however, its weakest point arises when we have to create
+      new features, as we can't put all the features subsystems in the
+      <code>Environment</code> contexts.
+    </p>
+    <p>
+      With this in mind, the <code>Environment</code> class may have to be refactored to only
+      contain cross-feature systems, like asset management, pool management, external services
+      interfaces and so on. All feature specific systems should be moved to their own
+      <code>IPlugin</code> implementations.
+    </p>
+    <h3>
+      <a
+        id="cross-feature-communication"
+        class="anchor"
+        aria-hidden="true"
+        href="#cross-feature-communication"
+      ></a
+      >Cross-feature communication
+    </h3>
+    <p>
+      The only means of cross-feature communication is by the usage of the
+      <code>DataStore</code> and global services.
+    </p>
+    <p><img src="resources/ADR-56/Untitled%201.png" alt="Untitled" /></p>
+    <p><b>General guidelines:</b></p>
+    <ul>
+      <li>
+        A feature <em>shouldn’t know</em> the direct reference to another feature instance. However
+        it may need or know <em>types</em> that are defined as part of another plugin. **
+      </li>
+      <li>
+        When a plugin needs to affect another plugin, it should be implemented by making the feature
+        modify the other feature's data store.
+      </li>
+      <li>
+        When a feature needs information about another feature, it should be implemented by reading
+        the other feature's data store.
+      </li>
+    </ul>
+    <h3>
+      <a id="folder-structure" class="anchor" aria-hidden="true" href="#folder-structure"></a>Folder
+      Structure
+    </h3>
+    <p>Each Plugin will create its own folder in the root folder DCLPlugins.</p>
+    <p>
+      There is a template structure to follow but each plugin can have its own structure based on
+      the needs
+    </p>
+    <pre><code>PluginNameFolder
+...Scripts
+...Editor
+...ScriptableObjects
+...Resources
+...Tests
+...Visuals
+......Prefabs
+......Textures
+......UI
+......Animations
+...
+</code></pre>
+    <h3>
+      <a id="unit-testing-cases" class="anchor" aria-hidden="true" href="#unit-testing-cases"></a
+      >Unit Testing Cases
+    </h3>
+    <p>
+      Two scenarios have been considered, a partially mocked feature and just testing a subsystem by
+      itself. Here are some working examples:
+    </p>
+    <p><b>Partially mocked feature</b></p>
+    <pre><code class="language-csharp">[<span class="hljs-meta">Test</span>]
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">IntegrationTestOfFeatureWithSomeMockedParts</span>()</span>
+{
+    <span class="hljs-keyword">var</span> dataStore = <span class="hljs-keyword">new</span> DataStore();
+    <span class="hljs-keyword">var</span> feature = Substitute.ForPartsOf&lt;SomeFeature&gt;(dataStore);
+    <span class="hljs-keyword">var</span> mockedHud = Substitute.For&lt;ISomeHUD&gt;();
+
+    feature.Configure().someHud.Returns(mockedHud);
+    feature.Enable();
+
+        <span class="hljs-comment">// Act</span>
+    <span class="hljs-comment">// ...</span>
+    <span class="hljs-comment">// Assert</span>
+}
+</code></pre>
+    <p><b>Test single subsystem</b></p>
+    <pre><code class="language-csharp">[<span class="hljs-meta">Test</span>]
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">SubsystemTest</span>()</span>
+{
+    <span class="hljs-keyword">var</span> dataStore = <span class="hljs-keyword">new</span> DataStore();
+    <span class="hljs-keyword">var</span> dataStub = <span class="hljs-keyword">new</span> DataStore_Some();
+    dataStore.AddStore(dataStub);
+
+    <span class="hljs-keyword">var</span> feature = Substitute.For&lt;ISomeFeature&gt;(dataStore);
+    <span class="hljs-keyword">var</span> subsystem = <span class="hljs-keyword">new</span> SomeSubsystem(feature);
+
+        <span class="hljs-comment">// Act</span>
+    <span class="hljs-comment">// ...</span>
+    <span class="hljs-comment">// Assert</span>
+}
+</code></pre>
+    <h2>
+      <b><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</b>
+    </h2>
+    <p>
+      The benefits are already addressed in the needs section, the approach would satisfy the needs.
+    </p>
+    <h2>
+      <b
+        ><a id="competition" class="anchor" aria-hidden="true" href="#competition"></a
+        >Competition</b
+      >
+      (alternatives)
+    </h2>
+    <p>No other alternatives were considered.</p>
+    <p>
+      If nothing is done, there's the risk of inconsistent codebase scaling. More unrelated systems
+      could end up scattered in the project, and the complexity of contribution may increase and be
+      more costly for newcomers. This would translate to poor quality and high cost of the
+      improvements we make to the platform in the long term.
+    </p>
+    <h2>
+      <a id="rollout-plan" class="anchor" aria-hidden="true" href="#rollout-plan"></a>Rollout Plan
+    </h2>
+    <ul>
+      <li>
+        A kick-off PR will adjust the existing <code>PluginSystem</code> to the proposed design of
+        this document.
+      </li>
+      <li>
+        New contributions are going to be implemented using the current <code>PluginSystem</code> if
+        it makes sense.
+      </li>
+      <li>
+        The existing systems of the repository will be analyzed and grouped into features over time.
+        Tech debt issues will be created to push this forward and they will be implemented
+        gradually.
+      </li>
+    </ul>
+    <h2>
+      <b
+        ><a id="open-questions" class="anchor" aria-hidden="true" href="#open-questions"></a>Open
+        Questions</b
+      >
+    </h2>
+    <p>
+      Q: When I should decide to define a new system as a <code>IPlugin</code>? What is a plugin?
+    </p>
+    <p>
+      A: A plugin should be any system that's big enough to require a Bridge, HUD, or a mix of
+      systems that interact with each other. Cases of contributions that aren't worthy of being a
+      plugin can include:
+    </p>
+    <ul>
+      <li>
+        Helper or Utility classes that can be used everywhere but don't need bridges or any complex
+        lifecycle.
+      </li>
+      <li>
+        Systems that are only used by a single plugin (hint: put the system inside the plugin).
+      </li>
+      <li>
+        Small systems that are better suited as a component of a existing feature. (i.e. a debug
+        system that shows specific feedback may go into a <code>Debug</code> plugin instead of being
+        a plugin by itself).
+      </li>
+    </ul>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Unity Team</li>
+    </ul>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The DataStore/Bridge/HUD plugin pattern described
+      here has been replaced by an ECS-based plugin system with IDCLPlugin (Global/World scopes) in
+      the new explorer client (decentraland/unity-explorer). Refer to
+      <a href="/adr/ADR-291">ADR-291: ECS-based plugin system for Explorer</a> for the current
+      architecture.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

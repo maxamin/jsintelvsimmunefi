@@ -1,0 +1,58 @@
+2026-10-14T04:25:39Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T04:25:39Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T04:25:39Z [INFO] Crawl scope anchored to authorized scope: bridge.test.sovryn.app
+2026-10-14T04:25:39Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T04:25:41Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/assets/services.txt
+2026-10-14T04:25:41Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T04:25:42Z [INFO] Seed https://bridge.test.sovryn.app resolved to https://bridge.test.sovryn.app/
+2026-10-14T04:25:42Z [INFO] Crawl scope (registered domains): bridge.test.sovryn.app
+2026-10-14T04:25:42Z [INFO] Crawling with katana (depth 5)
+2026-10-14T04:25:42Z [INFO] Verbose crawl of: https://bridge.test.sovryn.app/
+2026-10-14T04:25:56Z [INFO] Crawler saw 11 total URLs before asset filtering
+  crawled: https://bridge.test.sovryn.app/
+  crawled: https://bridge.test.sovryn.app/manifest.json
+  crawled: https://bridge.test.sovryn.app/static/css/main.7fe85b3e.chunk.css
+  crawled: https://bridge.test.sovryn.app/static/js/main.3b0fc725.chunk.js
+  crawled: https://bridge.test.sovryn.app/static/css/2.69f652d8.chunk.css
+  crawled: https://bridge.test.sovryn.app/static/js/2.5c0bb464.chunk.js
+  crawled: https://api.test.sovryn.app
+  crawled: https://mainnet.sovryn.app/rpc
+  crawled: https://bsc.sovryn.app/mainnet
+  crawled: https://testnet.sovryn.app/rpc
+  crawled: https://maintenance-mode.sovryn.app/maintenance
+2026-10-14T04:25:56Z [INFO] Crawler discovered 4 candidate assets
+2026-10-14T04:25:56Z [INFO] Classified 6 assets
+2026-10-14T04:26:00Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T04:27:18Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports
+2026-10-14T04:27:25Z [INFO] Discovery round 1: fetched 12 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T04:28:31Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports
+2026-10-14T04:28:31Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-14T04:28:31Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T04:28:31Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T04:28:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bridge.test.sovryn.app)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app [scope=['bridge.test.sovryn.app']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 281 finding(s); 15 in-scope path(s); 19460 candidate(s); 19460 request(s); 11 interesting; 11 error(s).
+INFO   api        7492 candidate(s)
+INFO   directory  3000 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports/fuzz.json
+2026-10-14T05:06:30Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports/fuzz.json
+2026-10-14T05:06:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bridge.test.sovryn.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "bridge.test.sovryn.app", "top_score": 620}
+2026-10-14T05:06:34Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bridge.test.sovryn.app/reports (see triage.html)

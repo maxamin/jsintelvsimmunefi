@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liquidations in DeFi  how they happen and how to prevent them</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Breaking down the liquidation mechanisms in MakerDAO, Compound, and Aave and showcasing the tools you can use to keep your positions safe.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://medium.com/@nikola-j/liquidations-in-defi-how-they-happen-and-how-to-prevent-them-9caddd52de71">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Liquidations in DeFi  how they happen and how to prevent them">
+    <meta property="og:description" content="Breaking down the liquidation mechanisms in MakerDAO, Compound and Aave and showcasing the tools you can use to keep your positions safe.">
+    <meta property="og:url" content="https://medium.com/@nikola-j/liquidations-in-defi-how-they-happen-and-how-to-prevent-them-9caddd52de71">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png">
+    <meta property="article:published_time" content="2020-08-31T00:00:00.000Z">
+    <meta property="article:modified_time" content="2025-12-26T13:15:18.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Liquidations in DeFi  how they happen and how to prevent them">
+    <meta name="twitter:description" content="Breaking down the liquidation mechanisms in MakerDAO, Compound and Aave and showcasing the tools you can use to keep your positions safe.">
+    <meta name="twitter:url" content="https://medium.com/@nikola-j/liquidations-in-defi-how-they-happen-and-how-to-prevent-them-9caddd52de71">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "Liquidations in DeFi  how they happen and how to prevent them",
+    "url": "https://blog.defisaver.com/liquidations-in-defi---how-they-happen-and-how-to-prevent-them/",
+    "datePublished": "2020-08-31T00:00:00.000Z",
+    "dateModified": "2025-12-26T13:15:18.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Guides",
+    "description": "Breaking down the liquidation mechanisms in MakerDAO, Compound and Aave and showcasing the tools you can use to keep your positions safe.\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/liquidations-in-defi---how-they-happen-and-how-to-prevent-them/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">Liquidations in DeFi — how they happen and how to prevent them</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2020-08-31">Aug 31, 2020</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">8 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Breaking down the liquidation mechanisms in MakerDAO, Compound and Aave and showcasing the tools you can use to keep your positions safe.
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png 300w,
+                    /content/images/size/w720/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png 720w,
+                    /content/images/size/w960/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png 960w,
+                    /content/images/size/w1200/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png 1200w,
+                    /content/images/size/w2000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-mDztckk2xcyuFUg82T7VSA.png"
+            alt="Liquidations in DeFi — how they happen and how to prevent them"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>With millions upon millions worth of collateralized assets liquidated over the past few years in decentralized finance, we feel that it is of utmost importance to help spread the information on how the liquidation processes in most popular DeFi lending protocols work and, perhaps even more important, how users can prevent liquidations from happening for their positions.</p><p>Historically, although some liquidations happen pretty much daily, larger liquidation events usually happen in waves. One of the greatest such events so far was definitely the infamous Black Thursday.</p><p>On Thursday, March 12 2020, there were a total of 3994 liquidations in MakerDAO, with over $10m worth of collateralized assets liquidated on that day alone. Additionally, the Black Thursday crash also resulted in over $5m of liquidated assets on Compound and close to $550k on Aave.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2021/09/0_IN_1MrNO0eYjFr34.png" class="kg-image" alt="" loading="lazy" width="1523" height="610" srcset="https://blog.defisaver.com/content/images/size/w600/2021/09/0_IN_1MrNO0eYjFr34.png 600w, https://blog.defisaver.com/content/images/size/w1000/2021/09/0_IN_1MrNO0eYjFr34.png 1000w, https://blog.defisaver.com/content/images/2021/09/0_IN_1MrNO0eYjFr34.png 1523w" sizes="(min-width: 1200px) 1200px"><figcaption><span style="white-space: pre-wrap;">https://medium.com/@whiterabbit_hq/black-thursday-for-makerdao</span></figcaption></figure><p>While events of this scale don’t happen often, we believe it’s crucial for all DeFi users to be aware of potential liquidation, as well as the differences between the different liquidation mechanisms in the most popular lending protocols.</p><p>Without further ado, let’s go through these processes one by one, starting with Maker.</p><h2 id="makerdao-liquidations">MakerDAO liquidations</h2><p>In Maker, the most important value for a CDP/Vault is the collateralization ratio, as this is what the system considers as the liquidation point and each collateral type has its own minimum collateralization ratio.</p><p>For ETH specifically that’s 150% (and you can check all others at <a href="https://defiexplore.com/stats?ref=blog.defisaver.com">DeFi Explore</a>). Allowing your position to fall below the minimum collateralization factor will result in your CDP being liquidated.</p><p>Once your collateralization ratio falls below 150% that allows anyone to call a “<em>bite</em>” on your position, effectively locking your collateral and starting the liquidation auction. The tricky part with Maker liquidations is that your whole position gets locked at this point and it’s not until the whole collateral auction ends that you’ll actually know what amount of collateral you’ll be left with. And the duration of these auctions has been set at 6 hours ever since Black Thursday.</p><p>We won’t get into too much technical details (since we already did <a href="https://medium.com/defi-saver/introducing-a-simple-makerdao-collateral-auctions-dashboard-53f8a1d8ce88?ref=blog.defisaver.com">in this post</a>), but the fact that your whole position gets liquidated, together with the relatively long auction duration, makes the outcome of a MakerDAO liquidation potentially quite uncertain, with the final penalty often being greater than the expected 13%.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-t2RtMSJIivG30i5BAKLrOw.png" class="kg-image" alt="" loading="lazy" width="1200" height="798" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-t2RtMSJIivG30i5BAKLrOw.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-t2RtMSJIivG30i5BAKLrOw.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-t2RtMSJIivG30i5BAKLrOw.png 1200w" sizes="(min-width: 1200px) 1200px"><figcaption><span style="white-space: pre-wrap;">.</span></figcaption></figure><p>The example liquidation shown above is for a relatively small position, but if we run the math on the current bid the penalty would be around 13.8% for the CDP/Vault owner. This often gets to 14–15% even in times of low volatility.</p><p>It should be noted, though, that MakerDAO governance is making improvements to the liquidation process as we speak. The <a href="https://forum.makerdao.com/t/liquidations-system-1-2-upgrade-timeline/3592?ref=blog.defisaver.com">Liquidation System 1.2 upgrade</a> is currently being voted in and there are other changes that are being discussed.</p><h2 id="compound-liquidations">Compound liquidations</h2><p>In case of Compound, the liquidation process is noticeably different.</p><p>Firstly, your position cannot be bitten for the whole 100%. Instead, the maximum portion of your position that can be liquidated is 50%.</p><p>Secondly, there’s no auction process like the one in MakerDAO. Instead, a single liquidator will simply liquidate a specific position, at the discount rate allowed by the protocol.</p><p>Finally, the liquidation penalty (or the discount bonus as previously mentioned, depending which way you look at it) is fixed at 8%. This has actually been increased from 5% after Balck Thursday, but it is still considerably lower than the penalty in Maker.</p><p>Overall, the combination of all these factors makes the outcome of a liquidation in Compound more predictable, which we believe is a very positive thing.</p><p>The information on Compound liquidations is unfortunately somewhat hard to find in one place, but I should note that all of this was confirmed as correct in the Compound discord.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-3Bo20-3ejcDdTf3PaT2MpA.png" class="kg-image" alt="" loading="lazy" width="800" height="140" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-3Bo20-3ejcDdTf3PaT2MpA.png 600w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-3Bo20-3ejcDdTf3PaT2MpA.png 800w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Screenshot taken in the Compound discord&nbsp;server.</span></figcaption></figure><p>There used to be an UI available for tracking or executing Compound liquidations, but it seems that it’s not been updated for a while and is currently not usable.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fjeSMmEACdwpkMCfihYz5w.png" class="kg-image" alt="" loading="lazy" width="1200" height="604" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fjeSMmEACdwpkMCfihYz5w.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fjeSMmEACdwpkMCfihYz5w.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fjeSMmEACdwpkMCfihYz5w.png 1200w" sizes="(min-width: 1200px) 1200px"><figcaption><span style="white-space: pre-wrap;">.</span></figcaption></figure><p>While the screenshot above should still provide some additional insight into how a Compound liquidation works, please note that this specific UI seems non-functional at the moment so definitely don’t try using it.</p><h2 id="aave-liquidations">Aave liquidations</h2><p>When it comes to Aave, the liquidation process works in a very similar way.</p><p>Just like in Compound, no more than 50% of a position can be bitten at a time and there are also no auctions — any single person can liquidate an unsafe position and win the collateral at the allowed discount rate.</p><p>However, there are a few interesting differences worth noting.</p><p>Firstly, the liquidation penalty varies depending on the asset used and ranges from 5 to 15%. For ETH specifically it’s 5%, so the lowest of the three protocols.</p><p>Secondly, Aave has introduced an additional liquidation threshold, a sort of a safety leeway, on top of the maximum loan-to-value ratio, that also varies from asset to asset. This means that when a user hits 100% of their borrow power used, they just won’t be able to borrow any more funds, but still have some room left until liquidation (contrary to Compound, where your position becomes unsafe as soon as you hit 100%).</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-nEbveg-duu8I_vnSHJNqEw.png" class="kg-image" alt="" loading="lazy" width="800" height="268" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-nEbveg-duu8I_vnSHJNqEw.png 600w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-nEbveg-duu8I_vnSHJNqEw.png 800w" sizes="(min-width: 720px) 720px"></figure><p>All of this is thankfully very well documented in the Aave <a href="https://docs.aave.com/risk/asset-risk/risk-parameters?ref=blog.defisaver.com">Risks parameters page</a>.</p><p>Additionally, Aave also provides an interface for liquidating undercollateralized positions right there in their main app. Here’s a screenshot of one position that’s currently undercollateralized and available for liquidating.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-L7i-5-wn1jJDwJ6vqlUGkg.png" class="kg-image" alt="" loading="lazy" width="1200" height="385" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-L7i-5-wn1jJDwJ6vqlUGkg.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-L7i-5-wn1jJDwJ6vqlUGkg.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-L7i-5-wn1jJDwJ6vqlUGkg.png 1200w" sizes="(min-width: 1200px) 1200px"></figure><p>Finally, if you would like to check statistics on historical liquidations in Aave, you can use Aavewatch at <a href="https://aavewatch.now.sh/liquidations?ref=blog.defisaver.com">https://aavewatch.now.sh/liquidations</a>.</p><h3 id="different-liquidation-processes-compared-side-by-side">Different liquidation processes compared side by&nbsp;side</h3><p>Overall, while the penalty is different across all three protocols, it’s always an undesirable event, although some protocols would definitely make it less painful in their current setup.</p><p>Here’s a quick comparison of all three protocols for an ETH position:</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-7048LhHIKXJoC_lAfqtCbg.png" class="kg-image" alt="" loading="lazy" width="800" height="238" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-7048LhHIKXJoC_lAfqtCbg.png 600w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-7048LhHIKXJoC_lAfqtCbg.png 800w" sizes="(min-width: 720px) 720px"></figure><p>When compared side to side, Aave definitely stands out as the inherently safest option, but the Maker protocol still remains by far the most popular option for users to lock up ETH into as collateral.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fv_hYS-vqQrEcO3uhLXbsA.png" class="kg-image" alt="" loading="lazy" width="800" height="325" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fv_hYS-vqQrEcO3uhLXbsA.png 600w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-fv_hYS-vqQrEcO3uhLXbsA.png 800w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">https://defipulse.com/</span></figcaption></figure><p>Be that as it may, liquidation remains an unwanted outcome no matter which protocol you decide to use. So let’s cover some of the ways you can prevent it from happening in the first place.</p><h2 id="ways-to-prevent-liquidation">Ways to prevent liquidation</h2><p>The two basic things that one can do to make their position instantly safer is either add more of the supplied collateral or pay back part of the debt. Doing either of these will increase their collateralization ratio and decrease their debt power used.</p><p>However, this may not always be possible. If you’re using any of these protocols to leverage an asset, for example, it means you likely don’t have any of the borrowed funds with you, as they’ve been used to increase leverage instead.</p><p>Not to worry, though, as there are still multiple methods and tools available that you should know about.</p><h3 id="monitoring-the-next-price-update-makerdao-only">Monitoring the next price update (MakerDAO only)</h3><p>Thanks to the unique way price oracles in MakerDAO operate at an effective 1-hour delay there is one very simple technique that can be utilized for liquidation protection — observing the next price update.</p><p>We won’t go too much into details here (because we already did in <a href="https://medium.com/defi-saver/how-defi-saver-knows-price-changes-before-you-do-a-quick-look-at-makers-new-price-oracles-d928e2f10882?ref=blog.defisaver.com">this post</a> explaining the new Maker Oracles system), but the tl;dr is that you can know if your CDP/Vault will be liquidated a full hour in advance. This is a relatively long amount of time for one to react and readjust their position to prevent liquidation from happening.</p><p>The next price in MakerDAO exists for all supported collateral types and you can check all currently scheduled price updates using the DeFi Saver <a href="https://defisaver.com/makerdao?ref=blog.defisaver.com">MakerDAO dashboard</a>, <a href="https://defiexplore.com/stats?ref=blog.defisaver.com">DeFi Explore</a> or <a href="https://daistats.com/?ref=blog.defisaver.com#/">Dai Stats</a>.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-IrpjhX57z0RFLXHBgnSnvw.png" class="kg-image" alt="" loading="lazy" width="1200" height="798" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-IrpjhX57z0RFLXHBgnSnvw.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-IrpjhX57z0RFLXHBgnSnvw.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-IrpjhX57z0RFLXHBgnSnvw.png 1200w" sizes="(min-width: 1200px) 1200px"><figcaption><span style="white-space: pre-wrap;">.</span></figcaption></figure><p>As long as you adjust your CDP so that its liquidation price is below the next price update in a timely manner — you will be safe.</p><h3 id="using-repay-to-unwind-your-position-and-reduce-debt-makerdao-compound-and-aave">Using Repay to unwind your position and reduce debt (MakerDAO, Compound and&nbsp;Aave)</h3><p>Since many people use these lending protocols as a decentralized mechanism to achieve leverage, be it to short or long certain assets, it’s often the case that users don’t actually hold the funds that they borrowed.</p><p>In this case, there is the option of paying back debt using already supplied collateral, by partially (or completely) unwinding the existing position.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-gKY3kcNktuFnmfcSWvyCHg.png" class="kg-image" alt="" loading="lazy" width="1200" height="680" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-gKY3kcNktuFnmfcSWvyCHg.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-gKY3kcNktuFnmfcSWvyCHg.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-gKY3kcNktuFnmfcSWvyCHg.png 1200w" sizes="(min-width: 1200px) 1200px"></figure><p>This option is called Repay and it’s available for MakerDAO, Compound and Aave in the respective dashboards in <a href="https://app.defisaver.com/?ref=blog.defisaver.com">DeFi Saver</a>.</p><p>Repay does three things in one transaction:</p><ol><li>Takes out your supplied collateral (e.g. withdraw ETH)</li><li>Swaps these funds for the borrowed asset (e.g. exchange ETH -&gt; DAI)</li><li>Uses these new funds to pay back debt (e.g. pay back DAI debt of a CDP)</li></ol><p>Repay for MakerDAO is fairly simple, as you are always using one of the supplied collateral types to pay back DAI debt. But for Compound and Aave, Repay can actually be used with any pair of supplied/borrowed assets.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-imga4GEBRyr_s_VSV0clZw.png" class="kg-image" alt="" loading="lazy" width="1200" height="703" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-imga4GEBRyr_s_VSV0clZw.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-imga4GEBRyr_s_VSV0clZw.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-imga4GEBRyr_s_VSV0clZw.png 1200w" sizes="(min-width: 1200px) 1200px"></figure><p>This is a feature that works great together with observing the previously mentioned next price update for MakerDAO users.</p><p>Finally, it’s important to note that Repay is a feature that can be used both as a means of protecting against liquidation, as well as an option to close out a profitable position after an upward market movement.</p><h3 id="using-automation-for-automatic-liquidation-protection-makerdao-and-compound">Using Automation for automatic liquidation protection (MakerDAO and Compound)</h3><p>While both of the previously mentioned options can be very effective, there’s always the question of <em>when </em>an actual crash might happen. Will you be sleeping, offline on a plane or on a <a href="https://medium.com/defi-saver/meet-the-team-and-the-story-behind-defi-saver-7e846d8d63ad?ref=blog.defisaver.com">biking adventure in Thailand</a>?</p><p>This is where our Automation service steps in as the ultimate solution that continuously monitors your position and automatically Repays debt in case the market starts going down.</p><p>Automation is a unique non-custodial and trustless system that allows you to configure automated debt position management, all while staying in ownership of all your funds.</p><figure class="kg-card kg-image-card kg-width-wide"><img src="https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-EZpG6rmpWx85VRUBi6WGtw.png" class="kg-image" alt="" loading="lazy" width="1200" height="724" srcset="https://blog.defisaver.com/content/images/size/w600/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-EZpG6rmpWx85VRUBi6WGtw.png 600w, https://blog.defisaver.com/content/images/size/w1000/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-EZpG6rmpWx85VRUBi6WGtw.png 1000w, https://blog.defisaver.com/content/images/downloaded_images/Liquidations-in-DeFi---how-they-happen-and-how-to-prevent-them/1-EZpG6rmpWx85VRUBi6WGtw.png 1200w" sizes="(min-width: 1200px) 1200px"></figure><p>When it comes to liquidation protection, Automation effectively allows you to configure a minimum allowed ratio for your position. Once enabled, Automation will continuously monitor your position and as soon as it drops below your configured minimum ratio, it will automatically execute Repay on your behalf.</p><p>For more information on how Automation works or how you can set up, we recommend checking <a href="https://help.defisaver.com/protocols/makerdao/how-does-cdp-automation-work?ref=blog.defisaver.com" rel="noreferrer">this article</a> (for MakerDAO) and <a href="https://medium.com/defi-saver/introducing-compound-automation-automatic-liquidation-protection-for-compound-is-now-live-6f5e2d22c9e0?ref=blog.defisaver.com">this post</a> (for Compound).</p><p>Unfortunately, Automation is currently not available for Aave, but this should change in the next two weeks, as work is already underway on Aave support. Make sure to follow the <a href="https://twitter.com/DeFiSaver?ref=blog.defisaver.com">DeFi Saver Twitter account</a> to not miss this release.</p><p>We hope this post provided more insight into the different liquidation processes in decentralized finance. Although it’s not an often covered topic, we really believe it’s necessary to spread information about this as much as possible.</p><p>If you have any additional tips on protecting against liquidation that you think we should include, please don’t hesitate to <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">jump into our discord</a>, we’ll be glad to update this article with more options in the future.</p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a>
+
+</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

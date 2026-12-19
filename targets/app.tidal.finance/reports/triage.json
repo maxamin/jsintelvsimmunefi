@@ -1,0 +1,85 @@
+[
+  {
+    "host": "app.tidal.finance",
+    "risk_score": 11707,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 11671,
+      "endpoints": 36,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 7,
+      "high": 1,
+      "medium": 1091,
+      "low": 7
+    },
+    "finding_count": 1106,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...5553 (len 22)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...5596 (len 22)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...9633 (len 22)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 30 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 35 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...e 53 (len 15)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna... 128 (len 37)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 34,
+    "sensitive_endpoints": [
+      "/account.component",
+      "/account.component.css",
+      "/account.component.css.shim.ngstyle",
+      "/account.component.html",
+      "/account/account.component",
+      "/account/account.component.ngfactory",
+      "/api/v1/token-gas-price?tokenAddress=",
+      "/internal/symbol/observable",
+      "/internal/symbol/rxSubscriber"
+    ]
+  }
+]

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>L2 Roadmap: Stage 1 &amp; Stage 2 alternatives</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-19" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-19" />
+    <meta property="og:title" content="L2 Roadmap: Stage 1 &amp; Stage 2 alternatives" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-19: L2 Roadmap: Stage 1 &amp; Stage 2 alternatives</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-12-03T00:00:00.000Z">2020-12-03</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-19"
+              >https://adr.decentraland.org/adr/ADR-19</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-19-l2-roadmap-stage-1-stage-2-alternatives.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-19-l2-roadmap-stage-1-stage-2-alternatives.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-19-l2-roadmap-stage-1-stage-2-alternatives.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="objetive" class="anchor" aria-hidden="true" href="#objetive"></a>Objetive</h2>
+    <p>
+      Define the best strategy to have collections v2 in a l2 lowering the risk and time to market
+      while increasing the value for users.
+    </p>
+    <h2>
+      <a
+        id="alt-a-collections-v2-in-world-primary-sales-marketplace-secondary-sales-divided-ui"
+        class="anchor"
+        aria-hidden="true"
+        href="#alt-a-collections-v2-in-world-primary-sales-marketplace-secondary-sales-divided-ui"
+      ></a
+      >Alt A: Collections v2 In-world Primary sales &amp; Marketplace Secondary Sales: Divided UI
+    </h2>
+    <h3><a id="stage-1" class="anchor" aria-hidden="true" href="#stage-1"></a>Stage 1 🔶</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create collections v2 by paying X MANA by using the builder.</p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform primary sales of collections v2 items in-world (Explorer)
+        </p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform secondary sales of collections v2 items in the marketplace.
+          <b>These items will appear in a different section than the L1 items (UI).</b>
+        </p>
+      </li>
+      <li><p>Users will be able to deposit MANA from L1 to L2 by using the marketplace.</p></li>
+      <li>
+        <p>Committee members will be able to approve/reject collections by using the builder</p>
+      </li>
+    </ul>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Pages: 1 -->
+<svg width="441pt" height="206pt"
+ viewBox="0.00 0.00 441.13 206.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-202 437.13,-202 437.13,4 -4,4"/>
+<!-- users -->
+<g id="node1" class="node">
+<title>users</title>
+<path fill="none" stroke="black" d="M42,-170C42,-170 12,-170 12,-170 6,-170 0,-164 0,-158 0,-158 0,-146 0,-146 0,-140 6,-134 12,-134 12,-134 42,-134 42,-134 48,-134 54,-140 54,-146 54,-146 54,-158 54,-158 54,-164 48,-170 42,-170"/>
+<text text-anchor="middle" x="27" y="-149" font-family="arial" font-size="10.00">users</text>
+</g>
+<!-- explorer -->
+<g id="node2" class="node">
+<title>explorer</title>
+<path fill="none" stroke="black" d="M250.83,-198C250.83,-198 220.83,-198 220.83,-198 214.83,-198 208.83,-192 208.83,-186 208.83,-186 208.83,-174 208.83,-174 208.83,-168 214.83,-162 220.83,-162 220.83,-162 250.83,-162 250.83,-162 256.83,-162 262.83,-168 262.83,-174 262.83,-174 262.83,-186 262.83,-186 262.83,-192 256.83,-198 250.83,-198"/>
+<text text-anchor="middle" x="235.83" y="-177" font-family="arial" font-size="10.00">explorer</text>
+</g>
+<!-- users&#45;&gt;explorer -->
+<g id="edge1" class="edge">
+<title>users&#45;&gt;explorer</title>
+<path fill="none" stroke="orange" d="M54.06,-169.59C59.75,-172.62 65.9,-175.33 72,-177 113.83,-188.47 164.01,-187.27 197.5,-184.47"/>
+<polygon fill="orange" stroke="orange" points="197.47,-187.98 207.1,-183.57 196.82,-181.01 197.47,-187.98"/>
+<text text-anchor="middle" x="127.3" y="-189" font-family="arial" font-size="10.00" fill="orange">Perform primary sales</text>
+</g>
+<!-- users&#45;&gt;explorer -->
+<!-- marketplace -->
+<g id="node3" class="node">
+<title>marketplace</title>
+<path fill="none" stroke="black" d="M259.3,-144C259.3,-144 212.37,-144 212.37,-144 206.37,-144 200.37,-138 200.37,-132 200.37,-132 200.37,-120 200.37,-120 200.37,-114 206.37,-108 212.37,-108 212.37,-108 259.3,-108 259.3,-108 265.3,-108 271.3,-114 271.3,-120 271.3,-120 271.3,-132 271.3,-132 271.3,-138 265.3,-144 259.3,-144"/>
+<text text-anchor="middle" x="235.83" y="-123" font-family="arial" font-size="10.00">marketplace</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge2" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="orange" d="M54.35,-143.98C60.12,-142.46 66.23,-141.03 72,-140 110.94,-133.07 155.75,-129.54 188.49,-127.76"/>
+<polygon fill="orange" stroke="orange" points="188.65,-131.25 198.46,-127.25 188.3,-124.26 188.65,-131.25"/>
+<text text-anchor="middle" x="127.3" y="-143" font-family="arial" font-size="10.00" fill="orange">Perform secondary sales</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<!-- collections -->
+<g id="node4" class="node">
+<title>collections</title>
+<path fill="none" stroke="black" d="M420.97,-103C420.97,-103 382.59,-103 382.59,-103 376.59,-103 370.59,-97 370.59,-91 370.59,-91 370.59,-79 370.59,-79 370.59,-73 376.59,-67 382.59,-67 382.59,-67 420.97,-67 420.97,-67 426.97,-67 432.97,-73 432.97,-79 432.97,-79 432.97,-91 432.97,-91 432.97,-97 426.97,-103 420.97,-103"/>
+<text text-anchor="middle" x="401.78" y="-82" font-family="arial" font-size="10.00">collections</text>
+</g>
+<!-- explorer&#45;&gt;collections -->
+<g id="edge3" class="edge">
+<title>explorer&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M262.99,-166.98C286.71,-154.94 322.46,-136.2 352.44,-118 356.76,-115.38 361.22,-112.53 365.61,-109.64"/>
+<polygon fill="orange" stroke="orange" points="367.41,-112.65 373.77,-104.17 363.51,-106.84 367.41,-112.65"/>
+</g>
+<!-- marketplace&#45;&gt;collections -->
+<g id="edge4" class="edge">
+<title>marketplace&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M271.6,-117.3C297.18,-110.91 332.06,-102.19 359.13,-95.42"/>
+<polygon fill="orange" stroke="orange" points="359.88,-98.84 368.73,-93.01 358.18,-92.05 359.88,-98.84"/>
+</g>
+<!-- creators -->
+<g id="node5" class="node">
+<title>creators</title>
+<path fill="none" stroke="black" d="M250.83,-90C250.83,-90 220.83,-90 220.83,-90 214.83,-90 208.83,-84 208.83,-78 208.83,-78 208.83,-66 208.83,-66 208.83,-60 214.83,-54 220.83,-54 220.83,-54 250.83,-54 250.83,-54 256.83,-54 262.83,-60 262.83,-66 262.83,-66 262.83,-78 262.83,-78 262.83,-84 256.83,-90 250.83,-90"/>
+<text text-anchor="middle" x="235.83" y="-69" font-family="arial" font-size="10.00">creators</text>
+</g>
+<!-- creators&#45;&gt;collections -->
+<g id="edge5" class="edge">
+<title>creators&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M263.18,-74.09C288.99,-76.14 328.73,-79.29 358.88,-81.68"/>
+<polygon fill="orange" stroke="orange" points="358.57,-85.16 368.82,-82.47 359.12,-78.19 358.57,-85.16"/>
+<text text-anchor="middle" x="320.75" y="-84" font-family="arial" font-size="10.00" fill="orange">create</text>
+</g>
+<!-- commiteee -->
+<g id="node6" class="node">
+<title>commiteee</title>
+<path fill="none" stroke="black" d="M256.24,-36C256.24,-36 215.43,-36 215.43,-36 209.43,-36 203.43,-30 203.43,-24 203.43,-24 203.43,-12 203.43,-12 203.43,-6 209.43,0 215.43,0 215.43,0 256.24,0 256.24,0 262.24,0 268.24,-6 268.24,-12 268.24,-12 268.24,-24 268.24,-24 268.24,-30 262.24,-36 256.24,-36"/>
+<text text-anchor="middle" x="235.83" y="-15" font-family="arial" font-size="10.00">commiteee</text>
+</g>
+<!-- commiteee&#45;&gt;collections -->
+<g id="edge6" class="edge">
+<title>commiteee&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M268.67,-28.33C292.13,-36.24 324.66,-47.83 352.44,-60 354.88,-61.07 357.38,-62.21 359.88,-63.39"/>
+<polygon fill="orange" stroke="orange" points="358.24,-66.48 368.76,-67.73 361.31,-60.19 358.24,-66.48"/>
+<text text-anchor="middle" x="320.75" y="-63" font-family="arial" font-size="10.00" fill="orange">approve/reject</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h3><a id="stage-2" class="anchor" aria-hidden="true" href="#stage-2"></a>Stage 2 🔷</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create/manage stores for collections v2 by using the builder.</p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform primary sales of collections v2 items in the marketplace.
+          <b>These items will appear along with the L1 items (UI).</b>
+        </p>
+      </li>
+      <li><p>Users will be able to filter by stores in the marketplace.</p></li>
+      <li><p>Users will be able to perform bids of collections v2 items in the marketplace.</p></li>
+    </ul>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Pages: 1 -->
+<svg width="441pt" height="247pt"
+ viewBox="0.00 0.00 441.13 247.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 243)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-243 437.13,-243 437.13,4 -4,4"/>
+<!-- users -->
+<g id="node1" class="node">
+<title>users</title>
+<path fill="none" stroke="black" d="M42,-178C42,-178 12,-178 12,-178 6,-178 0,-172 0,-166 0,-166 0,-154 0,-154 0,-148 6,-142 12,-142 12,-142 42,-142 42,-142 48,-142 54,-148 54,-154 54,-154 54,-166 54,-166 54,-172 48,-178 42,-178"/>
+<text text-anchor="middle" x="27" y="-157" font-family="arial" font-size="10.00">users</text>
+</g>
+<!-- explorer -->
+<g id="node2" class="node">
+<title>explorer</title>
+<path fill="none" stroke="black" d="M250.83,-223C250.83,-223 220.83,-223 220.83,-223 214.83,-223 208.83,-217 208.83,-211 208.83,-211 208.83,-199 208.83,-199 208.83,-193 214.83,-187 220.83,-187 220.83,-187 250.83,-187 250.83,-187 256.83,-187 262.83,-193 262.83,-199 262.83,-199 262.83,-211 262.83,-211 262.83,-217 256.83,-223 250.83,-223"/>
+<text text-anchor="middle" x="235.83" y="-202" font-family="arial" font-size="10.00">explorer</text>
+</g>
+<!-- users&#45;&gt;explorer -->
+<g id="edge1" class="edge">
+<title>users&#45;&gt;explorer</title>
+<path fill="none" stroke="orange" d="M36.7,-178.31C44.07,-191.47 55.99,-208.22 72,-216 111.61,-235.25 163.15,-227.07 197.53,-217.67"/>
+<polygon fill="orange" stroke="orange" points="198.41,-221.06 207.03,-214.9 196.45,-214.34 198.41,-221.06"/>
+<text text-anchor="middle" x="127.3" y="-230" font-family="arial" font-size="10.00" fill="orange">Perform primary sales</text>
+</g>
+<!-- users&#45;&gt;explorer -->
+<!-- marketplace -->
+<g id="node3" class="node">
+<title>marketplace</title>
+<path fill="none" stroke="black" d="M259.3,-144C259.3,-144 212.37,-144 212.37,-144 206.37,-144 200.37,-138 200.37,-132 200.37,-132 200.37,-120 200.37,-120 200.37,-114 206.37,-108 212.37,-108 212.37,-108 259.3,-108 259.3,-108 265.3,-108 271.3,-114 271.3,-120 271.3,-120 271.3,-132 271.3,-132 271.3,-138 265.3,-144 259.3,-144"/>
+<text text-anchor="middle" x="235.83" y="-123" font-family="arial" font-size="10.00">marketplace</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge2" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="blue" d="M54.29,-163.18C85.53,-166.08 138.91,-168.26 182.6,-156 188.06,-154.47 193.55,-152.24 198.82,-149.68"/>
+<polygon fill="blue" stroke="blue" points="200.1,-152.96 207.26,-145.15 196.79,-146.79 200.1,-152.96"/>
+<text text-anchor="middle" x="127.3" y="-168" font-family="arial" font-size="10.00" fill="blue">Perform primary sales</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge3" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="orange" d="M54.05,-147.15C59.84,-144.75 66.03,-142.52 72,-141 110.63,-131.15 155.89,-127.59 188.87,-126.39"/>
+<polygon fill="orange" stroke="orange" points="188.59,-129.9 198.48,-126.1 188.38,-122.9 188.59,-129.9"/>
+<text text-anchor="middle" x="127.3" y="-144" font-family="arial" font-size="10.00" fill="orange">Perform secondary sales</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge4" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="blue" d="M38.49,-141.61C46.15,-130.18 57.67,-116.48 72,-110 108.98,-93.28 155.39,-100.21 189.19,-109.59"/>
+<polygon fill="blue" stroke="blue" points="188.11,-112.92 198.69,-112.41 190.1,-106.21 188.11,-112.92"/>
+<text text-anchor="middle" x="127.3" y="-113" font-family="arial" font-size="10.00" fill="blue">Bid</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<!-- collections -->
+<g id="node4" class="node">
+<title>collections</title>
+<path fill="none" stroke="black" d="M420.97,-116C420.97,-116 382.59,-116 382.59,-116 376.59,-116 370.59,-110 370.59,-104 370.59,-104 370.59,-92 370.59,-92 370.59,-86 376.59,-80 382.59,-80 382.59,-80 420.97,-80 420.97,-80 426.97,-80 432.97,-86 432.97,-92 432.97,-92 432.97,-104 432.97,-104 432.97,-110 426.97,-116 420.97,-116"/>
+<text text-anchor="middle" x="401.78" y="-95" font-family="arial" font-size="10.00">collections</text>
+</g>
+<!-- explorer&#45;&gt;collections -->
+<g id="edge5" class="edge">
+<title>explorer&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M263.18,-187.81C290.21,-170.16 332.53,-142.54 363.1,-122.59"/>
+<polygon fill="orange" stroke="orange" points="364.85,-125.63 371.32,-117.23 361.03,-119.77 364.85,-125.63"/>
+</g>
+<!-- marketplace&#45;&gt;collections -->
+<g id="edge6" class="edge">
+<title>marketplace&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M271.6,-120.06C297.18,-115.69 332.06,-109.74 359.13,-105.11"/>
+<polygon fill="orange" stroke="orange" points="359.44,-108.61 368.71,-103.48 358.26,-101.71 359.44,-108.61"/>
+</g>
+<!-- creators -->
+<g id="node5" class="node">
+<title>creators</title>
+<path fill="none" stroke="black" d="M42,-66C42,-66 12,-66 12,-66 6,-66 0,-60 0,-54 0,-54 0,-42 0,-42 0,-36 6,-30 12,-30 12,-30 42,-30 42,-30 48,-30 54,-36 54,-42 54,-42 54,-54 54,-54 54,-60 48,-66 42,-66"/>
+<text text-anchor="middle" x="27" y="-45" font-family="arial" font-size="10.00">creators</text>
+</g>
+<!-- stores -->
+<g id="node6" class="node">
+<title>stores</title>
+<path fill="none" stroke="black" d="M250.83,-90C250.83,-90 220.83,-90 220.83,-90 214.83,-90 208.83,-84 208.83,-78 208.83,-78 208.83,-66 208.83,-66 208.83,-60 214.83,-54 220.83,-54 220.83,-54 250.83,-54 250.83,-54 256.83,-54 262.83,-60 262.83,-66 262.83,-66 262.83,-78 262.83,-78 262.83,-84 256.83,-90 250.83,-90"/>
+<text text-anchor="middle" x="235.83" y="-69" font-family="arial" font-size="10.00">stores</text>
+</g>
+<!-- creators&#45;&gt;stores -->
+<g id="edge7" class="edge">
+<title>creators&#45;&gt;stores</title>
+<path fill="none" stroke="blue" d="M54.34,-44.96C85.39,-42.1 138.37,-39.54 182.6,-49 187.64,-50.08 192.79,-51.67 197.8,-53.52"/>
+<polygon fill="blue" stroke="blue" points="196.45,-56.75 207.03,-57.31 199.11,-50.27 196.45,-56.75"/>
+<text text-anchor="middle" x="127.3" y="-52" font-family="arial" font-size="10.00" fill="blue">create</text>
+</g>
+<!-- stores&#45;&gt;collections -->
+<g id="edge8" class="edge">
+<title>stores&#45;&gt;collections</title>
+<path fill="none" stroke="blue" d="M263.18,-76.18C289.1,-80.29 329.08,-86.63 359.28,-91.42"/>
+<polygon fill="blue" stroke="blue" points="358.4,-94.82 368.83,-92.93 359.5,-87.91 358.4,-94.82"/>
+<text text-anchor="middle" x="320.75" y="-93" font-family="arial" font-size="10.00" fill="blue">has</text>
+</g>
+<!-- commiteee -->
+<g id="node7" class="node">
+<title>commiteee</title>
+<path fill="none" stroke="black" d="M256.24,-36C256.24,-36 215.43,-36 215.43,-36 209.43,-36 203.43,-30 203.43,-24 203.43,-24 203.43,-12 203.43,-12 203.43,-6 209.43,0 215.43,0 215.43,0 256.24,0 256.24,0 262.24,0 268.24,-6 268.24,-12 268.24,-12 268.24,-24 268.24,-24 268.24,-30 262.24,-36 256.24,-36"/>
+<text text-anchor="middle" x="235.83" y="-15" font-family="arial" font-size="10.00">commiteee</text>
+</g>
+<!-- commiteee&#45;&gt;collections -->
+<g id="edge9" class="edge">
+<title>commiteee&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M268.64,-28.39C292.38,-36.67 325.27,-49.3 352.44,-64 357.5,-66.74 362.66,-69.91 367.64,-73.19"/>
+<polygon fill="orange" stroke="orange" points="365.43,-75.92 375.66,-78.69 369.39,-70.15 365.43,-75.92"/>
+<text text-anchor="middle" x="320.75" y="-67" font-family="arial" font-size="10.00" fill="orange">approve/reject</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h2>
+      <a
+        id="alt-b-collections-v2-in-world-primary-sales-marketplace-secondary-sales-joined-ui"
+        class="anchor"
+        aria-hidden="true"
+        href="#alt-b-collections-v2-in-world-primary-sales-marketplace-secondary-sales-joined-ui"
+      ></a
+      >Alt B: Collections v2 In-world Primary sales &amp; Marketplace Secondary Sales: Joined UI
+    </h2>
+    <h3><a id="stage-1" class="anchor" aria-hidden="true" href="#stage-1"></a>Stage 1 🔶</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create collections v2 by paying X MANA by using the builder.</p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform primary sales of collections v2 items in-world (Explorer)
+        </p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform secondary sales of collections v2 items in the marketplace.
+          <b>These items will appear along with the L1 items (UI).</b>
+        </p>
+      </li>
+      <li><p>Users will be able to deposit MANA from L1 to L2 by using the marketplace.</p></li>
+      <li>
+        <p>Committee members will be able to approve/reject collections by using the builder</p>
+      </li>
+    </ul>
+    <h3><a id="stage-2" class="anchor" aria-hidden="true" href="#stage-2"></a>Stage 2 🔷</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create/manage stores for collections v2 by using the builder.</p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform primary sales of collections v2 items in the marketplace.
+        </p>
+      </li>
+      <li><p>Users will be able to filter by stores in the marketplace.</p></li>
+      <li><p>Users will be able to perform bids of collections v2 items in the marketplace.</p></li>
+    </ul>
+    <p><em>Graph is the same as ALT A</em></p>
+    <h2>
+      <a
+        id="alt-c-collections-v2-primary-secondary-sales-in-the-marketplace."
+        class="anchor"
+        aria-hidden="true"
+        href="#alt-c-collections-v2-primary-secondary-sales-in-the-marketplace."
+      ></a
+      >Alt C: Collections v2 Primary &amp; Secondary Sales in the marketplace.
+    </h2>
+    <h3><a id="stage-1" class="anchor" aria-hidden="true" href="#stage-1"></a>Stage 1 🔶</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create collections v2 by paying X MANA by using the builder.</p>
+      </li>
+      <li>
+        <p>
+          Users will be able to perform primary and secondary sales of collections v2 items in the
+          marketplace.
+        </p>
+      </li>
+      <li><p>Users will be able to deposit MANA from L1 to L2 by using the marketplace.</p></li>
+      <li>
+        <p>Committee members will be able to approve/reject collections by using the builder</p>
+      </li>
+    </ul>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Pages: 1 -->
+<svg width="412pt" height="158pt"
+ viewBox="0.00 0.00 411.65 158.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 154)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-154 407.65,-154 407.65,4 -4,4"/>
+<!-- users -->
+<g id="node1" class="node">
+<title>users</title>
+<path fill="none" stroke="black" d="M42,-144C42,-144 12,-144 12,-144 6,-144 0,-138 0,-132 0,-132 0,-120 0,-120 0,-114 6,-108 12,-108 12,-108 42,-108 42,-108 48,-108 54,-114 54,-120 54,-120 54,-132 54,-132 54,-138 48,-144 42,-144"/>
+<text text-anchor="middle" x="27" y="-123" font-family="arial" font-size="10.00">users</text>
+</g>
+<!-- marketplace -->
+<g id="node2" class="node">
+<title>marketplace</title>
+<path fill="none" stroke="black" d="M229.83,-144C229.83,-144 182.89,-144 182.89,-144 176.89,-144 170.89,-138 170.89,-132 170.89,-132 170.89,-120 170.89,-120 170.89,-114 176.89,-108 182.89,-108 182.89,-108 229.83,-108 229.83,-108 235.83,-108 241.83,-114 241.83,-120 241.83,-120 241.83,-132 241.83,-132 241.83,-138 235.83,-144 229.83,-144"/>
+<text text-anchor="middle" x="206.36" y="-123" font-family="arial" font-size="10.00">marketplace</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge1" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="orange" d="M54.17,-126C81.75,-126 125.75,-126 159.19,-126"/>
+<polygon fill="orange" stroke="orange" points="159.02,-129.5 169.01,-126 159.01,-122.5 159.02,-129.5"/>
+<text text-anchor="middle" x="112.56" y="-141" font-family="arial" font-size="10.00" fill="orange">Perform primary &amp;</text>
+<text text-anchor="middle" x="112.56" y="-129" font-family="arial" font-size="10.00" fill="orange"> secondary sales</text>
+</g>
+<!-- collections -->
+<g id="node3" class="node">
+<title>collections</title>
+<path fill="none" stroke="black" d="M391.49,-90C391.49,-90 353.11,-90 353.11,-90 347.11,-90 341.11,-84 341.11,-78 341.11,-78 341.11,-66 341.11,-66 341.11,-60 347.11,-54 353.11,-54 353.11,-54 391.49,-54 391.49,-54 397.49,-54 403.49,-60 403.49,-66 403.49,-66 403.49,-78 403.49,-78 403.49,-84 397.49,-90 391.49,-90"/>
+<text text-anchor="middle" x="372.3" y="-69" font-family="arial" font-size="10.00">collections</text>
+</g>
+<!-- marketplace&#45;&gt;collections -->
+<g id="edge2" class="edge">
+<title>marketplace&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M242.27,-114.54C265.21,-107.01 295.87,-96.93 322.96,-88 325.19,-87.26 327.48,-86.51 329.79,-85.75"/>
+<polygon fill="orange" stroke="orange" points="330.78,-89.1 339.18,-82.64 328.59,-82.46 330.78,-89.1"/>
+</g>
+<!-- creators -->
+<g id="node4" class="node">
+<title>creators</title>
+<path fill="none" stroke="black" d="M221.36,-90C221.36,-90 191.36,-90 191.36,-90 185.36,-90 179.36,-84 179.36,-78 179.36,-78 179.36,-66 179.36,-66 179.36,-60 185.36,-54 191.36,-54 191.36,-54 221.36,-54 221.36,-54 227.36,-54 233.36,-60 233.36,-66 233.36,-66 233.36,-78 233.36,-78 233.36,-84 227.36,-90 221.36,-90"/>
+<text text-anchor="middle" x="206.36" y="-69" font-family="arial" font-size="10.00">creators</text>
+</g>
+<!-- creators&#45;&gt;collections -->
+<g id="edge3" class="edge">
+<title>creators&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M233.7,-72C259.51,-72 299.25,-72 329.4,-72"/>
+<polygon fill="orange" stroke="orange" points="329.33,-75.5 339.33,-72 329.33,-68.5 329.33,-75.5"/>
+<text text-anchor="middle" x="291.28" y="-75" font-family="arial" font-size="10.00" fill="orange">create</text>
+</g>
+<!-- commiteee -->
+<g id="node5" class="node">
+<title>commiteee</title>
+<path fill="none" stroke="black" d="M226.76,-36C226.76,-36 185.95,-36 185.95,-36 179.95,-36 173.95,-30 173.95,-24 173.95,-24 173.95,-12 173.95,-12 173.95,-6 179.95,0 185.95,0 185.95,0 226.76,0 226.76,0 232.76,0 238.76,-6 238.76,-12 238.76,-12 238.76,-24 238.76,-24 238.76,-30 232.76,-36 226.76,-36"/>
+<text text-anchor="middle" x="206.36" y="-15" font-family="arial" font-size="10.00">commiteee</text>
+</g>
+<!-- commiteee&#45;&gt;collections -->
+<g id="edge4" class="edge">
+<title>commiteee&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M239.26,-28.47C262.47,-36.09 294.67,-46.67 322.96,-56 325.19,-56.74 327.48,-57.49 329.79,-58.25"/>
+<polygon fill="orange" stroke="orange" points="328.59,-61.54 339.18,-61.36 330.78,-54.9 328.59,-61.54"/>
+<text text-anchor="middle" x="291.28" y="-59" font-family="arial" font-size="10.00" fill="orange">approve/reject</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h3><a id="stage-2" class="anchor" aria-hidden="true" href="#stage-2"></a>Stage 2 🔷</h3>
+    <ul>
+      <li>
+        <p>Users will be able to create/manage stores for collections v2 by using the builder.</p>
+      </li>
+      <li><p>Users will be able to filter by stores in the marketplace.</p></li>
+      <li><p>Users will be able to perform bids of collections v2 items in the marketplace.</p></li>
+    </ul>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Pages: 1 -->
+<svg width="412pt" height="166pt"
+ viewBox="0.00 0.00 411.65 166.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 162)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-162 407.65,-162 407.65,4 -4,4"/>
+<!-- users -->
+<g id="node1" class="node">
+<title>users</title>
+<path fill="none" stroke="black" d="M42,-156C42,-156 12,-156 12,-156 6,-156 0,-150 0,-144 0,-144 0,-132 0,-132 0,-126 6,-120 12,-120 12,-120 42,-120 42,-120 48,-120 54,-126 54,-132 54,-132 54,-144 54,-144 54,-150 48,-156 42,-156"/>
+<text text-anchor="middle" x="27" y="-135" font-family="arial" font-size="10.00">users</text>
+</g>
+<!-- marketplace -->
+<g id="node2" class="node">
+<title>marketplace</title>
+<path fill="none" stroke="black" d="M229.83,-144C229.83,-144 182.89,-144 182.89,-144 176.89,-144 170.89,-138 170.89,-132 170.89,-132 170.89,-120 170.89,-120 170.89,-114 176.89,-108 182.89,-108 182.89,-108 229.83,-108 229.83,-108 235.83,-108 241.83,-114 241.83,-120 241.83,-120 241.83,-132 241.83,-132 241.83,-138 235.83,-144 229.83,-144"/>
+<text text-anchor="middle" x="206.36" y="-123" font-family="arial" font-size="10.00">marketplace</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge1" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="orange" d="M54.17,-136.23C81.75,-134.36 125.75,-131.39 159.19,-129.12"/>
+<polygon fill="orange" stroke="orange" points="159.28,-132.63 169.02,-128.46 158.8,-125.64 159.28,-132.63"/>
+<text text-anchor="middle" x="112.56" y="-149" font-family="arial" font-size="10.00" fill="orange">Perform primary &amp;</text>
+<text text-anchor="middle" x="112.56" y="-137" font-family="arial" font-size="10.00" fill="orange"> secondary sales</text>
+</g>
+<!-- users&#45;&gt;marketplace -->
+<g id="edge2" class="edge">
+<title>users&#45;&gt;marketplace</title>
+<path fill="none" stroke="blue" d="M54.11,-121.03C59.79,-118.12 65.93,-115.55 72,-114 100.55,-106.72 133.52,-109.59 159.53,-114.34"/>
+<polygon fill="blue" stroke="blue" points="158.61,-117.73 169.1,-116.26 159.98,-110.86 158.61,-117.73"/>
+<text text-anchor="middle" x="112.56" y="-117" font-family="arial" font-size="10.00" fill="blue">Bid</text>
+</g>
+<!-- collections -->
+<g id="node3" class="node">
+<title>collections</title>
+<path fill="none" stroke="black" d="M391.49,-90C391.49,-90 353.11,-90 353.11,-90 347.11,-90 341.11,-84 341.11,-78 341.11,-78 341.11,-66 341.11,-66 341.11,-60 347.11,-54 353.11,-54 353.11,-54 391.49,-54 391.49,-54 397.49,-54 403.49,-60 403.49,-66 403.49,-66 403.49,-78 403.49,-78 403.49,-84 397.49,-90 391.49,-90"/>
+<text text-anchor="middle" x="372.3" y="-69" font-family="arial" font-size="10.00">collections</text>
+</g>
+<!-- marketplace&#45;&gt;collections -->
+<g id="edge3" class="edge">
+<title>marketplace&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M242.27,-114.54C265.21,-107.01 295.87,-96.93 322.96,-88 325.19,-87.26 327.48,-86.51 329.79,-85.75"/>
+<polygon fill="orange" stroke="orange" points="330.78,-89.1 339.18,-82.64 328.59,-82.46 330.78,-89.1"/>
+</g>
+<!-- creators -->
+<g id="node4" class="node">
+<title>creators</title>
+<path fill="none" stroke="black" d="M42,-90C42,-90 12,-90 12,-90 6,-90 0,-84 0,-78 0,-78 0,-66 0,-66 0,-60 6,-54 12,-54 12,-54 42,-54 42,-54 48,-54 54,-60 54,-66 54,-66 54,-78 54,-78 54,-84 48,-90 42,-90"/>
+<text text-anchor="middle" x="27" y="-69" font-family="arial" font-size="10.00">creators</text>
+</g>
+<!-- stores -->
+<g id="node5" class="node">
+<title>stores</title>
+<path fill="none" stroke="black" d="M221.36,-90C221.36,-90 191.36,-90 191.36,-90 185.36,-90 179.36,-84 179.36,-78 179.36,-78 179.36,-66 179.36,-66 179.36,-60 185.36,-54 191.36,-54 191.36,-54 221.36,-54 221.36,-54 227.36,-54 233.36,-60 233.36,-66 233.36,-66 233.36,-78 233.36,-78 233.36,-84 227.36,-90 221.36,-90"/>
+<text text-anchor="middle" x="206.36" y="-69" font-family="arial" font-size="10.00">stores</text>
+</g>
+<!-- creators&#45;&gt;stores -->
+<g id="edge4" class="edge">
+<title>creators&#45;&gt;stores</title>
+<path fill="none" stroke="blue" d="M54.17,-72C84.17,-72 133.57,-72 167.7,-72"/>
+<polygon fill="blue" stroke="blue" points="167.57,-75.5 177.57,-72 167.57,-68.5 167.57,-75.5"/>
+<text text-anchor="middle" x="112.56" y="-75" font-family="arial" font-size="10.00" fill="blue">create</text>
+</g>
+<!-- stores&#45;&gt;collections -->
+<g id="edge5" class="edge">
+<title>stores&#45;&gt;collections</title>
+<path fill="none" stroke="blue" d="M233.7,-72C259.51,-72 299.25,-72 329.4,-72"/>
+<polygon fill="blue" stroke="blue" points="329.33,-75.5 339.33,-72 329.33,-68.5 329.33,-75.5"/>
+<text text-anchor="middle" x="291.28" y="-75" font-family="arial" font-size="10.00" fill="blue">has</text>
+</g>
+<!-- commiteee -->
+<g id="node6" class="node">
+<title>commiteee</title>
+<path fill="none" stroke="black" d="M226.76,-36C226.76,-36 185.95,-36 185.95,-36 179.95,-36 173.95,-30 173.95,-24 173.95,-24 173.95,-12 173.95,-12 173.95,-6 179.95,0 185.95,0 185.95,0 226.76,0 226.76,0 232.76,0 238.76,-6 238.76,-12 238.76,-12 238.76,-24 238.76,-24 238.76,-30 232.76,-36 226.76,-36"/>
+<text text-anchor="middle" x="206.36" y="-15" font-family="arial" font-size="10.00">commiteee</text>
+</g>
+<!-- commiteee&#45;&gt;collections -->
+<g id="edge6" class="edge">
+<title>commiteee&#45;&gt;collections</title>
+<path fill="none" stroke="orange" d="M239.26,-28.47C262.47,-36.09 294.67,-46.67 322.96,-56 325.19,-56.74 327.48,-57.49 329.79,-58.25"/>
+<polygon fill="orange" stroke="orange" points="328.59,-61.54 339.18,-61.36 330.78,-54.9 328.59,-61.54"/>
+<text text-anchor="middle" x="291.28" y="-59" font-family="arial" font-size="10.00" fill="orange">approve/reject</text>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision outcome
+    </h2>
+    <h3><a id="alt-a" class="anchor" aria-hidden="true" href="#alt-a"></a>Alt A</h3>
+    <h4><a id="pros" class="anchor" aria-hidden="true" href="#pros"></a>Pros</h4>
+    <ul>
+      <li>
+        <p>
+          Lower time to market: As long as we can use the current marketplace design with a fewer
+          changes, this alternative has less work for the Dapps team.
+        </p>
+      </li>
+      <li><p>Users are used to performing primary sales in-world (previous license events).</p></li>
+    </ul>
+    <h4><a id="cons" class="anchor" aria-hidden="true" href="#cons"></a>Cons</h4>
+    <ul>
+      <li>
+        The content team should create a scene/tutorial about how to perform primary sales of
+        collection v2 items.
+      </li>
+    </ul>
+    <h3><a id="alt-b" class="anchor" aria-hidden="true" href="#alt-b"></a>Alt B ✅</h3>
+    <h4><a id="pros" class="anchor" aria-hidden="true" href="#pros"></a>Pros</h4>
+    <ul>
+      <li>Users are used to performing in-world primary sales (previous license events).</li>
+    </ul>
+    <h4><a id="cons" class="anchor" aria-hidden="true" href="#cons"></a>Cons</h4>
+    <ul>
+      <li>
+        <p>
+          Dapps we will need to create a server to connect different sources (subgraphs) to display
+          items from different layers altogether. This server will take ~4 weeks and it has
+          dependencies hard to control and/or estimate. E.g: Thegraph does not support Matic testnet
+          (Mumbai) and we need to host a node graph running it.
+        </p>
+      </li>
+      <li>
+        <p>
+          The content team should create a scene/tutorial about how to perform primary sales of
+          collection v2 items.
+        </p>
+      </li>
+    </ul>
+    <h3><a id="alt-c" class="anchor" aria-hidden="true" href="#alt-c"></a>Alt C</h3>
+    <h4><a id="pros" class="anchor" aria-hidden="true" href="#pros"></a>Pros</h4>
+    <ul>
+      <li>No big dependencies from other teams rather than the dApps team.</li>
+    </ul>
+    <h4><a id="cons" class="anchor" aria-hidden="true" href="#cons"></a>Cons</h4>
+    <ul>
+      <li>High effort and a long time to market.</li>
+    </ul>
+    <h2>
+      <a id="open-questions" class="anchor" aria-hidden="true" href="#open-questions"></a>Open
+      Questions
+    </h2>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li><p>Nacho Mazzara</p></li>
+      <li><p>Agustin Mendez</p></li>
+      <li><p>Agustin Ferreira</p></li>
+      <li><p>Esteban Ordano</p></li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

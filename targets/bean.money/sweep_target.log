@@ -1,0 +1,177 @@
+2026-10-13T04:10:19Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T04:10:19Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T04:10:19Z [INFO] Crawl scope anchored to authorized scope: bean.money
+2026-10-13T04:10:19Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T04:10:21Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bean.money/assets/services.txt
+2026-10-13T04:10:21Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T04:10:22Z [INFO] Seed https://bean.money resolved to https://bean.money/
+2026-10-13T04:10:23Z [INFO] Crawl scope (registered domains): bean.money
+2026-10-13T04:10:23Z [INFO] Crawling with katana (depth 5)
+2026-10-13T04:10:23Z [INFO] Verbose crawl of: https://bean.money/
+/root/jsintel/modules/crawler.sh: line 170: 2362680 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-13T04:14:53Z [INFO] Crawler saw 123 total URLs before asset filtering
+  crawled: https://bean.money/
+  crawled: https://bean.money/_next/static/css/a500431e6fee7e86.css
+  crawled: https://bean.money/_next/static/KmAtODt0P72h6kkxa-I_D/_middlewareManifest.js
+  crawled: https://bean.money/_next/static/css/af8ebfa3df151a54.css
+  crawled: https://bean.money/_next/static/KmAtODt0P72h6kkxa-I_D/_buildManifest.js
+  crawled: https://bean.money/_next/static/chunks/webpack-9b312e20a4e32339.js
+  crawled: https://bean.money/gtm.js
+  crawled: https://bean.money/_next/static/chunks/918-409673f92f5be0d5.js
+  crawled: https://bean.money/_next/static/chunks/pages/index-38ab300c1d8b7a59.js
+  crawled: https://bean.money/_next/static/chunks/main-7f8acbe569c9ddeb.js
+  crawled: https://bean.money/_next/static/chunks/polyfills-5cd94c89d3acac5f.js
+  crawled: https://bean.money/_next/static/chunks/framework-91d7f78b5b4003c8.js
+  crawled: https://bean.money/blog
+  crawled: https://bean.money/_next/static/KmAtODt0P72h6kkxa-I_D/_ssgManifest.js
+  crawled: https://bean.money/_next/static/chunks/pages/_app-f5db14abff66116b.js
+  crawled: https://app.bean.money
+  crawled: https://docs.bean.money/almanac
+  crawled: https://docs.bean.money/almanac/community/links
+  crawled: https://community.bean.money/recordings
+  crawled: https://docs.bean.money/almanac/disclosures
+  crawled: https://bean.money/learn
+  crawled: https://bean.money/_next/static/chunks/pages/_error-98fb76f73ec64460.js
+  crawled: https://app.bean.money/assets/index-CIiAaf19.css
+  crawled: https://app.bean.money/manifest.json
+  crawled: https://bean.money/_next/static/chunks/pages/blog-4754d0ac09d54995.js
+  crawled: https://bean.money/blog/beanstalk-the-road-ahead
+  crawled: https://bean.money/blog/bean-3crv-pool
+  crawled: https://bean.money/blog/earn-interest-from-beanstalk-just-the-basics
+  crawled: https://bean.money/blog/introducing-beanstalk
+  crawled: https://bean.money/blog/beanft-genesis-utility-structure-rarity
+  crawled: https://bean.money/blog/100-days-of-beanstalk
+  crawled: https://bean.money/blog/beanstalk-x-layer3-bounties
+  crawled: https://bean.money/blog/announcing-beanft-genesis-collection
+  crawled: https://bean.money/blog/spilling-the-beans-ch-1
+  crawled: https://bean.money/blog/bip-12-silo-generalization-i
+  crawled: https://bean.money/blog/beanft-winter-collection
+  crawled: https://bean.money/blog/beanstalk-website-settings-guide
+  crawled: https://bean.money/blog/beanstalk-6-month-roadmap
+  crawled: https://bean.money/blog/beanstalk-eip-2535
+  crawled: https://bean.money/blog/introducing-the-farmers-market
+  crawled: https://bean.money/blog/bi-weekly-bean-1
+  crawled: https://bean.money/blog/announcing-the-bean-lusd-curve-pool
+  crawled: https://bean.money/blog/omniscia-audit-of-beanstalk-completed
+  crawled: https://bean.money/blog/bi-weekly-bean-2
+  crawled: https://app.bean.money/assets/index-CF0HBzIe.js
+  crawled: https://bean.money/_next/static/chunks/pages/blog/%5Bid%5D-53a7c8dca9560118.js
+  crawled: https://bean.money/blog/bip-14-beanstalk-q2-2022-budget
+  crawled: https://bean.money/blog/bip-15-demand-for-soil-improvement
+  crawled: https://bean.money/blog/beanstalk-governance-exploit
+  crawled: https://bean.money/blog/bip-16-whitelist-bean-lusd-curve-pool
+  crawled: https://bean.money/blog/bi-weekly-bean-3
+  crawled: https://bean.money/blog/path-forward
+  crawled: https://bean.money/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js
+  crawled: https://bean.money/cdn-cgi/l/email-protection
+  crawled: https://bean.money/blog/bi-weekly-bean-4
+  crawled: https://bean.money/blog/path-forward-faq
+  crawled: https://bean.money/blog/thoughts-before-the-barn-raise
+  crawled: https://bean.money/blog/how-to-purchase-fertilizer
+  crawled: https://bean.money/blog/bank-runs-airplanes-and-beanstalk
+  crawled: https://bean.money/blog/a-farmers-guide-to-the-barn-raise
+  crawled: https://bean.money/blog/beanstalk-community-multisig
+  crawled: https://bean.money/blog/bi-weekly-bean-5
+  crawled: https://bean.money/blog/bi-weekly-bean-6
+  crawled: https://bean.money/cdn-cgi/scripts/5c5dd728/cloudflare-static/'+e.replace(/
+  crawled: https://bean.money/blog/water-clocks-and-the-beanstalk-helmsman
+  crawled: https://bean.money/blog/halborn-audit-of-beanstalk-completed
+  crawled: https://bean.money/blog/bi-weekly-bean-7
+  crawled: https://app.bean.money/assets/vendor-XUdZ_ekI.js
+  crawled: https://bean.money/blog/introducing-the-farmers-almanac
+  crawled: https://bean.money/blog/trail-of-bits-audit-of-beanstalk-completed
+  crawled: https://bean.money/blog/beanft-barn-raise-collection
+  crawled: https://bean.money/cdn-cgi/styles/cf.errors.ie.css
+  crawled: https://bean.money/blog/anticipated-replant-timeline
+  crawled: https://bean.money/cdn-cgi/styles/cf.errors.css
+  crawled: https://bean.money/blog/bip-21-proposal-announcement
+  crawled: https://bean.money/blog/beanstalk-one-year-anniversary
+  crawled: https://bean.money/blog/bi-weekly-bean-8
+  crawled: https://bean.money/blog/bip-22-23-beanstalk-q3-2022-budget
+  crawled: https://bean.money/blog/bi-weekly-bean-9
+  crawled: https://bean.money/blog/community-grant-program
+  crawled: https://bean.money/blog/bop-1-disclosures
+  crawled: https://bean.money/blog/bi-weekly-bean-10
+  crawled: https://bean.money/blog/bi-weekly-bean-11
+  crawled: https://bean.money/blog/bips-24-27-passed
+  crawled: https://bean.money/blog/bi-weekly-bean-12
+  crawled: https://docs.bean.money/almanac/farm/barn
+  crawled: https://bean.money/blog/bug-bounty-program
+  crawled: https://docs.bean.money/almanac/governance/beanstalk/bcm-process%5C
+  crawled: https://bean.money/blog/bi-weekly-bean-13
+  crawled: https://bean.money/blog/community-grant-program-q3-2022
+  crawled: https://bean.money/blog/a-framework-for-stablecoins
+  crawled: https://bean.money/blog/bi-weekly-bean-15
+  crawled: https://bean.money/blog/bip-29-pod-market-price-functions
+  crawled: https://docs.bean.money/almanac/governance/beanstalk
+  crawled: https://bean.money/blog/bi-weekly-bean-14
+  crawled: https://docs.bean.money/almanac/governance/proposals
+  crawled: https://bean.money/blog/bip-30-generalized-pipeline
+  crawled: https://bean.money/blog/bi-weekly-bean-16
+  crawled: https://bean.money/blog/bi-weekly-bean-17
+  crawled: https://docs.bean.money/almanac/governance/beanstalk/bcm-dashboard%5C
+  crawled: https://docs.bean.money/almanac/governance/beanstalk/bic-process%5C
+  crawled: https://bean.money/blog/bi-weekly-bean-18
+  crawled: https://bean.money/blog/beanstalk-farms-2022-roundup
+  crawled: https://docs.bean.money/almanac/community/community-grant-program%5C
+  crawled: https://analytics.bean.money/%5C
+  crawled: https://analytics.bean.money/
+  crawled: https://docs.bean.money/developers%5C
+  crawled: https://bean.money/bir-3
+  crawled: https://docs.bean.money/developers/overview/internal-balances%5C
+  crawled: https://docs.bean.money/farm/sun
+  crawled: https://bean.money/blog/bi-weekly-bean-19
+  crawled: https://bean.money/blog/bip-33-bf-h1-2023-budget
+  crawled: https://bean.money/blog/markets-on-beanstalk
+  crawled: https://bean.money/blog/how-beanstalk-tackles-the-stablecoin-trilemma
+  crawled: https://bean.money/blog/beanonomics-bean-flows-in-the-peg-mechanism-dao
+  crawled: https://community.bean.money/roadmap%5C
+  crawled: https://bean.money/blog/counting-beans
+  crawled: https://bean.money/blog/mayflower-update
+  crawled: https://community.bean.money/roadmap
+  crawled: https://docs.bean.money/almanac/farm/silo%5C
+  crawled: https://docs.bean.money/almanac/introduction/how-beanstalk-works%5C
+  crawled: https://docs.bean.money/almanac/guides/field/harvest%5C
+  crawled: https://docs.bean.money/almanac/farm/field%5C
+2026-10-13T04:14:53Z [INFO] Crawler discovered 27 candidate assets
+2026-10-13T04:14:54Z [INFO] Classified 44 assets
+2026-10-13T04:15:00Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bean.money/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T04:15:25Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports
+2026-10-13T04:27:31Z [INFO] Discovery round 1: fetched 76 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T04:27:54Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports
+2026-10-13T04:40:09Z [INFO] Discovery round 2: fetched 64 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T04:40:52Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports
+2026-10-13T04:52:03Z [INFO] Discovery round 3: fetched 80 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T04:53:19Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports
+2026-10-13T04:53:19Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T04:53:19Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T04:53:23Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bean.money)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bean.money [scope=['bean.money']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/graphql.txt for graphql
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+WARNING Candidate cap 20000 reached; spread across 12 host(s)
+INFO Read 9397 finding(s); 588 in-scope path(s); 20000 candidate(s); 20000 request(s); 1398 interesting; 3174 error(s).
+INFO   api        3800 candidate(s)
+INFO   directory  14700 candidate(s)
+INFO   parameter  1500 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports/fuzz.json
+2026-10-13T05:34:28Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bean.money/reports/fuzz.json
+2026-10-13T05:34:28Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bean.money)
+{"pages_probed": 2, "forms_found": 2, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 4, "hosts_critical_high": 3, "top_host": "app.bean.money", "top_score": 1672}
+2026-10-13T05:34:38Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bean.money/reports (see triage.html)

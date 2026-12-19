@@ -1,0 +1,75 @@
+[
+  {
+    "host": "bsctest-ud9d0xymp50jei4b.tranchess.com",
+    "risk_score": 1579,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1579,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "high": 3,
+      "medium": 89,
+      "low": 23
+    },
+    "finding_count": 120,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 117 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 137 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval... 146 (len 16)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 262 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 269 (len 20)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...vcj2 (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...e 37 (len 44)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind... 262 (len 65)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 9 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 13,
+    "sensitive_endpoints": []
+  }
+]

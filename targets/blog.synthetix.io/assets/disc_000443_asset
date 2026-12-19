@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>SNXweave Weekly Recap 106</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/snxweave-weekly-recap-106/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SNXweave Weekly Recap 106">
+    <meta property="og:description" content="September 13, 2023
+
+The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.
+
+👉TLDR
+
+ * V3 core system: several minor, technical SIPs are in the release process
+ * Perps V3: the">
+    <meta property="og:url" content="https://blog.synthetix.io/snxweave-weekly-recap-106/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/09/106.jpg">
+    <meta property="article:published_time" content="2023-09-13T23:15:13.000Z">
+    <meta property="article:modified_time" content="2023-09-13T23:15:13.000Z">
+    <meta property="article:tag" content="SNXweave-Gov">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SNXweave Weekly Recap 106">
+    <meta name="twitter:description" content="September 13, 2023
+
+The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.
+
+👉TLDR
+
+ * V3 core system: several minor, technical SIPs are in the release process
+ * Perps V3: the">
+    <meta name="twitter:url" content="https://blog.synthetix.io/snxweave-weekly-recap-106/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/09/106.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="SNXweave">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="SNXweave-Gov">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta name="twitter:creator" content="@snx_weave">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "SNXweave",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/10/SNXweave-Logo.jpeg",
+            "width": 1200,
+            "height": 1204
+        },
+        "url": "https://blog.synthetix.io/author/snxweave/",
+        "sameAs": [
+            "https://youtube.com/@snxweave",
+            "https://x.com/snx_weave"
+        ]
+    },
+    "headline": "SNXweave Weekly Recap 106",
+    "url": "https://blog.synthetix.io/snxweave-weekly-recap-106/",
+    "datePublished": "2023-09-13T23:15:13.000Z",
+    "dateModified": "2023-09-13T23:15:13.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/09/106.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "SNXweave-Gov",
+    "description": "September 13, 2023\n\nThe following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.\n\n👉TLDR\n\n * V3 core system: several minor, technical SIPs are in the release process\n * Perps V3: the SIP for Perps V3 is up (but changes will still be made leading up to the presentation) & the preliminary audit report has been received (no critical issues here), CCs are still working",
+    "mainEntityOfPage": "https://blog.synthetix.io/snxweave-weekly-recap-106/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="d693d7e1-159f-4166-8927-c1c084691d3a" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-snxweave-gov is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-snxweave-gov image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/snxweave-gov/">SNXweave-Gov</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">SNXweave Weekly Recap 106</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/snxweave/" class="author-avatar" aria-label="Read more of SNXweave">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2023/10/SNXweave-Logo.jpeg" alt="SNXweave" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/snxweave/">SNXweave</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2023-09-13">13 Sep 2023</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 8 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2023/09/106.jpg 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/09/106.jpg 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/09/106.jpg 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/09/106.jpg 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/09/106.jpg"
+                    alt="SNXweave Weekly Recap 106"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p>September 13, 2023</p><p><em>The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.</em></p><h4 id="%F0%9F%91%89tldr">👉TLDR</h4><ul><li><strong>V3 core system</strong>: several minor, technical SIPs are in the release process</li><li><strong>Perps V3</strong>: the <a href="https://sips.synthetix.io/sips/sip-337/?ref=blog.synthetix.io" rel="noopener">SIP</a> for Perps V3 is up (but changes will still be made leading up to the presentation) &amp; the preliminary audit report has been received (no critical issues here), CCs are still working towards the Perps V3 testnet competition — more details coming soon</li><li>An L1 Perps market is also in progress</li><li>Migration plan for V3 was discussed by the SC &amp; CCs</li><li><a href="https://sips.synthetix.io/sips/sip-338/?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-338</em></strong></a><strong><em>:</em></strong> <strong><em>Deploy the SNX token on Base via Base Bridge </em></strong>presentation recap</li><li>Review of <strong>Synthetix Treasury Proposal (STP) call</strong> with Kain, Carrot Anderson, Cavalier, ML_sudo and Spartan Glory</li><li><a href="https://sips.synthetix.io/stps/stp-2/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-2</em></strong></a><strong><em>: Data Analytics Working Group </em></strong>presentation/discussion recap</li><li><a href="https://sips.synthetix.io/stps/stp-3/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-3</em></strong></a><strong><em>: Synthetix Ecosystem Fund </em></strong>presentation/discussion recap</li><li><a href="https://sips.synthetix.io/stps/stp-4/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-4</em></strong></a><strong><em>: V3 SNX Staking Pool </em></strong>presentation/discussion recap</li><li><a href="https://sips.synthetix.io/stps/stp-5/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-5</em></strong></a><strong><em>: Development/Sales Working Group </em></strong>presentation/discussion recap</li><li><strong>Grants Council update</strong>: sorting out launch of NFT website &amp; URL, burner wallet to set up Opensea NFT auctions, CT to get council mandates, watcher page update, Sunny reviewed overtime Markets V3 proposal &amp; will chat with Cyberduck, Perps V3 trading competition soooooon</li></ul><h3 id="spartan-council-and-sip-updates">Spartan Council and SIP updates</h3><p><em><u>Present at the September 6, 2023 Spartan Council Weekly Project Sync</u>:</em><br><strong><em>Spartan Council:</em></strong><em> Adam, Burt Rock, Cyberduck, Genefaesius.eth (Gene), Jackson, Kain, Millie, and ML_sudo</em><br><strong><em>Core Contributors:</em></strong><em> Afif, Bex, Cavalier, KALEB, Matt, Mike, noah, Noisekit, Rafa, sunny, troy</em></p><p>As a core system V3 update, a number of SIPs are in the release process – mostly minor, technical SIPs that were previously approved. With the core system feature-complete and at parity with V2, any updates this epoch will be driven by the Spartan Council. Noah clarified that as community representatives, the SC may propose upgrades in reaction to community needs.</p><p>The CCs are also still working towards the Perps V3 testnet competition, the details of which should be released in a blog post any day now. <a href="https://discord.com/channels/413890591840272394/479848656460316676/1144023922791162018?ref=blog.synthetix.io"><u>Mike already shared</u></a> that the competition, hosted by the Grants Council, will have a $15,000 prize pool and 15 Spartan NFTs for selected winners. The competition will take place on Base Goerli, and will help battle-test the Perps V3 mechanism and identify any remaining bugs before it gets deployed to mainnet.</p><p>And speaking of Perps V3, the <a href="https://sips.synthetix.io/sips/sip-337/?ref=blog.synthetix.io"><u>SIP</u></a> is up on the repository, but changes will still be made leading up to the presentation (with two changes specifically being made to make large liquidations more efficient). The preliminary audit report for Perps V3 came back with minor feedback to address a few things, but nothing major that would affect the testnet competition. The CCs noted, however, that a <strong>critical item</strong> that needs to happen before the testnet competition is that integrators need to integrate with the ERC-7412 (On-Demand Off-chain Data retrieval).</p><p>An L1 Perps market is also in progress – this would mostly serve integrators and very large traders due to the gas requirements. This would be a very bare bones market compared to L2 Perps and is optimized for potential integrators such as stablecoin issuers. Gene voiced concern that this use case may hoard much of the open interest, but Afif explained that perps markets are designed such that any extreme positioning creates arbitrage opportunities that are likely to be capitalized on. He added that a nominal rate on open interest could be considered in the future to make it more attractive for liquidity providers.</p><p>The SC also discussed the migration plan for V3, which Adam brought up. In the current plan, V3 will continue to back V2, allowing users to migrate on their own time. While there won’t be a strict cutover to V3, rewards will shift over time to hopefully create a natural incentive for users to migrate.</p><p>Kain also brought up debt migration, which has been deployed for a couple of months now. However, no UI exists for users to make use of these contracts, and the contracts still don’t support migration of safes. Noah said everybody should be thinking about where they want the liquidity to be in V3, and that this can be reactive to the needs of the community.</p><p>Next, <a href="https://sips.synthetix.io/sips/sip-338/?ref=blog.synthetix.io"><strong><em><u>SIP-338</u></em></strong></a><strong><em> to Deploy the SNX token on Base via Base Bridge</em></strong> was presented last week by Matt. He explained that this is a standard bridge for base and any custom work would require code changes in V2X. ETH may be used as collateral later, but allowable collateral is outside the scope of this SIP. This proposal is simply the creation of an ERC-20 contract on base and would allow users to bring their SNX to base. Additionally, the Synthetix Treasury Council's Aerodrome can bolster SNX liquidity on Base at no additional cost to the protocol.</p><p>Adam brought up the fact that the token should be added to Base with role-based minting, which would allow for other minters in the future if required. Matt agreed to add this language to the SIP, and the Spartan Council signaled support for this proposal.</p><h3 id="treasury-council-updates">Treasury Council updates</h3><p><em><u>Present at the September 6, 2023 Treasury Council STP discussion call</u>:</em><br><strong><em>Treasury Council/STP authors:</em></strong><em> Carrot Anderson, Cavalier, Kain (previous epoch TC &amp; STP author), ML_sudo (STP author), SpartanGlory</em></p><p>Next up, in exciting news, SNXweave hosted the Treasury Council last week in the Synthetix Discord governance-stage to discuss some of their recent Synthetix Treasury Proposals (STPs) with the community! These STPs are a relatively new concept – the <a href="https://sips.synthetix.io/stps/stp-1/?ref=blog.synthetix.io"><u>guidelines</u></a> were created in May by Kain, Carrot Anderson, Elliptic Curve, and Spartan Glory.</p><p>As detailed in these guidelines, an STP is a “document that outlines a proposed ongoing management process or one time use of Synthetix treasury funds.” While a formal proposal template is not required by governance for the Treasury Council, the introduction of STPs aims to provide clarity to the community and facilitate community input. In addition, STPs will serve as documentation for the treasury processes and assist with handover at the end of each epoch.</p><p>That being said, the TC joined us to discuss STPs 2, 3, 4, and 5 (all of their recent ones!). So, let’s talk a little about what we discussed with them last week, and what each of these STPs entails.</p><p><a href="https://sips.synthetix.io/stps/stp-2/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-2</em></strong></a><strong><em>: Data Analytics Working Group</em></strong></p><ul><li>This STP proposes spending up to $250k to fund a data analytics working group</li><li>The motivation behind this proposal is the need for a dedicated allocation of resources to ensure accurate and maintained data across Synthetix</li><li>There hasn’t been a set way of managing this in the past, so the task has typically fallen on one or more CCs as a secondary work objective</li><li>The goal here is to create a single Synthetix data layer that integrators and other front-end builders can point to for all things Synthetix data-related</li><li>Kain pointed out that analytics has always been sort of an afterthought for whoever is doing it, and that there have been attempts to create this function under the CC umbrella, but it eventually falls apart as other more pressing priorities arise</li><li>An application process will be defined by the TC, enabling interested teams and individuals to apply for the working group. The working group will need close access to the CCs and/or come from within the Synthetix community to have the required contextual understanding of these challenges and previous attempts at solving them</li><li>Gene asked what a dedicated working group would entail, and if the TC will write deliverables. Kain responded saying it would be a group of people working solely towards this one objective, and that group cannot be pulled into any other core protocol functions. There will also be clear KPIs and expectations monitored by the TC and community, and it will be funded by the TC</li><li>Reflecting on his epoch with the TC, Kain also envisions these working groups helping to provide continuity across epochs, as they will have worked with previous councils and would allow new councils to get up to speed faster</li></ul><p><a href="https://sips.synthetix.io/stps/stp-3/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-3</em></strong></a><strong><em>: Synthetix Ecosystem Fund</em></strong></p><ul><li>The purpose of this fund will be to make investments on behalf of the protocol to increase the Synthetix Treasury for the community</li><li>The proposal will eventually allocate up to 10% of the SNX treasury towards this objective</li><li>A big motivation of this STP is to diversify treasury holdings so SNX doesn’t always have to be sold first to meet protocol operating needs</li><li>Spartan Glory highlighted that Synthetix has been incredibly helpful to many DeFi protocols, but has not really seen commensurate economic benefit</li><li>Allocating SNX in exchange for other governance tokens also serves to better align incentives with partner protocols</li><li>There are no deals on the table currently but there was TC support for proceeding conservatively</li></ul><p><a href="https://sips.synthetix.io/stps/stp-4/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-4</em></strong></a><strong><em>: V3 SNX Staking Pool</em></strong></p><ul><li>This STP proposes allocating funding to create and launch a trial SNX staking pool on Synthetix V3 to introduce users to the new system and identify any potential issues in a controlled manner before the full-scale launch</li><li>Motivation behind this proposal is to offer yield on dormant SNX without the market exposure that comes with staking (this STP also proposes a terminology change from SNX staking to SNX Liquidity Provisioning)</li><li>Since there will be no market exposure, the yield will be funded by the TC</li><li>The yield would also be considerably less than staking so it’s <em>not</em> expected to reduce the collateral base for other Synthetix offerings</li><li>This is also a low-risk test of the idea to position SNX as a token that captures fees/yield from several sources (rather than just staking)</li><li>SNX is already its own separate pool in V3, per <a href="https://sips.synthetix.io/sips/sip-324/?ref=blog.synthetix.io" rel="noopener">SIP-324</a> with its own rewards distributor (which is funded by the TC)</li><li>There will be no lockup on this pool</li></ul><p><a href="https://sips.synthetix.io/stps/stp-5/?ref=blog.synthetix.io" rel="noopener"><strong><em>STP-5</em></strong></a><strong><em>: Development/Sales Working Group</em></strong></p><ul><li>Lastly for the discussed STPs, this proposes establishing a white-glove service to onboard high-level traders and funds onto the Synthetix platform, offering incentives, technical support, and ongoing correspondence</li><li>A number of large traders/funds have expressed interest in the platform but don’t know how to proceed, so the motivation would be to help onboard these big clients</li><li>For a 6-month trial period, there would be a $500,000 initial budget that would be distributed in two phases: one at the beginning and one after 3 months depending on performance</li><li>The budget, hopefully, reflects what is needed to sufficiently motivate a team with experience in this sort of work to do the job effectively</li><li>$150-$200k will be dedicated to securing a lead for this group</li><li>Much of the early stage of this initiative will be interviews with some of these bigger clients to figure out what can be offered at Synthetix to better suit their needs</li><li>Burt asked what tools would specifically be offered to these clients, and Rafa explained that what they’ve seen in some of the initial requests is traders being interested in APIs that they might find on centralized exchanges. The CCs are currently creating specs for an SDK for these traders</li><li>Similar to the Data Analytics Working Group motivation, Kain highlighted that there has never been a dedicated function for this kind of task as well, so it has also usually fallen on the CCs to bridge the gaps. As the protocol matures, he sees an increased need for specialization and sees a lot of potential benefit in funding a Business Development (BD) team</li><li>Gene questioned whether onboarding traders was a job for Synthetix since it would practically amount to a Kwenta/Polynomial tutorial. Kain said the counterparty is still the Synthetix debt pool, and larger traders typically want to speak with someone in Synthetix</li><li>Millie asked about KPIs, and Spartan Glory said the bottom line is obviously more integrations and more volume but BD can take time. At 6-months and beyond, the TC would expect to see some significant conversions and volume as a result of these efforts</li></ul><h4 id="grants-council"><strong>Grants Council</strong></h4><p><em><u>Present at the September 7, 2023 Grants Council meeting:</u></em><br><strong><em>Grants Team:</em></strong><em> ALEXANDER, CT, sunny, synthquest</em></p><p>Lastly, in Grants Council updates, Sunny is working on sorting out the launch of the NFT website and URL, and a burner wallet has been set up for the Opensea NFT auctions. For the watcher page, three tasks have shipped, PRs are being merged, and a new dev was added. CT is also working on getting council mandates, while Sunny reviews Overtime Markets V3 proposal, which he will chat with Cyberduck about. And, of course, the Perps V3 trading competition is being funded by the Grants Council and is coming soon!</p><hr><h4 id="subscribe-to-our-youtube"><strong>Subscribe to our </strong><a href="https://www.youtube.com/@snxweave?ref=blog.synthetix.io" rel="noopener"><strong>YOUTUBE</strong></a></h4><h4 id="snxweave-anchor-podcast-httpsanchorfmsnxweave"><strong>SNXweave Anchor Podcast: </strong><a href="https://anchor.fm/snxweave?ref=blog.synthetix.io" rel="noopener"><strong>https://anchor.fm/snxweave</strong></a></h4><h4 id="follow-us-on-twitter-snxweave"><strong>Follow us on Twitter! @snx_weave</strong></h4><hr><h4 id="sipsccpstp-status-tracker"><strong>SIP/SCCP/STP status tracker:</strong></h4><p><a href="https://sips.synthetix.io/sips/sip-337/?ref=blog.synthetix.io" rel="noopener"><strong>SIP-337</strong></a><strong>: Perps V3, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-338/?ref=blog.synthetix.io" rel="noopener"><strong>SIP-338</strong></a><strong> to Deploy the SNX token on Base via Base Bridge, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/stps/stp-2/?ref=blog.synthetix.io" rel="noopener"><strong>STP-2</strong></a><strong>: Data Analytics Working Group, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/stps/stp-3/?ref=blog.synthetix.io" rel="noopener"><strong>STP-3</strong></a><strong>: Synthetix Ecosystem Fund, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/stps/stp-4/?ref=blog.synthetix.io" rel="noopener"><strong>STP-4</strong></a><strong>: V3 SNX Staking Pool, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/stps/stp-5/?ref=blog.synthetix.io" rel="noopener"><strong>STP-5</strong></a><strong>: Development/Sales Working Group, </strong><em>Status: draft</em></p><p><br></p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

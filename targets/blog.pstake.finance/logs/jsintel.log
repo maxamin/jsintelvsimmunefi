@@ -1,0 +1,29 @@
+2026-10-13T18:42:32Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T18:42:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T18:42:33Z [INFO] Crawl scope anchored to authorized scope: blog.pstake.finance
+2026-10-13T18:42:33Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T18:42:37Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/assets/services.txt
+2026-10-13T18:42:38Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T18:42:40Z [INFO] Seed https://blog.pstake.finance resolved to https://blog.pstake.finance/
+2026-10-13T18:42:41Z [INFO] Crawl scope (registered domains): blog.pstake.finance
+2026-10-13T18:42:41Z [INFO] Crawling with katana (depth 5)
+2026-10-13T18:42:41Z [INFO] Verbose crawl of: https://blog.pstake.finance/
+2026-10-13T18:53:05Z [INFO] Crawler saw 95958 total URLs before asset filtering
+2026-10-13T18:53:06Z [INFO] Crawler discovered 1030 candidate assets
+2026-10-13T18:53:07Z [INFO] Classified 1097 assets
+2026-10-13T18:56:24Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports/assets.json
+2026-10-13T18:57:53Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports
+2026-10-13T19:03:17Z [INFO] Discovery round 1: fetched 196 new in-scope asset(s)
+2026-10-13T19:05:04Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports
+2026-10-13T19:10:39Z [INFO] Discovery round 2: fetched 199 new in-scope asset(s)
+2026-10-13T19:12:51Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports
+2026-10-13T19:19:50Z [INFO] Discovery round 3: fetched 200 new in-scope asset(s)
+2026-10-13T19:21:10Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports
+2026-10-13T19:21:10Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T19:21:12Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T19:21:21Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: blog.pstake.finance)
+2026-10-13T20:15:51Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports/fuzz.json
+2026-10-13T20:15:51Z [INFO] Active form stage (fill + trigger JS/XHR; scope: blog.pstake.finance)
+{"pages_probed": 842, "forms_found": 857, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T20:17:09Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/blog.pstake.finance/reports (see triage.html)

@@ -1,0 +1,24 @@
+2026-10-15T08:49:33Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T08:49:33Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T08:49:33Z [INFO] Crawl scope anchored to authorized scope: clio.app.spot.cash
+2026-10-15T08:49:34Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-15T08:49:38Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/clio.app.spot.cash/assets/services.txt
+2026-10-15T08:49:38Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T08:49:39Z [INFO] Seed https://clio.app.spot.cash resolved to https://clio.app.spot.cash/
+2026-10-15T08:49:39Z [INFO] Crawl scope (registered domains): clio.app.spot.cash
+2026-10-15T08:49:39Z [INFO] Crawling with katana (depth 5)
+2026-10-15T08:49:40Z [INFO] Verbose crawl of: https://clio.app.spot.cash/
+2026-10-15T08:49:51Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-15T08:49:51Z [INFO] Crawler discovered 1 candidate assets
+2026-10-15T08:49:51Z [INFO] Classified 1 assets
+2026-10-15T08:49:58Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/clio.app.spot.cash/reports/assets.json
+2026-10-15T08:49:59Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/clio.app.spot.cash/reports
+2026-10-15T08:50:00Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-15T08:50:00Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T08:50:05Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-15T08:50:17Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: clio.app.spot.cash)
+2026-10-15T08:50:18Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/clio.app.spot.cash/reports/fuzz.json
+2026-10-15T08:50:18Z [INFO] Active form stage (fill + trigger JS/XHR; scope: clio.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-15T08:50:22Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/clio.app.spot.cash/reports (see triage.html)

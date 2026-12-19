@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Decentraland Protocol for Explorers</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-102" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-102" />
+    <meta property="og:title" content="Decentraland Protocol for Explorers" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-102: Decentraland Protocol for Explorers</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-13T00:00:00.000Z">2022-09-13</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-102"
+              >https://adr.decentraland.org/adr/ADR-102</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/jmoguilevsky">jmoguilevsky</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-102-decentraland-protocol-for-explorers copy.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-102-decentraland-protocol-for-explorers copy.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-102-decentraland-protocol-for-explorers copy.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document serves as reference to outline the boundaries of what the Decentraland protocol
+      for Explorers <em>is</em>. It defines the common mechanisms and protocols (sometimes including
+      its messages and serializations) to make that information available to implementers willing to
+      create their own versions of the Explorer.
+    </p>
+    <h2>
+      <a
+        id="what-is-decentraland"
+        class="anchor"
+        aria-hidden="true"
+        href="#what-is-decentraland"
+      ></a
+      >What is Decentraland?
+    </h2>
+    <p>
+      Decentraland is an open platform to socialize based on Web3 and public key cryptography. The
+      users of the platform own the assets and both the governance process and the decisions made
+      through it. Many different products can be considered part of Decentraland, including but not
+      limited to a 3D explorer of the world created by the users and its rendering, content,
+      replication and communication layers. This document focuses on a particular use case and
+      subset of Decentraland, its <em>Explorer</em> and the protocols required to make it work.
+    </p>
+    <h1>
+      <a
+        id="layers-of-the-explorer-protocol"
+        class="anchor"
+        aria-hidden="true"
+        href="#layers-of-the-explorer-protocol"
+      ></a
+      >Layers of the Explorer protocol
+    </h1>
+    <p>
+      To describe the Explorer protocol, the layers described in the
+      <a href="https://decentraland.org/whitepaper.pdf" title="Decentraland Whitepaper"
+        >Decentraland Whitepaper (2017)</a
+      >
+      will be quoted. The initial layers were the first three, this document will also introduce a
+      forth layer: Runtime layer
+    </p>
+    <ol>
+      <li><b>Consensus layer</b>: Track land ownership and its content.</li>
+      <li><b>Content layer</b>: Download assets using a decentralized distribution system.</li>
+      <li><b>Real-time layer</b>: Enable users’ world viewers to connect to each other.</li>
+      <li><b>Runtime layer</b>: Execute experiences the explorer.</li>
+    </ol>
+    <h2>
+      <a id="consensus-layer" class="anchor" aria-hidden="true" href="#consensus-layer"></a
+      >Consensus layer
+    </h2>
+    <p>
+      Decentraland uses smart contracts to maintain a ledger of ownership of each of the (ownable)
+      assets for the Explorer. The original whitepaper was scoped only to the LAND contract, that
+      scope increased with the passing of time and the addition of new asset types like Wearables
+      and Emotes, Names and Estates.
+    </p>
+    <h3><a id="land" class="anchor" aria-hidden="true" href="#land"></a>LAND</h3>
+    <p>
+      The
+      <a href="https://etherscan.io/address/0xf87e31492faf9a91b02ee0deaad50d51d56d5d4d"
+        >LAND contract</a
+      >
+      establishes the ownership in the Ethereum network of parcels of land, those are non-fungible
+      tokens that map 1-to-1 with the Decentraland Map, each token encodes a signed
+      <code>(x,y)</code> position in the map. We call the map of the LAND contract &quot;Genesis
+      City&quot;. The whitepaper established that each plot of LAND corresponds to 10x10 meters of
+      virtual land. This was changed to 16x16 meters
+      <a href="https://agora.decentraland.org/polls/5fa066aa-bbd7-42bd-a8e6-a6c2c1965801"
+        >using the first governance app</a
+      >.
+    </p>
+    <figure>
+      <img src="/resources/RFC-2/map.png" alt="Decentraland's Genesis City" />
+    </figure>
+    <h3><a id="names" class="anchor" aria-hidden="true" href="#names"></a>Names</h3>
+    <p>
+      Names are a crucial part of the Identity, to prevent impersonation and to continue leveraging
+      smart contracts, Decentraland uses tokenized names using an Ethereum Name Service (ENS)
+      subdomain <code>.dcl.eth</code>. These names are ERC-721 tokens, that makes them owneable and
+      transferrable, and they live in Ethereum Mainnet.
+    </p>
+    <h3><a id="wearables" class="anchor" aria-hidden="true" href="#wearables"></a>Wearables</h3>
+    <p>
+      Wearables are built on top of a variety of smart contracts deployed both to Ethereum (Mainnet)
+      and Polygon. The first era of wearables still live in Ethereum, we call them L1. Those were
+      convenient but expensive to operate. To supass this limitation a new technology was developed
+      &quot;L2 Collections&quot;.
+    </p>
+    <p>
+      <em>Collections</em> are a set of smart contracts deployed to Polygon (or other EVM compatible
+      networks) to create, manage and own a list of Items.
+    </p>
+    <p>
+      <em>Items</em> are ERC-721 compatible tokens. Those can be limited in supply and share a
+      common representation. The representation is the same for each item of the same kind, and it
+      is used to locate the content of the item for applications like the Explorer or the
+      Marketplace.
+    </p>
+    <p>
+      Collections are generic smart contracts that are designed to fulfill a wide variety of use
+      cases. Starting with wearables, collections were configured to depend on a Wearables committee
+      to approve/reject the content (representation) of each item. This process is governed by the
+      <a href="https://governance.decentraland.org/" title="Decentraland DAO">Decentraland DAO</a>.
+      That means that the community decides from the publication and secondary sales fees to the
+      <a href="https://governance.decentraland.org/transparency/">group of people</a> that curates
+      the content of the wearables. The curation process happens in the
+      <a href="https://builder.decentraland.org" title="Decentraland Builder">Builder</a> tool and
+      it is connected to the
+      <a href="https://forum.decentraland.org/c/community-wearables/12">forum</a>.
+    </p>
+    <h3><a id="dao" class="anchor" aria-hidden="true" href="#dao"></a>DAO</h3>
+    <p>
+      Historically, there were many implementations of governance apps for Decentraland. Starting
+      with
+      <a href="https://agora.decentraland.org" title="Agora, the first governance app">Agora</a>
+      (off-chain signatures), then Aragon and lastly a
+      <a href="https://snapshot.org/#/snapshot.dcl.eth">snapshot-based</a>. Nowadays, the governance
+      process happens entirely in the
+      <a href="https://governance.decentraland.org/" title="Decentraland DAO">Governance App</a> and
+      on-chain proposals are enacted using Aragon by the
+      <a href="https://governance.decentraland.org/transparency">DAO Committee</a>. Their principal
+      responsibility is to enact binding proposals on-chain like listing Point of Interests, sending
+      Grants, and any other operations involving the DAO's smart contracts.
+    </p>
+    <h2>
+      <a id="content-layer" class="anchor" aria-hidden="true" href="#content-layer"></a>Content
+      layer
+    </h2>
+    <p>
+      The Decentraland Explorer and other applications render representations of the assets from the
+      consensus layer. The content layer defines the mechanisms in which the content is:
+    </p>
+    <ol>
+      <li><b>Signed</b>, <b>validated</b> and <b>uploaded</b> to a node</li>
+      <li><b>Replicated</b> to other nodes and</li>
+      <li><b>Served</b> to the final users</li>
+    </ol>
+    <p>
+      To do so, a <a href="https://github.com/decentraland/catalyst">content-server</a> was created.
+      It is a service that runs inside a Catalyst.
+    </p>
+    <blockquote>
+      <p>
+        A <em>catalyst node</em> is a bundle of services that self-contain a copy of Decentraland.
+        The DAO
+        <a href="https://governance.decentraland.org/?type=catalyst"
+          >governs a curated list of trusted catalysts</a
+        >
+        that hold a working copy of Decentraland. It contains everything necessary to make the
+        Explorer work.
+      </p>
+    </blockquote>
+    <p>
+      The content server stores and synchronizes <em>Entities</em>. When a new wearable is created,
+      or when a user uploads a scene to their LAND/parcel, all necessary files (3d models, textures,
+      music, etc) are uploaded to a <code>Content Server</code>. Each server will verify against the
+      blockchain that the user making the upload is actually allowed to do so. For example, in the
+      case of scenes, the server will check that the deployer address has permissions for all the
+      parcels they are trying to modify.
+    </p>
+    <p>
+      And the most important part is that all content servers will then sync with each other. So,
+      for example, if a scene is modified in one server, the update itself will be broadcasted to
+      the other ones. Then, in the case a content server goes down for some reason, all content will
+      still be present in the other ones.
+    </p>
+    <h3><a id="entities" class="anchor" aria-hidden="true" href="#entities"></a>Entities</h3>
+    <p>
+      An
+      <a
+        href="https://github.com/decentraland/common-schemas/blob/be7213b40a2180a9a99035eb87e8a5d4b8438e7f/src/platform/entity.ts#L21-L37"
+        >Entity</a
+      >
+      as defined in <a href="/adr/ADR-80">ADR-80</a> is a signed data structure holding a list of
+      content files, a deployment date and pointers. An entity is the minimal object used to
+      organize the content. An entity can represent an scene, a wearable, a profile, a user store,
+      an emote, etc.
+    </p>
+    <p>An entity has the following properties:</p>
+    <ul>
+      <li>A type (one of scenes, profiles or wearables, etc</li>
+      <li>Content (files that are referenced or used by the entity)</li>
+      <li>Metadata (for example in the case of profiles, it could be a description)</li>
+      <li>Pointers (indices that reference the entity)</li>
+      <li>A timestamp (when the entity was created)</li>
+    </ul>
+    <p>
+      Entities are immutable. That means that if any of these properties were to change, then the
+      updated version is considered as a completely new entity.
+    </p>
+    <h3><a id="pointers" class="anchor" aria-hidden="true" href="#pointers"></a>Pointers</h3>
+    <p>
+      The identifier of the entity is named <code>pointer</code>, a unique string. A pointer is a
+      human readable &quot;shortcut&quot; to the entity, i.e. the
+      <a href="https://peer.decentraland.org/content/entities/scenes?pointer=0,0"
+        ><code>0,0</code></a
+      >
+      is the pointer representation of a LAND associated to a scene.
+    </p>
+    <p>
+      Every time an entity is deployed and accepted by the network, the pointers for that entity
+      will now point to the newest entity for that set of pointers. That is the mechanism used to
+      change the content of the land, wearables and emotes, the entity with the biggest timestamp is
+      the one considered as active.
+    </p>
+    <p>
+      Unlike LAND, wearables and emotes have
+      <a
+        href="https://github.com/decentraland/urn-resolver/blob/b11aeb677e06e1a9e1d7994efa98a5f11867f854/test/urn.spec.ts#L138-L147"
+        >URN pointers</a
+      >. URN are used to reference any asset inside Decentraland, the technology was selected in
+      pursue of a common identifier that enables
+      <a
+        href="https://github.com/decentraland/urn-resolver/blob/b11aeb677e06e1a9e1d7994efa98a5f11867f854/test/urn.spec.ts#L269-L280"
+        >extensibility to other networks or remote assets</a
+      >
+      and <a href="https://github.com/common-metaverse/urn-namespaces">interoperability</a> with
+      other platforms.
+    </p>
+    <h3>
+      <a id="entities-format" class="anchor" aria-hidden="true" href="#entities-format"></a>Entities
+      format
+    </h3>
+    <p>
+      Entities must be compliant with the defined schema in
+      <a href="https://github.com/decentraland/common-schemas/blob/main/src/platform/entity.ts"
+        >Entities Schemas</a
+      >
+      acording to <a href="/adr/ADR-45">ADR-45</a>
+    </p>
+    <p>The schema of the entities is:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">const</span> entityJsonSchema = {
+  <span class="hljs-attr">version</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span>, <span class="hljs-attr">enum</span>: [<span class="hljs-string">&quot;v3&quot;</span>] },
+  <span class="hljs-attr">id</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span>, <span class="hljs-attr">oneOf</span>: [<span class="hljs-title class_">IPFSv1</span>.<span class="hljs-property">schema</span>, <span class="hljs-title class_">IPFSv2</span>.<span class="hljs-property">schema</span>] },
+  <span class="hljs-attr">type</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span> },
+  <span class="hljs-attr">pointers</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;array&quot;</span>, <span class="hljs-attr">items</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span>, <span class="hljs-attr">minLength</span>: <span class="hljs-number">1</span> } },
+  <span class="hljs-attr">timestamp</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;number&quot;</span>, <span class="hljs-attr">minimum</span>: <span class="hljs-number">0</span> },
+  <span class="hljs-attr">content</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;array&quot;</span>, <span class="hljs-attr">items</span>: <span class="hljs-title class_">ContentMapping</span>.<span class="hljs-property">schema</span> },
+  <span class="hljs-attr">metadata</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;object&quot;</span>, <span class="hljs-attr">nullable</span>: <span class="hljs-literal">true</span> }
+}
+</code></pre>
+    <h3>
+      <a
+        id="entities-content-restrictions"
+        class="anchor"
+        aria-hidden="true"
+        href="#entities-content-restrictions"
+      ></a
+      >Entities Content Restrictions
+    </h3>
+    <p>
+      Each entity type has its own restrictions on the data that is present in the JSON. All the
+      required validations are listed in <a href="/adr/ADR-51">ADR-51</a>,
+      <a href="/adr/ADR-62">ADR-62</a>, <a href="/adr/ADR-74">ADR-74</a>.
+    </p>
+    <h3><a id="ipfs-cids" class="anchor" aria-hidden="true" href="#ipfs-cids"></a>IPFS CIDs</h3>
+    <p>
+      The identifier of the entity is the Hash of its content, the algorithm used is
+      <a href="https://github.com/decentraland/hashing">IPFS with cid version 1</a>.
+    </p>
+    <p>Every file referenced in the entity is also identified by its hash.</p>
+    <h3><a id="auth-chain" class="anchor" aria-hidden="true" href="#auth-chain"></a>Auth Chain</h3>
+    <blockquote>
+      <p>Note: this section should be moved to an ADR since it is considered stable</p>
+    </blockquote>
+    <p>
+      Every entity uploaded to the content server must be signed by the deployer, in order to prove
+      ownership of the pointers that they want to modify.
+    </p>
+    <p>An auth chain is a chain of signatures, where:</p>
+    <ul>
+      <li>
+        The first element of the chain is the original signer, and the one who will be used to
+        validate against the blockchain
+      </li>
+      <li>The last element of the chain contains the entity hash and a signature</li>
+      <li>
+        In between are
+        <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt2r1.pdf"
+          >ephemeral keys</a
+        >
+        that can be used for signing, every ephemeral key is signed with the previous one generating
+        a trust chain. All keys and their signatures conform the AuthChain.
+      </li>
+    </ul>
+    <p>
+      The idea is that the user signs an ephemeral key with a certain expiration date. Then that key
+      can be used for signing entities for as long as it remains valid. Therefore, the user only has
+      to sign once until the ephemeral key expires.
+    </p>
+    <p>
+      In order for the server to validate the authenticity of a deployment, the client will need to
+      send the full chain of signatures. This is an example:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SIGNER&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x716954738e57686a08902d9dd586e813490fee23&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ECDSA_EPHEMERAL&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Decentraland Login\nEphemeral address: 0x90a43461d3e970785B945FFe8f7628F2BC962D6a\nExpiration: 2021-07-10T20:55:42.215Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;signature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xe64e46fdd7d8789c0debec54422ae77e31b77e5a28287e072998e1114e252c57328c17756400d321e9e77032347c9d05e63fb59a3b6c3ab754565f9db86b8c481b&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ECDSA_SIGNED_ENTITY&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QmNMZBy7khBxdigikA8mcJMyv6yeBXfMv3iAcUiBr6n72C&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;signature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xbed22719dcdc19580353108027c41c65863404879592c65014d806efa961c629777adc76986193eaee4e48f278ec59feb1c289827254230af85b2955157ec8061b&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+    <h3>
+      <a
+        id="endpoints-that-are-part-of-the-protocol"
+        class="anchor"
+        aria-hidden="true"
+        href="#endpoints-that-are-part-of-the-protocol"
+      ></a
+      >Endpoints that are part of the protocol
+    </h3>
+    <h4>
+      <code
+        ><a id="get-contents-cid" class="anchor" aria-hidden="true" href="#get-contents-cid"></a>GET
+        /contents/:cid</code
+      >
+      Download an entity or content file
+    </h4>
+    <p>
+      Used to download the content files. This endpoint is used by the content-server
+      synchronization and by the explorer.
+    </p>
+    <h4>
+      <code
+        ><a id="post-entity" class="anchor" aria-hidden="true" href="#post-entity"></a>POST
+        /entity</code
+      >
+      Upload a new entity
+    </h4>
+    <p>
+      The <code>POST /entity</code> must run validations to either accept or reject an entity.
+      Depending on its type and querying the Consensus layer.
+    </p>
+    <p>
+      This endpoint is used by the tooling to upload content (like scenes and wearables) and the
+      explorer (for profiles).
+    </p>
+    <h4>
+      <code
+        ><a
+          id="post-entities-active"
+          class="anchor"
+          aria-hidden="true"
+          href="#post-entities-active"
+        ></a
+        >POST /entities/active</code
+      >
+      Query active entities
+    </h4>
+    <p>
+      Used to discover the map and all the assets as other profiles and wearables around the user.
+      This endpoint is used by the explorer.
+    </p>
+    <h3>
+      <a id="identity-storage" class="anchor" aria-hidden="true" href="#identity-storage"></a
+      >Identity Storage
+    </h3>
+    <ul>
+      <li>
+        To store profiles with their avatars the endpoint <code>POST /content/entities</code> is the
+        one used.
+      </li>
+      <li>
+        To retrieve profiles the endpoint <code>POST /entities/active</code> with the addresses of
+        the users is the one that needs to be used, that will retrieve the latest stored version of
+        the profile so the ownership of the assets may have changed in the Blockchain.
+      </li>
+    </ul>
+    <h2>
+      <a id="interactive-layer" class="anchor" aria-hidden="true" href="#interactive-layer"></a
+      >Interactive layer
+    </h2>
+    <h3><a id="chat" class="anchor" aria-hidden="true" href="#chat"></a>Chat</h3>
+    <p>
+      To have a complete social experience Explorers need to support some kind of chat among users.
+      There will be three types of chats, private dms, channels and global.
+    </p>
+    <p>
+      Global chat (as in chatting with people around in world) will be supported by the comms
+      service, leveraging the P2P protocol which connects people within a single island (or whatever
+      virtual network available). Everyone is allowed to talk in the global chat, even guests.
+    </p>
+    <p>
+      The <a href="https://matrix.org/">Matrix protocol</a> will be leveraged for private and
+      channel support, explorers should connect to a Matrix
+      <a href="https://matrix.org/faq/#can-i-write-a-matrix-homeserver%3F">homeserver</a> and all
+      interactions will be saved in a single Matrix instance (as expected by the protocol), data
+      will not be shared amongst Matrix instances. So, if a given explorer is connected to a Matrix
+      instance, when switching homeservers, the data will not be synchronized between instances.
+    </p>
+    <p>
+      On the homeserver side the main responsibility, besides implementing the Matrix protocol, is
+      to support authentication via an AuthChain. This will enable login using a wallet, allowing
+      explorers to use different devices maintaining the same information. Since a wallet is used
+      for login, users will be required to own one for chatting with other users via this method.
+    </p>
+    <h3>
+      <a
+        id="communication-service-comms"
+        class="anchor"
+        aria-hidden="true"
+        href="#communication-service-comms"
+      ></a
+      >Communication Service (comms)
+    </h3>
+    <p>
+      A minimum communications protocol for Explorer is defined in the
+      <a href="/adr/ADR-104">ADR-104</a>. It describes the minimum to connect explorers together and
+      see other people in the world. It does not describe the transport layers or connection
+      topologies. Indeed, it assumes that all connections are made via a unified echo server that
+      allows broadcasts of messages with all the people around you.
+    </p>
+    <p>
+      In a more production-like environment, the communications are managed by the Archipielago
+      server in the Catalyst, it's the orchestrator of islands. The islands are the minimal unit of
+      users groups. The universe that a user can see, talk and interact with is delimeted by the
+      island. There will be available
+      <a href="/adr/ADR-70"
+        >ADR-70: different transports to support this communication: P2P, livekit and websocket</a
+      >.
+    </p>
+    <p>
+      When an user is connected through P2P with the others in the same island, and they change
+      their profile, then that change and the new profile entity itself is sent through comms to
+      avoid the explorer to request the Catalysts servers.
+    </p>
+    <h2>
+      <a id="runtime-layer" class="anchor" aria-hidden="true" href="#runtime-layer"></a>Runtime
+      layer
+    </h2>
+    <p>
+      Decentraland Explorers are often compared with operative systems that run programs.
+      <b>A scene is a deployable JavaScript program</b> that controls a set of entities in-world,
+      the user-interface, and also may add functionality to the Explorer. Those programs run in a
+      sandboxed environment exposing a set of functions to enable the scene to communicate with
+      other components like the Rendering engine. The loading process and execution runtime of those
+      programs is explained in detail on <a href="/adr/ADR-133">ADR-133</a>.
+    </p>
+    <h1><a id="appendix" class="anchor" aria-hidden="true" href="#appendix"></a>Appendix</h1>
+    <h2>
+      <a id="ephemeral-keys" class="anchor" aria-hidden="true" href="#ephemeral-keys"></a>Ephemeral
+      keys
+    </h2>
+    <p>
+      Ethereum accounts are globally used in Decentraland to identify the users. Public key
+      cryptography and signatures are leveraged to trust that they (the users) performed an action
+      because they are the only ones capable of
+      <a href="https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1271.md">signing</a> a message.
+      That is the same mechanism used by many other platforms to perform on and off-chain actions.
+    </p>
+    <p>
+      In order to protect the assets of the community, to keep a reasonable level of trust with user
+      actions, and to enhance the UX of the platform e.g. not needing the users to accept a
+      transaction every time they want to open a door. An
+      <a href="https://en.wikipedia.org/wiki/Ephemeral_key">ephemeral key</a> is created and signed
+      using their Ethereum account. That establishes a certified trust chain. This way, messages can
+      be signed with the in-memory ephemeral key. Both the initial signature of the ephemeral key by
+      the real account, and the message signed with the ephemeral key are used as the
+      <a href="https://github.com/decentraland/decentraland-crypto">AuthChain</a> to authorize
+      requests across all services required to make Decentraland work.
+    </p>
+    <blockquote>
+      <p>Note: this section should be moved to an ADR since it is considered stable</p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

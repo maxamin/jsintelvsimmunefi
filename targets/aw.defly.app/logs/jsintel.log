@@ -1,0 +1,24 @@
+2026-10-12T21:33:26Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T21:33:26Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T21:33:26Z [INFO] Crawl scope anchored to authorized scope: aw.defly.app
+2026-10-12T21:33:27Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T21:33:30Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/aw.defly.app/assets/services.txt
+2026-10-12T21:33:30Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T21:33:32Z [INFO] Seed https://aw.defly.app resolved to https://aw.defly.app/
+2026-10-12T21:33:32Z [INFO] Crawl scope (registered domains): aw.defly.app
+2026-10-12T21:33:32Z [INFO] Crawling with katana (depth 5)
+2026-10-12T21:33:33Z [INFO] Verbose crawl of: https://aw.defly.app/
+2026-10-12T21:33:43Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-12T21:33:43Z [INFO] Crawler discovered 1 candidate assets
+2026-10-12T21:33:44Z [INFO] Classified 1 assets
+2026-10-12T21:33:54Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/aw.defly.app/reports/assets.json
+2026-10-12T21:33:54Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/aw.defly.app/reports
+2026-10-12T21:33:55Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T21:33:55Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T21:33:56Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T21:34:04Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: aw.defly.app)
+2026-10-12T21:34:04Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/aw.defly.app/reports/fuzz.json
+2026-10-12T21:34:04Z [INFO] Active form stage (fill + trigger JS/XHR; scope: aw.defly.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T21:34:07Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/aw.defly.app/reports (see triage.html)

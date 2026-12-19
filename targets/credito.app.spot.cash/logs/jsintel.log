@@ -1,0 +1,24 @@
+2026-10-16T09:38:38Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T09:38:38Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T09:38:39Z [INFO] Crawl scope anchored to authorized scope: credito.app.spot.cash
+2026-10-16T09:38:39Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-16T09:38:42Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/credito.app.spot.cash/assets/services.txt
+2026-10-16T09:38:42Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T09:38:47Z [INFO] Seed https://credito.app.spot.cash resolved to https://credito.app.spot.cash/
+2026-10-16T09:38:47Z [INFO] Crawl scope (registered domains): credito.app.spot.cash
+2026-10-16T09:38:47Z [INFO] Crawling with katana (depth 5)
+2026-10-16T09:38:47Z [INFO] Verbose crawl of: https://credito.app.spot.cash/
+2026-10-16T09:39:01Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-16T09:39:01Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T09:39:04Z [INFO] Classified 1 assets
+2026-10-16T09:39:22Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/credito.app.spot.cash/reports/assets.json
+2026-10-16T09:39:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/credito.app.spot.cash/reports
+2026-10-16T09:39:24Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T09:39:24Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T09:39:26Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-16T09:39:33Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: credito.app.spot.cash)
+2026-10-16T09:39:34Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/credito.app.spot.cash/reports/fuzz.json
+2026-10-16T09:39:34Z [INFO] Active form stage (fill + trigger JS/XHR; scope: credito.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-16T09:39:38Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/credito.app.spot.cash/reports (see triage.html)

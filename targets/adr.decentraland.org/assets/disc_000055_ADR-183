@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Favorite Places</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-183" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-183" />
+    <meta property="og:title" content="Favorite Places" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-183: Favorite Places</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-02-07T00:00:00.000Z">2023-02-07</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-183"
+              >https://adr.decentraland.org/adr/ADR-183</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/davidejensen">davidejensen</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-183-favorite-places.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-183-favorite-places.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-183-favorite-places.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The document describes the need for a &quot;favorite places management&quot; mechanism to
+      enhance the discoverability of different Decentraland scenes and worlds, it requires changes
+      at multiple levels, from the visual representation in the Explorer to the backend services.
+      The state of the document defines the storage place of the favorites as the &quot;Places&quot;
+      server. The decision discards storing the favorites in the user profile.
+    </p>
+    <h2><a id="glossary" class="anchor" aria-hidden="true" href="#glossary"></a>Glossary</h2>
+    <ul>
+      <li>
+        <b>Place</b> A specific parcel or set of parcels identified by a
+        <a href="/adr/ADR-186">place UUID</a>
+      </li>
+      <li><b>Places</b> The structure of database and endpoints used in the places website</li>
+    </ul>
+    <h2><a id="problem" class="anchor" aria-hidden="true" href="#problem"></a>Problem</h2>
+    <p>
+      To enhance the discoverability of the different Decentraland places, there is the need of
+      adding a favorite mechanism. This will allow users to store and retrieve easily a set of their
+      best loved places. To integrate this, changes at multiple levels are required, from the visual
+      representation in the explorer, to the backend structure that will allow the saving and
+      retrieving of a user favorites.
+    </p>
+    <p>Following a list of the expected functionalities:</p>
+    <ul>
+      <li>Users can add or remove a place to their favorite from the explore menu</li>
+      <li>Users can navigate to a new tab listing all the places they added to favorites</li>
+    </ul>
+    <p>
+      In a future iteration it will be possible to favorite places from the minimap HUD and also
+      from the map parcel info pop-up, currently not possible due to technical limitations of the
+      renderer map handling and Places API restriction to curated places. More in the limitations
+      section.
+    </p>
+    <h2><a id="solution" class="anchor" aria-hidden="true" href="#solution"></a>Solution</h2>
+    <h3>
+      <a id="data-storing" class="anchor" aria-hidden="true" href="#data-storing"></a>Data storing
+    </h3>
+    <p>
+      After an initial discussion about whether to store favorites in the user profile or in the
+      &quot;Places&quot; server, we are more inclined to store everything in the &quot;Places&quot;
+      server, more information about the decision journey at the end.
+    </p>
+    <h3>
+      <a id="favorite-retrieval" class="anchor" aria-hidden="true" href="#favorite-retrieval"></a
+      >Favorite retrieval
+    </h3>
+    <p>The Places API will provide the required information through:</p>
+    <ul>
+      <li>An endpoint to obtain the paginated list of favorites</li>
+      <li>An endpoint to add a new favorite for the current user</li>
+      <li>
+        An endpoint to remove a favorite for the current user In addition a change will be required
+        in the current places data structure in order to show the favorite information in the
+        explore places list with a boolean (already provided by the places API, but requires changes
+        in browser-interface and unity-renderer).
+      </li>
+    </ul>
+    <h3>
+      <a id="data-structure" class="anchor" aria-hidden="true" href="#data-structure"></a>Data
+      structure
+    </h3>
+    <p>
+      To facilitate the addition of the feature when handling favorites we should use the same data
+      structure currently used for Places, with the boolean addition previously mentioned:
+    </p>
+    <pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Place</span> = {
+  <span class="hljs-title class_">Realm</span>: {
+    <span class="hljs-attr">serverName</span>: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">layer</span>: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">usersCount</span>: int
+    <span class="hljs-attr">maxUsers</span>: int
+    <span class="hljs-attr">userParcels</span>: <span class="hljs-title class_">Vector2Int</span>[]
+  }
+
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">creator</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">description</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">thumbnail</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">baseCoords</span>: <span class="hljs-title class_">Vector2Int</span>
+  <span class="hljs-attr">parcels</span>: <span class="hljs-title class_">Vector2Int</span>[]
+  <span class="hljs-attr">usersTotalCount</span>: int
+  <span class="hljs-attr">isPOI</span>: bool
+  <span class="hljs-attr">realms</span>: <span class="hljs-title class_">Realm</span>[]
+  <span class="hljs-attr">isFavorite</span>: bool
+}
+</code></pre>
+    <h2>
+      <a id="current-limitations" class="anchor" aria-hidden="true" href="#current-limitations"></a
+      >Current limitations
+    </h2>
+    <p>
+      With the current functionalities provided by the Places website it is not possible to favorite
+      all the Decentraland areas due to a restriction that allows only curated Places to be
+      displayed. This together with a legacy code integration of the map in the unity renderer will
+      allow the favorite functionality to be applied only in the places section in the explore menu.
+    </p>
+    <h2>
+      <a id="decision-journey" class="anchor" aria-hidden="true" href="#decision-journey"></a
+      >Decision Journey
+    </h2>
+    <p>
+      In the initial iteration it has been discussed where to store the favorite list, the two
+      options were storing them in the user profile or storing them in Places, the following PROs
+      and CONs made us lean towards the Places option:
+    </p>
+    <p>Storing favorite in the user profile:</p>
+    <ul>
+      <li>
+        PROs
+        <ul>
+          <li>Easily readable in unity renderer</li>
+          <li>Simple to obtain favorites of other players</li>
+          <li>Decentralised approach</li>
+          <li>Favorites can be imported in places without user interaction</li>
+        </ul>
+      </li>
+      <li>
+        CONs
+        <ul>
+          <li>requires updates on the profile schema</li>
+          <li>requires to implement the profile update on web</li>
+          <li>requires to track every catalyst update to calculate stats and trends</li>
+          <li>explorer can’t suggest places based on the favorites of your friends</li>
+          <li>scenes can read it but not update it</li>
+          <li>an update request from different apps can erase a favorites accidentally</li>
+          <li>limited by the max size of a profile</li>
+          <li>not paginated Storing favorites in places</li>
+        </ul>
+      </li>
+      <li>
+        PROs
+        <ul>
+          <li>no limit on the amount of favorites</li>
+          <li>api already paginated</li>
+          <li>can be accessed and updated with code in the scene</li>
+          <li>
+            can calculate stats just looking at the database (place with the most favorites, last
+            favorites, favorites trends)
+          </li>
+          <li>can suggest favorites places of your friends</li>
+          <li>
+            can eventually move all favorites from one position to other in case the scene move to
+            another parcel
+          </li>
+        </ul>
+      </li>
+      <li>
+        CONs
+        <ul>
+          <li>is a single point of failure</li>
+          <li>
+            requires a new integration in the unity side to request this data (it just a signed
+            fetch)
+          </li>
+          <li>
+            favorites can’t be imported into the profile, it requires user interaction to do it
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p>
+      In addition, because currently unity-renderer doesn't communicate directly with the Places
+      API, a structure to ask the browser-interface to sign requests will be integrated. Leaving to
+      the future the possibility of signing requests directly from the renderer.
+    </p>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

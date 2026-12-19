@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>Synthetix 2022 Release Milestones - Halfway Review and Deep Dive</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Synthetix 2022 Release Milestones - Halfway Review and Deep Dive">
+    <meta property="og:description" content="We&#x27;ve reached the year&#x27;s halfway point, so it&#x27;s a good time to revisit key milestones for 2022. It&#x27;s been an exciting six months thus far with several highly anticipated features hitting mainnet and driving $100-200m in daily trading volume through the Synthetix protocol. As Kain">
+    <meta property="og:url" content="https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2022/07/Release_Milestones_2022.png">
+    <meta property="article:published_time" content="2022-07-13T20:24:14.000Z">
+    <meta property="article:modified_time" content="2022-07-28T14:55:01.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Synthetix 2022 Release Milestones - Halfway Review and Deep Dive">
+    <meta name="twitter:description" content="We&#x27;ve reached the year&#x27;s halfway point, so it&#x27;s a good time to revisit key milestones for 2022. It&#x27;s been an exciting six months thus far with several highly anticipated features hitting mainnet and driving $100-200m in daily trading volume through the Synthetix protocol. As Kain">
+    <meta name="twitter:url" content="https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2022/07/Release_Milestones_2022.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Synthetix">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="646">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Synthetix",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2025/08/Twitter-Logo@2x-1.png",
+            "width": 800,
+            "height": 800
+        },
+        "url": "https://blog.synthetix.io/author/synthetix/",
+        "sameAs": []
+    },
+    "headline": "Synthetix 2022 Release Milestones - Halfway Review and Deep Dive",
+    "url": "https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/",
+    "datePublished": "2022-07-13T20:24:14.000Z",
+    "dateModified": "2022-07-28T14:55:01.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2022/07/Release_Milestones_2022.png",
+        "width": 1200,
+        "height": 646
+    },
+    "description": "We've reached the year's halfway point, so it's a good time to revisit key milestones for 2022. It's been an exciting six months thus far with several highly anticipated features hitting mainnet and driving $100-200m in daily trading volume through the Synthetix protocol. As Kain mentioned on Twitter, sights have been set high and the community is working hard to deliver on these expectations.  👇\n\nSeveral upcoming milestone’s will help Synthetix reach this goal.\n\nCross Asset Swaps (launched mid",
+    "mainEntityOfPage": "https://blog.synthetix.io/synthetix-2022-release-milestones-halfway-review-and-deep-dive/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="c14284ae-432c-419e-981b-3e8f55f1a234" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-hash-matt is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-hash-matt image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+        </div>
+
+        <h1 class="article-title">Synthetix 2022 Release Milestones - Halfway Review and Deep Dive</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/synthetix/" class="author-avatar" aria-label="Read more of Synthetix">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2025/08/Twitter-Logo@2x-1.png" alt="Synthetix" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/synthetix/">Synthetix</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2022-07-13">13 Jul 2022</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 9 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2022/07/Release_Milestones_2022.png 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/07/Release_Milestones_2022.png 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/07/Release_Milestones_2022.png 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2022/07/Release_Milestones_2022.png 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2022/07/Release_Milestones_2022.png"
+                    alt="Synthetix 2022 Release Milestones - Halfway Review and Deep Dive"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p>We've reached the year's halfway point, so it's a good time to revisit key milestones for 2022. It's been an exciting six months thus far with several highly anticipated features hitting mainnet and driving $100-200m in daily trading volume through the Synthetix protocol. As Kain <a href="https://twitter.com/kaiynne/status/1539293866335117312?s=20&t=LRKFL1X3clttnkpcgniGZA&ref=blog.synthetix.io">mentioned on Twitter</a>, sights have been set high and the community is working hard to deliver on these expectations.  👇</p><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Screen_Shot_2022-07-11_at_10.47.40_AM.png" class="kg-image" alt="Screen Shot 2022-07-11 at 10.47.40 AM.png" loading="lazy" width="1100" height="1214" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/07/Screen_Shot_2022-07-11_at_10.47.40_AM.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/07/Screen_Shot_2022-07-11_at_10.47.40_AM.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Screen_Shot_2022-07-11_at_10.47.40_AM.png 1100w" sizes="(min-width: 720px) 720px"></figure><p>Several upcoming milestone’s will help Synthetix reach this goal.</p><p>Cross Asset Swaps (launched mid-June) have been a big driver of volume lately, and there are still a number of optimizations and integrations that can direct a larger share of on-chain spot volume through Synthetix. Additionally, Synthetix perps have seen decent organic (and non incentivized) volume, and the upcoming release of Perps V2, combined with other releases from ecosystem partners like Kwenta and Polynomial, will continue to drive adoption on Optimism. Finally, V3 aims to accomplish what Synthetix set out to do many years ago by transforming the protocol into a permissionless derivatives platform.</p><p>More detailed overviews of the impact each of these milestones will have on the protocol will be released in the coming weeks. The Synthetix community believes that the completion of these milestones will set the protocol on a path to further growth as a building block of DeFi derivatives.</p><h2 id="releases-delivered-in-h1-2022">Releases Delivered in H1 2022</h2><h4 id="synthetix-futuresmarch-2022"><a href="https://blog.synthetix.io/synthetix-perpetual-futures/">Synthetix Futures</a> - March 2022</h4><p>The most anticipated feature of them all! <strong>Synthetix's perpetual futures</strong> enable a <strong>much expanded and capital-efficient trading experienc</strong>e by allowing leveraged long and shorts on Optimism with low fees and instant execution.</p><p><strong>For SNX stakers</strong>, perps provide an <strong>additional source of trading fees</strong> from exchange fees and funding rates.</p><h4 id="atomic-swaps-and-integrationsmay-2022"><a href="https://blog.synthetix.io/atomic-exchanges-synthetixs-mainnet-volume/">Atomic Swaps and Integrations</a> - May 2022</h4><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Virtual-Synth.png" class="kg-image" alt loading="lazy" width="2000" height="2000" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/07/Virtual-Synth.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/07/Virtual-Synth.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1600/2022/07/Virtual-Synth.png 1600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Virtual-Synth.png 2048w" sizes="(min-width: 720px) 720px"></figure><p><strong>What are Atomic Swaps?</strong></p><p>Atomic Swaps are a new exchange function allowing users to atomically exchange assets with a reasonable fee by pricing synth exchanges via a combination of Chainlink and DEX oracles (Uniswap V3) This helps to enable seamless trading between synthetic assets like sETH, sUSD, sBTC, etc. A unique property of this is that for large trade sizes, it greatly reduces the overall cost for traders due to slippage.</p><p><strong>Where is this product integrated?</strong></p><p>1inch and Curve are currently the primary volume sources for these. Yet, there is still a further degree of integration that needs to be enabled through 1inch. Members of the community are in contact with other major aggregators to integrate cross-asset swaps. Several aggregators have teams actively working on completing integrations.</p><p><strong>Atomic Swaps &amp; Synthetix’s Volume Boom</strong></p><p>Synthetix's trading volume has vastly increased in recent weeks due to 1inch integrating with Atomic Swaps. 1inch traders gain access to another path of liquidity, with low slippage and fees, and SNX stakers receive trading fees from up to hundreds of millions in trading volume per day.</p><p>These contracts are processing hundreds of millions in daily volume while also generating  up to $1M in daily fees for SNX stakers and Curve LPs</p><p><strong>What is the future of Atomic Swaps?</strong></p><ul><li><strong>Completed integrations </strong>- While 1inch generates the majority of aggregator volume, additional volume can be captured by tapping into all remaining aggregators. Further, 1inch is only partially integrated. As it stands, users need to complete two separate transactions for USDC &gt; ETH. They need to do USDC &gt; sUSD &gt; sETH in a single tx, and then sETH &gt; ETH in a second tx. Once this is combined into a single transaction for the end-user, the UX will be greatly improved and more generally accessible.</li><li><strong>Market volume</strong> - At the time of publication, DeFi is in a period of declining swap volume through aggregators <a href="https://www.theblock.co/data/decentralized-finance/dex-non-custodial/dex-aggregator-trade-volume?ref=blog.synthetix.io">as measured here</a>. When on-chain swap volume picks up again, Synthetix will be in a position to capture this volume.</li><li><strong>Large traders</strong> - As awareness of the efficiency of Synthetix cross-asset swaps spread, and the parameters of cross assets swaps are improved, the community anticipates that trading volume will further increase, creating more fee volume for Synthetix and integration partners.</li><li><strong>Layer 2 Liquidity Growth</strong> - Liquidity on Optimism is currently low but growing. In the coming year as more liquidity moves to Optimism, there will be larger trade volumes being executed on Optimism which could also lead to more demand for cross-asset swaps through Synthetix.</li><li>Note - Atomic Swaps are currently possible on L2 and can currently be routed through Curve/1inch/Velodrome, but increased liquidity is needed to improve the utility</li><li><strong>Multi-Layer</strong> - As Synthetix V3 contracts are deployed and ongoing works with Chainlink to deploy CCIP progresses, there will be an opportunity for synth swaps to be supported on other Ethereum L2s and EVM chains.</li></ul><h4 id="debt-pool-synthesismarch-2022"><a href="https://blog.synthetix.io/debt-pool-synthesis-2/">Debt Pool Synthesis</a> - March 2022</h4><p>Debt pools on mainnet and Optimistic Ethereum have been merged, which helps to provide maximum liquidity and allows synths to be fungible across chains.</p><h4 id="new-liquidation-mechanismmay-2022"><a href="https://blog.synthetix.io/new-liquidation-mechanism/">New Liquidation Mechanism</a> - May 2022</h4><p>Ensures the system is properly collateralized and liquidated users that fall below the collateralization requirements. Liquidated SNX is distributed to users alongside their liquidated debt.</p><p>This redesigned liquidation mechanism creates better incentive alignment within the system by providing options for stakers to repair their c-ratio with a minimal penalty if they are unable or unwilling to buy synths on the market to restore their c-ratio.</p><h4 id="v3gm-election-modulejune-2022"><a href="https://blog.synthetix.io/v3gm/">V3GM Election Module</a> - June 2022</h4><p>Synthetix elections have gone FULLY ON CHAIN! No more discord nominations, google sheets, and so on. Users nominate and vote through an election module which includes pitches for candidates, their socials, and so on.</p><h4 id="circuit-breakers-and-dynamic-exchange-feesfebmarch-2022"><a href="https://sips.synthetix.io/sips/sip-231/?ref=blog.synthetix.io">Circuit Breakers</a> and <a href="https://blog.synthetix.io/dynamic-exchange-fees-explained/">Dynamic Exchange Fees</a> - Feb/March 2022</h4><p>Two changes to limit frontrunning:</p><p>Circuit Breakers - Oracle pauses Synthetix markets when on-chain prices deviate from off-chain prices by over a certain threshold.</p><p>Dynamic Exchange Fees - Fee added on top of exchanges that are triggered when volatility is high and decays as volatility subsides.</p><h4 id="automated-snx-claimingjune-2022"><a href="https://blog.synthetix.io/automated-claiming-from-gelato-only-live-on-optimism/">Automated SNX Claiming</a> - June 2022</h4><p>Synthetix collaborated with Gelato to allow stakers to automatically claim SNX staking rewards on Optimism. As of right now, the integration enables stakers to claim their weekly rewards once their C-Ratio is above the target C-Ratio.</p><p>No more waiting to be above the target, just set and (kinda) forget!</p><h4 id="automated-debt-pool-hedging-by-dhedge-and-torosjune-2022"><a href="https://blog.synthetix.io/dhedge-debt-mirror-index-token-2/">Automated debt pool hedging by dHEDGE and Toros</a> - June 2022</h4><p>One-click debt mirror index for SNX stakers on Optimism. Constantly checking and rebalancing your debt is a thing of the past, dHEDGE has you covered!</p><h2 id="product-releasesh2-2022">Product Releases - H2 2022</h2><h4 id="susd-bridgesip-229-by-db"><a href="https://sips.synthetix.io/sips/sip-229/?ref=blog.synthetix.io">sUSD Bridge - SIP 229</a> by DB</h4><p>Allows users to move sUSD back and forth from Optimism and mainnet Ethereum. This will drastically increase the network's capital efficiency and pave the way for debt migration.</p><h3 id="synthetix-futures-perps-v2">Synthetix Futures Perps V2</h3><p>Perps V2 will help to scale the Synthetix Perpetual Futures and makes it more accessible to more traders. But before we dive into V2, let’s first review the current state of Synthetix Perps and how much volume and fees it generates.</p><p><strong>The Current state of Synthetix Perps</strong></p><p>The beta release of Synthetix Perps has been a success, it has generated upwards of $2.8b+ in volume since release and $10m in exchange fees for stakers. This is from 4000 unique traders making approx 26,000 trades.</p><p>Synthetix hasn’t offered any to incentivize trading, all of the growth is from completely organic usage of the product. With incentivizes like <a href="https://sips.synthetix.io/sips/sip-254/?ref=blog.synthetix.io">SIP-254</a> by Kain, which proposes to divert 20% of inflation to trading incentives, trading volume will surely increase alongside fees for stakers.</p><p><strong>Perps V2 and The Future of Perps</strong></p><p>Perpetual futures will be updated drastically to improve on the following goals:</p><ul><li>Significantly improve user experience with <strong>lower fees</strong> and more <strong>predictable funding rates</strong></li><li>Increase open interest limits and expand support for additional markets.</li></ul><p>Note: A follow-on effect of improved user experience for perps will be increased fees captured by the Synthetix protocol.</p><p>Ecosystem partners are also hard at work to improve the trading experience, a snippet from Kwentas for roadmap breaks down some of their futures-related releases.</p><figure class="kg-card kg-image-card"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Untitled-1.png" class="kg-image" alt="Untitled" loading="lazy" width="2000" height="761" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/07/Untitled-1.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/07/Untitled-1.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1600/2022/07/Untitled-1.png 1600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/Untitled-1.png 2268w" sizes="(min-width: 720px) 720px"></figure><p><strong>Highlights from Kwenta Updates:</strong></p><ul><li>Mobile UI support</li><li>Cross Margin</li><li>Limit Orders</li><li>Stop-Loss</li><li>Copy Trading</li><li>Release of the KWENTA token and trading incentives</li></ul><p>Kwenta isn’t the only one building ontop of futures, Polynomial is also building a basis trading vault to generate fees for users by capturing the inconsistencies between the spot market and its corresponding perpetual futures. In this strategy, they’ll try to collect funding rates by going long on the spot market and an equal amount short on the perpetual futures market.</p><figure class="kg-card kg-image-card"><a href="https://twitter.com/PolynomialFi/status/1545458668556394496?s=20&t=WL7GKDVJ9M4V_0pYgu9p4Q&ref=blog.synthetix.io"><img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/image-3.png" class="kg-image" alt loading="lazy" width="1186" height="1392" srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2022/07/image-3.png 600w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2022/07/image-3.png 1000w, https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2022/07/image-3.png 1186w" sizes="(min-width: 720px) 720px"></a></figure><p>Twitter Link - <a href="https://twitter.com/PolynomialFi/status/1545458668556394496?s=20&t=WL7GKDVJ9M4V_0pYgu9p4Q&ref=blog.synthetix.io">Polynomial Post</a></p><p>These vaults from Polynomial are expected to go live by the end of July.</p><h3 id="synthetix-v3">Synthetix V3</h3><p>V3 aims to accomplish what Synthetix set out to do many years ago by transforming the protocol into a permissionless derivatives platform.</p><p>Complete rebuild of Synthetix as a more versatile protocol on a much more efficient architecture. Redesigns the entire protocol from the ground up to facilitate development of novel DeFi applications.</p><p>What are the benefits for the Synthetix protocol, users, and builders?</p><p><strong>Long Term Vision</strong></p><ol><li>Permissionless asset creation - Any financial derivative can be built on top of Synthetix V3.</li><li>Better control of credit - Stakers can pick and choose which assets they'd like to collateralize. It improves the hedging experience and allows new assets to increase their liquidity without being approved by the Spartan Council.</li><li>“Liquidity as a Service” - Synthetix will not just be a protocol to route trading through b/c of its debt pool and assets; it will be a protocol you build on top of if you're looking to increase liquidity for any financial derivative on-chain rapidly.</li></ol><p><strong>Why Builders will love V3</strong></p><ul><li>Create a pool to support [nearly] any financial derivative you want to build</li><li>Anything you've ever dreamed of, from traditional financial markets to more exotic markets such as no-loss lotteries or even supporting liquidity for peers protocols.</li><li>Current (perceived) competitors could, in theory, source, and route liquidity through Synthetix to increase their available markets.</li><li>Solves the Cold Start liquidity problem - supports experimentation by simplifying provisioning of liquidity for early markets</li><li>Clean and simple to understand: Integrating with Synthetix will take days not weeks.</li></ul><p><strong>Why Stakers will love V3</strong></p><ul><li>Simplified Staking: Staking SNX is as simple as any other protocol</li><li>Differentiated Debt Pool: supply collateral to, and receive fees from, specific asset pools without having to be exposed to every asset the Spartan Council supports (as is the case in V2x)</li><li>Inflation Weighting: veSNX gauges</li><li>Staking Incentives: lock for greater rewards</li><li>Far easier staking experience for new users who only want to hedge certain assets.</li></ul><p>Here are some of the in progress SIP’s to learn more about the current state of Synthetix V3 and how it will evolve:</p><ul><li><a href="https://sips.synthetix.io/sips/sip-300/?ref=blog.synthetix.io">SIP-300: Synthetix V3</a></li><li><a href="https://sips.synthetix.io/sips/sip-301/?ref=blog.synthetix.io">SIP-301: Accounts (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-302/?ref=blog.synthetix.io">SIP-302: Funds (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-303/?ref=blog.synthetix.io">SIP-303: Markets (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-304/?ref=blog.synthetix.io">SIP-304: Liquidations (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-305/?ref=blog.synthetix.io">SIP-305: Staking Incentives (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-306/?ref=blog.synthetix.io">SIP-306: Collateral Migration (V3)</a></li><li><a href="https://sips.synthetix.io/sips/sip-307/?ref=blog.synthetix.io">SIP-307: Proxy Router Architecture (V3)</a></li></ul><h4 id="debt-migrationsip-237-by-kain-warwick"><a href="https://sips.synthetix.io/sips/sip-237/?ref=blog.synthetix.io">Debt Migration - SIP 237</a> by Kain Warwick</h4><p>One-click migration of staking debt position from Ethereum to Optimism without requiring users to burn their debt.</p><p>As the last V2x SIPs are finalized and V3 preparations begin, SNX staking may have to migrate from Ethereum to Optimism. This will allow the new V3 staking system to be deployed only to Optimism initially, reducing the migration overhead, and then expanded to other networks as needed.</p><h2 id="wip-and-proposed-sips">WIP and Proposed SIPs</h2><p>In addition to the product release schedule, some changes and additions to the system are being reviewed and debated. Core contributors have proposed some, and community members have proposed others. The Spartan Council will determine if and when these SIPs are implemented.</p><p>To provide input, please join us on Discord or weekly Spartan Council &lt;&gt; Core Contributor syncs.</p><h4 id="liquidation-of-snx-escrowsip-252-by-kaleb"><a href="https://sips.synthetix.io/sips/sip-252/?ref=blog.synthetix.io">Liquidation of SNX Escrow - SIP 252</a> by Kaleb</h4><p>Updated the Liquidation Mechanism to include SNX tokens held in an account alongside SNX tokens that are in escrow to be liquidated until the target issuance ratio of an SNX staker is restored. Currently, accounts can circumvent the intention of the SIP-148 by not vesting their tokens. With the changes proposed in this sip, that debt would be wiped clean, allowing the protocol to be more resilient and better capitalized in the long run.</p><p>If the self-liquidate method is called, a user's account is liquidated with <strong>only</strong> the snx available in his account (escrow cannot be utilized to repay debt with the self-liquidation method). This ensures that accounts aren't able to bypass escrow with a self liquidation.</p><h4 id="perps-trading-incentivessip-254-by-kain-warwick"><a href="https://sips.synthetix.io/sips/sip-254/?ref=blog.synthetix.io">Perps Trading Incentives - SIP 254</a> by Kain Warwick</h4><p>Proposes to divert 20% of weekly inflation to trading incentives on perpetual futures markets.</p><p>Each day at UTC, 0 trading volume and open interest will be measured for the prior 24h period. A combination of cumulative open interest and trading volume will be calculated for each active address to assign a trading reward score.</p><h4 id="redistribute-susd-fees-to-l2sip-255-by-db"><a href="https://sips.synthetix.io/sips/sip-255/?ref=blog.synthetix.io">Redistribute sUSD Fees to L2</a> - SIP 255 by DB</h4><p>Changes the sUSD fee distribution to send additional sUSD to L2. With the increase of sUSD fees on mainnet, there has to still be an incentive for users to stake on Optimism. To meet this, this SIP proposes sending an additional amount of sUSD from L1 to L2 upon fee pool closure.</p><h4 id="debt-ratio-futures-marketsip-257-by-arthur"><a href="https://sips.synthetix.io/sips/sip-257/?ref=blog.synthetix.io">Debt-ratio futures market - SIP 257</a> by Arthur</h4><p>Creates a Synthetix futures market for Synthetix debt share price (debt ratio) for capital-efficient debt-hedging. A Chainlink oracle for the debt ratio is already part of the debt system (SIP 165). A futures market will create a more efficient debt hedging market and keep more of the hedging fees in the protocol.</p><h4 id="additional-crypto-and-commodities-futures-markets">Additional Crypto and Commodities Futures Markets</h4><p>There are currently three SIPs outstanding regarding adding new futures markets; they are as follows:</p><ol><li><a href="https://sips.synthetix.io/sips/sip-214/?ref=blog.synthetix.io">SIP 214</a> - OIL Perp by Matt and Raffiegang</li><li><a href="https://sips.synthetix.io/sips/sip-248/?ref=blog.synthetix.io">SIP 248</a> - Doge Perp by Burt Rock</li><li><a href="https://sips.synthetix.io/sips/sip-249/?ref=blog.synthetix.io">SIP 249</a> - BNB Perp by Burt Rock</li><li><a href="https://sips.synthetix.io/sips/sip-250/?ref=blog.synthetix.io">SIP 250</a> - XMR Perp by Burt Rock</li></ol>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

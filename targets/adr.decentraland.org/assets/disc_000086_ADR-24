@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Decouple kernel and unity APIs</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-24" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-24" />
+    <meta property="og:title" content="Decouple kernel and unity APIs" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-24: Decouple kernel and unity APIs</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-04-06T00:00:00.000Z">2021-04-06</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-24"
+              >https://adr.decentraland.org/adr/ADR-24</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-24-decouple-kernel-and-unity-apis.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-24-decouple-kernel-and-unity-apis.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-24-decouple-kernel-and-unity-apis.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      As of today, kernel and unity have huge dependencies in business logic: sagas in TS, requests
+      are made in TS, and everything is used from Unity.
+    </p>
+    <p>
+      That generates coupling between technologies and teams, generating blockers and planning
+      problems.
+    </p>
+    <h2>
+      <a id="current-state" class="anchor" aria-hidden="true" href="#current-state"></a>Current
+      state
+    </h2>
+    <p>
+      Currently, Kernel has the responsibilities of handling all the requests to outside services
+      and the business logic that translates the request responses to some format that is palatable
+      by Unity.
+    </p>
+    <p>In a normal feature, this flow usually looks like this:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Unity-&gt;&gt;Kernel: Request something
+  Kernel-&gt;&gt;Kernel: Unity interface\ndispatches saga event\n
+  Kernel-&gt;&gt;Kernel: Saga event is executed\n
+  Kernel-&gt;&gt;Service: Fetch
+  Service-&gt;&gt;Kernel: Response
+  Kernel-&gt;&gt;Kernel: Transform response data
+  Kernel-&gt;&gt;Unity: Send back\ntransformed data
+</code></pre>
+    <p>This flow is generally true for most of the sagas.</p>
+    <h2>
+      <a
+        id="proposed-improvement"
+        class="anchor"
+        aria-hidden="true"
+        href="#proposed-improvement"
+      ></a
+      >Proposed improvement
+    </h2>
+    <p>Some of the rationales of the current flow are:</p>
+    <ul>
+      <li>From Unity there's no support for signed requests</li>
+      <li>From Unity there's no support for wallet interactions</li>
+    </ul>
+    <p>
+      It's argued that those features should still be supported from Kernel side, but only through
+      low level interfaces. If we do this, we could move most of the sagas code to Unity and only
+      delegate to kernel what can't be done due to wasm target limitations.
+    </p>
+    <p>With this in mind, Kernel only responsibilities should be:</p>
+    <ul>
+      <li>Take care of the scenes SDK pipeline (workers, scene messages, etc)</li>
+      <li>Provide a low level interface for ethereum interactions</li>
+      <li>Provide a low level interface for the retrieval of signed headers</li>
+      <li>Provide a low level interface for catalyst, comms, the graph, etc. interactions</li>
+      <li>Basically, anything that can't be done from Unity</li>
+    </ul>
+    <p>
+      In the current state, having to track down so much logic split in two projects and different
+      languages raises the entry bar.
+    </p>
+    <p>
+      This new direction should give more ownership to the Unity team. Also, it will strongly
+      streamline the onboarding for new contributors because more can be done with the Unity
+      know-how, and Unity currently has the biggest number of contributors and codebase size of
+      explorer.
+    </p>
+    <h3>
+      <a id="new-flow-example" class="anchor" aria-hidden="true" href="#new-flow-example"></a>New
+      flow example
+    </h3>
+    <p>
+      From Unity's side, we should create a new layer of abstraction that sits behind our bridge
+      classes.
+    </p>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="180pt" height="188pt"
+ viewBox="0.00 0.00 179.68 188.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-184 175.68,-184 175.68,4 -4,4"/>
+<!-- Back&#45;end requester -->
+<g id="node1" class="node">
+<title>Back&#45;end requester</title>
+<ellipse fill="none" stroke="black" cx="85.84" cy="-162" rx="85.68" ry="18"/>
+<text text-anchor="middle" x="85.84" y="-157.8" font-family="Times,serif" font-size="14.00">Back&#45;end requester</text>
+</g>
+<!-- Bridge -->
+<g id="node2" class="node">
+<title>Bridge</title>
+<ellipse fill="none" stroke="black" cx="85.84" cy="-90" rx="37.14" ry="18"/>
+<text text-anchor="middle" x="85.84" y="-85.8" font-family="Times,serif" font-size="14.00">Bridge</text>
+</g>
+<!-- Back&#45;end requester&#45;&gt;Bridge -->
+<g id="edge1" class="edge">
+<title>Back&#45;end requester&#45;&gt;Bridge</title>
+<path fill="none" stroke="black" d="M85.84,-143.7C85.84,-136.41 85.84,-127.73 85.84,-119.54"/>
+<polygon fill="black" stroke="black" points="89.34,-119.62 85.84,-109.62 82.34,-119.62 89.34,-119.62"/>
+</g>
+<!-- Feature -->
+<g id="node3" class="node">
+<title>Feature</title>
+<ellipse fill="none" stroke="black" cx="85.84" cy="-18" rx="39.99" ry="18"/>
+<text text-anchor="middle" x="85.84" y="-13.8" font-family="Times,serif" font-size="14.00">Feature</text>
+</g>
+<!-- Bridge&#45;&gt;Feature -->
+<g id="edge2" class="edge">
+<title>Bridge&#45;&gt;Feature</title>
+<path fill="none" stroke="black" d="M85.84,-71.7C85.84,-64.41 85.84,-55.73 85.84,-47.54"/>
+<polygon fill="black" stroke="black" points="89.34,-47.62 85.84,-37.62 82.34,-47.62 89.34,-47.62"/>
+</g>
+</g>
+</svg>
+</code></pre>
+    <p>
+      We should create one requester per feature type, and the naming and style of those classes
+      should be unified. Keeping the Bridge interfaces should serve as adapter in case we need to
+      change the requester or move some functionality back to kernel in a worst case scenario.
+    </p>
+    <p>Let's explore how this would work fetching to the quest or builder nodes:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Service-&gt;Service: I exist
+  Unity-&gt;Kernel: Ask for auth headers
+  Kernel-&gt;Kernel: Compute headers\n
+  Kernel-&gt;Unity: Send headers
+  Unity-&gt;Service: Fetch
+  Service-&gt;Unity: Response
+  Unity-&gt;Unity: Transform response data
+</code></pre>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <ul>
+      <li><p>Continue as it is today</p></li>
+      <li><p>Go for this proposal ✅</p></li>
+    </ul>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <ul>
+      <li>Go for this proposal ✅</li>
+    </ul>
+    <h3>
+      <a id="actionables" class="anchor" aria-hidden="true" href="#actionables"></a>Actionables
+    </h3>
+    <ul>
+      <li>When starting development on new features, aim for this approach from the get-go</li>
+      <li>
+        Features that are already advanced in development or finished will be refactored gradually
+      </li>
+      <li>We will start by exposing signed requests and migrating the quests feature saga</li>
+    </ul>
+    <p>
+      New features for the ECS/SDK will have the common product process (RFC, roadmap, backlog,
+      refinement). Alvaro will gather together the team when necessary to discuss implementation of
+      new changes to the SDK.
+    </p>
+    <p>CLI should be handled in the same way as the kernel and SDK developments.</p>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Alvaro</li>
+      <li>Brian</li>
+      <li>Mendez</li>
+      <li>Nico Chamo</li>
+    </ul>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client. The kernel component has been entirely eliminated in the new explorer
+      client (decentraland/unity-explorer), making the kernel/renderer decoupling approach described
+      here obsolete.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

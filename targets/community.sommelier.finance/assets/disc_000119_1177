@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX - Other Stuff - Sommelier Finance</title>
+    <meta name="description" content="TLDR
+
+MantaDAO is proposing a $50k SOMM&lt;&gt;MNTA token swap with the Sommelier Community.
+Each party will match the received token with another $50k of their own token in a BOW LP (the AMM built on top of FIN, Kujira’s orde…">
+    <meta name="generator" content="Discourse 2026.10.0-latest - https://github.com/discourse/discourse version 60cbc8e4e4e52253d3fa2175b7f2431a38cb9487">
+<link rel="icon" type="image/jpeg" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_32x32.jpeg">
+<link rel="apple-touch-icon" type="image/png" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_180x180.jpeg">
+<meta name="theme-color" media="all" content="#121214">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177" />
+
+<meta name="discourse-track-view-session-id" content="HGZgXslQxQMLpVjaRlJ5CpHFRxteyTQM">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://community.sommelier.finance/opensearch.xml" title="Sommelier Finance Search">
+
+    
+    <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/color_definitions_dark_1_1_65aa73123d982b0f0aca2be742316235e9f80674.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="1"/>
+
+<link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/checklist_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-adplugin_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-adplugin"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-cakeday_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-details_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-github_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-lazy-videos_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-local-dates_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-narrative-bot_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-presence_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-solved_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/footnote_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/hosted-site_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/spoiler-alert_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_theme_1_209ccb505fa8f3abbcd0cf35c010e9aa4b3ddab0.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/mobile_theme_1_9e05e8586f2cf98ec55d2ee061da947a887db1e7.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX&#39;" href="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177.rss" />
+    <meta property="og:site_name" content="Sommelier Finance" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_1024x526.jpeg" />
+<meta property="og:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_1024x526.jpeg" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="822" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:url" content="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177" />
+<meta name="twitter:url" content="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177" />
+<meta property="og:title" content="Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX" />
+<meta name="twitter:title" content="Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX" />
+<meta property="og:description" content="TLDR  MantaDAO is proposing a $50k SOMM&lt;&gt;MNTA token swap with the Sommelier Community. Each party will match the received token with another $50k of their own token in a BOW LP (the AMM built on top of FIN, Kujira’s orderbook DEX). This will result in $200k of SOMM/MNTA liquidity that will make SOMM tradable with limited price impact against a wide variety of assets (axlUSDC,USK, wETH, wBTC, ATOM, KUJI, etc.) thanks to MantaSwap’s multihop router. Half of the LP ($100k) will be owned by Sommelie..." />
+<meta name="twitter:description" content="TLDR  MantaDAO is proposing a $50k SOMM&lt;&gt;MNTA token swap with the Sommelier Community. Each party will match the received token with another $50k of their own token in a BOW LP (the AMM built on top of FIN, Kujira’s orderbook DEX). This will result in $200k of SOMM/MNTA liquidity that will make SOMM tradable with limited price impact against a wide variety of assets (axlUSDC,USK, wETH, wBTC, ATOM, KUJI, etc.) thanks to MantaSwap’s multihop router. Half of the LP ($100k) will be owned by Sommelie..." />
+<meta property="og:article:section" content="Other Stuff" />
+<meta property="og:article:section:color" content="FDE64B" />
+<meta property="og:article:tag" content="governance" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="5 mins 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="3 ❤" />
+<meta property="article:published_time" content="2023-08-26T14:36:50+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177.md">
+    
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Sommelier Finance</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177">Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/other-stuff/1" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #FDE64B'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Other Stuff</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://community.sommelier.finance/tag/governance' class='discourse-tag' rel="tag">governance</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Mutual token swap between Sommelier and MantaDAO in order to build liquidity on Kujira&#39;s FIN DEX'>
+      <link itemprop='url' href='https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177'>
+      <meta itemprop='datePublished' content='2023-08-26T14:36:50Z'>
+      <meta itemprop='keywords' content='governance'>
+          <meta itemprop='articleSection' content='Other Stuff'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Sommelier Caymans LTD'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/d0939ad09d80806a54e703df1eb645bd9a027a23.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/Golden-Ratio-Staking'><span itemprop="name">Golden-Ratio-Staking</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/Golden-Ratio-Staking'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://community.sommelier.finance/t/mutual-token-swap-between-sommelier-and-mantadao-in-order-to-build-liquidity-on-kujiras-fin-dex/1177">
+
+                <link itemprop="image" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c93de81a1d5bc57901932e940713a88d1d196b3f.jpeg">
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2023-08-26T14:36:50Z' class='post-time'>
+                    August 26, 2023,  2:36pm
+                  </time>
+                  <meta itemprop='dateModified' content='2023-08-27T17:29:08Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <h2><a name="p-2536-tldr-1" class="anchor" href="#p-2536-tldr-1" aria-label="Heading link"></a>TLDR</h2>
+<ul>
+<li>MantaDAO is proposing a $50k SOMM&lt;&gt;MNTA token swap with the Sommelier Community.</li>
+<li>Each party will match the received token with another $50k of their own token in a BOW LP (the AMM built on top of FIN, Kujira’s orderbook DEX).</li>
+<li>This will result in $200k of SOMM/MNTA liquidity that will make SOMM tradable with limited price impact against a wide variety of assets (axlUSDC,USK, wETH, wBTC, ATOM, KUJI, etc.) thanks to MantaSwap’s multihop router.</li>
+<li>Half of the LP ($100k) will be owned by Sommelier Community Pool; the other half ($100k) will be owned by MantaDAO.</li>
+<li>This will sustainably deepen liquidity for SOMM in the form of Protocol-Owned Liquidity, at zero cost for Sommelier, and without the need for any incentives.</li>
+<li>This will also enable the Sommelier Community to diversify its treasury and generate a source of income in the form of trading profits from market-making activities.</li>
+<li>As part of the deal, MantaDAO also commits to acquire $50k worth of yieldETH that will be matched with $50k worth of MNTA and deposited in a BOW LP, creating the first market for yieldETH in the Cosmos with $100k liquidity.</li>
+<li>After the deal, ManatDAO will continue to look at building-up liquidity for Sommelier’s yield generating strategies on Kujira.</li>
+</ul>
+<h2><a name="p-2536-introduction-2" class="anchor" href="#p-2536-introduction-2" aria-label="Heading link"></a>Introduction</h2>
+<p>MantaDAO is a decentralized autonomous organization based on the Kujira blockchain and governed by the MNTA token. The DAO and its token are backed by protocol-owned liquidity (POL) and revenue-generating products, one of which is <a href="https://mantadao.app/swap" rel="noopener nofollow ugc">MantaSwap</a>, a multihop router built on top of FIN, Kujira’s CLOB DEX.</p>
+<p>MantaDAO’s mission is to support the entire Kujira ecosystem towards delivering a best-in-class experience to both traders and protocols looking to list their token on FIN, while being profitable for MNTA stakers.</p>
+<p>To achieve that, MantaDAO operates two complementary activities: (i) a Development arm building applications and tooling to improve users’ experiences and opportunities across the Kujira ecosystem, and (ii) an Investment arm focusing on deepening liquidity on FIN’s orderbook via long-term protocol-owned liquidity and sustainable market-making programs (i.e. not requiring token incentives).</p>
+<p>MantaSwap is the first product developed by MantaDAO and at the time of writing, it is responsible for approximately 23% of all volume on FIN, which generates about ~8.5% APR for MNTA stakers.</p>
+<p>Over the last three months, the DAO has accumulated ~$670k (as of 23-Aug-23) of <a href="https://mantadao.app/treasury" rel="noopener nofollow ugc">POL</a> spread across 6 MNTA LPs (KUJI, wBTC, wstETH, stATOM, STARS and SHD) and ~$30k in stablecoins ready to be deployed to acquire yieldETH as part of this proposal (the remaining ~$20k will be raised shortly after). MantaDAO is in discussions with several other protocols and communities to deepen their token liquidity via treasury swaps and sustainable market-making programs such as the one discussed in this proposal.</p>
+<p>The utility of the MNTA token is primarily to protect the MantaDAO treasury from governance attacks. MantaDAO stores POL in the form of LP tokens inside the DAO <a href="https://mantadao.app/treasury" rel="noopener nofollow ugc">treasury</a>. POL is constantly being increased and extended to new assets in order to boost the trading volumes and fees from MantaSwap router, which works on top of FIN and BOW. Each staked MNTA token represents a share in MantaDAO and enables stakers to receive regular distributions from operational income (MantaSwap revenue at present, more revenue generating products will be developed in the future). Since Kujira on-chain governance <a href="https://blue.kujira.network/govern/450" rel="noopener nofollow ugc">proposal 450</a> passed, MantaDAO is able to independently create new pools and trading pairs in BOW and FIN, and, most importantly, flexibly configure existing ones. Thus, MantaDAO truly owns its liquidity at the code level.</p>
+<p>A long-form introduction on MantaDAO can be found <a href="https://medium.com/@MantaDAO/introducing-mantadao-cce2d0b3d89b" rel="noopener nofollow ugc">here</a>.</p>
+<h2><a name="p-2536-proposal-3" class="anchor" href="#p-2536-proposal-3" aria-label="Heading link"></a>Proposal</h2>
+<h3><a name="p-2536-token-swap-4" class="anchor" href="#p-2536-token-swap-4" aria-label="Heading link"></a>Token Swap</h3>
+<p>MantaDAO is offering a token swap deal where Sommelier would receive $50,000 of MNTA in exchange for $50,000 of SOMM from the Sommelier <a href="https://rest.cosmos.directory/sommelier/cosmos/distribution/v1beta1/community_pool" rel="noopener nofollow ugc">Community Pool</a> (exchange ratio will be based on <a href="https://docs.google.com/spreadsheets/d/1RssFx_LhSz8NIE08t2YyM_65Wz4xISfdDAj_5SIkqdg/edit?usp=sharing" rel="noopener nofollow ugc">20-day TWAP</a> at the time this proposal is executed).</p>
+<p>MantaDAO will pair the received $50,000 SOMM with an additional $50,000 of MNTA from its treasury to be provided as liquidity on BOW (the AMM built on top of FIN, Kujira’s orderbook DEX) into the SOMM/MNTA pool.</p>
+<p>Likewise, Sommelier Community will pair the received $50,000 MNTA with an additional $50,000 SOMM from the Community Pool that will be provided as liquidity on BOW into the SOMM/MNTA pool.</p>
+<p>If accepted, this proposal will greatly increase SOMM liquidity on Kujira, and facilitate several liquidity routes through the SOMM/MNTA pair. In particular, this would enable users to trade SOMM across most the pairs available on FIN, including axlUSDC, USK, ATOM, KUJI, wBTC, wETH, at very low slippage via MantaSwap’s multihop router. This is made possible by routing trades via the &gt;$200k MNTA/KUJI LP mostly owned by MantaDAO that acts as an intermediary step to the deepest KUJI pools on FIN (e.g. to trade SOMM for axlUSDC, the route would be SOMM&lt;&gt;MNTA&lt;&gt;KUJI&lt;&gt;axlUSDC).</p>
+<p>This will result in a total of $200k in liquidity for the SOMM/MNTA pair on BOW, and $100k in revenue-generating POL for both the Sommelier Community Pool and MantaDAO.</p>
+<h3><a name="p-2536-yieldeth-acquisition-5" class="anchor" href="#p-2536-yieldeth-acquisition-5" aria-label="Heading link"></a>yieldETH Acquisition</h3>
+<p>As part of the deal, MantaDAO also commits to acquire $50k worth of yieldETH that will be matched with $50k worth of MNTA and deposited in a BOW LP, creating the first market for yieldETH in the Cosmos with $100k liquidity. This will make yieldETH easily available to Kujira users, including mobile users via Kujira’s Sonar Wallet. MantaDAO has already ~$30k lined up for the yieldETH acquisition and will raise the balance (~$20k) once the token swap deal has been confirmed.</p>
+<p>MantaDAO plans to continue building up liquidity for Sommelier’s yield generating strategies on Kujira in the future.</p>
+<h2><a name="p-2536-benefits-to-sommelier-6" class="anchor" href="#p-2536-benefits-to-sommelier-6" aria-label="Heading link"></a>Benefits to Sommelier</h2>
+<p>The proposed token swap will provide several benefits to Sommelier:</p>
+<ul>
+<li>Sustainably deepen liquidity for SOMM in the form of POL, at zero cost for Sommelier, and without the need for incentives.</li>
+<li>SOMM and MNTA are locked in liquidity pools, thereby reducing risk of either protocol causing unnecessary sell pressure.</li>
+<li>Facilitate intelligently routed swaps for SOMM on FIN and allow traders to trade against axlUSDC, USK, wBTC, wETH, ATOM, KUJI and more at very low slippage.</li>
+<li>Diversify Sommelier Community Pool treasury and create a new source of income in the form of trading profits from market-making activities.</li>
+<li>Besides the BOW LP, Sommelier might benefit from complementary market-making strategies that will be developed by MantaDAO in the future. Such strategies might also be made available to the Sommelier community as alternative options to put their SOMM at work.</li>
+<li>As part of the deal, MantaDAO will also make yieldETH available to Kujira users via a $100k yieldETH/MNTA liquidity pool on FIN entirely funded by MantaDAO.</li>
+</ul>
+<p>MantaDAO is seeking to collaborate with the Sommelier Community to continue its strategy of expanding POL and forming market-making partnerships across Cosmos.</p>
+<p>MantaDAO has a first fully built product (MantaSwap) already generating ~$25k of annualized revenue and growing fast (last 7 days’ fees equal the cumulative fees generated over the prior 6 weeks). The MNTA token is already backed by ~$640k of POL (corresponding to ~25% of the MNTA circulating market cap), with clear plans to further expand, thus representing a much lower risk to the Sommelier Community Pool than pre-development protocols.</p>
+<h2><a name="p-2536-mantadao-background-7" class="anchor" href="#p-2536-mantadao-background-7" aria-label="Heading link"></a>MantaDAO Background</h2>
+<h3><a name="p-2536-initial-mnta-distribution-future-plans-8" class="anchor" href="#p-2536-initial-mnta-distribution-future-plans-8" aria-label="Heading link"></a>Initial MNTA Distribution &amp; Future Plans</h3>
+<p>There is a total supply of 100m MNTA, of which ~13.39m are already circulating (5m airdropped to KUJI stakers, 1.1m distributed for grants for MantaSwap and Squad, 1.9m exchanged in two treasury swap deals, the balance sold in public OTC deals to start diversifying POL). The remaining 87.4m will be used to build POL via a variety of mechanisms (i.e. mutually beneficial treasury swaps and market-making arrangements, public OTC deals, bond sales, etc.), and also fund development of additional revenue generating products.</p>
+<p>On the investment front, two treasury swap deals have already been successfully conducted:</p>
+<ul>
+<li>$50k swap + $50k LP matching with Stargaze community pool, resulting in $200k STARS/MNTA liquidity on FIN ($100k POL for MantaDAO).</li>
+<li>$50k swap + $50k LP matching with Shade Protocol, resulting in $200k SHD/MNTA liquidity, of which half on FIN ($100k POL for MantaDAO), the other half on ShadeSwap.</li>
+<li>Several treasury swap conversations are on-going with other protocols.</li>
+</ul>
+<p>MantaDAO has also started accumulating KUJI, wBTC, wstETH and stATOM, all paired with MNTA in BOW LPs. In total, MantaDAO has accumulated ~$670k worth of POL as of 23-Aug-23.</p>
+<p>On the development front, several other products are in the making, including:</p>
+<ul>
+<li>Various custom market-making vaults that will place orders on FIN and complement BOW (Kujira’s first AMM built on top of FIN).</li>
+<li>Squad, a DAO Platform allowing any project to easily launch a DAO on Kujira and manage its treasury (based on MantaDAO’s own governance smart contracts).</li>
+<li>Various vaults, leveraging other pieces of the Kujira infrastructure, such as the liquidation engine ORCA, and the money market GHOST.</li>
+<li>Each of those products will generate fees for MantaDAO.</li>
+</ul>
+<h3><a name="p-2536-mantadao-9" class="anchor" href="#p-2536-mantadao-9" aria-label="Heading link"></a>MantaDAO</h3>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c93de81a1d5bc57901932e940713a88d1d196b3f.jpeg" data-download-href="/uploads/short-url/sIgBzfacDsV6t3wFiiM7H8bSLWT.jpeg?dl=1" title="" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_624x320.jpeg" alt="" data-base62-sha1="sIgBzfacDsV6t3wFiiM7H8bSLWT" width="624" height="320" role="presentation" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_624x320.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_936x480.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c93de81a1d5bc57901932e940713a88d1d196b3f_2_1248x640.jpeg 2x" data-dominant-color="1D2431"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename"></span><span class="informations">1600×822 104 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>MantaDAO’s DAO Dashboard</p>
+<p>MantaDAO has built the first custom built on-chain DAO platform for Kujira that includes an UI to allow the DAO to manage its treasury and deploy its own proposals for governance. This will soon be expanded as Squad Protocol, a DAO-as-a-Service dApp, for other DAOs on Kujira to use.</p>
+<h3><a name="p-2536-mantaswap-10" class="anchor" href="#p-2536-mantaswap-10" aria-label="Heading link"></a>MantaSwap</h3>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/b8173e0679189c3697d9473f7ec72fa362115f65.jpeg" data-download-href="/uploads/short-url/qgxEmb9DhrfPgLsvxKJDOxpQiu9.jpeg?dl=1" title="" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/b8173e0679189c3697d9473f7ec72fa362115f65_2_624x313.jpeg" alt="" data-base62-sha1="qgxEmb9DhrfPgLsvxKJDOxpQiu9" width="624" height="313" role="presentation" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/b8173e0679189c3697d9473f7ec72fa362115f65_2_624x313.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/b8173e0679189c3697d9473f7ec72fa362115f65_2_936x469.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/b8173e0679189c3697d9473f7ec72fa362115f65_2_1248x626.jpeg 2x" data-dominant-color="1C2331"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename"></span><span class="informations">1600×803 85.5 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>MantaSwap UI on Kujira Mainnet</p>
+<p>MantaSwap is a custom multihop router for FIN that allows for seamless any-to-any token trades (as opposed to being limited to trading within the pairs listed on FIN, e.g. SOMM&lt;&gt;USK). It enables users to find the optimal route from any input token to any output token and capture arbitrage between pairs listed on FIN. Swaps conducted on MantaSwap charge a 0.1% fee that goes to MantaDAO treasury. MantaSwap has been integrated as the default swapping interface on Sonar (Kujira’s mobile app) and will be integrated to Kujira web apps in the near future.</p>
+<p>At time of writing, around 23% of all trading volume on FIN is routed through MantaSwap and the protocol has facilitated about $1.4m of trading volume since launch on 29-May-2023. Fees collected by MantaSwap have been distributed weekly to MNTA stakers and currently equates to ~8.5% APR (MantaDAO’s UI is showing a lower number because the APR calculation is based on a 90-day window, but distribution started less than 50 days ago).</p>
+<h2><a name="p-2536-risks-11" class="anchor" href="#p-2536-risks-11" aria-label="Heading link"></a>Risks</h2>
+<ul>
+<li>Divergence Risk: Assets may experience significant divergent price movements during high volatility periods, resulting in impermanent loss (IL).</li>
+</ul>
+<h2><a name="p-2536-proposed-execution-process-12" class="anchor" href="#p-2536-proposed-execution-process-12" aria-label="Heading link"></a>Proposed Execution Process</h2>
+<p>Note that while the language of the proposal mentions a $50k swap, each party utilizes a total of $100k of its assets in this collaboration to provide a total of $200k in liquidity for SOMM/MNTA.</p>
+<p>After addressing any questions or concerns with the Sommelier community on governance forum, should the proposal pass, the token swap deal and LP provisioning process will be as follows:</p>
+<ol>
+<li>The Kujira team will act as the intermediary for Kujira on-chain operations. MantaDAO community launches and votes on the proposal to send $100k worth of MNTA from the governance-controlled MantaDAO treasury wallet to Kujira team operational address: <a href="https://finder.kujira.network/kaiyo-1/address/kujira1zspr6va4ev78lpsh48s57nv6szxj4cdywt2kkg" class="inline-onebox" rel="noopener nofollow ugc">Kujira Finder</a>.</li>
+</ol>
+<ul>
+<li>$50k of this amount will be used for direct exchange with the Sommelier community. The remaining $50k MNTA will be used for LP matching with $50k SOMM received from the Sommelier Community Pool .</li>
+</ul>
+<ol start="2">
+<li>The Sommelier team will act as the intermediary for Sommelier on-chain operations. MantaDAO community posts the on-chain Community Pool Spend Proposal for the Sommelier community in order to transfer $100K SOMM from the Sommelier Community Pool to the Sommelier team operational address: [address TBC].</li>
+</ol>
+<ul>
+<li>$50k SOMM of this amount will be used for direct exchange with the MantaDAO community. The remaining $50k SOMM will be used for LP matching with $50k MNTA received from the MantaDAO community.</li>
+</ul>
+<ol start="3">
+<li>If the on-chain proposal passes, the Sommelier team performs the IBC transfer of $100k SOMM to Kujira team operational address: <a href="https://finder.kujira.network/kaiyo-1/address/kujira1zspr6va4ev78lpsh48s57nv6szxj4cdywt2kkg" class="inline-onebox" rel="noopener nofollow ugc">Kujira Finder</a>.</li>
+<li>The Kujira team executes the LP matching of the total received amount of $100k MNTA and $100k SOMM in BOW (<a href="https://bow.kujira.network/" rel="noopener nofollow ugc">https://bow.kujira.network</a>). Then Kujira team sends half of the LP tokens via IBC back to the Sommelier team operational address: [address TBC] - and the other half to the MantaDAO treasury address (<a href="https://finder.kujira.network/kaiyo-1/contract/kujira15e682nq9jees29rm9j3h030af86lq2qtlejgphlspzqcvs9whf2q00nua5" class="inline-onebox" rel="noopener nofollow ugc">Kujira Finder</a>).</li>
+<li>The Sommelier team funds the Sommelier Community Pool with the LP tokens received on their operational address.</li>
+</ol>
+<p>As a result:</p>
+<ul>
+<li>Sommelier community obtains a permanent $100k of POL for SOMM/MNTA on FIN.</li>
+<li>MantaDAO obtains a permanent $100k of POL for SOMM/MNTA on FIN.</li>
+</ul>
+<h2><a name="p-2536-conclusion-13" class="anchor" href="#p-2536-conclusion-13" aria-label="Heading link"></a>Conclusion</h2>
+<p>The proposed token swap between MantaDAO and the Sommelier Community Pool represents a strategic collaboration that is expected to deliver mutual benefits. The partnership is a highly cost-efficient solution to deepen SOMM liquidity on FIN, enabling larger trades with reduced price impact. It will also allow users to trade SOMM in a 100% on-chain orderbook DEX. The deal is structured as a token swap, which means it is effectively a zero cost solution for both protocols. Given the liquidity will be owned by the Sommelier and MantaDAO protocols, it won’t require any LP incentive. Finally, it will enable Sommelier Community Pool to diversify its treasury and generate a source of income in the form of trading profits from market-making activities. MantaDAO will update the Sommelier Community periodically regarding the performance of the LP.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="3" />
+                <span class='post-likes'>3 Likes</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_2' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/PragmaticMonkey'><span itemprop="name">PragmaticMonkey</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/PragmaticMonkey'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2023-09-10T13:11:56Z' class='post-time'>
+                    September 10, 2023,  1:11pm
+                  </time>
+                  <meta itemprop='dateModified' content='2023-09-10T13:11:56Z'>
+              <span itemprop="position">2</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Hi everyone,</p>
+<p>I am PM form MantaDAO. As part of our commitment to transparency, we are pleased to share with you our first transparency report for the month of August. We are planning to put this governance proposal for a vote on Monday and hope those additional information will help inform your choice.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>We doubled the number of protocol-owned LPs from 3 to 6; new markets include $BTC, $STARS and $SHD.</li>
+<li>The value of protocol-owned LPs grew 3.4x, from $192k at the end of July to $658k at the end of August.</li>
+<li>Strong performance from market-making activates with $34k of net trading profits (~65% implied trading APR).</li>
+<li>MantaSwap facilitated slightly more than $1m of trading volume during the month (~$1.1k revenue, +44.3%).</li>
+<li>We successfully completed two treasury swap deals with Stargaze and Shade Protocol.</li>
+</ul>
+<p>Full report can be found at: <a href="https://t.co/V8UwleGzTn" class="inline-onebox" rel="noopener nofollow ugc">https://drive.google.com/file/d/1VSiyZF2zaigbOBlVSaJueNWzZfR-3s0Y/view?usp=sharing</a></p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_3' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/PragmaticMonkey'><span itemprop="name">PragmaticMonkey</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/PragmaticMonkey'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2023-09-11T11:16:44Z' class='post-time'>
+                    September 11, 2023, 11:16am
+                  </time>
+                  <meta itemprop='dateModified' content='2023-09-11T11:16:44Z'>
+              <span itemprop="position">3</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>The 20d TWAP has been updated <a href="https://docs.google.com/spreadsheets/d/181DKyByXR25LQQ2cUYkr4aB4Hwfyz9KrvsVpMGU_p00/edit?usp=sharing" rel="noopener nofollow ugc">here</a>. The proposal will go up for vote shortly.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-272">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/272' class='title raw-link raw-topic-link'>[SIPS-002] A Proposal for a Sommelier Token Airdrop of SOMM to Select Liquidity Providers</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>58</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>30775</span>
+            </td>
+            <td>
+              August 9, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1292">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/shade-protocol-x-sommelier-finance-liquidity-matching/1292' class='title raw-link raw-topic-link'>Shade Protocol X Sommelier Finance Liquidity Matching</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>2</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>363</span>
+            </td>
+            <td>
+              May 14, 2024
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-876">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-008-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-early-sommelier-pairings-app-users/876' class='title raw-link raw-topic-link'>[SIPS-008] A Proposal for a Sommelier Token Airdrop of SOMM to Early Sommelier Pairings App Users</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>34</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>2587</span>
+            </td>
+            <td>
+              August 16, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1382">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/whitelisting-sommelier-somm-in-liquidity-alliance-erisprotocol/1382' class='title raw-link raw-topic-link'>Whitelisting Sommelier SOMM in liquidity alliance erisprotocol</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/other-stuff/1' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #FDE64B'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Other Stuff</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>49</span>
+            </td>
+            <td>
+              December 29, 2025
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1167">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-069-upcoming-liquidity-mining-incentives-proposal-on-summer-fi-ajna/1167' class='title raw-link raw-topic-link'>SIPS-069 Upcoming Liquidity Mining Incentives Proposal on Summer.Fi/Ajna</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>378</span>
+            </td>
+            <td>
+              August 12, 2023
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+  <div class="wrap">
+    <div class="flexbox">
+    <div class="footer_container"><p style="text-align:left;width:100%;">© 2023 Sommelier<span style="float:right;"><a href="https://sommelier.finance/blog/">Blog</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://t.me/getsomm">Telegram</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://discord.gg/ZcAYgSBxvY">Discord</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://twitter.com/sommfinance">Twitter</a></span></p></div>
+    <p><br><br><br>
+      This website does not constitute an offer to sell or a solicitation of interest to purchase any securities in any country or jurisdiction in which such offer or solicitation is not permitted by law. Nothing on this website is meant to be construed as investment advice and we do not provide investment advisory services, nor are we regulated or permitted to do so. This website is provided for convenience only. Sommelier does not manage any portfolios. You must make an independent judgment as to whether to add liquidity to portfolios.<br>
+<br>
+Users of the Sommelier website should familiarize themselves with smart contracts to further consider the risks associated with smart contracts before adding liquidity to any portfolios.<br>
+<br>
+Note that the website may change, and we are under no obligation to update or advise as to these changes. There is no guarantee that the Sommelier Mainnet, including any software, products or token use cases mentioned on the website, will be built, or offered by Sommelier. In particular, actual results and developments may be materially different from any forecast, opinion or expectation expressed in this website, or documents contained in it, and the past performance of any portfolio must not be relied on as a guide to its future performance.<br>
+<br>
+To the extent permitted by law, the company and its directors, officers, employees, agents exclude all liability for any loss or damage arising from the use of, or reliance on, the material contained on this website whether or not caused by a negligent act or omission. The release, publication or distribution of this website and any materials herein may be restricted in some jurisdiction and therefore you must inform yourself of and observe any such restrictions.<br>
+</p>
+    </div>
+  </div>
+    
+  </body>
+  
+</html>

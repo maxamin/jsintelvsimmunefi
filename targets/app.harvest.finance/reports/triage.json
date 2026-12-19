@@ -1,0 +1,91 @@
+[
+  {
+    "host": "app.harvest.finance",
+    "risk_score": 904,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 864,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 2,
+      "medium": 50,
+      "low": 28
+    },
+    "finding_count": 82,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...fQ0C (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ZQOD (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 133,
+    "sensitive_endpoints": [
+      "/api/2024-05-05/account/connect",
+      "/api/2024-05-05/account/disconnect",
+      "/api/2024-05-05/accounts",
+      "/api/2024-05-05/login/{}/callback?clientId={}",
+      "/api/2024-05-05/login/{}?clientId={}",
+      "/v1/accounts",
+      "/v1/accounts/data-types",
+      "/v1/accounts/{address}",
+      "/v1/accounts/{address}/data-settings",
+      "/v1/auth/nonce",
+      "/v1/auth/verify",
+      "/v1/register/notifications",
+      "/v2/account",
+      "/v2/tokens",
+      "/v2/tokens?"
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+2026-10-13T20:25:16Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T20:25:16Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T20:25:16Z [INFO] Crawl scope anchored to authorized scope: blog.tokemak.xyz
+2026-10-13T20:25:16Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T20:25:19Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/assets/services.txt
+2026-10-13T20:25:19Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T20:25:27Z [WARN] Seed https://blog.tokemak.xyz redirects off-scope to https://blog.auto.finance/ — NOT following; crawling https://blog.tokemak.xyz in-scope
+2026-10-13T20:25:27Z [INFO] Crawl scope (registered domains): blog.tokemak.xyz
+2026-10-13T20:25:27Z [INFO] Crawling with katana (depth 5)
+2026-10-13T20:25:27Z [INFO] Verbose crawl of: https://blog.tokemak.xyz
+/root/jsintel/modules/crawler.sh: line 170: 2855992 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-13T20:32:39Z [INFO] Crawler saw 39 total URLs before asset filtering
+  crawled: https://blog.tokemak.xyz
+  crawled: https://v1.tokemak.xyz/
+  crawled: https://v1.tokemak.xyz/terms
+  crawled: https://www.tokemak.xyz/security
+  crawled: https://snapshot.tokemak.xyz/
+  crawled: https://docs.tokemak.xyz/
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/webpack-611423347ee0c95a.js
+  crawled: https://v1.tokemak.xyz/js/plausible.js
+  crawled: https://v1.tokemak.xyz/manifest.json
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/721-ee2589af99dbe210.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/framework-bb5c596eafb42b22.js
+  crawled: https://v1.tokemak.xyz/_next/static/css/030dfc9ddf4bdb23.css
+  crawled: https://v1.tokemak.xyz/_next/static/sUV9zTcPOvPz6xlPo7KST/_ssgManifest.js
+  crawled: https://v1.tokemak.xyz/_next/static/sUV9zTcPOvPz6xlPo7KST/_buildManifest.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/main-534e90d64f33c5d8.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/index-6d27c98e5419fa5e.js
+  crawled: https://v1.tokemak.xyz/_next/static/css/d0320de32467736e.css
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/terms-e5079388b556890f.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js
+  crawled: https://www.tokemak.xyz/blog
+  crawled: https://app.tokemak.xyz/terms.
+  crawled: https://docs.tokemak.xyz/protocol-information/contract-interactions
+  crawled: https://v1.tokemak.xyz/_next/static/sUV9zTcPOvPz6xlPo7KST/static/chunks/pages/sorry-40c8939aa8d7fbb2.js
+  crawled: https://v1.tokemak.xyz/_app
+  crawled: https://v1.tokemak.xyz/sorry
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/_app-5ff9f9f1b70bcf4f.js
+  crawled: https://v1.tokemak.xyz/core
+  crawled: https://v1.tokemak.xyz/unlocking
+  crawled: https://v1.tokemak.xyz/dashboard
+  crawled: https://app.tokemak.xyz/lock
+  crawled: https://app.tokemak.xyz/
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/dashboard-c1bafbfeb9159645.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/sorry-40c8939aa8d7fbb2.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/core-b23af552dc786beb.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/404-96d7c5d8300fb196.js
+  crawled: https://v1.tokemak.xyz/_next/static/chunks/pages/unlocking-e21523a1b1ba579a.js
+  crawled: https://v1.tokemak.xyz/images/tokens
+  crawled: https://v1.tokemak.xyz/images/tokens
+  crawled: https://v1.tokemak.xyz/_next/image
+2026-10-13T20:32:39Z [INFO] Crawler discovered 0 candidate assets
+2026-10-13T20:32:39Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-13T20:32:40Z [INFO] Classified 0 assets
+2026-10-13T20:32:42Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T20:32:43Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/reports
+2026-10-13T20:32:44Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T20:32:44Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T20:32:44Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T20:32:58Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: blog.tokemak.xyz)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz [scope=['blog.tokemak.xyz']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/reports/fuzz.json
+2026-10-13T20:32:59Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/reports/fuzz.json
+2026-10-13T20:32:59Z [INFO] Active form stage (fill + trigger JS/XHR; scope: blog.tokemak.xyz)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-13T20:33:06Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/blog.tokemak.xyz/reports (see triage.html)

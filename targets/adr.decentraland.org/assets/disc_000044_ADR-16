@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Unity data store architecture</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-16" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-16" />
+    <meta property="og:title" content="Unity data store architecture" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-16: Unity data store architecture</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-11-05T00:00:00.000Z">2020-11-05</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-16"
+              >https://adr.decentraland.org/adr/ADR-16</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-16-unity-data-store-architecture.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-16-unity-data-store-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-16-unity-data-store-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      In many use cases, we have a lot of data that needs to be accesed on almost a project-wide (or
+      module-wide) scope.
+    </p>
+    <p>This need brought us to define a standarized approach for data storage.</p>
+    <p>This approach should cover the following use cases:</p>
+    <ul>
+      <li><p>Maintenance ease: new fields should be easy to add, modify and retrieve.</p></li>
+      <li><p>Need to know when specific data points change to react accordingly.</p></li>
+      <li>
+        <p>Cyclic assembly references prevention. Data as a leaf node of the dependency graph.</p>
+      </li>
+      <li><p>Easy to mock.</p></li>
+    </ul>
+    <p>
+      In the current state, this kind of necessity is covered by a few static classes wrapped around
+      Unity <code>ScriptableObjects</code>.
+    </p>
+    <p>
+      Each of field of the static class is a variant of a custom <code>BaseVariable</code> type.
+    </p>
+    <p>
+      The <code>BaseVariable</code> wraps around a value and gives us <code>OnChange</code> events.
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title">CommonScriptableObjects</span>
+{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Vector3Variable playerUnityPositionValue;
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> Vector3Variable playerUnityPosition =&gt; GetOrLoad(<span class="hljs-keyword">ref</span> playerUnityPositionValue, <span class="hljs-string">&quot;ScriptableObjects/PlayerUnityPosition&quot;</span>);
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Vector3Variable playerWorldPositionValue;
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> Vector3Variable playerWorldPosition =&gt; GetOrLoad(<span class="hljs-keyword">ref</span> playerWorldPositionValue, <span class="hljs-string">&quot;ScriptableObjects/PlayerWorldPosition&quot;</span>);
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Vector3Variable playerUnityEulerAnglesValue;
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> Vector3Variable playerUnityEulerAngles =&gt; GetOrLoad(<span class="hljs-keyword">ref</span> playerUnityEulerAnglesValue, <span class="hljs-string">&quot;ScriptableObjects/PlayerUnityEulerAngles&quot;</span>);
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Vector3Variable playerUnityToWorldOffsetValue;
+    ...
+}
+</code></pre>
+    <p>Using <code>ScriptableObject</code> instances like this has the following boons:</p>
+    <ul>
+      <li>
+        <p>
+          As they are serialized assets, they can be referenced from scenes, another assets, etc.
+        </p>
+      </li>
+      <li><p>We can look up their value from Unity editor to debug.</p></li>
+      <li>
+        <p>
+          When working with artists and designers, we can give them a tool to parametrize certain
+          values.
+        </p>
+      </li>
+    </ul>
+    <p>However, we are looking at these downsides too:</p>
+    <ul>
+      <li>
+        <p>
+          Serialized assets means that each field is going to take space on our Unity bundle. Small
+          space, but still.
+        </p>
+      </li>
+      <li>
+        <p>
+          Having hardcoded paths on the static class. Not very maintainable as moving assets around
+          can break the code.
+        </p>
+      </li>
+      <li>
+        <p>
+          Having to wrap every access in a <code>GetOrLoad</code> call that internally uses
+          <code>Resources.Load</code>. This has a bit of overhead that we could prevent.
+        </p>
+      </li>
+    </ul>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <h3>
+      <a
+        id="scriptableobject-based-data-storage"
+        class="anchor"
+        aria-hidden="true"
+        href="#scriptableobject-based-data-storage"
+      ></a
+      >ScriptableObject-based data storage
+    </h3>
+    <p>
+      We have a data storage of <code>BaseVariables</code> that inherit from
+      <code>ScriptableObject</code> (SO). Adding a new field would involve adding a new asset to the
+      project and wire a new <code>GetOrLoad</code> call with the resource path, as we are doing
+      now.
+    </p>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="94pt" height="188pt"
+ viewBox="0.00 0.00 94.47 188.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-184 90.47,-184 90.47,4 -4,4"/>
+<!-- Systems -->
+<g id="node1" class="node">
+<title>Systems</title>
+<ellipse fill="none" stroke="black" cx="43.23" cy="-162" rx="43.47" ry="18"/>
+<text text-anchor="middle" x="43.23" y="-157.8" font-family="Times,serif" font-size="14.00">Systems</text>
+</g>
+<!-- Data -->
+<g id="node2" class="node">
+<title>Data</title>
+<ellipse fill="none" stroke="black" cx="43.23" cy="-90" rx="29.03" ry="18"/>
+<text text-anchor="middle" x="43.23" y="-85.8" font-family="Times,serif" font-size="14.00">Data</text>
+</g>
+<!-- Systems&#45;&gt;Data -->
+<g id="edge1" class="edge">
+<title>Systems&#45;&gt;Data</title>
+<path fill="none" stroke="black" d="M43.23,-143.7C43.23,-136.41 43.23,-127.73 43.23,-119.54"/>
+<polygon fill="black" stroke="black" points="46.73,-119.62 43.23,-109.62 39.73,-119.62 46.73,-119.62"/>
+</g>
+<!-- Assets -->
+<g id="node3" class="node">
+<title>Assets</title>
+<ellipse fill="none" stroke="black" cx="43.23" cy="-18" rx="36.01" ry="18"/>
+<text text-anchor="middle" x="43.23" y="-13.8" font-family="Times,serif" font-size="14.00">Assets</text>
+</g>
+<!-- Data&#45;&gt;Assets -->
+<g id="edge2" class="edge">
+<title>Data&#45;&gt;Assets</title>
+<path fill="none" stroke="black" d="M43.23,-71.7C43.23,-64.41 43.23,-55.73 43.23,-47.54"/>
+<polygon fill="black" stroke="black" points="46.73,-47.62 43.23,-37.62 39.73,-47.62 46.73,-47.62"/>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h3>
+      <a
+        id="boundary-agnostic-data-storage"
+        class="anchor"
+        aria-hidden="true"
+        href="#boundary-agnostic-data-storage"
+      ></a
+      >Boundary agnostic data storage
+    </h3>
+    <p>
+      We have a data storage of <code>BaseVariables</code> that are either an interface or a plain
+      old C# object (POCO). On the side, we have a specific ScriptableObject-based
+      <code>BaseVariable</code> implementation. This will give us the versatility of choosing
+      between POCO and the <code>ScriptableObject</code> version on a per-use basis.
+    </p>
+    <pre><code class="language-x-dot"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 7.0.0 (20221106.0712)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="364pt" height="188pt"
+ viewBox="0.00 0.00 364.03 188.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-184 360.03,-184 360.03,4 -4,4"/>
+<!-- Systems -->
+<g id="node1" class="node">
+<title>Systems</title>
+<ellipse fill="none" stroke="black" cx="170.81" cy="-162" rx="43.47" ry="18"/>
+<text text-anchor="middle" x="170.81" y="-157.8" font-family="Times,serif" font-size="14.00">Systems</text>
+</g>
+<!-- Data -->
+<g id="node2" class="node">
+<title>Data</title>
+<ellipse fill="none" stroke="black" cx="170.81" cy="-90" rx="29.03" ry="18"/>
+<text text-anchor="middle" x="170.81" y="-85.8" font-family="Times,serif" font-size="14.00">Data</text>
+</g>
+<!-- Systems&#45;&gt;Data -->
+<g id="edge1" class="edge">
+<title>Systems&#45;&gt;Data</title>
+<path fill="none" stroke="black" d="M170.81,-143.7C170.81,-136.41 170.81,-127.73 170.81,-119.54"/>
+<polygon fill="black" stroke="black" points="174.31,-119.62 170.81,-109.62 167.31,-119.62 174.31,-119.62"/>
+</g>
+<!-- Assets -->
+<g id="node3" class="node">
+<title>Assets</title>
+<ellipse fill="none" stroke="black" cx="77.81" cy="-18" rx="77.62" ry="18"/>
+<text text-anchor="middle" x="77.81" y="-13.8" font-family="Times,serif" font-size="14.00">SO BaseVariable</text>
+</g>
+<!-- Data&#45;&gt;Assets -->
+<g id="edge2" class="edge">
+<title>Data&#45;&gt;Assets</title>
+<path fill="none" stroke="black" d="M152.88,-75.5C140.5,-66.18 123.7,-53.54 109.13,-42.58"/>
+<polygon fill="black" stroke="black" points="111.26,-39.79 101.16,-36.58 107.05,-45.39 111.26,-39.79"/>
+</g>
+<!-- Data_State -->
+<g id="node4" class="node">
+<title>Data_State</title>
+<ellipse fill="none" stroke="black" cx="264.81" cy="-18" rx="91.45" ry="18"/>
+<text text-anchor="middle" x="264.81" y="-13.8" font-family="Times,serif" font-size="14.00">POCO BaseVariable</text>
+</g>
+<!-- Data&#45;&gt;Data_State -->
+<g id="edge3" class="edge">
+<title>Data&#45;&gt;Data_State</title>
+<path fill="none" stroke="black" d="M188.93,-75.5C201.48,-66.16 218.51,-53.48 233.26,-42.5"/>
+<polygon fill="black" stroke="black" points="234.94,-45.61 240.87,-36.83 230.76,-39.99 234.94,-45.61"/>
+</g>
+</g>
+</svg>
+</code></pre>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <p>
+      We choose to be boundary agnostic because this will give us the versatility of using the best
+      approach for any situation. We discussed that in case of going for POCO and needing an SO
+      later, the need refactoring work would be very low.
+    </p>
+    <p>
+      By choosing to deliberately use a data store pattern, we can name it accordingly and define
+      the system responsibilities in a more direct way than we have now.
+    </p>
+    <p>
+      Also, we have the added benefit of a more cohesive design between Kernel and Unity, because
+      Kernel already has the redux data store concept.
+    </p>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li><p>Alex</p></li>
+      <li><p>Santi</p></li>
+      <li><p>Pato</p></li>
+      <li><p>Pravus</p></li>
+      <li><p>Brian</p></li>
+    </ul>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The ScriptableObject-based DataStore architecture
+      described here has been replaced by an ECS (Entity Component System) approach with
+      single-instance entities in the new explorer client (decentraland/unity-explorer).
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

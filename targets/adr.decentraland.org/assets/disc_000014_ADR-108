@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Specific optimizers for explorer assets</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-108" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-108" />
+    <meta property="og:title" content="Specific optimizers for explorer assets" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-108: Specific optimizers for explorer assets</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-21T00:00:00.000Z">2022-09-21</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-108"
+              >https://adr.decentraland.org/adr/ADR-108</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-108-specific-optimizers-for-explorer-assets.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-108-specific-optimizers-for-explorer-assets.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-108-specific-optimizers-for-explorer-assets.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      The different Decentraland Explorer implementations MAY leverage pre-process of deployed
+      assets to optimize loading time or size. Those assets could be stored separately in different
+      CDNs and not necessarily on the catalyst network. It is mandatory that there are fallbacks to
+      the original assets for compatibility and protocol reasons.
+    </p>
+    <h1>
+      <a id="introduction" class="anchor" aria-hidden="true" href="#introduction"></a>Introduction
+    </h1>
+    <p>
+      This document illustrates the process of generating Unity Asset bundles based on entity
+      deployments. This specific optimization exists in real life and makes possible loading models
+      and geometries way much more faster than importing the GLTF/GLB and textures from scratch
+      every time.
+    </p>
+    <p>
+      The process is rather simple, details about the state management and job queue management will
+      be omitted for clarity.
+    </p>
+    <p>The algorithm works like this:</p>
+    <ol>
+      <li>
+        Listen for all deployments and send those to SQS (<a
+          href="https://github.com/decentraland/deployments-to-sqs/"
+          >decentraland/deployments-to-sqs</a
+        >)
+      </li>
+      <li>Each element of the queue spawns a AssetBundleConversor job</li>
+      <li>
+        The AssetBundleConversor downloads the whole content of the scene as specified in
+        <a href="/adr/ADR-79">ADR-79</a>
+      </li>
+      <li>
+        All the downloaded assets are converted, in the case of the AssetBundleConversor GLTF,GLB
+        and Textures are converted
+      </li>
+      <li>Optionally validate conversion with automated visual tests</li>
+      <li>Upload all the assets to a CDN</li>
+      <li>Use the assets from the explorer</li>
+    </ol>
+    <p>Now we are going to double click on some steps of the algorithm</p>
+    <h3>
+      <a
+        id="listening-to-deployments"
+        class="anchor"
+        aria-hidden="true"
+        href="#listening-to-deployments"
+      ></a
+      >Listening to deployments
+    </h3>
+    <p>
+      The
+      <a href="https://github.com/decentraland/deployments-to-sqs/"
+        >decentraland/deployments-to-sqs</a
+      >
+      project is used to abstract all the complexity of querying the catalyst nodes. It sends each
+      deployment to SNS/SQS to decouple many conversors(queues) using a single source of deployments
+      (SNS).
+    </p>
+    <h3>
+      <a
+        id="conversion-job-download-of-the-assets"
+        class="anchor"
+        aria-hidden="true"
+        href="#conversion-job-download-of-the-assets"
+      ></a
+      >Conversion job &amp; download of the assets
+    </h3>
+    <p>
+      The main responsibilities of the conversion jobs are to download and convert the assets. The
+      recommended result of the conversion is a 1-to-1 map of the source files to the new format
+      files keeping the filenames. The converted assets should be available through a public CDN in
+      the same content CID as the original ones:
+    </p>
+    <p>
+      Example: Taking the file <code>Floor_Grass01.png</code> mapped to
+      <code>bafkreid2fuffvxm6w2uimphn4tyxyox3eewt3r67zbrewbdonkjb7bqzx4</code> from the final URL:
+    </p>
+    <pre><code>OriginalUrl (PNG): https://peer.decentraland.org/content/contents/bafkreid2fuffvxm6w2uimphn4tyxyox3eewt3r67zbrewbdonkjb7bqzx4
+ConvertedUrl (Asset bundle): https://converted-asset-bundles.com/bafkreid2fuffvxm6w2uimphn4tyxyox3eewt3r67zbrewbdonkjb7bqzx4
+</code></pre>
+    <p>
+      To download the assets of an entity only the entity ID (IPFSv2 CID) and a content server URL
+      are needed. Both provided in the SQS message. The algorithm and endpoints used to download
+      everything are specified in <a href="/adr/ADR-79">ADR-79</a>.
+    </p>
+    <h3>
+      <a
+        id="using-the-converted-assets-from-the-explorers"
+        class="anchor"
+        aria-hidden="true"
+        href="#using-the-converted-assets-from-the-explorers"
+      ></a
+      >Using the converted assets from the Explorers
+    </h3>
+    <p>
+      The explorers COULD be configured with a set of optimized asset URLs. The asset resolvers MAY
+      resolve optimized assets and download those versions for performance. If the downloaded assets
+      are not present in the optimized server, the explorers MUST fall back to the original asset in
+      the catalysts' content servers.
+    </p>
+    <p>
+      It is recommended that the servers can also include a manifesto of all the optimized assets
+      per scene to signal the explorer about eligibility and converted files. This is so to prevent
+      many 404 requests in cases where the scene is not yet converted or not all assets are
+      eligible.
+    </p>
+    <p>
+      The recommended way to handle this scenario is through a special file including the entity ID
+      of the scene like this: <code>https://converted-asset-bundles.com/{entityId}.manifest</code>.
+    </p>
+    <p>
+      It is also possible and recommended to version the converted assets. That could be given by
+      the configuration URL of the server prepending a <code>v1</code> or <code>v2</code> to the
+      whole address (<a href="/adr/ADR-11">ADR-11</a>). Or via not caching the manifest and using it
+      to resolve the final cache friendly URL of the assets.
+    </p>
+    <h3>
+      <a
+        id="examples-of-possible-optimization-scenarios"
+        class="anchor"
+        aria-hidden="true"
+        href="#examples-of-possible-optimization-scenarios"
+      ></a
+      >Examples of possible optimization scenarios
+    </h3>
+    <ul>
+      <li>Compressing textures to GPU-compressed formats</li>
+      <li>Converting models to Unity Asset Bundles</li>
+      <li>Automate different level of detail compressions in-server</li>
+      <li>Create mip-maps for textures</li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

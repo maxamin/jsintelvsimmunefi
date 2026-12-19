@@ -1,0 +1,24 @@
+2026-10-12T04:51:50Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T04:51:50Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T04:51:51Z [INFO] Crawl scope anchored to authorized scope: argo.infra.bwarelabs.com
+2026-10-12T04:51:51Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T04:51:53Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/argo.infra.bwarelabs.com/assets/services.txt
+2026-10-12T04:51:53Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T04:51:55Z [INFO] Seed https://argo.infra.bwarelabs.com resolved to https://argo.infra.bwarelabs.com/
+2026-10-12T04:51:55Z [INFO] Crawl scope (registered domains): argo.infra.bwarelabs.com
+2026-10-12T04:51:55Z [INFO] Crawling with katana (depth 5)
+2026-10-12T04:51:55Z [INFO] Verbose crawl of: https://argo.infra.bwarelabs.com/
+2026-10-12T04:52:06Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-12T04:52:06Z [INFO] Crawler discovered 1 candidate assets
+2026-10-12T04:52:06Z [INFO] Classified 1 assets
+2026-10-12T04:52:13Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/argo.infra.bwarelabs.com/reports/assets.json
+2026-10-12T04:52:13Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/argo.infra.bwarelabs.com/reports
+2026-10-12T04:52:14Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T04:52:14Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T04:52:14Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T04:52:19Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: argo.infra.bwarelabs.com)
+2026-10-12T04:52:19Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/argo.infra.bwarelabs.com/reports/fuzz.json
+2026-10-12T04:52:19Z [INFO] Active form stage (fill + trigger JS/XHR; scope: argo.infra.bwarelabs.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T04:52:21Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/argo.infra.bwarelabs.com/reports (see triage.html)

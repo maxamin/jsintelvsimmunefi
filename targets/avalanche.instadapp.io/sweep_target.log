@@ -1,0 +1,57 @@
+2026-10-12T20:47:19Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T20:47:19Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T20:47:19Z [INFO] Crawl scope anchored to authorized scope: avalanche.instadapp.io
+2026-10-12T20:47:19Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T20:47:21Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/assets/services.txt
+2026-10-12T20:47:21Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T20:47:23Z [INFO] Seed https://avalanche.instadapp.io resolved to https://avalanche.instadapp.io/
+2026-10-12T20:47:23Z [INFO] Crawl scope (registered domains): avalanche.instadapp.io
+2026-10-12T20:47:23Z [INFO] Crawling with katana (depth 5)
+2026-10-12T20:47:23Z [INFO] Verbose crawl of: https://avalanche.instadapp.io/
+2026-10-12T20:47:40Z [INFO] Crawler saw 8 total URLs before asset filtering
+  crawled: https://avalanche.instadapp.io/
+  crawled: https://avalanche.instadapp.io/_nuxt/9503a4a.js
+  crawled: https://avalanche.instadapp.io/_nuxt/4e0ce0b.js
+  crawled: https://avalanche.instadapp.io/_nuxt/847709a.js
+  crawled: https://avalanche.instadapp.io/_nuxt/39c9fab.js
+  crawled: https://avalanche.instadapp.io/_nuxt/.js
+  crawled: https://avalanche.instadapp.io/_nuxt/examples/server.js
+  crawled: https://avalanche.instadapp.io/_nuxt/bower.json
+2026-10-12T20:47:40Z [INFO] Crawler discovered 8 candidate assets
+2026-10-12T20:47:40Z [INFO] Classified 14 assets
+2026-10-12T20:47:46Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T20:48:40Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports
+2026-10-12T20:49:54Z [INFO] Discovery round 1: fetched 72 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T20:50:46Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports
+2026-10-12T20:50:46Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-12T20:50:46Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T20:50:47Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T20:50:50Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: avalanche.instadapp.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io [scope=['avalanche.instadapp.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/graphql.txt for graphql
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 1065 finding(s); 99 in-scope path(s); 20000 candidate(s); 20000 request(s); 26 interesting; 189 error(s).
+INFO   directory  14169 candidate(s)
+INFO   generic    1331 candidate(s)
+INFO   js         3000 candidate(s)
+INFO   parameter  1500 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports/fuzz.json
+2026-10-12T21:31:05Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports/fuzz.json
+2026-10-12T21:31:05Z [INFO] Active form stage (fill + trigger JS/XHR; scope: avalanche.instadapp.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "avalanche.instadapp.io", "top_score": 925}
+2026-10-12T21:31:10Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/avalanche.instadapp.io/reports (see triage.html)

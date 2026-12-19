@@ -1,0 +1,83 @@
+[
+  {
+    "host": "app.prod.mountainprotocol.com",
+    "risk_score": 591,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 563,
+      "endpoints": 28,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 11,
+      "medium": 2,
+      "low": 1
+    },
+    "finding_count": 15,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...ne 3 (len 14)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...tfor (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ntic (len 104)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...rnal (len 104)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...mand (len 110)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...onse (len 110)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...onse (len 110)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...onse (len 110)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...nput (len 110)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ntic (len 110)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 38,
+    "sensitive_endpoints": [
+      "/AuthenticationHelper",
+      "/Authenticator",
+      "/AuthenticatorIconBackground",
+      "/AuthenticatorTitle",
+      "/api/interfaces/IRequestConfig",
+      "/users/123",
+      "/users/456"
+    ]
+  }
+]

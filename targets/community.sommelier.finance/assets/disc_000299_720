@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Incentivized stablecoin pool and alternative dexes - Governance - Sommelier Finance</title>
+    <meta name="description" content="This is a two part discussion 1) Should we have a Somm/UST (or other stablecoin) pool for those concerned about impermanent loss? The token is new and volatility is possible so for those who would like to minimize their …">
+    <meta name="generator" content="Discourse 2026.10.0-latest - https://github.com/discourse/discourse version 60cbc8e4e4e52253d3fa2175b7f2431a38cb9487">
+<link rel="icon" type="image/jpeg" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_32x32.jpeg">
+<link rel="apple-touch-icon" type="image/png" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_180x180.jpeg">
+<meta name="theme-color" media="all" content="#121214">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720" />
+
+<meta name="discourse-track-view-session-id" content="9B8cUgQm1dofKtOjXvGz3WrUfZ4IpimZ">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://community.sommelier.finance/opensearch.xml" title="Sommelier Finance Search">
+
+    
+    <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/color_definitions_dark_1_1_65aa73123d982b0f0aca2be742316235e9f80674.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="1"/>
+
+<link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/checklist_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-adplugin_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-adplugin"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-cakeday_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-details_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-github_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-lazy-videos_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-local-dates_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-narrative-bot_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-presence_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-solved_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/footnote_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/hosted-site_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/spoiler-alert_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_theme_1_209ccb505fa8f3abbcd0cf35c010e9aa4b3ddab0.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/mobile_theme_1_9e05e8586f2cf98ec55d2ee061da947a887db1e7.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Incentivized stablecoin pool and alternative dexes&#39;" href="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720.rss" />
+    <meta property="og:site_name" content="Sommelier Finance" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c9b454ac088d65970a005ddd32a455467a96537c.jpeg" />
+<meta property="og:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c9b454ac088d65970a005ddd32a455467a96537c.jpeg" />
+<meta property="og:url" content="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720" />
+<meta name="twitter:url" content="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720" />
+<meta property="og:title" content="Incentivized stablecoin pool and alternative dexes" />
+<meta name="twitter:title" content="Incentivized stablecoin pool and alternative dexes" />
+<meta property="og:description" content="This is a two part discussion 1) Should we have a Somm/UST (or other stablecoin) pool for those concerned about impermanent loss? The token is new and volatility is possible so for those who would like to minimize their risk but still provide liquidity I think it would encourage more holders to provide liquidity to the market.  2) Its understandable that Osmosis is the most popular dex on Cosmos, however there are other dexes such as Sifchain and Emeris (Gravity Dex) that could benefit from havi..." />
+<meta name="twitter:description" content="This is a two part discussion 1) Should we have a Somm/UST (or other stablecoin) pool for those concerned about impermanent loss? The token is new and volatility is possible so for those who would like to minimize their risk but still provide liquidity I think it would encourage more holders to provide liquidity to the market.  2) Its understandable that Osmosis is the most popular dex on Cosmos, however there are other dexes such as Sifchain and Emeris (Gravity Dex) that could benefit from havi..." />
+<meta property="og:article:section" content="Governance" />
+<meta property="og:article:section:color" content="4C0805" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="1 min 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="14 ❤" />
+<meta property="article:published_time" content="2022-02-10T03:04:28+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720.md">
+    
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Sommelier Finance</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/incentivized-stablecoin-pool-and-alternative-dexes/720">Incentivized stablecoin pool and alternative dexes</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/governance/4" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #4C0805'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Governance</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+      </div>
+
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Incentivized stablecoin pool and alternative dexes'>
+      <link itemprop='url' href='https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720'>
+      <meta itemprop='datePublished' content='2022-02-10T03:04:28Z'>
+      <meta itemprop='keywords' content=''>
+          <meta itemprop='articleSection' content='Governance'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Sommelier Caymans LTD'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/d0939ad09d80806a54e703df1eb645bd9a027a23.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/fermentednfts'><span itemprop="name">fermentednfts</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/fermentednfts'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://community.sommelier.finance/t/incentivized-stablecoin-pool-and-alternative-dexes/720">
+
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2022-02-10T03:04:28Z' class='post-time'>
+                    February 10, 2022,  3:04am
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-10T03:04:28Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>This is a two part discussion 1) Should we have a Somm/UST (or other stablecoin) pool for those concerned about impermanent loss? The token is new and volatility is possible so for those who would like to minimize their risk but still provide liquidity I think it would encourage more holders to provide liquidity to the market.<br>
+2) Its understandable that Osmosis is the most popular dex on Cosmos, however there are other dexes such as Sifchain and Emeris (Gravity Dex) that could benefit from having Somm token pools launched on them. Should we also launch incentivized pools on those dexes or at the very least deploy the  Somm token on those networks so that users can have multiple ways to buy Somm? I think this could increase awareness of Sommelier and perhaps open up some new partnership or relationships with the other leading dexes of the Cosmos.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="6" />
+                <span class='post-likes'>6 Likes</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_2' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/travBAE'><span itemprop="name">travBAE</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/travBAE'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-10T04:19:57Z' class='post-time'>
+                    February 10, 2022,  4:19am
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-10T04:23:07Z'>
+              <span itemprop="position">2</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>both valid points.</p>
+<ol>
+<li>
+<p>SOMM is an early token on osmosis and volatility is still high, as we all know. With both this OSMO/SOMM pool or a stable pairing, liquidity will increase and volatility will decrease. But I think this is a good idea.</p>
+</li>
+<li>
+<p>I guess you could, but the more you spread out to DEx’s the more you dilute liquidity and you might not attract as much TVL when you can choose between 3 or 4 100% pools spreading your position, rather than just being 400% into the already established OSMO pool, not having to spread your liquidity. Although, your point about reaching people who might only use those other DEx’s might make sense. Spreading out has its costs and benefits I’d imagine.</p>
+</li>
+</ol>
+<p>2.5 Who knows if the other DEx’s are willing to even add their own incentives to pools. Osmosis has taken the first step here and shown it supports bootstrapping liquidity with generous internal APR. I think to not at least put most attention towards the DEx that is most in favor of them (to my knowledge) would be odd.</p>
+<p>TLDR Osmosis already has the onboarding process, and spreading out the 1 or 2% of the community pool on other DEx’s who haven’t internally incentivized a SOMM pool would be a bit less efficient in my view.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="3" />
+                <span class='post-likes'>3 Likes</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_3' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/drewsuruncle'><span itemprop="name">drewsuruncle</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/drewsuruncle'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-11T03:33:32Z' class='post-time'>
+                    February 11, 2022,  3:33am
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-11T03:33:32Z'>
+              <span itemprop="position">3</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I would also add junoswap on the list of dexes to add pools to.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_4' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/mejonz12'><span itemprop="name">mejonz12</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/mejonz12'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-16T14:13:07Z' class='post-time'>
+                    February 16, 2022,  2:13pm
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-16T14:13:07Z'>
+              <span itemprop="position">4</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I agree about using JUNOSwap. It should be added to the list of DeXs for consideration since the Juno blockchain is EVM AND IBC capable and there is more potential utility there. Plus it is also part of the Cosmos Ecosystem.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_5' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/Cosmo'><span itemprop="name">Cosmo</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/Cosmo'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-18T18:26:06Z' class='post-time'>
+                    February 18, 2022,  6:26pm
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-18T18:26:06Z'>
+              <span itemprop="position">5</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I agree. SOMM/UST on osmosis (incentivised) as well as on Juno Swap, also incentivized. It is pretty clear that from watching and participating in Kava, Persistence and other chains that restrict the usage of tokens, and in the case of Kava, additionally, who has created a walled garden, that liquidity is vitally inportant to the success of the community…not just the token price. Given Sommelier is performing a financial rebalancing function that can only be succesful if there is sufficient liquidity, we should also foster the liquidity of the somm token.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_6' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/ranren'><span itemprop="name">ranren</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/ranren'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-19T22:30:40Z' class='post-time'>
+                    February 19, 2022, 10:30pm
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-19T22:30:40Z'>
+              <span itemprop="position">6</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>I would want to keep liquidity high and limit the dex’s for now…and Osmosis is so popular…</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_7' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/fermentednfts'><span itemprop="name">fermentednfts</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/fermentednfts'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2022-02-21T14:33:57Z' class='post-time'>
+                    February 21, 2022,  2:33pm
+                  </time>
+                  <meta itemprop='dateModified' content='2022-02-21T14:33:57Z'>
+              <span itemprop="position">7</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>At least a stablecoin incentivized pool btc is on a roller<br>
+Coaster and most other communities are feeling the results. How about the larger pools being on Osmosis while smaller liquidity is available on other dexes. In line with decentralizations it’s a must. For example right now what can we do if osmosis ran into a bug there’s no place else tokens can be transacted.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="1" />
+                <span class='post-likes'>1 Like</span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-1242">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-103-upcoming-somm-incentives-proposal-for-osmosis-pool-1372/1242' class='title raw-link raw-topic-link'>[SIPS-103] Upcoming SOMM Incentives Proposal for Osmosis (pool 1372)</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>2</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>236</span>
+            </td>
+            <td>
+              January 17, 2024
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-640">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/adding-incentives-to-the-osmo-somm-pool-on-osmosis/640' class='title raw-link raw-topic-link'>Adding incentives to the OSMO/SOMM Pool on osmosis</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>22</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>2397</span>
+            </td>
+            <td>
+              February 12, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1066">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/proposal-for-external-incentives-on-osmosis/1066' class='title raw-link raw-topic-link'>Proposal for external incentives on Osmosis</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>3</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>553</span>
+            </td>
+            <td>
+              February 3, 2023
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1069">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/proposal-for-community-pool-funding-of-somm-external-incentives-on-osmosis/1069' class='title raw-link raw-topic-link'>Proposal for Community Pool Funding of SOMM External Incentives on Osmosis</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>418</span>
+            </td>
+            <td>
+              February 9, 2023
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-1117">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-042-upcoming-camelot-dex-incentives-proposal/1117' class='title raw-link raw-topic-link'>[SIPS-042] Upcoming Camelot DEX Incentives Proposal</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>1</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>399</span>
+            </td>
+            <td>
+              May 1, 2023
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+  <div class="wrap">
+    <div class="flexbox">
+    <div class="footer_container"><p style="text-align:left;width:100%;">© 2023 Sommelier<span style="float:right;"><a href="https://sommelier.finance/blog/">Blog</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://t.me/getsomm">Telegram</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://discord.gg/ZcAYgSBxvY">Discord</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://twitter.com/sommfinance">Twitter</a></span></p></div>
+    <p><br><br><br>
+      This website does not constitute an offer to sell or a solicitation of interest to purchase any securities in any country or jurisdiction in which such offer or solicitation is not permitted by law. Nothing on this website is meant to be construed as investment advice and we do not provide investment advisory services, nor are we regulated or permitted to do so. This website is provided for convenience only. Sommelier does not manage any portfolios. You must make an independent judgment as to whether to add liquidity to portfolios.<br>
+<br>
+Users of the Sommelier website should familiarize themselves with smart contracts to further consider the risks associated with smart contracts before adding liquidity to any portfolios.<br>
+<br>
+Note that the website may change, and we are under no obligation to update or advise as to these changes. There is no guarantee that the Sommelier Mainnet, including any software, products or token use cases mentioned on the website, will be built, or offered by Sommelier. In particular, actual results and developments may be materially different from any forecast, opinion or expectation expressed in this website, or documents contained in it, and the past performance of any portfolio must not be relied on as a guide to its future performance.<br>
+<br>
+To the extent permitted by law, the company and its directors, officers, employees, agents exclude all liability for any loss or damage arising from the use of, or reliance on, the material contained on this website whether or not caused by a negligent act or omission. The release, publication or distribution of this website and any materials herein may be restricted in some jurisdiction and therefore you must inform yourself of and observe any such restrictions.<br>
+</p>
+    </div>
+  </div>
+    
+  </body>
+  
+</html>

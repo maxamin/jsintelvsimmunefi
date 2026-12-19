@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Wearable Spring Bones</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-316" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-316" />
+    <meta property="og:title" content="Wearable Spring Bones" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-316: Wearable Spring Bones</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2026-03-13T00:00:00.000Z">2026-03-13</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-316"
+              >https://adr.decentraland.org/adr/ADR-316</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/rociocm">rociocm</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-316-wearable-spring-bones.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-316-wearable-spring-bones.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-316-wearable-spring-bones.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This ADR defines the standard for adding spring bone physics to Decentraland wearables. Spring
+      bones are extra bones — not part of the base avatar armature — whose transforms are driven by
+      a physics simulation rather than animation clips, enabling hair, earrings, capes, belts, and
+      similar wearable elements to move dynamically in response to avatar locomotion and gravity.
+      Parameters are stored in the wearable item's metadata at
+      <code>wearable.data.springBones</code>, keyed by GLB content hash; the <code>.glb</code> file
+      itself carries only the bone names and hierarchy. A spring root bone is identified by a node
+      name containing <code>springbone</code> (case-insensitive) combined with an
+      <code>isRoot: true</code> entry for that node in the metadata. All descendant bones of a root
+      automatically form its spring chain. The parameter set mirrors the VRM
+      <code>VRMC_springBone</code> convention. Colliders are out of scope for this version.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Currently all wearable elements that extend beyond the base avatar armature — hair, earrings,
+      ponytails, capes, belts, and similar accessories — are completely static. They do not react to
+      the avatar's movement, animations, or environmental forces such as gravity. This is a
+      significant visual quality gap compared to industry-standard avatar formats such as VRM and
+      MMD, which have supported spring/physics bones for years.
+    </p>
+    <p>
+      Decentraland avatars use a custom armature in <code>gltf</code> format (see
+      <a href="/adr/ADR-57">ADR-57</a>). Each wearable carries only the bones it needs and is fully
+      autonomous. This architecture is compatible with adding optional spring bone definitions
+      without affecting wearables that do not use them.
+    </p>
+    <p>
+      The implementation will use the UniVRM <code>VRMSpringBone</code> component in the Unity-based
+      Explorer. The parameter set defined here is chosen to be directly compatible with that
+      component's expectations, avoiding any translation layer between stored data and the
+      simulation runtime.
+    </p>
+    <p>
+      This standard affects every system that renders avatars: the Explorer (local and remote
+      players), the Builder wearable editor, the Marketplace avatar preview, and the login/backpack
+      screen. A shared spec is required for all of these to interoperate correctly.
+    </p>
+    <p><b>Vocabulary:</b></p>
+    <ul>
+      <li>
+        <b>Spring bone / jiggle bone / physics bone:</b> A bone not part of the base armature whose
+        transform is driven by physics simulation.
+      </li>
+      <li>
+        <b>Spring root bone:</b> A node that owns a spring configuration. Identified by a node name
+        containing <code>springbone</code> (case-insensitive, anywhere in the name) combined with an
+        <code>isRoot: true</code> entry for that node in the wearable's
+        <code>data.springBones</code> metadata.
+      </li>
+      <li>
+        <b>Spring chain:</b> The spring root bone and all its glTF node descendants, simulated
+        together.
+      </li>
+      <li>
+        <b>Chain tip:</b> The deepest descendant in a spring chain. Acts as the geometric endpoint;
+        its parameters are not used by the simulation.
+      </li>
+      <li>
+        <b><code>center</code>:</b> An optional reference node name. When specified, inertia is
+        calculated relative to that node's space rather than world space, preventing excessive sway
+        during locomotion.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>Multiple approaches were considered for where to store spring bone parameters.</p>
+    <h3>
+      <a id="option-a-root-level" class="anchor" aria-hidden="true" href="#option-a-root-level"></a
+      >Option A: Root-level <code>extras</code>
+    </h3>
+    <p>
+      Data lives in the root glTF object's <code>extras</code> field under a
+      <code>DCL_springBones</code> key, with an explicit <code>springs</code> array listing chains
+      and joints by node index. This mirrors how VRM's extension is structured.
+    </p>
+    <p>
+      <b>Not chosen</b> because it does not allow creators to set parameters directly in Blender
+      using bone Custom Properties, and shares the issues of any in-GLB storage approach described
+      in Option C.
+    </p>
+    <h3>
+      <a id="option-b-node-level" class="anchor" aria-hidden="true" href="#option-b-node-level"></a
+      >Option B: Node-level <code>extras</code>
+    </h3>
+    <p>
+      Physics parameters live directly in each spring root bone's glTF node
+      <code>extras</code> field. Chains are inferred at load time from the node hierarchy.
+    </p>
+    <p>
+      <b>Not chosen.</b> Native to standard glTF and allows node-level configuration, but using
+      <code>extras</code> for structured data is less formal than a vendor extension. Shares the
+      issues of any in-GLB storage approach described in Option C.
+    </p>
+    <h3>
+      <a
+        id="option-c-node-level-vendor-extension"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-c-node-level-vendor-extension"
+      ></a
+      >Option C: Node-level Vendor Extension <code>DCL_spring_bone_joint</code>
+    </h3>
+    <p>
+      Physics parameters live in a formal glTF vendor extension (<code>DCL_spring_bone_joint</code>)
+      within each spring root bone's <code>extensions</code> field. Chains are inferred at load time
+      from the node hierarchy. The extension is declared in the root
+      <code>extensionsUsed</code> array.
+    </p>
+    <p>
+      <b>Not chosen.</b> This was the original choice, reversed during implementation. It offers
+      clear intent and a Blender-native authoring path, but binds parameter tuning to GLB
+      modification, which produces volatile content hashes on every parameter tweak and AB converter
+      overload, because every parameter save re-enters the asset-bundle conversion queue even when
+      the underlying model geometry is unchanged.
+    </p>
+    <p>
+      These effects are observed in practice and cannot be engineered away without separating
+      parameters from the binary asset, which is what Option D does.
+    </p>
+    <h3>
+      <a
+        id="option-d-parameters-in-item-metadata"
+        class="anchor"
+        aria-hidden="true"
+        href="#option-d-parameters-in-item-metadata"
+      ></a
+      >Option D: Parameters in Item Metadata — <b>CHOSEN</b>
+    </h3>
+    <p>
+      Spring bone parameters live on the wearable item's metadata at
+      <code>wearable.data.springBones</code>. The <code>.glb</code> carries only the bone
+      <em>names</em> (with the <code>springbone</code> token) and the <em>hierarchy</em>. Parameters
+      are stored as JSON, validated by <code>@dcl/schemas</code>'
+      <code>SpringBonesData</code> schema, and read by the Explorer at avatar load time.
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;models&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;&lt;glbContentHash&gt;&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;SpringBone_hair_left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;stiffness&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityPower&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityDir&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">-1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;drag&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;center&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Avatar_Hips&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;isRoot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>This approach provides:</p>
+    <ul>
+      <li>
+        <b>No GLB churn.</b> Parameter edits never touch the <code>.glb</code>. The model's content
+        hash and uploaded bytes are stable across tuning sessions.
+      </li>
+      <li>
+        <b>No AB converter pressure.</b> Saves that only change spring bone parameters do not
+        produce a new <code>.glb</code> and therefore do not trigger asset-bundle conversion.
+      </li>
+      <li>
+        <b>Single authoring surface.</b> All parameter editing happens in the Builder UI with live
+        preview. There is no second pipeline (Blender plugin, DCC export) to maintain or keep in
+        sync.
+      </li>
+    </ul>
+    <p>
+      The trade-off is that creators cannot author spring bone parameters in Blender or any external
+      DCC tool. This is accepted: bone <em>discovery</em> still happens through the GLB (the
+      <code>springbone</code> naming convention is required upstream), but parameter
+      <em>tuning</em> is Builder-only.
+    </p>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <h3>
+      <a
+        id="node-naming-convention"
+        class="anchor"
+        aria-hidden="true"
+        href="#node-naming-convention"
+      ></a
+      >Node Naming Convention
+    </h3>
+    <p>
+      All spring bone nodes MUST have a name containing the substring
+      <code>springbone</code> (case-insensitive). The substring can appear at any position in the
+      name. The naming convention is the only signal that travels in the <code>.glb</code>; physics
+      parameters travel separately in item metadata.
+    </p>
+    <p>Examples:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Node name</th>
+          <th>Valid?</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>SpringBone_hair_left</code></td>
+          <td>✓</td>
+          <td>Left hair chain root</td>
+        </tr>
+        <tr>
+          <td><code>hair_springbone_l</code></td>
+          <td>✓</td>
+          <td>Left hair chain root (variant)</td>
+        </tr>
+        <tr>
+          <td><code>springbone_earring_r</code></td>
+          <td>✓</td>
+          <td>Right earring chain root</td>
+        </tr>
+        <tr>
+          <td><code>ponytail_SPRINGBONE</code></td>
+          <td>✓</td>
+          <td>Ponytail chain root (case-insensitive)</td>
+        </tr>
+        <tr>
+          <td><code>skirt_1</code></td>
+          <td>✗</td>
+          <td>Not a spring bone (missing &quot;springbone&quot;)</td>
+        </tr>
+        <tr>
+          <td><code>SpringBoneCollider</code></td>
+          <td>✓</td>
+          <td>
+            Valid name, but only acts as a root when its metadata entry has
+            <code>isRoot: true</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The <code>springbone</code> substring is the convention by which artists and tooling identify
+      spring bone nodes in the hierarchy. By itself, the name marks a node as a
+      <em>candidate</em> spring bone. The Explorer treats a candidate as a <b>spring root</b> only
+      when the wearable's <code>data.springBones</code> metadata contains an entry for that node
+      with <code>isRoot: true</code>.
+    </p>
+    <h3>
+      <a id="spring-root-bone" class="anchor" aria-hidden="true" href="#spring-root-bone"></a>Spring
+      Root Bone
+    </h3>
+    <p>A node is a <b>spring root bone</b> if and only if:</p>
+    <ol>
+      <li>Its name contains the substring <code>springbone</code> (case-insensitive), AND</li>
+      <li>
+        The wearable's <code>data.springBones.models[&lt;glbContentHash&gt;]</code> contains an
+        entry for the node's name with <code>isRoot: true</code>.
+      </li>
+    </ol>
+    <p>
+      Both signals are required. A node that satisfies the naming rule but has no matching metadata
+      entry (or whose entry sets <code>isRoot: false</code>) is treated as a chain member, not a
+      root.
+    </p>
+    <p>
+      The spring chain owned by a root consists of the root bone itself and all its glTF node
+      descendants, traversed depth-first.
+    </p>
+    <p>
+      Each node in a spring chain SHOULD have at most one child that is also part of the chain,
+      forming a linear sequence from root to tip. Branching topologies — where a node has more than
+      one spring bone child — are not enforced against but MAY produce unexpected simulation
+      behavior.
+    </p>
+    <h3>
+      <a
+        id="item-metadata-schema"
+        class="anchor"
+        aria-hidden="true"
+        href="#item-metadata-schema"
+      ></a
+      >Item Metadata Schema
+    </h3>
+    <p>
+      Spring bone parameters live on <code>wearable.data.springBones</code> and follow the JSON
+      schema defined by <code>SpringBonesData</code> in <code>@dcl/schemas</code>:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;models&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;&lt;glbContentHash&gt;&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;SpringBone_hair_left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;stiffness&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityPower&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityDir&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">-1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;drag&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;center&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Avatar_Hips&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;isRoot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <ul>
+      <li><code>version</code> MUST be exactly <code>1</code>.</li>
+      <li>
+        <code>models</code> is keyed by the <b>GLB content hash</b> — the value found in
+        <code>WearableEntity.content[&lt;representation.mainFile&gt;]</code>. Wearables whose male
+        and female representations point at the same <code>.glb</code> bytes resolve to one entry;
+        entries are stable across path renames.
+      </li>
+      <li>
+        Inner keys are spring bone names exactly as they appear in the
+        <code>.glb</code> (case-sensitive match against the GLB node <code>name</code>).
+      </li>
+    </ul>
+    <h3>
+      <a id="parameter-reference" class="anchor" aria-hidden="true" href="#parameter-reference"></a
+      >Parameter Reference
+    </h3>
+    <p>
+      <code>version</code> is a top-level field of <code>SpringBonesData</code> and MUST be
+      <code>1</code>.
+    </p>
+    <p>
+      The following per-bone parameters apply to each entry in <code>models[&lt;hash&gt;]</code>:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Range</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>stiffness</code></td>
+          <td>float</td>
+          <td><code>0–4</code></td>
+          <td><code>2.0</code></td>
+          <td>
+            Rigidity; how strongly the bone returns to its rest pose. <code>0</code> = fully loose,
+            follows gravity only. Higher values = firmer, follows the body more closely.
+          </td>
+        </tr>
+        <tr>
+          <td><code>gravityPower</code></td>
+          <td>float</td>
+          <td><code>0–2</code></td>
+          <td><code>0</code></td>
+          <td>
+            Magnitude of the gravity force applied to the bone every frame. <code>0</code> =
+            unaffected by gravity.
+          </td>
+        </tr>
+        <tr>
+          <td><code>gravityDir</code></td>
+          <td><code>[number, number, number]</code></td>
+          <td>unit vector</td>
+          <td><code>[0, -1, 0]</code></td>
+          <td>
+            Direction of the gravity force in world space. Default simulates natural downward
+            gravity. Can be used to simulate wind or a floating effect. The Explorer MUST normalize
+            the vector if it is not already a unit vector.
+          </td>
+        </tr>
+        <tr>
+          <td><code>drag</code></td>
+          <td>float</td>
+          <td><code>0–1</code></td>
+          <td><code>0.5</code></td>
+          <td>
+            Deceleration / damping. <code>0</code> = bone swings freely for a long time.
+            <code>1</code> = bone settles almost instantly.
+          </td>
+        </tr>
+        <tr>
+          <td><code>isRoot</code></td>
+          <td>boolean</td>
+          <td>—</td>
+          <td>OPTIONAL</td>
+          <td>
+            Declares whether this node is the root of a spring chain (<code>true</code>) or a chain
+            member that overrides inherited parameters (<code>false</code> or absent). Required to
+            be <code>true</code> for a node to be treated as a spring root (see Spring Root Bone).
+          </td>
+        </tr>
+        <tr>
+          <td><code>center</code></td>
+          <td>string (node name)</td>
+          <td>valid node name</td>
+          <td>OPTIONAL</td>
+          <td>
+            Name of a reference bone node. When set, inertia is evaluated relative to that node's
+            space, preventing excessive sway during locomotion. The referenced node MUST exist and
+            MUST NOT be part of any spring chain.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Parameter ranges (<code>stiffness</code>, <code>gravityPower</code>, <code>drag</code>) are
+      enforced by the JSON schema in <code>@dcl/schemas</code> and verified at deploy time by the
+      content validator (see Deploy-time Validation).
+    </p>
+    <p><code>gravityDir</code> reference values:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>[0, -1, 0]</code></td>
+          <td>Downward (natural gravity, default)</td>
+        </tr>
+        <tr>
+          <td><code>[0, 1, 0]</code></td>
+          <td>Upward (floating / supernatural effect)</td>
+        </tr>
+        <tr>
+          <td><code>[1, 0, 0]</code></td>
+          <td>Leftward</td>
+        </tr>
+        <tr>
+          <td><code>[-1, 0, 0]</code></td>
+          <td>Rightward</td>
+        </tr>
+        <tr>
+          <td><code>[0, 0, 1]</code></td>
+          <td>Forward</td>
+        </tr>
+        <tr>
+          <td><code>[0, 0, -1]</code></td>
+          <td>Backward</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Axes are in <b>world space</b>. Diagonal values are valid.</p>
+    <h3>
+      <a
+        id="runtime-reconstruction"
+        class="anchor"
+        aria-hidden="true"
+        href="#runtime-reconstruction"
+      ></a
+      >Runtime Reconstruction
+    </h3>
+    <p>The Explorer MUST reconstruct spring chains at load time using the following procedure:</p>
+    <ol>
+      <li>
+        <b>Resolve representation</b>: pick the wearable representation matching the requested body
+        shape and take its <code>mainFile</code>.
+      </li>
+      <li>
+        <b>Resolve hash</b>: look up <code>mainFile</code> in the entity's
+        <code>content</code> array to obtain the GLB content hash.
+      </li>
+      <li>
+        <b>Look up parameters</b>: read <code>wearable.data.springBones?.models[hash]</code>. If
+        absent, no spring bones apply for this representation.
+      </li>
+      <li>
+        <b>Version check</b>: verify that <code>wearable.data.springBones.version === 1</code>. If
+        not, log a warning and skip spring bone simulation for this wearable.
+      </li>
+      <li>
+        <b>Discovery</b>: traverse all nodes in the <code>.glb</code>. A node is a spring bone
+        candidate iff its name contains <code>springbone</code> (case-insensitive). For each
+        candidate, look up its name in the metadata entry. A candidate is a <b>spring root</b> iff
+        its metadata entry has <code>isRoot: true</code>.
+      </li>
+      <li>
+        <b>Chain construction</b>: starting from each spring root, collect all descendant nodes
+        depth-first to form the chain. Descendant nodes inherit simulation behavior by hierarchy and
+        do not need their own metadata entry. If a candidate is already a descendant of another
+        spring root, the Explorer MAY discard its root status and treat it solely as a chain member.
+      </li>
+      <li>
+        <b>Tip identification</b>: the deepest node in each chain is the tip. Its parameters, if
+        any, are not applied by the simulation. It exists solely to define the chain's geometric
+        endpoint.
+      </li>
+      <li>
+        <b>Center resolution</b>: if <code>center</code> is specified, resolve the node name. If the
+        name does not correspond to any node in the file, or if it points to a spring bone node, the
+        Explorer SHOULD log a warning and MUST fall back to world space.
+      </li>
+    </ol>
+    <h3>
+      <a id="explorer-behaviour" class="anchor" aria-hidden="true" href="#explorer-behaviour"></a
+      >Explorer Behaviour
+    </h3>
+    <p>
+      The Explorer MUST apply spring bone simulation to all spring root bones found in any loaded
+      wearable. This applies to the local player's avatar and all other players' avatars in the
+      scene. The Explorer reads spring bone parameters from the wearable's item metadata
+      (<code>data.springBones</code>); the <code>.glb</code> file is consulted only for bone names
+      and hierarchy.
+    </p>
+    <p>
+      For performance reasons, the Explorer MAY disable spring bone simulation for avatars beyond a
+      distance threshold from the local player. The threshold value is an implementation detail.
+    </p>
+    <p>
+      Spring bone simulation MUST also be active in all avatar renderers outside the main world,
+      including but not limited to the login screen and the backpack/wearables preview.
+    </p>
+    <h3>
+      <a id="builder-behaviour" class="anchor" aria-hidden="true" href="#builder-behaviour"></a
+      >Builder Behaviour
+    </h3>
+    <p>
+      The Builder MUST detect spring bone candidates in an uploaded <code>.glb</code> by scanning
+      for nodes whose name contains <code>springbone</code> (case-insensitive). For each detected
+      bone, the Builder MUST expose its parameters as editable controls and MAY prefill them with
+      sensible defaults; existing values from the wearable's <code>data.springBones</code> metadata
+      SHOULD be used to prefill when present.
+    </p>
+    <p>
+      When a creator saves changes, the Builder MUST write the updated parameter values into
+      <code>item.data.springBones.models[&lt;hash&gt;]</code>, where <code>&lt;hash&gt;</code> is
+      the content hash of the representation's <code>mainFile</code>. The <code>.glb</code> MUST NOT
+      be modified by parameter edits.
+    </p>
+    <p>
+      The Builder MUST drop entries from <code>models</code> whose hash no longer matches any
+      current representation's <code>mainFile</code>, so stale parameters from a prior model upload
+      do not persist into a later save.
+    </p>
+    <p>
+      When a wearable's male and female representations point at the same <code>.glb</code> bytes,
+      the Builder MUST write a single entry under that shared hash; there is exactly one parameter
+      set per distinct GLB.
+    </p>
+    <h3>
+      <a
+        id="deploy-time-validation"
+        class="anchor"
+        aria-hidden="true"
+        href="#deploy-time-validation"
+      ></a
+      >Deploy-time Validation
+    </h3>
+    <p>
+      Catalyst's content validator (<code>@dcl/content-validator</code>) enforces the following
+      rules on <code>data.springBones</code> at deployment time. A wearable that fails any of these
+      is rejected:
+    </p>
+    <ul>
+      <li>
+        The <code>springBones</code> value MUST conform to the <code>SpringBonesData</code> JSON
+        schema in <code>@dcl/schemas</code> (parameter ranges, required fields,
+        <code>gravityDir</code> as a 3-tuple of numbers, optional
+        <code>center</code>/<code>isRoot</code>).
+      </li>
+      <li>
+        Every key in <code>models</code> MUST equal the content hash of some current
+        representation's <code>mainFile</code>. Filename-keyed entries and stale hashes from prior
+        uploads are rejected.
+      </li>
+      <li>
+        Every bone name in <code>models[&lt;hash&gt;]</code> MUST contain the
+        <code>springbone</code> token (case-insensitive), matching the discovery rule.
+      </li>
+    </ul>
+    <p>
+      Structural and per-parameter range validation is delegated to the schema; the validator only
+      enforces the cross-references that the schema cannot express on its own.
+    </p>
+    <h3>
+      <a
+        id="features-not-included-in-this-version"
+        class="anchor"
+        aria-hidden="true"
+        href="#features-not-included-in-this-version"
+      ></a
+      >Features Not Included in this version:
+    </h3>
+    <p>The following are explicitly excluded and MAY be addressed in a future revision:</p>
+    <ul>
+      <li>
+        <b>Colliders`</b>: collision detection, response, and per-bone hit radius are not included
+        in this version.
+      </li>
+      <li><b>Collider groups</b>: springs have no grouping mechanism for selective collision.</li>
+      <li><b>Shared parameter groups</b>: each root bone owns its configuration independently.</li>
+      <li>
+        <b>Cross-wearable chain interactions</b>: chains are self-contained within a single wearable
+        file.
+      </li>
+      <li>
+        <b>Global wind system</b>: <code>gravityDir</code> can approximate per-wearable wind, but
+        there is no scene-level wind force.
+      </li>
+    </ul>
+    <p>
+      The schema is designed to allow future addition of colliders logic and other parameters
+      without breaking existing files.
+    </p>
+    <h3>
+      <a id="full-example" class="anchor" aria-hidden="true" href="#full-example"></a>Full Example
+    </h3>
+    <p>
+      A complete spring-bone wearable is the combination of two artifacts: the
+      <code>.glb</code> (carrying bone names and hierarchy) and the wearable item metadata (carrying
+      parameters).
+    </p>
+    <p>
+      <b><code>.glb</code> node hierarchy</b>:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;asset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2.0&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;nodes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Avatar_Head&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">2</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SpringBone_earring_r&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">3</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SpringBone_hair_left&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">4</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;springbone_earring_r_tip&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SpringBone_hair_left_tip&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p><b>Wearable item metadata</b> (<code>wearable.data.springBones</code>):</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;models&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;bafkreialsvt77jvpy673cnugp5ggnxfaalfncufweayuk3jbxskh3pelkm&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;SpringBone_earring_r&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;stiffness&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityPower&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityDir&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">-1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;drag&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.6</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;isRoot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;center&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Avatar_Hips&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;SpringBone_hair_left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;stiffness&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityPower&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;gravityDir&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">-1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;drag&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;isRoot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>In this example:</p>
+    <ul>
+      <li>
+        The <code>.glb</code>'s content hash is <code>bafkrei...pelkm</code>, used as the outer key
+        of <code>models</code>.
+      </li>
+      <li>
+        Both <code>SpringBone_earring_r</code> and <code>SpringBone_hair_left</code> satisfy the
+        naming rule and have metadata entries with <code>isRoot: true</code>, so they are spring
+        roots.
+      </li>
+      <li>
+        <code>SpringBone_earring_r -&gt; springbone_earring_r_tip</code> and
+        <code>SpringBone_hair_left -&gt; SpringBone_hair_left_tip</code> each form a single chain by
+        hierarchy.
+      </li>
+      <li>Both chains reference <code>Avatar_Hips</code> by name as their <code>center</code>.</li>
+      <li>
+        The <code>_tip</code> nodes are chain tips. They have no metadata entry; the simulation
+        ignores any parameters that might be present on tips.
+      </li>
+      <li>
+        If the same <code>.glb</code> is shared across male and female representations,
+        <code>models</code> still has a single entry — one per distinct GLB hash.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

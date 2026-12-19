@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeFi Saver case study: The role of Automation during mass liquidation events</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Today we&#x27;re taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeFi Saver case study: The role of Automation during mass liquidation events">
+    <meta property="og:description" content="Today we&#x27;re taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility.">
+    <meta property="og:url" content="https://blog.defisaver.com/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg">
+    <meta property="article:published_time" content="2026-07-23T11:10:28.000Z">
+    <meta property="article:modified_time" content="2026-07-28T08:10:57.000Z">
+    <meta property="article:tag" content="News">
+    <meta property="article:tag" content="Protocols">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeFi Saver case study: The role of Automation during mass liquidation events">
+    <meta name="twitter:description" content="Today we&#x27;re taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Nat">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="News, Protocols">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Nat",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/size/w1200/2026/06/2025-natasa-bujosevic.jpg",
+            "width": 1200,
+            "height": 1800
+        },
+        "url": "https://blog.defisaver.com/author/nat/",
+        "sameAs": []
+    },
+    "headline": "DeFi Saver case study: The role of Automation during mass liquidation events",
+    "url": "https://blog.defisaver.com/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/",
+    "datePublished": "2026-07-23T11:10:28.000Z",
+    "dateModified": "2026-07-28T08:10:57.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg",
+        "width": 1200,
+        "height": 676
+    },
+    "keywords": "News, Protocols",
+    "description": "Today we're taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility. ",
+    "mainEntityOfPage": "https://blog.defisaver.com/defi-saver-case-study-the-role-of-automation-during-mass-liquidation-events/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-news tag-protocols is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-news tag-protocols">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/news/">News</a>
+
+                <h1 class="gh-article-title">DeFi Saver case study: The role of Automation during mass liquidation events</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nat/">
+                        <img src="https://blog.defisaver.com/content/images/2026/06/2025-natasa-bujosevic.jpg" alt="Nat">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nat/">Nat</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2026-07-23">Jul 23, 2026</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">4 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Today we&#x27;re taking a look at one specific DeFi Saver case study, exploring how DFS automation protected user positions during a period of extreme market volatility. </p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 300w,
+                    /content/images/size/w720/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 720w,
+                    /content/images/size/w960/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 960w,
+                    /content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 1200w,
+                    /content/images/size/w2000/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2026/07/The-role-of-Automation-during-mass-liquidation-events---DFS-Blog.jpg"
+            alt="DeFi Saver case study: The role of Automation during mass liquidation events"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p>DeFi Saver users widely use <a href="https://help.defisaver.com/automations/automated-leverage-management?ref=blog.defisaver.com" rel="noreferrer">Automated leverage management</a> (a combination of Auto Repay and Auto Boost) to optimize their loan positions. </p><p>Under normal market conditions, these tools handle routine rebalancing, such as automatically adjusting debt levels to keep constant leverage or smoothly scaling a position's safety ratio from, for example, 180% to 200%.</p><p>However, during a major market selloff between January 25 and February 9, DeFi Saver's system executed a total of 382 automated repay actions on Aave V3 alone. </p><p>Out of these, <strong>95.55% were critical interventions executed on heavily exposed positions running a Safety ratio of &lt;150% (Health factor of 1.55) -</strong> all of which would have faced certain liquidation during the event given the size of the market correction.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2026/07/Screenshot-2026-07-17-at-17.48.07-1.png" class="kg-image" alt="" loading="lazy" width="1908" height="1126" srcset="https://blog.defisaver.com/content/images/size/w600/2026/07/Screenshot-2026-07-17-at-17.48.07-1.png 600w, https://blog.defisaver.com/content/images/size/w1000/2026/07/Screenshot-2026-07-17-at-17.48.07-1.png 1000w, https://blog.defisaver.com/content/images/size/w1600/2026/07/Screenshot-2026-07-17-at-17.48.07-1.png 1600w, https://blog.defisaver.com/content/images/2026/07/Screenshot-2026-07-17-at-17.48.07-1.png 1908w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">CoinGecko, Price of $ETH for the period between January 25 and February 9</span></figcaption></figure><p>So today, in this study, we'll be looking at the <strong>365</strong> at-risk positions managed by DFS Automation <strong>between January 25 and February 9. </strong>To be more precise, these are Aave V3 positions managed via DeFi Saver, across Ethereum Mainnet, Base, Optimism, and Arbitrum. <br><br>During this period, automation performed with a <strong>100% success rate</strong>, completely insulating users from an estimated $<strong>8.38 million</strong> in third-party liquidation penalties.</p><p>Now, let's go over the specifics.</p><h2 id="crisis-mode-vs-routine-leverage-management">Crisis Mode vs. Routine Leverage Management</h2><p>Under varied market conditions, Automated Leverage Management had two different popular use cases:</p><ul><li><strong>Routine Adjustments:</strong> Users continuously utilize Auto Repay and Auto Boost to maintain tight target ratios or buffer their positions safely above risk thresholds.</li><li><strong>Emergency Intervention:</strong> When sudden market drops pull safety ratios below a critical threshold (&lt;<strong>150%</strong> Safety ratio (HF&lt;1.55)), the automated Repay functions execute instantly to deleverage the position, defending it before external liquidators can step in.</li></ul><p>Out of all the automated events that fired during this volatile timeframe, the system was almost exclusively operating in emergency defense mode:</p><h3 id="breakdown-of-triggered-repay-events-during-the-event">Breakdown of Triggered Repay Events During the Event</h3><ul><li>Protocol: Aave V3</li><li>Total Automated Repay Events Triggered: <strong>382</strong></li><li>Emergency Protection Triggers (&lt;<strong>150</strong>% Safety ratio (HF&lt;1.55)): 365 events (<strong>95.55%</strong> of triggers)</li><li>Routine Adjustments Fired (&gt;<strong>150</strong> Safety ratio (HF&lt;1.55))<strong>:</strong> 17 events (<strong>4.45%</strong> of triggers)</li></ul>
+<!--kg-card-begin: html-->
+<table>
+<thead>
+<tr>
+<th><strong>Chain</strong></th>
+<th><strong>Total Triggered Repays</strong></th>
+<th><strong>Emergency Protection Triggers (≤150%)</strong></th>
+<th><strong>Emergency Triggers %</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Optimism</strong></td>
+<td>25</td>
+<td>25</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td><strong>Base</strong></td>
+<td>52</td>
+<td>50</td>
+<td>96.2%</td>
+</tr>
+<tr>
+<td><strong>Ethereum Mainnet</strong></td>
+<td>85</td>
+<td>81</td>
+<td>95.3%</td>
+</tr>
+<tr>
+<td><strong>Arbitrum</strong></td>
+<td>220</td>
+<td>209</td>
+<td>95.0%</td>
+</tr>
+<tr>
+<td><strong>Total / Average</strong></td>
+<td><strong>382</strong></td>
+<td><strong>365</strong></td>
+<td><strong>95.55%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!--kg-card-end: html-->
+<h2 id="the-economics-of-automated-protection">The economics of automated protection</h2><p>Standard liquidations on lending protocols like Aave are inherently highly punitive and harmful for the user’s position. A third-party liquidator can seize a rigid, massive portion of the position to pay down the debt (the default close factor is 50%), charging a steep liquidation penalty (often around 5%) on that entire block.</p><p>Compounding the loss, forced external liquidations during crashes frequently swap a user's collateral at highly distressed, unfavorable market rates - effectively forcing the user to sell low at the worst possible time.</p><p>By contrast, DeFi Saver’s Automated Leverage Management operates with extreme capital efficiency. When a price drop occurs, the DFS Automation programmatically calculates the exact amount of collateral needed to be used for the position to reach the user’s configured target.</p><p>A modest 0.3% automation fee is applied <em>only to the specific amount swapped</em>, avoiding both the flat 50% position liquidation factor and the 5% liquidation penalty, while minimizing swap slippage thanks to multiple integrated DEX aggregators and preventing forced over-liquidations.</p><h3 id="case-in-point-capital-efficiency-under-stress">Case In Point: Capital Efficiency Under Stress</h3><p>To see how these different mechanics impact a user's balance, consider this active position with $<strong>7,159,595.62</strong> in debt that got caught in the ETH crash on January 29, 2026 (mainnet block <strong>24,342,478</strong>) - a real, on-chain example, not a hypothetical (<a href="https://etherscan.io/tx/0x963d0ccef3fa28ceb36f9f1c5342fd186c27786e341dffd1690e157fa383dd71?ref=blog.defisaver.com">transaction</a>):</p><ul><li>Standard third-party liquidation: An external liquidator is typically permitted to close 50% of the position's debt. They would forcibly close $<strong>3,579,797.81</strong> of the debt and claim a 5% liquidation fee on that entire chunk, costing the user $<strong>178,989.89</strong> in penalized collateral. The user would also lose significant capital from their collateral being panic-swapped at an unfavorable rate.</li><li>DeFi Saver Automation: <strong>Instead of liquidating a rigid 50% chunk, the automated Repay</strong> trigger calculated the minimum amount required to reach the user's pre-set target ratio - restoring the position's Health Factor from roughly <strong>1.30</strong> back up to a safe ~<strong>1.5</strong>. It swapped just <strong>697.49</strong> WETH (about <strong>$1,965,378.61</strong>, or <strong>27.5</strong>% of the debt) and used it to repay <strong>$1,905,742.69</strong> of the loan. The <strong>0.3</strong>% fee was applied only to that swap, costing the user just <strong>$5,896.14</strong> - a saving of <strong>$173,093.75</strong> (<strong>97</strong>% less) compared to what a standard liquidation would have cost.</li></ul><h2 id="automation-track-record-flawless-execution-under-pressure">Automation track record: Flawless execution under pressure</h2><p>For the <strong>365</strong> instances where positions entered the danger zone, DeFi Saver's automation executed flawlessly. </p><p>By instantly unwinding a precise portion of collateral to pay down debt, the system restored health factors before external liquidators could extract fees. Across the four networks, DeFi Saver successfully defended over <strong>$446 million</strong> in at-risk collateral supporting <strong>$335 million</strong> in debt.</p>
+<!--kg-card-begin: html-->
+<table>
+<thead>
+<tr>
+<th><strong>Chain</strong></th>
+<th><strong>Unrealized Liquidation Fees (USD)</strong></th>
+<th><strong>Protected Collateral</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mainnet</strong></td>
+<td>$8.24M</td>
+<td>$437.89M</td>
+</tr>
+<tr>
+<td><strong>Arbitrum</strong></td>
+<td>$112.85k</td>
+<td>$6.52M</td>
+</tr>
+<tr>
+<td><strong>Base</strong></td>
+<td>$25.44k</td>
+<td>$1.62M</td>
+</tr>
+<tr>
+<td><strong>Optimism</strong></td>
+<td>$3.73k</td>
+<td>$265.69k</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>~$8.38M</strong></td>
+<td><strong>$446.30M</strong></td>
+</tr>
+</tbody>
+</table>
+<!--kg-card-end: html-->
+<blockquote>Note: "Unrealized Liquidation Fee" represents what users would have paid to external liquidators without DeFi Saver's liquidation protection.</blockquote><h2 id="key-insights-conclusion">Key Insights &amp; Conclusion</h2><ul><li><strong>A Multi-Purpose Infrastructure:</strong> While users rely on Automated Leverage Management for day-to-day constant leverage and routine rebalancing, this data proves the system smoothly and flawlessly switches to a frontline emergency shield when extreme volatility hits.</li><li><strong>100% Reliability When it Matters Most:</strong> For all 365 accounts that dipped below a 150% safety ratio during the event, the automation successfully preempted the market, resulting in zero liquidations for protected positions.</li><li><strong>Calculated vs. Predatory Execution:</strong> Automation prevents the drastic capital loss associated with rigid 50% protocol close factors and poor market execution rates. By executing fractional swaps rather than broad liquidations, users avoid being forced to sell low.</li><li><strong>Unmatched Capital Preservation on Mainnet:</strong> The vast majority of the defended capital was concentrated on Ethereum Mainnet, where automation successfully insulated $437.89M in collateral, saving users a staggering $8.24M in potential third-party penalties on that single network.</li></ul><p>That would be all for today. For any questions you might have regarding this case study or have trouble setting up DFS automation, please be sure to contact our support guys via <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com" rel="noreferrer">DFS Discord</a>.</p><p>Until the next post, stay safe out there!</p><p><strong>Stay connected:</strong></p><p>🌍:&nbsp;<a href="https://defisaver.com/?ref=blog.defisaver.com"><u>DeFiSaver.com</u></a></p><p>💬:&nbsp;<a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com"><u>Official Discord</u></a></p><p>📢:&nbsp;<a href="https://twitter.com/defisaver?ref=blog.defisaver.com"><u>Official Twitter</u></a><strong><u>/X</u></strong></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/morpho-midnight-is-live-on-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 300w,
+                            /content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 720w,
+                            /content/images/size/w960/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 960w,
+                            /content/images/size/w1200/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 1200w,
+                            /content/images/size/w2000/2026/08/Morpho-Midnight---live-on-DFS---01.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/08/Morpho-Midnight---live-on-DFS---01.jpg"
+                    alt="Morpho Midnight is live on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Morpho Midnight is live on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Morpho Midnight is up and running on DeFi Saver, and today, we’re taking you through how it works, what it brings to the table, and everything you can do with Midnight, via DFS.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-08-28">Aug 28, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

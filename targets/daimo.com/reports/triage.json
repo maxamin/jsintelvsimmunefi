@@ -1,0 +1,210 @@
+[
+  {
+    "host": "daimo.com",
+    "risk_score": 95,
+    "max_severity": "medium",
+    "score_breakdown": {
+      "findings": 55,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "medium": 1,
+      "low": 15
+    },
+    "finding_count": 16,
+    "top_findings": [
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind... 182 (len 65)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...e 14 (len 70)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 247 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 271 (len 71)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...q=75 (len 73)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...xuEb (len 32)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "md5_...1111 (len 32)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...Dt1v (len 32)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...wNYB (len 32)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 194,
+    "sensitive_endpoints": [
+      "/_next/image?url=%2Fblog%2Farticle-1.png&amp;w=3840&amp;q=75",
+      "/_next/image?url=%2Fblog%2Farticle-2.png&amp;w=3840&amp;q=75",
+      "/_next/image?url=%2Fblog%2Farticle-3.png&amp;w=3840&amp;q=75",
+      "/_next/static/chunks/app/account/page-6471c0300e4794e7.js?dpl=dpl_F2xWVaK8ftcbkfsU6EZPnRH3QsYQ",
+      "/_next/static/chunks/app/dashboard/layout-c752bd9c268340ba.js?dpl=dpl_F2xWVaK8ftcbkfsU6EZPnRH3QsYQ",
+      "/_next/static/chunks/app/dashboard/page-66d783205bf95691.js?dpl=dpl_F2xWVaK8ftcbkfsU6EZPnRH3QsYQ",
+      "/api/v1/custom_jwt_account/authenticate",
+      "/api/v1/custom_jwt_account/link",
+      "/api/v1/embedded_wallets/:address/recovery/key_material",
+      "/api/v1/farcaster/authenticate",
+      "/api/v1/guest/authenticate",
+      "/api/v1/mfa/passkeys/init",
+      "/api/v1/mfa/passwordless_sms/init",
+      "/api/v1/oauth/authenticate",
+      "/api/v1/oauth/init",
+      "/api/v1/oauth/link",
+      "/api/v1/oauth/transfer",
+      "/api/v1/oauth/unlink",
+      "/api/v1/passkeys/authenticate",
+      "/api/v1/passkeys/authenticate/init",
+      "/api/v1/passkeys/link",
+      "/api/v1/passkeys/link/init",
+      "/api/v1/passkeys/register",
+      "/api/v1/passkeys/register/init",
+      "/api/v1/passwordless/authenticate",
+      "/api/v1/passwordless/init",
+      "/api/v1/passwordless/link",
+      "/api/v1/passwordless/transfer",
+      "/api/v1/passwordless/unlink",
+      "/api/v1/passwordless/update",
+      "/api/v1/passwordless_sms/authenticate",
+      "/api/v1/passwordless_sms/init",
+      "/api/v1/passwordless_sms/link",
+      "/api/v1/passwordless_sms/transfer",
+      "/api/v1/passwordless_sms/unlink",
+      "/api/v1/passwordless_sms/update",
+      "/api/v1/recovery/configuration_icloud",
+      "/api/v1/recovery/oauth/authenticate",
+      "/api/v1/recovery/oauth/init",
+      "/api/v1/recovery/oauth/init_icloud",
+      "/api/v1/sessions",
+      "/api/v1/sessions/logout",
+      "/api/v1/siwe/authenticate",
+      "/api/v1/siws/authenticate",
+      "/api/v1/spl_token_info?mint_address={}&cluster={}",
+      "/api/v1/telegram/authenticate",
+      "/api/v1/token_price?chainId=0&tokenSymbol=SOL",
+      "/api/v1/token_price?chainId={}&tokenSymbol={}",
+      "/api/v1/users/me",
+      "/api/v1/users/me/accept_terms",
+      "/api/v2/farcaster/authenticate",
+      "/auth/login",
+      "/v1/b2b/public/oauth/",
+      "/v1/internal/account",
+      "/v1/internal/account/deposit",
+      "/v1/internal/account/deposit/constraints",
+      "/v1/internal/account/deposit/prepare",
+      "/v1/internal/account/deposit/session",
+      "/v1/internal/account/enrollment-update",
+      "/v1/internal/account/enrollment/action",
+      "/v1/internal/account/enrollment/form",
+      "/v1/internal/account/enrollment/interaction",
+      "/v1/internal/account/enrollment/otp",
+      "/v1/internal/account/enrollment/otp/resend",
+      "/v1/internal/account/enrollment/start",
+      "/v1/internal/account/home",
+      "/v1/internal/account/home?",
+      "/v1/internal/account/home?rail=",
+      "/v1/internal/account/latest-destination/session",
+      "/v1/internal/account/microdeposits?rail=ach",
+      "/v1/internal/account/phone/send",
+      "/v1/internal/account/phone/verify",
+      "/v1/internal/account/session/payment",
+      "/v1/internal/account/session/payment/permit/prepare",
+      "/v1/internal/account/virtual-account?rail=",
+      "/v1/internal/account/wallet",
+      "/v1/internal/account/withdrawal/session",
+      "/v1/internal/account/withdrawal/theme",
+      "/v1/internal/account/withdrawal?withdrawalId=",
+      "/v1/internal/ens/resolve",
+      "/v1/sessions/"
+    ]
+  },
+  {
+    "host": "docs.daimo.com",
+    "risk_score": 34,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 18,
+      "endpoints": 16,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 6
+    },
+    "finding_count": 6,
+    "top_findings": [
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "cloud_bucket_reference",
+        "severity": "low",
+        "value": "aws-....com (len 43)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "cloud_bucket_reference",
+        "severity": "low",
+        "value": "aws-....com (len 43)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 83,
+    "sensitive_endpoints": [
+      "/advanced/sessions",
+      "/api-reference/retrieve-session",
+      "/guides/sessions",
+      "/v1/sessions/"
+    ]
+  }
+]

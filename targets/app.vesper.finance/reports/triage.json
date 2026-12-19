@@ -1,0 +1,87 @@
+[
+  {
+    "host": "app.vesper.finance",
+    "risk_score": 937,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 897,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "high": 2,
+      "medium": 29,
+      "low": 9
+    },
+    "finding_count": 45,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4zMz (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...pMM6 (len 34)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...ne 1 (len 63)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 39)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 114,
+    "sensitive_endpoints": [
+      "/base/pools?nextInternalLocale=en&amp;sort=earning-rate-asc",
+      "/base/pools?nextInternalLocale=en&amp;sort=my-deposits-asc",
+      "/base/pools?nextInternalLocale=en&amp;sort=name-asc",
+      "/base/pools?nextInternalLocale=en&amp;sort=pool-deposits-asc",
+      "/eth/pools?nextInternalLocale=en&amp;filter=conservative",
+      "/eth/pools?nextInternalLocale=en&amp;filter=grow",
+      "/eth/pools?nextInternalLocale=en&amp;sort=earning-rate-asc",
+      "/eth/pools?nextInternalLocale=en&amp;sort=my-deposits-asc",
+      "/eth/pools?nextInternalLocale=en&amp;sort=name-asc",
+      "/eth/pools?nextInternalLocale=en&amp;sort=pool-deposits-asc",
+      "/v1/register/notifications"
+    ]
+  }
+]

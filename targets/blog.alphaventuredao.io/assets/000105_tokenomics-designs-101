@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tokenomics Design Analysis</title>
+    <link rel="stylesheet" href="https://blog.alphaventuredao.io/assets/built/screen.css?v=E-mIQxkma_x9qtqP">
+
+    <link rel="icon" href="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w256h256/2023/04/Alpha-Token-1--2-.png" type="image/png">
+    <link rel="canonical" href="https://blog.alphaventuredao.io/tokenomics-designs-101/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Alpha Venture DAO (Previously Alpha Finance Lab) ">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tokenomics Design Analysis">
+    <meta property="og:description" content="Key Takeaways
+ 1. We recommend using the “Value Alignment” framework to analyze tokenomics
+    design
+ 2. The first step is to break down tokenomics design into underlying tokenomics
+    models.
+ 3. The second step is to analyze the models based on the value alignment of the
+    involved parties – the project, users, and">
+    <meta property="og:url" content="https://blog.alphaventuredao.io/tokenomics-designs-101/">
+    <meta property="og:image" content="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Banner_Academy--1-.jpg">
+    <meta property="article:published_time" content="2022-08-25T12:19:00.000Z">
+    <meta property="article:modified_time" content="2023-01-03T04:45:43.000Z">
+    <meta property="article:tag" content="Alpha Academy">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tokenomics Design Analysis">
+    <meta name="twitter:description" content="Key Takeaways
+ 1. We recommend using the “Value Alignment” framework to analyze tokenomics
+    design
+ 2. The first step is to break down tokenomics design into underlying tokenomics
+    models.
+ 3. The second step is to analyze the models based on the value alignment of the
+    involved parties – the project, users, and">
+    <meta name="twitter:url" content="https://blog.alphaventuredao.io/tokenomics-designs-101/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Banner_Academy--1--1.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Alpha Finance Lab">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Alpha Academy">
+    <meta name="twitter:site" content="@alphaventuredao">
+    <meta name="twitter:creator" content="@alphafinancelab">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="674">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Alpha Venture DAO (Previously Alpha Finance Lab) ",
+        "url": "https://blog.alphaventuredao.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2022/04/Alpha-Token-1--2-.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Alpha Finance Lab",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2020/09/JwF-qAdf_400x400.png",
+            "width": 201,
+            "height": 201
+        },
+        "url": "https://blog.alphaventuredao.io/author/alpha/",
+        "sameAs": [
+            "https://alphafinance.io",
+            "https://x.com/alphafinancelab"
+        ]
+    },
+    "headline": "Tokenomics Design Analysis",
+    "url": "https://blog.alphaventuredao.io/tokenomics-designs-101/",
+    "datePublished": "2022-08-25T12:19:00.000Z",
+    "dateModified": "2023-01-03T04:45:43.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Banner_Academy--1-.jpg",
+        "width": 1200,
+        "height": 674
+    },
+    "keywords": "Alpha Academy",
+    "description": "Key Takeaways\n 1. We recommend using the “Value Alignment” framework to analyze tokenomics\n    design\n 2. The first step is to break down tokenomics design into underlying tokenomics\n    models.\n 3. The second step is to analyze the models based on the value alignment of the\n    involved parties – the project, users, and investors.\n 4. A “good” tokenomics design must net a positive value alignment for the\n    parties.\n\nIntroduction\nMany successful projects have a solid foundation in their tokeno",
+    "mainEntityOfPage": "https://blog.alphaventuredao.io/tokenomics-designs-101/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Alpha Venture DAO (Previously Alpha Finance Lab) " href="https://blog.alphaventuredao.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.alphaventuredao.io/" data-key="db31fd07d0b050858ac54be260" data-api="https://alphafinance.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="db31fd07d0b050858ac54be260" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://alphafinance.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.alphaventuredao.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<style>.katex{font-size: 1.05em;}</style>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BZZ694G0Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8BZZ694G0Y');
+</script>
+</head>
+
+<body class="post-template tag-alpha-academy tag-hash-paween is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    <a class="gh-head-logo" href="https://blog.alphaventuredao.io">
+                            <img src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2022/04/Alpha-Token-1--2-.png" alt="Alpha Venture DAO (Previously Alpha Finance Lab) ">
+                    </a>
+                </div>
+                <button class="gh-search gh-icon-btn" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://blog.alphaventuredao.io/">Home</a></li>
+    <li class="nav-official-website"><a href="https://alphaventuredao.io">Official Website</a></li>
+    <li class="nav-project-document"><a href="https://docs.alphaventuredao.io/alpha-finance-lab/">Project Document</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-alpha-academy tag-hash-paween">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.alphaventuredao.io/tag/alpha-academy/">Alpha Academy</a>
+
+                <h1 class="gh-article-title">Tokenomics Design Analysis</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/alpha/">
+                        <img src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/2020/09/JwF-qAdf_400x400.png" alt="Alpha Finance Lab">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/alpha/">Alpha Finance Lab</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-08-25">Aug 25, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">6 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/08/Banner_Academy--1-.jpg 300w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/08/Banner_Academy--1-.jpg 720w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/08/Banner_Academy--1-.jpg 960w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Banner_Academy--1-.jpg 1200w,
+                    https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/08/Banner_Academy--1-.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/08/Banner_Academy--1-.jpg"
+            alt="Tokenomics Design Analysis"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <h2 id="key-takeaways"><strong>Key Takeaways</strong></h2><ol><li>We recommend using the “Value Alignment” framework to analyze tokenomics design</li><li>The first step is to break down tokenomics design into underlying tokenomics models.</li><li>The second step is to analyze the models based on the value alignment of the involved parties – the project, users, and investors.</li><li>A “good” tokenomics design must net a positive value alignment for the parties.</li></ol><h2 id="introduction"><strong>Introduction</strong></h2><p>Many successful projects have a solid foundation in their tokenomics design; some even bring innovation. For example, <a href="https://sushi.com/?ref=blog.alphaventuredao.io">SushiSwap</a> introduced the concept of MasterChef staking which became the standard practice for other DEXes on yield farming. Some replicate other provenly successful tokenomics designs like the ETH PoW concept.</p><p>Tokenomics design may look simple in hindsight, but in practice, it can be complex with multiple factors to consider such as token use cases, token organic demand, project sustainability, and revenue stream. Each has a different impact on the success of the project.</p><p>When analyzing the token value, we propose the <strong>“Value Alignment” </strong>framework as a basis for analyzing tokenomics design. We also apply our Value Alignment framework to analyze 4 tokenomics designs, including ETH, CRV, SUSHI, and UST.</p><h2 id="value-alignment-framework"><strong>Value Alignment Framework</strong></h2><p>The Value Alignment framework comprises of 2 steps:</p><p>1. Break down a tokenomics design into its underlying tokenomics models.</p><p>2. Analyze the value alignment for each tokenomics model from 3 parties’ aspects: the project, users, and investors.</p><p>Since tokenomics design often consists of multiple specific features such as usages in staking, governance, and liquidity mining, the first step is to fully understand a tokenomics design by breaking it down into multiple <strong>tokenomics models</strong>.</p><p><strong>Tokenomics models</strong> are those specific features of the tokens. For example, ETH tokenomics design can be broken down into the following models:<strong> (1) gas fee </strong>(tx cost and mining rewards), <strong>(2) token burning</strong> (<a href="https://eips.ethereum.org/EIPS/eip-1559?ref=blog.alphaventuredao.io">EIP-1559</a>), and<strong> (3) staking </strong>(in preparation for <a href="https://ethereum.org/en/upgrades/merge/?ref=blog.alphaventuredao.io">The Merge ETH2.0</a>)</p><p>The second step of the framework is to evaluate the model. To do this effectively, we need to think about the success of a project, which depends on the holistic success of the relevant parties. These parties can be categorized into 3 segments including</p><ol><li><strong>The Project</strong> – the team, DAO, project contributors, community, etc.</li><li><strong>Protocol Users</strong> – any protocol users, integrating partners that build products on top, blockchain miners &amp; validators, etc.</li><li><strong>Investors</strong> – VC firms, seed/private/public angels &amp; investors, token holders, retails, etc.</li></ol><p>The evaluation step is to analyze the tokenomics model from these 3 aspects, understanding the positive and negative impacts.</p><h4 id="case-study"><strong>Case Study</strong></h4><p>For example, the gas fee model (pre-Merge) for the Ethereum blockchain mostly impacts the project and users.</p><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/RxREJ4xcSzdKkiw_dC4-cxiy4fR40NTXIORDp7EeP_Jocy7BQDuyX4TzCyCc4CtThZsgG7Acyb8b1nJxD01wpqP8JyrunPbZXeb0FQLmxiLhF5b4fJq--VFenl88hKIElvWLVyrD7Jn11jNFrpb_VBU" class="kg-image" alt loading="lazy"></figure><ul><li>From the <strong>project’s </strong>perspective, the model ensures<strong> (1) non-profitability from network spamming from any (malicious) attackers</strong> → timely transaction inclusion into a block, and <strong>(2) sufficient incentives for miners to mine or validators to validate blocks</strong> → blockchain liveness.</li><li><strong>Users</strong>, on the other hand, need to be thought of separately through 2 different personas. Miners earn in the form of mining rewards, while network users need to pay gas fees to perform on-chain transactions.</li></ul><h2 id="analyzing-tokenomics-designs"><strong>Analyzing Tokenomics Designs</strong></h2><p>Using the Value Alignment framework, we can now effectively analyze tokenomics designs as follows.</p><h4 id="eth"><strong>ETH</strong></h4><p>Ether (ETH) tokenomics design consists of the gas fee, burning (EIP-1559), and<a href="https://ethereum.org/en/staking/?ref=blog.alphaventuredao.io"> ETH2.0 staking</a> models.</p><figure class="kg-card kg-image-card"><img src="https://lh4.googleusercontent.com/eCWNLDfBuIqv_1DjhjhnNGPH6wqIdWGDkw7c-lwb_sdkVm4iTows1V5OjV_YfSHmOa9jo8rcMQ7uWDD5BMw70AlbcySljto8ESd1u5K3fRx5xVGHhkh057oeMZkzy8zkUMe0HgY11c5U2Y4ZfhJvWd8" class="kg-image" alt loading="lazy"></figure><p>Ethereum miners earn block rewards for securing the current Ethereum blockchain. EIP-1559 helps improve the UX for end users, especially with the gas price prediction. ETH2.0 staking now locks up ~10% of the ETH circulating supply, providing stakers and validators yields from the Beacon chain block rewards. Investors may also speculate on the price appreciation from the reduced circulating supply and the deflationary pressure from the base fee burning mechanism introduced in EIP-1559.</p><p>The downside of users' value in the gas fee model is compensated with users' opportunities in the Ethereum ecosystem e.g. DeFi and NFTs. Similarly, token locking in the ETH2.0 staking model is traded off with staking rewards for the users.</p><p>Overall, the negative value alignments are counterbalanced, resulting in positive value alignments for the 3 parties.</p><h4 id="crv"><strong>CRV</strong></h4><p>Curve DAO (CRV) uses the veTokenomics model, which integrates locked staking, governance &amp; gauge voting, and liquidity mining models. Let’s see how the 3 parties' values can net positively.</p><figure class="kg-card kg-image-card"><img src="https://lh4.googleusercontent.com/OpwMBUVHgfaaTiH1gJ4NfpRS02Fs89wInU9gMicdMSeELHGM3dVhUQBQnmUIM03wHanNTbylwbIUFqwEZ2Ixaya8pY199uEvXLG54umuJdib2lSQKw70FeS-eI__dbxVMQBCH9HIXh-Mz3ulN_G6aPo" class="kg-image" alt loading="lazy"></figure><p>The locked staking model boosts rewards to users proportionately to the duration of locking, creating a long-term value alignment for the project and the users.</p><p>The token inflation from the liquidity mining model is offset by the constant locking, resulting in rewarded tokens not being dumped into the market but rather locked for future rewards. Thus, investors can appreciate the token price to increase from the supply reduction.</p><p>Emission voting introduces a bribing system for other stablecoin projects to buy votes and reward their own pools with liquidity mining rewards, further increasing the project integrations and TVL.</p><p>Overall, CRV effectively utilizes multiple tokenomics models to reinforce one another and creates positive value alignment between the parties.</p><h4 id="sushi"><strong>SUSHI</strong></h4><p>SUSHI uses staking, liquidity mining, and governance models. The 3 parties' values are described below.</p><figure class="kg-card kg-image-card"><img src="https://lh4.googleusercontent.com/R9ek7yLh4EV93tuh6GN2lG_dlGj48_qJuWfJSyevWRCzkp8oSOQv1Sg7cQv0P1km5Ug8sQRAdG6-cAKAsRZfUdwh0OBIU-FE2b2zTHqhEf4A9Zlr6jn1sV-xM6aFAKMXsEHLBXnlBC_iH56-XZwlEq8" class="kg-image" alt loading="lazy"></figure><p>SUSHI tokenomics design may look promising for the project and users. However, the highly inflationary nature of the token creates huge selling pressure on the token price, compared to the circulating supply reduction pressure from <a href="https://help.sushidocs.com/products/sushiswap-staking-sushibar-xsushi?ref=blog.alphaventuredao.io">xSUSHI</a> staking. The investor’s incentives are thus<strong> not positively aligned</strong>.</p><p>With the introduction of the <a href="https://snapshot.org/?ref=blog.alphaventuredao.io#/sushigov.eth/proposal/Qme8MYH2nWR3qcecxnVU5F824VJ2LjeKKr5mNaVdQ7ZfcF">max token supply and liquidity mining reward reduction scheme</a>, the investor’s incentive can become more neutral, but at the same time, users’ yields from liquidity mining rewards will be almost gone, which will heavily <strong>reduce the value alignment</strong> for the users and the project.</p><h4 id="ust"><strong>UST</strong></h4><p>UST envelops staking and dual-peg mint/burn (with LUNA) models. It is one of the fastest-growing tokens in terms of market cap but lost its value during the collapse of the Terra ecosystem.</p><p>Let’s understand the value alignment for UST from the parties' perspectives.</p><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/y8LGqeNiqQerrLBduJTMWTYI9_gakqKTCPFTS9VRCVLF--0fLtf7Ew-gY-quxjNrdPJggDfp8j4iSK9cXRrB0IN2daugnj93mHvDD9zIvj6de5g-Xmmgixf4FIi4wPsdRcUyDcAwvOWesR5KY21R5K8" class="kg-image" alt loading="lazy"></figure><p>As a stablecoin, UST does not require involvement from the investors' side. Therefore, the investors' value does not need to be aligned.</p><p>From the users' perspective, UST unique design was able to offer attractive rewards of stable ~20% APY on the <a href="https://www.anchorprotocol.com/?ref=blog.alphaventuredao.io">Anchor protocol</a>. While it was able to attract a massive number of users, the ecosystem suffered from the lack of usage varieties and adoptions from other projects. For instance, the unimaginably high fixed-rate APY hindered end users from providing liquidity to lending protocols, which are one of the basic building blocks of DeFi, rendering the market nonfunctional.</p><p>The project's sustainability solely relies on the pegging stability of the dual-peg model. When UST depegged from its stable price, FUD could stem from the users and cause a death spiral to the token value, leading to the collapse of the ecosystem.</p><p>Overall, UST is a fast-growing token but with an unsustainable source of yield. Although it creates positive value for the users, it nets <strong>negative value for the project's perspective</strong> by neglecting potential risks and stability.</p><h3 id="closing-thoughts"><strong>Closing thoughts</strong></h3><p>Our framework digests complex tokenomics designs into easily understandable models. The analysis can be done separately and then combined for overall value alignment under 3 perspectives: the project, protocol users, and investors. <strong>Any good tokenomics would require positive value alignment between these 3 parties.</strong></p><p>In practice, however, there can also be other unimaginable factors that may also affect how the actual tokenomics turns out, for example, market conditions (both crypto &amp; non-crypto), overall market sentiment, and timing. Many people believe the LUNA-UST tokenomics could’ve worked if not for its too fast of growth and the unsustainable fixed lending rate. Nonetheless, our framework should serve as a guideline to further understand the rationale why one tokenomics design is so successful while others don’t.</p><hr><h3 id="about-alpha-venture-dao-previously-alpha-finance-lab">About Alpha Venture DAO (Previously Alpha Finance Lab)</h3><p>A Builders’ DAO. We explore and innovate at the fringes of Web3 and drive significant value to Web3 users, and ultimately, alpha returns to the Alpha community.</p><p>Join our <a href="https://telegram.alphaventuredao.io/?ref=blog.alphaventuredao.io">Telegram</a>/<a href="https://discord.alphaventuredao.io/?ref=blog.alphaventuredao.io">Discord</a> for the latest updates, follow us on <a href="https://twitter.alphaventuredao.io/?ref=blog.alphaventuredao.io">Twitter</a>, or read more about us on our <a href="https://blog.alphaventuredao.io/">Blog</a> and <a href="https://docs.alphaventuredao.io/?ref=blog.alphaventuredao.io">Document</a>!</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/simplifying-crypto-structured-products/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2023/01/Blog_banner-202_.jpg 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2023/01/Blog_banner-202_.jpg 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2023/01/Blog_banner-202_.jpg 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2023/01/Blog_banner-202_.jpg 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2023/01/Blog_banner-202_.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2023/01/Blog_banner-202_.jpg"
+                    alt="Simplifying Crypto Structured Products"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Simplifying Crypto Structured Products</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Overview
+In Traditional Finance (TradFi), structured products are essentially managed
+investment products or packaged financial products whose value is linked to an
+underlying asset or basket of assets such as market indices, stocks, bonds or a
+mix of these. Structured products have a pre-defined maturity date, different
+yield-bearing</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2023-01-04">Jan 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/web3-incubator-accelerator-landscape/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/11/Alpha-Academy.png 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/11/Alpha-Academy.png 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/11/Alpha-Academy.png 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/11/Alpha-Academy.png 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/11/Alpha-Academy.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/11/Alpha-Academy.png"
+                    alt="Exploring the Web 3.0 Incubator/Accelerator Landscape"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Exploring the Web 3.0 Incubator/Accelerator Landscape</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Despite the bear market condition🐻, we still see many accelerator programs
+continuously emerge in the crypto space. Hence, this week with Alpha Academy🎓,
+we’ll be discussing the Web 3.0 incubator/accelerator landscape, comparing
+different accelerator programs, including:
+
+ * Web 3.0 native programs that follow batch structure
+   Alliance DAO</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2022-11-03">Nov 3, 2022</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/evolution-of-ethereum-scaling-solutions/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w300/2022/10/blog-research.jpg 300w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/10/blog-research.jpg 720w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w960/2022/10/blog-research.jpg 960w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w1200/2022/10/blog-research.jpg 1200w,
+                            https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w2000/2022/10/blog-research.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="https://storage.ghost.io/c/fb/57/fb573d40-4f3c-4c8b-9c28-8b1706314ab8/content/images/size/w720/2022/10/blog-research.jpg"
+                    alt="Evolution of Ethereum Scaling Solutions"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Evolution of Ethereum Scaling Solutions</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Ethereum has been the go-to blockchain for users and developers, with more than
+$55B TVL across DeFi and NFTs. However, such a high network adoption also brings
+forth major issues for the Ethereum network especially on its scalability, as
+the current network can only process an average of 13.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alpha Finance Lab</span>
+                <time class="gh-card-date" datetime="2022-10-07">Oct 7, 2022</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to Alpha Venture DAO (Previously Alpha Finance Lab) </h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-twitter"><a href="https://twitter.com/AlphaVentureDAO">Twitter</a></li>
+    <li class="nav-discord"><a href="https://discord.alphaventuredao.io/">Discord</a></li>
+    <li class="nav-telegram"><a href="https://t.me/AlphaFinanceLab">Telegram</a></li>
+    <li class="nav-announcement-channel"><a href="https://t.me/AlphaAnnouncement">Announcement Channel</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCJBcVFg0Pv-84M0v5f0B3dg">Youtube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    Alpha Venture DAO (Previously Alpha Finance Lab)  © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.alphaventuredao.io/assets/built/main.min.js?v=U6b9hz6LHFtULcTv"></script>
+
+
+
+</body>
+
+</html>

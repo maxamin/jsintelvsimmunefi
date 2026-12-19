@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- force IE browsers in compatibility mode to use their most aggressive rendering engine -->
+
+    <meta charset="utf-8">
+    <title>BlockPI Status - Uptime History</title>
+    <meta name="description" content="BlockPI&#39;s Uptime History">
+
+    <!-- Mobile viewport optimization -->
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+
+    <!-- Time this page was rendered - http://purl.org/dc/terms/issued -->
+    <meta name="issued" content="1791900820">
+
+    <!-- Mobile IE allows us to activate ClearType technology for smoothing fonts for easy reading -->
+    <meta http-equiv="cleartype" content="on">
+
+      <!-- Atlassian Sans & Mono Fonts -->
+<link
+  rel="preconnect"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net" />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/fonts/atlassian-sans/v3/AtlassianSans-latin.woff2"
+  as="font" type="font/woff2" crossorigin />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/font-rules/v5/atlassian-fonts.css"
+  as="style" crossorigin />
+
+    <style>
+  /* Dynamic Font Stack based on Feature Flag */
+    /* Using Atlassian Sans & Mono */
+    :root {
+      --font-stack-a: "Atlassian Sans", "Helvetica Neue", Helvetica, Arial, Sans-Serif;
+      --font-stack-b: "Atlassian Mono", "SFMono-Medium", "SF Mono", "Segoe UI Mono", "Roboto Mono", "Ubuntu Mono", Menlo, Consolas, Courier, monospace;
+    }
+</style>
+
+
+      <link rel="icon" type="image/x-icon" href="//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/728620/96X96.png" />
+
+    <link rel="shortcut icon" href='//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/728620/96X96.png'>
+
+    <link rel="alternate" type="application/atom+xml" href="https://status.blockpi.io/history.atom" title="BlockPI Status History - Atom Feed">
+    <link rel="alternate" type="application/rss+xml" href="https://status.blockpi.io/history.rss" title="BlockPI Status History - RSS Feed">
+
+      <!-- Canonical Link to ensure that only the custom domain is indexed when present -->
+      <link rel="canonical" href="https://status.blockpi.io/uptime">
+
+    <meta name="_globalsign-domain-verification" content="y_VzfckMy4iePo5oDJNivyYIjh8LffYa4jzUndm_bZ"/>
+
+
+    <link rel="alternate" type="application/atom+xml" title="ATOM" href="https://status.blockpi.io/history.atom" />
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/packs/0.ba657343bba8db0ce732.css" media="screen" /><link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/packs/191.ba657343bba8db0ce732.css" media="screen" /><link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/packs/155.ba657343bba8db0ce732.css" media="screen" />
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/assets/status/status_manifest-e7416fcfeedbe261454d619d119599335f4c7b18c9e245c13722dbb0998dc023.css" media="all" />
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/jquery-3.5.1.min-729e416557a365062a8a20f0562f18aa171da57298005d392312670c706c68de.js"></script>
+
+    <script>
+      window.pageColorData = {"blue":"#3498DB","border":"#E0E0E0","body_background":"#FFFFFF","font":"#000000","graph":"#3498DB","green":"#2FCC66","light_font":"#AAAAAA","link":"#3498DB","orange":"#E67E22","red":"#E74C3C","yellow":"#F1C40F","no_data":"#B3BAC5"};
+    </script>
+    <style>
+  /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */
+  body,
+  .layout-content.status.status-api .section .example-container .example-opener .color-secondary,
+  .grouped-items-selector,
+  .layout-content.status.status-full-history .history-nav a.current,
+  div[id^="subscribe-modal"] .modal-footer,
+  div[id^="subscribe-modal"],
+  div[id^="updates-dropdown"] .updates-dropdown-section,
+  #uptime-tooltip .tooltip-box {
+    background-color:#FFFFFF;
+  }
+
+  #uptime-tooltip .pointer-container .pointer-smaller {
+    border-bottom-color:#FFFFFF;
+  }
+
+
+
+
+  /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */
+  body.status,
+  .color-primary,
+  .color-primary:hover,
+  .layout-content.status-index .status-day .update-title.impact-none a,
+  .layout-content.status-index .status-day .update-title.impact-none a:hover,
+  .layout-content.status-index .timeframes-container .timeframe.active,
+  .layout-content.status-full-history .month .incident-container .impact-none,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-none a,
+  .incident-history .impact-none,
+  .layout-content.status .grouped-items-selector.inline .grouped-item.active,
+  .layout-content.status.status-full-history .history-nav a.current,
+  .layout-content.status.status-full-history .history-nav a:not(.current):hover,
+  div[id^="subscribe-modal"] .modal-header .close,
+  .grouped-item-label,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events .related-event a.related-event-link {
+    color:#000000;
+  }
+
+  .layout-content.status.status-index .components-statuses .component-container .name {
+    color:#000000;
+    color:rgba(0,0,0,.8);
+  }
+
+
+
+
+  /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */
+  small,
+  .layout-content.status .table-row .date,
+  .color-secondary,
+  .layout-content.status .grouped-items-selector.inline .grouped-item,
+  .layout-content.status.status-full-history .history-footer .pagination a.disabled,
+  .layout-content.status.status-full-history .history-nav a,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events #related-event-header {
+    color:#AAAAAA;
+  }
+
+
+
+
+  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */
+  body.status .layout-content.status .border-color,
+  hr,
+  .tooltip-base,
+  .markdown-display table,
+  div[id^="subscribe-modal"],
+  #uptime-tooltip .tooltip-box {
+    border-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-footer,
+  .markdown-display table td {
+    border-top-color:#E0E0E0;
+  }
+
+  .markdown-display table td + td, .markdown-display table th + th {
+    border-left-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-header,
+  #uptime-tooltip .pointer-container .pointer-larger {
+    border-bottom-color:#E0E0E0;
+  }
+
+  #uptime-tooltip .tooltip-box .outage-field {
+    /*
+      Generate the background-color for the outage-field from the css_body_background_color and css_border_color.
+
+      For the default background (#ffffff) and default css_border_color (#e0e0e0), use the luminosity of the default background with a magic number to arrive at
+      the original outage-field background color (#f4f5f7). I used the formula Target Color = Color * alpha + Background * (1 - alpha) to find the magic number of ~0.08.
+
+      For darker css_body_background_color, luminosity values are lower so alpha trends toward becoming transparent (thus outage-field background becomes same as css_body_background_color).
+    */
+    background-color: rgba(224,224,224,0.31);
+
+    /*
+      outage-field border-color alpha is inverse to the luminosity of css_body_background_color.
+      That is to say, with a default white background this border is transparent, but on a black background, it's opaque css_border_color.
+    */
+    border-color: rgba(224,224,224,0.0);
+  }
+
+
+
+
+  /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */
+  .layout-content.status.status-index .status-day .update-title.impact-critical a,
+  .layout-content.status.status-index .status-day .update-title.impact-critical a:hover,
+  .layout-content.status.status-index .page-status.status-critical,
+  .layout-content.status.status-index .unresolved-incident.impact-critical .incident-title,
+  .flat-button.background-red {
+    background-color:#E74C3C;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-red:after,
+  .layout-content.status-full-history .month .incident-container .impact-critical,
+  .layout-content.status-incident .incident-name.impact-critical,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-critical a,
+  .status-red .icon-indicator,
+  .incident-history .impact-critical,
+  .components-container .component-inner-container.status-red .component-status,
+  .components-container .component-inner-container.status-red .icon-indicator {
+    color:#E74C3C;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-critical .updates {
+    border-color:#E74C3C;
+  }
+
+
+
+
+  /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */
+  .layout-content.status.status-index .status-day .update-title.impact-major a,
+  .layout-content.status.status-index .status-day .update-title.impact-major a:hover,
+  .layout-content.status.status-index .page-status.status-major,
+  .layout-content.status.status-index .unresolved-incident.impact-major .incident-title {
+    background-color:#E67E22;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-orange:after,
+  .layout-content.status-full-history .month .incident-container .impact-major,
+  .layout-content.status-incident .incident-name.impact-major,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-major a,
+  .status-orange .icon-indicator,
+  .incident-history .impact-major,
+  .components-container .component-inner-container.status-orange .component-status,
+  .components-container .component-inner-container.status-orange .icon-indicator {
+    color:#E67E22;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-major .updates {
+    border-color:#E67E22;
+  }
+
+
+
+
+  /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */
+  .layout-content.status.status-index .status-day .update-title.impact-minor a,
+  .layout-content.status.status-index .status-day .update-title.impact-minor a:hover,
+  .layout-content.status.status-index .page-status.status-minor,
+  .layout-content.status.status-index .unresolved-incident.impact-minor .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#F1C40F;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-yellow:after,
+  .layout-content.status-full-history .month .incident-container .impact-minor,
+  .layout-content.status-incident .incident-name.impact-minor,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-minor a,
+  .status-yellow .icon-indicator,
+  .incident-history .impact-minor,
+  .components-container .component-inner-container.status-yellow .component-status,
+  .components-container .component-inner-container.status-yellow .icon-indicator,
+  .layout-content.status.manage-subscriptions .confirmation-infobox .fa {
+    color:#F1C40F;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-minor .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#F1C40F;
+  }
+
+
+
+
+  /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a,
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a:hover,
+  .layout-content.status.status-index .page-status.status-maintenance,
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#3498DB;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-blue:after,
+  .layout-content.status-full-history .month .incident-container .impact-maintenance,
+  .layout-content.status-incident .incident-name.impact-maintenance,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-maintenance a,
+  .status-blue .icon-indicator,
+  .incident-history .impact-maintenance,
+  .components-container .component-inner-container.status-blue .component-status,
+  .components-container .component-inner-container.status-blue .icon-indicator {
+    color:#3498DB;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#3498DB;
+  }
+
+
+
+
+  /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */
+  .layout-content.status.status-index .page-status.status-none {
+    background-color:#2FCC66;
+  }
+  .layout-content.status-index .components-statuses .component-container.status-green:after,
+  .status-green .icon-indicator,
+  .components-container .component-inner-container.status-green .component-status,
+  .components-container .component-inner-container.status-green .icon-indicator {
+    color:#2FCC66;
+  }
+
+
+
+
+  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */
+  a,
+  a:hover,
+  .layout-content.status-index .page-footer span a:hover,
+  .layout-content.status-index .timeframes-container .timeframe:not(.active):hover,
+  .layout-content.status-incident .subheader a:hover {
+    color:#3498DB;
+  }
+
+  .flat-button,
+  .masthead .updates-dropdown-container .show-updates-dropdown,
+  .layout-content.status-full-history .show-filter.open  {
+    background-color:#3498DB;
+  }
+
+
+
+
+  /* CUSTOM COLOR OVERRIDES FOR UPTIME SHOWCASE */
+  .components-section .components-uptime-link {
+    color: #aaaaaa;
+  }
+
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item.light {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .spacer {
+    background: #aaaaaa;
+    opacity: 1;
+  }
+</style>
+
+
+    <!-- custom css -->
+
+      <!-- polyfills -->
+        <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js"></script>
+
+    <!-- Le HTML5 shim -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- injection for static -->
+
+
+    
+  </head>
+
+
+  <body class="status uptime status-none sp-a11y-status-focus-visibility a11y-focus-indicators">
+
+    
+<div class="layout-content status status-full-history starter">
+
+    <div class="masthead-container basic">
+
+    <div class="masthead has-logo">
+        <div class="logo-container">
+          <a href="https://blockpi.io/"><img alt="BlockPI logo" src="//dka575ofm4ao0.cloudfront.net/pages-transactional_logos/retina/728620/BlockPI_horizontal_vibrant_for_light_bg-b92fe844-bcb7-40d1-89cf-39df2fc1c08a.png"></a>
+        </div>
+
+        
+  <div class="updates-dropdown-container" data-js-hook="updates-dropdown-container">
+    <a href="#" data-js-hook="show-updates-dropdown" id="show-updates-dropdown" class="show-updates-dropdown" aria-label="Subscribe to updates" aria-expanded="false" aria-haspopup="dialog" role="button">
+      <span class="subscribe-text-full">Subscribe to Updates</span><span class="subscribe-text-short">Subscribe</span>
+    </a>
+
+<!--    Accessibility guidelines for tabs: https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html -->
+    <div class="updates-dropdown" data-js-hook="updates-dropdown" id="updates-dropdown" style="display:none" role="dialog" aria-modal="false" aria-label="Subscribe to updates">
+      <div class="updates-dropdown-nav nav-items-4" role="tablist" aria-label="Subscribe to updates">
+          <a href="#updates-dropdown-email" aria-controls="updates-dropdown-email" aria-label="Subscribe via email" role="tab" aria-selected="true" id="updates-dropdown-email-btn">
+            <span class="icon-container email">
+          </a>
+          <a href="#updates-dropdown-slack" aria-controls="updates-dropdown-slack" aria-label="Subscribe via slack" role="tab" id="updates-dropdown-slack-btn">
+            <span class="icon-container slack">
+          </a>
+          <a href="#updates-dropdown-atom" aria-controls="updates-dropdown-atom" aria-label="Subscribe via RSS" role="tab" id="updates-dropdown-atom-btn">
+            <span class="icon-container rss">
+          </a>
+        <button data-js-hook="updates-dropdown-close" aria-label="Close subscribe form" id="updates-dropdown-close-btn">
+          x
+        </button>
+      </div>
+      <div class="updates-dropdown-sections-container">
+          <div class="updates-dropdown-section email" id="updates-dropdown-email" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-email-btn">
+            <div class="directions">
+              Get email notifications whenever BlockPI <strong>creates</strong>,  <strong>updates</strong> or <strong>resolves</strong> an incident.
+            </div>
+            <form id="subscribe-form-email" action="/subscriptions/new-email" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="JGjStO6WPzItB0Hg8x79xklVYDPK-Qd2UsFn3fOrJ29K6D_L11eYsz5JsYX2keVHyhIgf23O7pHkSQtogXECVA" autocomplete="off" />
+              <input type="hidden" name="email_otp_verify_flow" id="email_otp_verify_flow" value="false" autocomplete="off" />
+                <!-- make sure not to put cookie values in here since this gets cached -->
+                <label for="email">Email address:</label>
+                <input name="email" id="email" type="text" class="full-width" data-js-hook="email-notification-field" autocomplete="email">
+                <input name="email_otp_auth_token" type='hidden' id="email-otp-token-field">
+                <div class="opt-container-section" id="email-otp-container", style="display:none" >
+                  <label for="email-otp">Enter OTP:</label>
+                  <input name="otp" id="email-otp" type="text" value="" class="prepend full-width">
+                  <p id="email-otp-timer">Resend OTP in: <span id="email-otp-countdown"></span> seconds </p>
+                  <p id="resend-email-otp">
+                    Didn't receive the OTP?
+                    <a href="#" id="resend-email-otp-btn" >Resend OTP </a>
+                  </p>
+                </div>
+                  <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+                  <input type="submit" value="Subscribe via Email" class="flat-button full-width g-recaptcha" id="subscribe-btn-email" data-disabled-text="Subscribing..." data-sitekey=6LdTS8AUAAAAAOIbCKoCAP4LQku1olYGrywPTaZz data-callback="submitNewEmailSubscriber" data-error-callback="emailSubscriberCaptchaError" >
+                  <div class="terms_and_privacy_information bottom small"><div class="privacy_policy_information small">By subscribing you agree to our <a target="_blank" rel="noopener" class="accessible-link" href="https://blockpi.io/privacy-policy">Privacy Policy</a>.</div> This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+</form>          </div>
+
+
+          <div class="updates-dropdown-section slack" id="updates-dropdown-slack" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-slack-btn">
+            <div class="directions">
+              Get incident updates and maintenance status messages in Slack.
+            </div>
+            <a value="Subscribe via Slack" class="flat-button full-width" id="subscribe-btn-slack" data-disabled-text="Subscribing..." data-revert-on-success="true" style="margin-top:.75rem" href="https://subscriptions.statuspage.io/slack_authentication/kickoff?page_code=07lbhm6kvslr">Subscribe via Slack</a>
+            <div class="terms_and_privacy_information bottom small">By subscribing you acknowledge our <a target="_blank" rel="noopener" class="accessible-link" href="https://blockpi.io/privacy-policy">Privacy Policy</a>. In addition, you agree to the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/cloud-terms-of-service">Cloud Terms of Service</a> and acknowledge Atlassian's <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/privacy-policy">Privacy Policy</a>.</div>
+          </div>
+
+
+
+
+
+          <div class="updates-dropdown-section atom" id="updates-dropdown-atom" role="tabpanel" aria-labelledby="updates-dropdown-atom-btn">
+            Get the <a href="https://status.blockpi.io/history.atom" target="_blank">Atom Feed</a> or <a href="https://status.blockpi.io/history.rss" target="_blank">RSS Feed</a>.
+          </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  $(function () {
+    const phoneNumberInput = $('#phone-number');
+    const errorDiv = $('#sms-atl-error')
+    if(errorDiv.length){
+      function checkSelectedCountry() {
+        const selectedCountry = $('#phone-country').val();
+        const isOtpEnabled = $('#phone-number-country-code').attr('data-otp-enabled') === 'true';
+        const form = document.getElementById('subscribe-form-sms');
+        form.action = '/subscriptions/new-sms';
+        const isOtpFlow = document.getElementById('otp_verify_flow');
+        document.getElementById('otp-container').style.display = "none";
+        if(false && selectedCountry === 'sg') { // Replace 'SG' with the actual value representing Singapore in your select tag
+          phoneNumberInput.prop('disabled', true);
+          errorDiv.html(`Due to new Singapore government regulations, we're currently not supporting text subscriptions in Singapore.<a href="https://community.atlassian.com/t5/Statuspage-articles/Attention-SMS-notifications-will-be-disabled-on-August-1st-2023/ba-p/2424398" target="_blank"> Learn more.</a> <br> Select another method to subscribe.`);
+        } else {
+          phoneNumberInput.prop('readonly', false);
+          errorDiv.html('');
+          if(false){
+            if(isOtpEnabled){
+              document.getElementById('subscribe-btn-sms').value = "Send OTP";
+            }
+            else {
+              isOtpFlow.value = false;
+              document.getElementById('subscribe-btn-sms').value = "Subscribe via Text Message";
+            }
+          }
+        }
+      }
+
+      $('#phone-country').on('change', checkSelectedCountry);
+      checkSelectedCountry();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const dropdown = document.querySelector('#phone-number-country-code .phone-country');
+    if (dropdown){
+      const wrapperDiv = document.getElementById('phone-number-country-code');
+      const selectedOption = dropdown.options[dropdown.selectedIndex];
+      const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+
+      wrapperDiv.setAttribute('data-otp-enabled', otpEnabled);
+
+      dropdown.addEventListener('change', function() {
+        const selectedOption = dropdown.options[dropdown.selectedIndex];
+        const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+
+        wrapperDiv.setAttribute('data-otp-enabled', otpEnabled);
+      });
+    }
+  });
+
+  var countdownTimer;
+  var resendBtn = document.getElementById('resend');
+  var timer = document.getElementById('timer');
+  var form = document.getElementById('subscribe-form-sms');
+  var RESEND_TIMER = 30;
+  $(function() {
+    $('#subscribe-form-sms').on('ajax:success', function(e, data, status, xhr){
+      const form = this;
+      const action = form.getAttribute('action');
+      if (data.type === 'success' && data.otp_flow === true) {
+        document.getElementById('subscriber_code').value = data.subscriber_code
+        document.getElementById('otp-container').style.display = "block";
+        $('#phone-number').prop('readonly', true);
+        var display = document.getElementById('countdown');
+        disableResend();
+        startTimer(RESEND_TIMER, display)
+        document.getElementById('subscribe-btn-sms').value = "Verify OTP and Subscribe";
+        document.getElementById('otp_verify_flow').value = true;
+        form.action = '/subscriptions/verify-otp';
+      } else if (data.type === 'success' && action.includes('verify')){
+        document.getElementById('otp-container').style.display = "none";
+        $('#phone-number').val('').prop('readonly', false);
+        $('#otp').val('');
+        document.getElementById('subscribe-btn-sms').value = "Send OTP";
+        document.getElementById('otp_verify_flow').value = false;
+        form.action = '/subscriptions/new-sms';
+        SP.currentPage.updatesDropdown.hide();
+      }
+    });
+    $("#btn-subcriber-change-number").on('click', () => {
+      document.getElementById('otp-container').style.display = "none";
+      $('#phone-number').prop('readonly', false);
+      document.getElementById('subscribe-btn-sms').value = "Send OTP";
+      form.action = '/subscriptions/new-sms';
+      return false
+    })
+    $('#resend-otp-btn').on('click', function(e) {
+      e.preventDefault();
+      let phoneNumber = $('#phone-number').val();
+      let countryCode = $('.phone-country').val();
+      $.ajax({
+        type: 'POST',
+        url: "/subscriptions/new-sms",
+        data: {
+          phone_number: phoneNumber,
+          phone_country: countryCode,
+          type: 'resend'
+        },
+      }).done(function(data) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        var display = document.getElementById('countdown');
+        disableResend();
+        timer.style.display = "none"
+        if (data.type === 'success') {
+          startTimer(RESEND_TIMER, display);
+        }
+      })
+    });
+  })
+
+  function startTimer(duration, display){
+    var timer = duration, seconds;
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(function () {
+      seconds = parseInt(timer % 60, 10);
+      display.textContent = seconds;
+      if(--timer < 0){
+        enableResend();
+        clearInterval(countdownTimer);
+      }
+    }, 1000);
+    disableResend();
+  }
+  function enableResend(){
+    resendBtn.style.display = "block";
+    timer.style.display = "none"
+  }
+  function disableResend(){
+    resendBtn.style.display = "none";
+    timer.style.display = "block"
+  }
+
+  $(function() {
+    $('#subscribe-form-email').on('submit', function() {
+      var tokenField = document.getElementById('email-otp-token-field');
+      if (!tokenField) {
+        return;
+      }
+      let page_code = "07lbhm6kvslr"
+      let key = keyForEmailOtpToken($('#email').val(), page_code);
+      tokenField.value = localStorage.getItem(key);
+    });
+  });
+
+  var emailOtpCountdownTimer;
+  var emailOtpResendBtn = document.getElementById('resend-email-otp');
+  var emailOtpTimer = document.getElementById('email-otp-timer');
+  var emailOtpForm = document.getElementById('subscribe-form-email');
+  var EMAIL_OTP_RESEND_TIMER = 600;
+  $(function() {
+    $('#subscribe-form-email').on('ajax:success', function(e, data, status, xhr){
+      const form = this;
+      const action = form.getAttribute('action');
+      if (data.type === 'success' && data.email_otp_verify_flow === true) {
+        document.getElementById('email-otp-container').style.display = "block";
+        var display = document.getElementById('email-otp-countdown');
+        display.textContent = EMAIL_OTP_RESEND_TIMER;
+        disableEmailOtpResend();
+        startEmailOtpTimer(EMAIL_OTP_RESEND_TIMER, display)
+        document.getElementById('subscribe-btn-email').value = "Verify OTP and Subscribe";
+        document.getElementById('email_otp_verify_flow').value = true;
+        form.action = '/subscriptions/verify-email-otp';
+      } else if (data.type === 'success' && action.includes('verify')){
+        let email =  $('#email')
+        let page_code = "07lbhm6kvslr"
+        let key = keyForEmailOtpToken(email.val(), page_code);
+        localStorage.setItem(key, data.email_otp_auth_token);
+
+        document.getElementById('email-otp-container').style.display = "none";
+        email.val('').prop('readonly', false);
+        $('#email-otp').val('');
+        document.getElementById('subscribe-btn-email').value = "Send OTP";
+        document.getElementById('email_otp_verify_flow').value = false;
+        form.action = '/subscriptions/new-email';
+        SP.currentPage.updatesDropdown.hide();
+      }
+    });
+    $('#resend-email-otp-btn').on('click', function(e) {
+      e.preventDefault();
+      let email = $('#email').val();
+      $.ajax({
+        type: 'POST',
+        url: "/subscriptions/new-email",
+        data: {
+          email: email
+        },
+      }).done(function(data) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        if (data.type === 'success') {
+          var display = document.getElementById('email-otp-countdown');
+          display.textContent = EMAIL_OTP_RESEND_TIMER;
+          disableEmailOtpResend();
+          emailOtpTimer.style.display = "none"
+          startEmailOtpTimer(EMAIL_OTP_RESEND_TIMER, display);
+        }
+      })
+    });
+  })
+
+  function startEmailOtpTimer(duration, display){
+    var timer = duration, seconds;
+    clearInterval(emailOtpCountdownTimer);
+    emailOtpCountdownTimer = setInterval(function () {
+      seconds = parseInt(timer, 10);
+      display.textContent = seconds;
+      if(--timer < 0){
+        enableEmailOtpResend();
+        clearInterval(emailOtpCountdownTimer);
+      }
+    }, 1000);
+    disableEmailOtpResend();
+  }
+
+  function enableEmailOtpResend(){
+    emailOtpResendBtn.style.display = "block";
+    emailOtpTimer.style.display = "none"
+  }
+  function disableEmailOtpResend(){
+    emailOtpResendBtn.style.display = "none";
+    emailOtpTimer.style.display = "block"
+  }
+  function keyForEmailOtpToken(email, pageCode) {
+    return email + '|' + pageCode+ '|SUBSCRIBE_VIA_EMAIL';
+  }
+</script>
+
+      <div class="clearfix"></div>
+    </div>
+
+</div>
+ <!-- this is outside of the .container so that the cover photo can go full width on mobile -->
+
+
+  <div class="container history-container">
+    <div class="history-nav border-color">
+  <ul>
+    <li>
+      <a class="button border-color"  href="https://status.blockpi.io/history" aria-label="Incidents" >Incidents</a>
+    </li>
+    <li>
+      <a class="button current border-color" href="https://status.blockpi.io/uptime" aria-label="Uptime" aria-current=page>Uptime</a>
+    </li>
+  </ul>
+</div>
+
+
+    <div data-react-class="UptimeCalendar" data-react-props="{&quot;component&quot;:{&quot;status&quot;:&quot;operational&quot;,&quot;name&quot;:&quot;Basic Services&quot;,&quot;created_at&quot;:&quot;2023-04-17T09:38:58.983Z&quot;,&quot;updated_at&quot;:&quot;2023-06-02T13:20:59.685Z&quot;,&quot;position&quot;:1,&quot;description&quot;:null,&quot;showcase&quot;:true,&quot;start_date&quot;:null,&quot;id&quot;:&quot;khr8rxhy5z4r&quot;,&quot;group_id&quot;:null,&quot;page_id&quot;:&quot;07lbhm6kvslr&quot;,&quot;components&quot;:[&quot;2p4f78xy7ylr&quot;,&quot;hv683qv8608h&quot;,&quot;9jwc5s61r0mn&quot;]},&quot;component_select_list&quot;:[{&quot;name&quot;:&quot;Abstract&quot;,&quot;value&quot;:&quot;bxykjyzx1szx&quot;},{&quot;name&quot;:&quot;Abstract - Abstract Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;klyzlmt0w5h0&quot;},{&quot;name&quot;:&quot;Abstract - Abstract Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;qgbnnwj1szzv&quot;},{&quot;name&quot;:&quot;Aptos&quot;,&quot;value&quot;:&quot;qlr3t2w6jvgf&quot;},{&quot;name&quot;:&quot;Aptos - Aptos Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;wtq4ydb4sl0g&quot;},{&quot;name&quot;:&quot;Aptos - Aptos Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;xj6742twxj10&quot;},{&quot;name&quot;:&quot;Arbitrum Nova&quot;,&quot;value&quot;:&quot;5cb7kv336n4w&quot;},{&quot;name&quot;:&quot;Arbitrum Nova - Arbitrum Nova Full - HTTPS API&quot;,&quot;value&quot;:&quot;hhbppz2gdfyv&quot;},{&quot;name&quot;:&quot;Arbitrum Nova - Arbitrum Nova Full - WSS API&quot;,&quot;value&quot;:&quot;ktdrb6z4lwl0&quot;},{&quot;name&quot;:&quot;Arbitrum Nova - Arbitrum Nova Archive - HTTPS API&quot;,&quot;value&quot;:&quot;txqg988kqzgg&quot;},{&quot;name&quot;:&quot;Arbitrum Nova - Arbitrum Nova Archive - WSS API&quot;,&quot;value&quot;:&quot;xl94tc5gs47n&quot;},{&quot;name&quot;:&quot;Arbitrum One&quot;,&quot;value&quot;:&quot;t03brrf81c5t&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum One Full - HTTPS API&quot;,&quot;value&quot;:&quot;0r2kj04vfdw8&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum One Full - WSS API&quot;,&quot;value&quot;:&quot;jvt8p81qlmj6&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum One Archive - HTTPS API&quot;,&quot;value&quot;:&quot;p8c4w68zvt2k&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum One Archive - WSS API&quot;,&quot;value&quot;:&quot;fp8zw5033qlq&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;wh47r86bgdlt&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;xm4pyt0zg67c&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum Sepolia Archive - HTTPS API&quot;,&quot;value&quot;:&quot;1x0z7g24v2j0&quot;},{&quot;name&quot;:&quot;Arbitrum One - Arbitrum Sepolia Archive - WSS API&quot;,&quot;value&quot;:&quot;6cjcwhjs6y1w&quot;},{&quot;name&quot;:&quot;Arc&quot;,&quot;value&quot;:&quot;gnfysb30msxn&quot;},{&quot;name&quot;:&quot;Arc - Arc Testnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;9s5fjbzt3531&quot;},{&quot;name&quot;:&quot;Arc - Arc Testnet Full - WSS API&quot;,&quot;value&quot;:&quot;jyfqjhskg274&quot;},{&quot;name&quot;:&quot;Arc - Arc Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;w7nv6r0zzfy2&quot;},{&quot;name&quot;:&quot;Arc - Arc Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;1gwzn02b400q&quot;},{&quot;name&quot;:&quot;Arc - Arc Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;wmdd1qlfpnpb&quot;},{&quot;name&quot;:&quot;Arc - Arc Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;dzygwmzq716h&quot;},{&quot;name&quot;:&quot;Avalanche&quot;,&quot;value&quot;:&quot;r1h1bky9lty7&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;jbky36b07v8d&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;lbdlxshc4wf0&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Fuji Full - HTTPS API&quot;,&quot;value&quot;:&quot;kjmh9q2mmkf4&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Fuji Full - WSS API&quot;,&quot;value&quot;:&quot;nwsnsyrrc8xk&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;0zjp1lrf9fmm&quot;},{&quot;name&quot;:&quot;Avalanche - Avalanche Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;6d3srqh99bbd&quot;},{&quot;name&quot;:&quot;BSC&quot;,&quot;value&quot;:&quot;bqs1tjwy90jx&quot;},{&quot;name&quot;:&quot;BSC - BSC Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;fmqjy50jq54f&quot;},{&quot;name&quot;:&quot;BSC - BSC Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;kwxmhrc7rltr&quot;},{&quot;name&quot;:&quot;BSC - BSC Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;w2f18cgq7fh9&quot;},{&quot;name&quot;:&quot;BSC - BSC Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;jqt85scwwrdh&quot;},{&quot;name&quot;:&quot;BSC - BSC Testnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;qtg0jn1r0gt2&quot;},{&quot;name&quot;:&quot;BSC - BSC Testnet Full - WSS API&quot;,&quot;value&quot;:&quot;n64l88vydb9s&quot;},{&quot;name&quot;:&quot;BSC - BSC Testnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;b4x525j6csr2&quot;},{&quot;name&quot;:&quot;BSC - BSC Testnet Archive - WSS API&quot;,&quot;value&quot;:&quot;nyymnwx58vyt&quot;},{&quot;name&quot;:&quot;Base&quot;,&quot;value&quot;:&quot;6nc19x0ht43f&quot;},{&quot;name&quot;:&quot;Base - Base Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;ch4fgb5j7jvy&quot;},{&quot;name&quot;:&quot;Base - Base Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;5m2rtwjfhnn0&quot;},{&quot;name&quot;:&quot;Base - Base Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;8zd8m33d9x65&quot;},{&quot;name&quot;:&quot;Base - Base Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;z17tmblywg8w&quot;},{&quot;name&quot;:&quot;Base - Base Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;ml3jr04mjvvw&quot;},{&quot;name&quot;:&quot;Base - Base Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;0mn57r961l2l&quot;},{&quot;name&quot;:&quot;Basic Services&quot;,&quot;value&quot;:&quot;khr8rxhy5z4r&quot;},{&quot;name&quot;:&quot;Basic Services - Official Website&quot;,&quot;value&quot;:&quot;2p4f78xy7ylr&quot;},{&quot;name&quot;:&quot;Basic Services - Dashboard&quot;,&quot;value&quot;:&quot;hv683qv8608h&quot;},{&quot;name&quot;:&quot;Basic Services - BlockPI Gateway&quot;,&quot;value&quot;:&quot;9jwc5s61r0mn&quot;},{&quot;name&quot;:&quot;Berachain&quot;,&quot;value&quot;:&quot;1kjg093dbf8p&quot;},{&quot;name&quot;:&quot;Berachain - Berachain Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;bt8qzm2nj644&quot;},{&quot;name&quot;:&quot;Berachain - Berachain Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;l3spldhzs880&quot;},{&quot;name&quot;:&quot;Bitcoin&quot;,&quot;value&quot;:&quot;h0f2gdvggshv&quot;},{&quot;name&quot;:&quot;Bitcoin - Bitcoin Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;32vb5rfzhg4v&quot;},{&quot;name&quot;:&quot;Blast&quot;,&quot;value&quot;:&quot;cycpycyr0t7p&quot;},{&quot;name&quot;:&quot;Blast - Blast Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;0zcd7c721s1w&quot;},{&quot;name&quot;:&quot;Blast - Blast Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;57jwvmtl842s&quot;},{&quot;name&quot;:&quot;Blast - Blast Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;jtpp2s8gb3v3&quot;},{&quot;name&quot;:&quot;Blast - Blast Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;gnfl7pjg93j3&quot;},{&quot;name&quot;:&quot;Celo&quot;,&quot;value&quot;:&quot;b18nwxcczhlv&quot;},{&quot;name&quot;:&quot;Celo - Celo Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;xlfzw85q3vys&quot;},{&quot;name&quot;:&quot;Celo - Celo Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;vjgklw73qrjc&quot;},{&quot;name&quot;:&quot;Conflux&quot;,&quot;value&quot;:&quot;f2v0bqr6mds6&quot;},{&quot;name&quot;:&quot;Conflux - Conflux eSpace Full - HTTPS RPC&quot;,&quot;value&quot;:&quot;n7j29cv4gnf8&quot;},{&quot;name&quot;:&quot;Conflux - Conflux eSpace Full - WSS RPC&quot;,&quot;value&quot;:&quot;8t97cwk7qk5g&quot;},{&quot;name&quot;:&quot;Cosmos&quot;,&quot;value&quot;:&quot;dmb5pr0kw4ns&quot;},{&quot;name&quot;:&quot;Cosmos - Cosmos Mainnet Full - RPC WSS API&quot;,&quot;value&quot;:&quot;tcqlxvfqvg21&quot;},{&quot;name&quot;:&quot;Cosmos - Cosmos Mainnet Full - RPC HTTPS API&quot;,&quot;value&quot;:&quot;t09k4zhb7024&quot;},{&quot;name&quot;:&quot;Cosmos - Cosmos Mainnet Full - LCD HTTPS API&quot;,&quot;value&quot;:&quot;bss5ndrqg8qh&quot;},{&quot;name&quot;:&quot;Cronos&quot;,&quot;value&quot;:&quot;4b3t4dgn3297&quot;},{&quot;name&quot;:&quot;Cronos - Cronos Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;gk2pnd66fpg5&quot;},{&quot;name&quot;:&quot;Cronos - Cronos Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;v9sdt2hnp3q7&quot;},{&quot;name&quot;:&quot;Cronos - Cronos Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;3b2tgclv3kqm&quot;},{&quot;name&quot;:&quot;Cronos - Cronos Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;qs5l590cs3nd&quot;},{&quot;name&quot;:&quot;Eclipse&quot;,&quot;value&quot;:&quot;xtc7z2s7sjmv&quot;},{&quot;name&quot;:&quot;Eclipse - Eclipse Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;3fqzrl40xlxd&quot;},{&quot;name&quot;:&quot;Eclipse - Eclipse Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;np5qxf6c5fy0&quot;},{&quot;name&quot;:&quot;Ethereum&quot;,&quot;value&quot;:&quot;cpzkrn094vm7&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;nlcd14vqxh8m&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;5d7vrwgsdcvg&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;21zvn2v9y7sg&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;bdxqj3cq96c5&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;zc2fl1xnl056&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;dxw062rg66tb&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Archive - HTTPS API&quot;,&quot;value&quot;:&quot;pftlz8j9wsxs&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Archive - WSS API&quot;,&quot;value&quot;:&quot;r2682qrmtjxk&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Beacon Full - HTTPS API&quot;,&quot;value&quot;:&quot;pd6gx1frw2mk&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Beacon Full - WSS API&quot;,&quot;value&quot;:&quot;4wbgybcwgtg0&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Beacon Archive - HTTPS API&quot;,&quot;value&quot;:&quot;5crmr7mt8gc2&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Sepolia Beacon Archive - WSS API&quot;,&quot;value&quot;:&quot;pr9dkzyqq2ff&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Beacon Full - HTTPS API&quot;,&quot;value&quot;:&quot;4qf412jylk8l&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Beacon Full - WSS API&quot;,&quot;value&quot;:&quot;nqr1p4v7jpn1&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Beacon Archive - HTTPS API&quot;,&quot;value&quot;:&quot;0f04hzgh3mjw&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Mainnet Beacon Archive - WSS API&quot;,&quot;value&quot;:&quot;57rmq4y0sz27&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Full - HTTPS API&quot;,&quot;value&quot;:&quot;033pqgq3pg7n&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Full - WSS API&quot;,&quot;value&quot;:&quot;mbf3gky1szrq&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Archive - HTTPS API&quot;,&quot;value&quot;:&quot;thpt96s913pv&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Archive - WSS API&quot;,&quot;value&quot;:&quot;1l07505srzrv&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Beacon Full - HTTPS API&quot;,&quot;value&quot;:&quot;x58ghjbq53qp&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Beacon Full - WSS API&quot;,&quot;value&quot;:&quot;7f5t7jdystnt&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Beacon Archive - HTTPS API&quot;,&quot;value&quot;:&quot;7jmcm2thptmy&quot;},{&quot;name&quot;:&quot;Ethereum - Ethereum Hoodi Beacon Archive - WSS API&quot;,&quot;value&quot;:&quot;3mtz6wwslmwv&quot;},{&quot;name&quot;:&quot;Etherlink&quot;,&quot;value&quot;:&quot;r3760d1s6mgp&quot;},{&quot;name&quot;:&quot;Etherlink - Etherlink Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;qnp4m3s3hjl6&quot;},{&quot;name&quot;:&quot;Etherlink - Etherlink Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;0fb6q76pf7jh&quot;},{&quot;name&quot;:&quot;Fantom&quot;,&quot;value&quot;:&quot;rmdksbg7l4t6&quot;},{&quot;name&quot;:&quot;Fantom - Fantom Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;vq15wtcc0ncp&quot;},{&quot;name&quot;:&quot;Fantom - Fantom Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;j1hdbj2cpwh3&quot;},{&quot;name&quot;:&quot;Fantom - Fantom Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;z1g72dhtrpl4&quot;},{&quot;name&quot;:&quot;Fantom - Fantom Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;6mgyr58k3y5s&quot;},{&quot;name&quot;:&quot;Gnosis&quot;,&quot;value&quot;:&quot;dkjnpf87k0pf&quot;},{&quot;name&quot;:&quot;Gnosis - Gnosis Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;57t3k1l14djn&quot;},{&quot;name&quot;:&quot;Gnosis - Gnosis Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;wdhn6gyj8yk9&quot;},{&quot;name&quot;:&quot;Gnosis - Gnosis Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;9979z68g6vtv&quot;},{&quot;name&quot;:&quot;Gnosis - Gnosis Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;bwgzvksybpp5&quot;},{&quot;name&quot;:&quot;Hemi&quot;,&quot;value&quot;:&quot;q76vnm4b4wbl&quot;},{&quot;name&quot;:&quot;Hemi - Hemi Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;jxg7z19q5b73&quot;},{&quot;name&quot;:&quot;Hemi - Hemi Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;bz7hrx4pz07v&quot;},{&quot;name&quot;:&quot;Hyperliquid&quot;,&quot;value&quot;:&quot;br4576lcxnv5&quot;},{&quot;name&quot;:&quot;Hyperliquid - Hyperliquid Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;kjpkbpx9fz7l&quot;},{&quot;name&quot;:&quot;Ink&quot;,&quot;value&quot;:&quot;54wmxnwyqryn&quot;},{&quot;name&quot;:&quot;Ink - Ink Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;9shn23qht9zd&quot;},{&quot;name&quot;:&quot;Ink - Ink Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;x9zwhmrgbqn1&quot;},{&quot;name&quot;:&quot;Kaia&quot;,&quot;value&quot;:&quot;03t6jspzf9th&quot;},{&quot;name&quot;:&quot;Kaia - Kaia Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;j6ncs8cj41lb&quot;},{&quot;name&quot;:&quot;Kaia - Kaia Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;mddl0xq02r5l&quot;},{&quot;name&quot;:&quot;Kaia - Kaia Kairos Full - HTTPS API&quot;,&quot;value&quot;:&quot;rfvnqx5n1kf1&quot;},{&quot;name&quot;:&quot;Kaia - Kaia Kairos Full - WSS API&quot;,&quot;value&quot;:&quot;jlpzyy2d5qx7&quot;},{&quot;name&quot;:&quot;Linea&quot;,&quot;value&quot;:&quot;73w7hb45r3d7&quot;},{&quot;name&quot;:&quot;Linea - Linea Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;0sl6g7t13b8x&quot;},{&quot;name&quot;:&quot;Linea - Linea Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;nv1lcpq78yzp&quot;},{&quot;name&quot;:&quot;Linea - Linea Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;tyb405j9xff8&quot;},{&quot;name&quot;:&quot;Linea - Linea Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;fl6scr7mcvt8&quot;},{&quot;name&quot;:&quot;Mantle&quot;,&quot;value&quot;:&quot;slm6p550t0hy&quot;},{&quot;name&quot;:&quot;Mantle - Mantle Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;yd5l6g5f4mtx&quot;},{&quot;name&quot;:&quot;Mantle - Mantle Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;x9xxz6z4yxtt&quot;},{&quot;name&quot;:&quot;Merlin&quot;,&quot;value&quot;:&quot;zdctrq2dwkgb&quot;},{&quot;name&quot;:&quot;Merlin - Merlin Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;gp02mx1npq9n&quot;},{&quot;name&quot;:&quot;Merlin - Merlin Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;bhtjh88vjzgm&quot;},{&quot;name&quot;:&quot;Merlin - Merlin Testnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;3l3q73d3z8qc&quot;},{&quot;name&quot;:&quot;Merlin - Merlin Testnet Full - WSS API&quot;,&quot;value&quot;:&quot;rm6kxmhm4f99&quot;},{&quot;name&quot;:&quot;Meter&quot;,&quot;value&quot;:&quot;r76rmrfsskqf&quot;},{&quot;name&quot;:&quot;Meter - Meter Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;dz7xm9knw75w&quot;},{&quot;name&quot;:&quot;Meter - Meter Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;xqw75q1llbyt&quot;},{&quot;name&quot;:&quot;Metis&quot;,&quot;value&quot;:&quot;7x8dbk48jm3d&quot;},{&quot;name&quot;:&quot;Metis - Metis Andromeda Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;xz71q8xk2q45&quot;},{&quot;name&quot;:&quot;Metis - Metis Andromeda Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;l3tyjgsq8vb9&quot;},{&quot;name&quot;:&quot;Monad&quot;,&quot;value&quot;:&quot;11nsmy2rjvty&quot;},{&quot;name&quot;:&quot;Monad - Monad Testnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;xgqhvy4jnjgb&quot;},{&quot;name&quot;:&quot;Monad - Monad Testnet Full - WSS API&quot;,&quot;value&quot;:&quot;kz2c234rd3h0&quot;},{&quot;name&quot;:&quot;Near&quot;,&quot;value&quot;:&quot;9ty0jf1f8sjy&quot;},{&quot;name&quot;:&quot;Near - Near Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;2sc5bn21hvxr&quot;},{&quot;name&quot;:&quot;Near - Near Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;y9x3sf3kxsq4&quot;},{&quot;name&quot;:&quot;OP&quot;,&quot;value&quot;:&quot;xvprmv1zb9mr&quot;},{&quot;name&quot;:&quot;OP - OP Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;3s3vw3wjx18s&quot;},{&quot;name&quot;:&quot;OP - OP Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;nnkx2262vxtc&quot;},{&quot;name&quot;:&quot;OP - OP Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;k5d3qvt1720k&quot;},{&quot;name&quot;:&quot;OP - OP Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;98ws4d3mj5cj&quot;},{&quot;name&quot;:&quot;OP - OP Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;mj7jzjkjg7xr&quot;},{&quot;name&quot;:&quot;OP - OP Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;qyqkjqbjkv84&quot;},{&quot;name&quot;:&quot;OP - OP Sepolia Archive - HTTPS API&quot;,&quot;value&quot;:&quot;brqsb7fqzn61&quot;},{&quot;name&quot;:&quot;OP - OP Sepolia Archive - WSS API&quot;,&quot;value&quot;:&quot;mc42vxt22fbs&quot;},{&quot;name&quot;:&quot;Plasma&quot;,&quot;value&quot;:&quot;110fj93qgvzz&quot;},{&quot;name&quot;:&quot;Plasma - Plasma Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;6nz1mddxv22s&quot;},{&quot;name&quot;:&quot;Plasma - Plasma Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;m8ly0yr78x33&quot;},{&quot;name&quot;:&quot;Plume&quot;,&quot;value&quot;:&quot;99qc0h8wzsds&quot;},{&quot;name&quot;:&quot;Plume - Plume Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;d181qzn03h26&quot;},{&quot;name&quot;:&quot;Plume - Plume Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;wzm90dhdmmhr&quot;},{&quot;name&quot;:&quot;Plume - Plume Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;rhw58gjrtr65&quot;},{&quot;name&quot;:&quot;Plume - Plume Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;t88zcjyr0b0y&quot;},{&quot;name&quot;:&quot;Polygon&quot;,&quot;value&quot;:&quot;fnk2gt644qxk&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;7xwwcw8ss1k1&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;r4d4z5vdwtlw&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Mainnet Archive  HTTPS API&quot;,&quot;value&quot;:&quot;p1q5gl8h90fm&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Mainnet Archive  WSS API&quot;,&quot;value&quot;:&quot;wv0ft28ljxvx&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Amoy Full - HTTPS API&quot;,&quot;value&quot;:&quot;pcfzhwqp5v7m&quot;},{&quot;name&quot;:&quot;Polygon - Polygon Amoy Full - WSS API&quot;,&quot;value&quot;:&quot;7mn6d2g0h143&quot;},{&quot;name&quot;:&quot;Robinhood&quot;,&quot;value&quot;:&quot;49qk0xsmhk66&quot;},{&quot;name&quot;:&quot;Robinhood - Robinhood Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;zfhwc9mmp63t&quot;},{&quot;name&quot;:&quot;Robinhood - Robinhood Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;j7pdyvn7l60h&quot;},{&quot;name&quot;:&quot;Scroll&quot;,&quot;value&quot;:&quot;ps8wy44gl3mn&quot;},{&quot;name&quot;:&quot;Scroll - Scroll Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;fnyldq1fwwnf&quot;},{&quot;name&quot;:&quot;Scroll - Scroll Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;z7c3n6vhvmqc&quot;},{&quot;name&quot;:&quot;Scroll - Scroll Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;kt76j6jwv4d2&quot;},{&quot;name&quot;:&quot;Scroll - Scroll Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;cw8xwd0m0c0h&quot;},{&quot;name&quot;:&quot;Sei&quot;,&quot;value&quot;:&quot;31jw405fl4l4&quot;},{&quot;name&quot;:&quot;Sei - Sei Mainnet-EVM Full - HTTPS API&quot;,&quot;value&quot;:&quot;59qsgxff0bm7&quot;},{&quot;name&quot;:&quot;Sei - Sei Mainnet-EVM Full - WSS API&quot;,&quot;value&quot;:&quot;7htmk2q9blxg&quot;},{&quot;name&quot;:&quot;Sei - Sei Testnet-EVM Full - HTTPS API&quot;,&quot;value&quot;:&quot;7d7pq5294rly&quot;},{&quot;name&quot;:&quot;Sei - Sei Testnet-EVM Full - WSS API&quot;,&quot;value&quot;:&quot;9b9clr3b28jv&quot;},{&quot;name&quot;:&quot;Solana&quot;,&quot;value&quot;:&quot;4w0ld6hq553t&quot;},{&quot;name&quot;:&quot;Solana - Solana Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;4fr4mz66n68r&quot;},{&quot;name&quot;:&quot;Solana - Solana Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;tyrlbd9mr26g&quot;},{&quot;name&quot;:&quot;Sonic&quot;,&quot;value&quot;:&quot;f6k5nnf564ql&quot;},{&quot;name&quot;:&quot;Sonic - Sonic Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;056w09bgm6cy&quot;},{&quot;name&quot;:&quot;Sonic - Sonic Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;2b7ybcrblpt4&quot;},{&quot;name&quot;:&quot;Stable&quot;,&quot;value&quot;:&quot;vgkpkd5k9dj5&quot;},{&quot;name&quot;:&quot;Stable - Stable Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;0pyz9lxr2j7g&quot;},{&quot;name&quot;:&quot;Stable - Stable Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;j1f84y41dkqn&quot;},{&quot;name&quot;:&quot;Starknet&quot;,&quot;value&quot;:&quot;p00gh4409k2z&quot;},{&quot;name&quot;:&quot;Starknet - Starknet Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;nf4sjmffbjkr&quot;},{&quot;name&quot;:&quot;Starknet - Starknet Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;hrs9xbyp7jlc&quot;},{&quot;name&quot;:&quot;Story&quot;,&quot;value&quot;:&quot;9pkjdvbb5fsq&quot;},{&quot;name&quot;:&quot;Story - Story Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;frypdxvyb08d&quot;},{&quot;name&quot;:&quot;Story - Story Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;zxr1gw294nhq&quot;},{&quot;name&quot;:&quot;Sui&quot;,&quot;value&quot;:&quot;b71gxx5vvppz&quot;},{&quot;name&quot;:&quot;Sui - Sui Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;mc2trhxnvflx&quot;},{&quot;name&quot;:&quot;Sui - Sui Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;zc32yv4crbh1&quot;},{&quot;name&quot;:&quot;Sui - Sui Testnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;nksgwqy8p31z&quot;},{&quot;name&quot;:&quot;Sui - Sui Testnet Full - WSS API&quot;,&quot;value&quot;:&quot;yqsdz7c3lgl8&quot;},{&quot;name&quot;:&quot;Sui - Sui Mainnet Archive - gRPC API&quot;,&quot;value&quot;:&quot;j3m62xtzv9sq&quot;},{&quot;name&quot;:&quot;Taiko&quot;,&quot;value&quot;:&quot;34nz78m1x2gn&quot;},{&quot;name&quot;:&quot;Taiko - Taiko Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;c392ngfg4bq0&quot;},{&quot;name&quot;:&quot;Taiko - Taiko Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;mmt7k9zd76qf&quot;},{&quot;name&quot;:&quot;Ton&quot;,&quot;value&quot;:&quot;9sz0hff91r7x&quot;},{&quot;name&quot;:&quot;Ton - Ton Mainnet Archive - HTTPS API&quot;,&quot;value&quot;:&quot;hgcc0ckh27pf&quot;},{&quot;name&quot;:&quot;Ton - Ton Mainnet Archive - WSS API&quot;,&quot;value&quot;:&quot;6nnrn7vz5h2c&quot;},{&quot;name&quot;:&quot;Unichain&quot;,&quot;value&quot;:&quot;1m5jnxlqyc3j&quot;},{&quot;name&quot;:&quot;Unichain - Unichain Sepolia Full - HTTPS API&quot;,&quot;value&quot;:&quot;b748ywlphp2s&quot;},{&quot;name&quot;:&quot;Unichain - Unichain Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;xzp0wcy0z859&quot;},{&quot;name&quot;:&quot;Unichain - Unichain Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;6rxhmp59js9w&quot;},{&quot;name&quot;:&quot;Unichain - Unichain Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;d5y2rd9nm05t&quot;},{&quot;name&quot;:&quot;Viction&quot;,&quot;value&quot;:&quot;f507tf4jdsd1&quot;},{&quot;name&quot;:&quot;Viction - Viction Mainnet Full - HTTPS RPC&quot;,&quot;value&quot;:&quot;zl4mlrgh89qz&quot;},{&quot;name&quot;:&quot;Viction - Viction Mainnet Full - WSS RPC&quot;,&quot;value&quot;:&quot;5mg5ybdqbx2b&quot;},{&quot;name&quot;:&quot;Xlayer&quot;,&quot;value&quot;:&quot;y0ntgvx2rj4t&quot;},{&quot;name&quot;:&quot;Xlayer - Xlayer Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;693m4nc5ldvv&quot;},{&quot;name&quot;:&quot;Xlayer - Xlayer Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;96x3d19vb98w&quot;},{&quot;name&quot;:&quot;Zeta&quot;,&quot;value&quot;:&quot;p4gvqdmcmwbg&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Athens Full - RPC HTTPS API&quot;,&quot;value&quot;:&quot;mhrrf9vjpl51&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Athens Full - RPC WSS API&quot;,&quot;value&quot;:&quot;d5sxk5s1p8g3&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Athens Full - LCD HTTPS API&quot;,&quot;value&quot;:&quot;dp77nk81fctt&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Athens-EVM Full - HTTPS API&quot;,&quot;value&quot;:&quot;5wg5jq825mg7&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Athens-EVM Full - WSS API&quot;,&quot;value&quot;:&quot;gl3hgghs2hh9&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Full - RPC HTTPS API&quot;,&quot;value&quot;:&quot;rdqrytfzd1rc&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Full - RPC WSS API&quot;,&quot;value&quot;:&quot;24wp6lh2r07f&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Full - LCD HTTPS API&quot;,&quot;value&quot;:&quot;xb9f1kv51c9b&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet-EVM Full - HTTPS API&quot;,&quot;value&quot;:&quot;nx60c6fntsvz&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet-EVM Full - WSS API&quot;,&quot;value&quot;:&quot;5wg536b2nyxp&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Archive - RPC HTTPS API&quot;,&quot;value&quot;:&quot;w5hzd2kjn0yr&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Archive - RPC WSS API&quot;,&quot;value&quot;:&quot;d3mtfq9n17sw&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet Archive - LCD HTTPS API&quot;,&quot;value&quot;:&quot;7pn45n4jtk7w&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet-EVM Archive - HTTPS API&quot;,&quot;value&quot;:&quot;mbwgvc020yms&quot;},{&quot;name&quot;:&quot;Zeta - Zeta Mainnet-EVM Archive - WSS API&quot;,&quot;value&quot;:&quot;wprvjfhz52wm&quot;},{&quot;name&quot;:&quot;zkSync&quot;,&quot;value&quot;:&quot;4ldbxr2rd8my&quot;},{&quot;name&quot;:&quot;zkSync - zkSync Era Mainnet Full - HTTPS API&quot;,&quot;value&quot;:&quot;64qzbpgjt0qf&quot;},{&quot;name&quot;:&quot;zkSync - zkSync Era Mainnet Full - WSS API&quot;,&quot;value&quot;:&quot;7skqbr8g5sf9&quot;},{&quot;name&quot;:&quot;zkSync - zkSync Era Sepolia Full - WSS API&quot;,&quot;value&quot;:&quot;sn2f8hxfbghk&quot;},{&quot;name&quot;:&quot;zkSync - zkSync Era Sepolia Full - HTTP API&quot;,&quot;value&quot;:&quot;15f2hnqfv4rd&quot;}],&quot;is_group&quot;:true,&quot;months&quot;:[{&quot;name&quot;:&quot;August&quot;,&quot;year&quot;:2026,&quot;start_offset&quot;:6,&quot;uptime_percentage&quot;:1.0,&quot;days&quot;:[{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-01T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-02T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-03T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-04T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-05T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-06T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-07T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-08T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-09T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-10T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-11T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-12T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-13T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-14T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-15T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-16T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-17T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-18T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-19T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-20T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-21T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-22T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-23T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-24T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-25T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-26T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-27T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-28T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-29T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-30T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-08-31T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0}]},{&quot;name&quot;:&quot;September&quot;,&quot;year&quot;:2026,&quot;start_offset&quot;:2,&quot;uptime_percentage&quot;:1.0,&quot;days&quot;:[{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-01T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-02T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-03T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-04T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-05T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-06T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-07T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-08T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-09T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-10T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-11T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-12T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-13T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-14T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-15T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-16T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-17T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-18T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-19T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-20T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-21T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-22T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-23T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-24T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-25T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-26T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-27T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-28T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-29T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-09-30T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0}]},{&quot;name&quot;:&quot;October&quot;,&quot;year&quot;:2026,&quot;start_offset&quot;:4,&quot;uptime_percentage&quot;:1.0,&quot;days&quot;:[{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-01T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-02T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-03T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-04T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-05T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-06T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-07T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-08T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-09T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-10T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-11T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-12T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#2fcc66&quot;,&quot;date&quot;:&quot;2026-10-13T00:00:00.000Z&quot;,&quot;mc&quot;:0,&quot;pc&quot;:0},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;},{&quot;color&quot;:&quot;#EAEAEA&quot;}]}],&quot;group_component_data&quot;:[{&quot;code&quot;:&quot;2p4f78xy7ylr&quot;,&quot;start_date&quot;:&quot;2023-03-04T00:00:00.000Z&quot;,&quot;is_showcased&quot;:true},{&quot;code&quot;:&quot;hv683qv8608h&quot;,&quot;start_date&quot;:&quot;2023-03-01T00:00:00.000Z&quot;,&quot;is_showcased&quot;:true},{&quot;code&quot;:&quot;9jwc5s61r0mn&quot;,&quot;start_date&quot;:&quot;2023-10-19T00:00:00.000Z&quot;,&quot;is_showcased&quot;:true}],&quot;renderUptimePatternFF&quot;:false,&quot;a11ySeptHeadings&quot;:true}"></div>
+
+    <div class="page-footer border-color font-small">
+  <a href="/" aria-label="Back to current status">
+    <span class="current-status-arrow">&larr;</span> Current Status
+  </a>
+  <span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=status.blockpi.io&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>
+</div>
+
+  </div>
+
+
+  
+</div>
+
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_manifest-b790849ccb41192b3f7d9c14d5a4a6d5142add81fc8522649ca5c82f6a1fbb0e.js"></script>
+    <div id="cpt-notification-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+
+
+
+
+    <!-- all of the content_for stuff -->
+      <script src="https://dka575ofm4ao0.cloudfront.net/assets/register_subscription_form-589b657fec607087fc5c740c568270907310bc4f6aaa20256e70f01b103025ca.js"></script>
+
+  <script type="text/javascript">
+      $(function() {
+          SP.currentPage.registerSubscriptionForm('email');
+
+
+
+      });
+
+
+
+
+
+  </script>
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_common-a7b1e9f22a2c94a83d347ec517cabf21494ca11867ebf891f46f89c9b4101811.js"></script>
+    
+
+
+      <script>
+  /** INITIALIZATION **/
+  var recaptchaIds = {}
+
+  // Unfortunately there's no unique selectors on the parent divs that recaptcha adds. The first unique selector
+  // is the iframe rendered 2 levels deep. So this waits until the iframes are added to the page, then finds
+  // the parent div and sets the z index so that it'll render above our modals & dropdowns from the start.
+  function setZIndex(captchaCount, startTime) {
+    // bail after 10s just in case so we don't do this forever if something whaky happens
+    if (new Date() - startTime > 10000) {
+      return;
+    }
+
+    var iframes = document.querySelectorAll('iframe[title="recaptcha challenge"]');
+    if (iframes.length != captchaCount) {
+      setTimeout(function() {
+        setZIndex(captchaCount, startTime);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframes.length; i++) {
+      // incident subscribe modal is 1050, so this has to be above that
+      iframes[i].parentElement.parentElement.style.zIndex = "1100";
+    }
+  }
+
+  function updateCaptchaIframeTitle(captchaCount, startTime, updates=0) {
+
+    if (new Date() - startTime > 10000 || captchaCount === updates) {
+      return;
+    }
+    var iframesWithTitle = document.querySelectorAll('iframe[title="recaptcha challenge expires in two minutes"]');
+
+    if (iframesWithTitle.length != captchaCount) {
+      setTimeout(function() {
+        updateCaptchaIframeTitle(captchaCount, startTime, iframesWithTitle.length + updates);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframesWithTitle.length; i++) {
+      iframesWithTitle[i].title = "recaptcha";
+    }
+  }
+
+  function addIncidentCaptcha() {
+    var incidentCaptcha = document.createElement('div');
+    incidentCaptcha.setAttribute('id', 'subscribe-incident-recaptcha');
+    incidentCaptcha.setAttribute('class', 'g-recaptcha');
+    incidentCaptcha.setAttribute('data-sitekey', '6LcZ-b0UAAAAAENi956aWzynTT2ZJ80dGU3F80Op');
+    incidentCaptcha.setAttribute('data-callback', 'submitIncidentSubscriberSuccess');
+    incidentCaptcha.setAttribute('data-error-callback', 'submitIncidentSubscriberError');
+    incidentCaptcha.setAttribute('data-size', 'invisible');
+    document.body.appendChild(incidentCaptcha);
+    var incidentCode = document.createElement('input');
+    incidentCode.setAttribute('type', 'hidden');
+    incidentCode.setAttribute('id', 'submit_incident_code');
+    document.body.appendChild(incidentCode);
+  }
+
+  var onloadCallback = function() {
+    // if there is an incident, then add incident captcha element
+    if (document.getElementsByClassName('modal-open-incident-subscribe').length > 0) {
+      addIncidentCaptcha();
+    }
+
+    var captchas = document.getElementsByClassName("g-recaptcha");
+
+    for(var i = 0; i < captchas.length; i++) {
+      var elId = captchas[i].id;
+      recaptchaIds[elId] = grecaptcha.enterprise.render(elId);
+    }
+
+    setZIndex(captchas.length, new Date());
+    updateCaptchaIframeTitle(captchas.length, new Date());
+  }
+
+
+  /** SUBSCRIBE DROPDOWN */
+
+  // callbacks for captcha success
+  function submitNewSubscriber(type, error) {
+    if (error) document.querySelector('#subscribe-form-' + type + ' #captcha_error').value = 'true';
+
+    document.getElementById('subscribe-form-' + type).dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    grecaptcha.enterprise.reset(recaptchaIds['subscribe-btn-' + type]);
+  }
+  function submitNewEmailSubscriber(token) {
+    submitNewSubscriber('email');
+  }
+  function submitNewSmsSubscriber(token) {
+    submitNewSubscriber('sms');
+  }
+  function submitNewWebhookSubscriber(token) {
+    submitNewSubscriber('webhook');
+  }
+  function submitIncidentSubscriber(token, error, incidentCodeOverride) {
+    var incidentCode = incidentCodeOverride;
+    if (!incidentCode) {
+      var incidentCodeEl = document.getElementById('submit_incident_code');
+      incidentCode = incidentCodeEl && incidentCodeEl.value;
+    }
+    var incidentForm = incidentCode && document.getElementById('subscribe-form-' + incidentCode);
+    if (!incidentForm) {
+      return;
+    }
+
+    var captchaError = incidentForm.querySelector('input[name="captcha_error"]');
+    var recaptchaResponse = incidentForm.querySelector('input[name="g-recaptcha-response"]');
+    if (captchaError) {
+      captchaError.value = error;
+    }
+    if (recaptchaResponse) {
+      recaptchaResponse.value = token;
+    }
+    incidentForm.dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    if (window.grecaptcha && grecaptcha.enterprise && recaptchaIds['subscribe-incident-recaptcha'] != null) {
+      grecaptcha.enterprise.reset(recaptchaIds['subscribe-incident-recaptcha']);
+    }
+  }
+  function submitIncidentSubscriberSuccess(token) {
+    submitIncidentSubscriber(token, 'false');
+  }
+
+  // callbacks if we get captcha network errors
+  function emailSubscriberCaptchaError(token) {
+    submitNewSubscriber('email', true);
+  }
+  function smsSubscriberCaptchaError(token) {
+    submitNewSubscriber('sms', true);
+  }
+  function webhookSubscriberCaptchaError(token) {
+    submitNewSubscriber('webhook', true);
+  }
+  function submitIncidentSubscriberError(token) {
+    submitIncidentSubscriber(token, 'true');
+  }
+
+  // tracking clicks
+  ['email', 'sms', 'webhook'].forEach(function(type) {
+    var el = document.getElementById('subscribe-btn-' + type);
+    el && el.addEventListener("click", function() {
+      $.ajax({
+        type: "POST",
+        url: "/subscriptions/track_attempt",
+        data: {
+          type: type
+        }
+      })
+    })
+  })
+
+  // form submission success callbacks
+  $('#subscribe-form-email').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      var emailField = document.getElementById('email');
+      if (emailField) {
+        emailField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-sms').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success' && data.otp_flow !== true) {
+      SP.currentPage.updatesDropdown.hide();
+      var phoneField = document.getElementById('phone-number');
+      if (phoneField) {
+        phoneField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-webhook').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      document.getElementById('endpoint-webhooks').value = '';
+      document.getElementById('email-webhooks').value = '';
+    }
+  });
+
+  $('a.subscribe').on('click', function() {
+    document.body.style.overflow = "hidden";
+    document.body.style.height = "100vh";
+  });
+
+  $('div.modal-open-incident-subscribe').on('hidden', function(){
+    document.body.style.overflow = "";
+    document.body.style.height = "";
+  });
+
+  function submitCaptchaIncidentSubscribe(event) {
+    var incidentCode = event.target.id.split('-')[2];
+    event.preventDefault();
+
+    $.ajax({
+      type: "POST",
+      url: "/subscriptions/track_attempt",
+      data: {
+        type: 'incident'
+      }
+    })
+
+    var incidentCodeField = document.getElementById('submit_incident_code');
+    if (incidentCodeField) {
+      incidentCodeField.value = incidentCode;
+    }
+
+    // Recaptcha's onloadCallback is what creates #submit_incident_code and the
+    // widget id. If the enterprise.js script is blocked (ad blockers, CI url
+    // blacklist), execute() and .value on a null node throw and the subscribe
+    // click never reaches the server.
+    var recaptchaId = recaptchaIds['subscribe-incident-recaptcha'];
+    if (window.grecaptcha && grecaptcha.enterprise && typeof grecaptcha.enterprise.execute === 'function' && recaptchaId != null) {
+      grecaptcha.enterprise.execute(recaptchaId);
+    } else {
+      submitIncidentSubscriber('', 'true', incidentCode);
+    }
+  }
+</script>
+
+<script src='https://www.recaptcha.net/recaptcha/enterprise.js?onload=onloadCallback&render=explicit' async defer></script>
+
+
+    
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/common-dabd07da7ea127c80be8.chunk.js"></script>
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/globals-8b0a0ec492738583cf2d.chunk.js"></script>
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/packs/runtime-48d873b69d5f01e5bef2.js"></script>
+    
+    
+    <script src="https://dka575ofm4ao0.cloudfront.net/packs/status-3cbd02a9fc1f13baf55c.chunk.js"></script>
+    <script src="https://dka575ofm4ao0.cloudfront.net/packs/components-ccd07caf86103c6d66c7.chunk.js"></script>
+
+
+    <script>
+  window.addEventListener('load', function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const messageToken = urlParams.get('slack_message_token');
+    const channelName = escape(urlParams.get('channel_name'));
+
+    if(!!messageToken) {
+      switch(messageToken) {
+        case 'slack_auth_error':
+          HRB.utils.notify('The Slack authorization attempt was unsuccessful. Try again.', {cssClass:'error'});
+          break;
+        case 'subscribers_disabled_error':
+          HRB.utils.notify('Slack subscriptions are not enabled on this page.', {cssClass:'error'});
+          break;
+        case 'direct_message_channel_error':
+          HRB.utils.notify('Subscriptions aren’t supported in direct messages. Try subscribing again and choose a channel instead.', {cssClass:'error'});
+          break
+        case 'duplicate_error':
+          HRB.utils.notify("You're already subscribed to get Slack notifications in that channel.", {cssClass:'error'});
+          break;
+        case 'duplicate_private_channel_error':
+          HRB.utils.notify(`You're already subscribed to get Slack notifications in #${channelName}. Invite the @Statuspage app to that channel to start getting status updates.`, {cssClass: 'error'});
+          break;
+        case 'default_success':
+          HRB.utils.notify("You're now subscribed to get Statuspage updates in Slack!", {cssClass:'success'});
+          break;
+        case 'private_channel_success':
+          HRB.utils.notify(`IMPORTANT: Invite the @Statuspage app to your Slack channel #${channelName} to start getting status updates.`, {cssClass:'success'});
+          break;
+      }
+    }
+  });
+</script>
+
+    
+<!-- FOR FLASH NOTICES -->
+
+<!-- FOR ERROR -->
+
+
+    <script>
+  $(function() {
+    var $link = $('<span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=status.blockpi.io&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>');
+
+  	var setPoweredByStyles = function() {
+  		if (!$('.powered-by').length) {
+  			$link.appendTo($('.page-footer'))
+  		}
+  		$('.powered-by').attr('style', 'display: inline !important; visibility:visible !important; opacity: 1 !important; position:static !important; text-indent:0px !important; transform:scale(1) !important');
+  	}
+
+  	setInterval(setPoweredByStyles, 1000);
+  });
+</script>
+
+
+
+
+
+  </body>
+</html>

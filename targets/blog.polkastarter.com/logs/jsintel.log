@@ -1,0 +1,26 @@
+2026-10-13T18:29:42Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T18:29:42Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T18:29:42Z [INFO] Crawl scope anchored to authorized scope: blog.polkastarter.com
+2026-10-13T18:29:42Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T18:29:45Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/assets/services.txt
+2026-10-13T18:29:45Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T18:29:46Z [WARN] Seed https://blog.polkastarter.com redirects off-scope to https://polkastarter.com/blog — NOT following; crawling https://blog.polkastarter.com in-scope
+2026-10-13T18:29:46Z [INFO] Crawl scope (registered domains): blog.polkastarter.com
+2026-10-13T18:29:46Z [INFO] Crawling with katana (depth 5)
+2026-10-13T18:29:46Z [INFO] Verbose crawl of: https://blog.polkastarter.com
+2026-10-13T18:36:35Z [INFO] Crawler saw 1730 total URLs before asset filtering
+2026-10-13T18:36:35Z [INFO] Crawler discovered 8 candidate assets
+2026-10-13T18:36:36Z [INFO] Classified 8 assets
+2026-10-13T18:36:46Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/reports/assets.json
+2026-10-13T18:36:51Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/reports
+2026-10-13T18:37:21Z [INFO] Discovery round 1: fetched 21 new in-scope asset(s)
+2026-10-13T18:37:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/reports
+2026-10-13T18:37:30Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-13T18:37:30Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T18:37:32Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T18:37:53Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: blog.polkastarter.com)
+2026-10-13T19:04:40Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/reports/fuzz.json
+2026-10-13T19:04:40Z [INFO] Active form stage (fill + trigger JS/XHR; scope: blog.polkastarter.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T19:04:49Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/blog.polkastarter.com/reports (see triage.html)

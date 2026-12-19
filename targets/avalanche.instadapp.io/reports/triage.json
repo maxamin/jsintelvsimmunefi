@@ -1,0 +1,95 @@
+[
+  {
+    "host": "avalanche.instadapp.io",
+    "risk_score": 925,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 885,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "high": 9,
+      "medium": 10,
+      "low": 75
+    },
+    "finding_count": 96,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...a1Aw (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...AMAg (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4zMz (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4yNz (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...2VIq (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...8iD2 (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 100,
+    "sensitive_endpoints": [
+      "/aave/tokens",
+      "/aave/v2/tokens",
+      "/aave/v3/etherfi/tokens",
+      "/aave/v3/lido/tokens",
+      "/aave/v3/tokens",
+      "/compound/tokens",
+      "/euler/tokens",
+      "/graphql",
+      "/mainnet/atokens/allowances",
+      "/mainnet/ctokens/allowances",
+      "/mainnet/ctokens/balances",
+      "/mainnet/tokens/providers",
+      "/spark/tokens",
+      "/v1/account/",
+      "/v1/convert/tokens?projectId=",
+      "/v1/profile/account",
+      "/v1/profile/account/",
+      "/v1/profile/reverse/",
+      "/v1/profile/suggestions/"
+    ]
+  }
+]

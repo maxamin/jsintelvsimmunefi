@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Content mappings flow for explorer and builder in-world</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-18" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-18" />
+    <meta property="og:title" content="Content mappings flow for explorer and builder in-world" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-18: Content mappings flow for explorer and builder in-world
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2020-11-19T00:00:00.000Z">2020-11-19</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-18"
+              >https://adr.decentraland.org/adr/ADR-18</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-18-content-mappings-flow-for-explorer-and-builder-in-world.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-18-content-mappings-flow-for-explorer-and-builder-in-world.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-18-content-mappings-flow-for-explorer-and-builder-in-world.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>In explorer, most of the world assets are resolved using the following elements:</p>
+    <h4><a id="base-url" class="anchor" aria-hidden="true" href="#base-url"></a>Base url</h4>
+    <p>
+      The content server URL. This will be always the first part of the resolved URL for downloading
+      the asset.
+    </p>
+    <p>Examples:</p>
+    <p><code>https://peer.decentraland.org/contents/</code></p>
+    <h4>
+      <a id="local-asset-path" class="anchor" aria-hidden="true" href="#local-asset-path"></a>Local
+      asset path
+    </h4>
+    <p>
+      The local relative path pointing to the folder in which the asset was originally stored SDK
+      side.
+    </p>
+    <p>
+      This relative path is also used internally to resolve references between a GLTF file and its
+      textures. Internally, the GLTF file will store those relative paths, so we have to map them so
+      a valid hash at import time. More on this will be explained later.
+    </p>
+    <p>
+      Examples can include: <code>asset.gltf</code> <code>assets/cube.glb</code>
+      <code>assets/cube.png</code> etc.
+    </p>
+    <h4><a id="asset-hash" class="anchor" aria-hidden="true" href="#asset-hash"></a>Asset Hash</h4>
+    <p>
+      The hash used for composing the full url. This hash is usually assigned by the catalyst
+      content server, and is guaranteed to be unique per individual asset.
+    </p>
+    <p>
+      Any full asset url may look like e.g.:
+      <code>https://peer.decentraland.org/contents/QmHash</code>
+    </p>
+    <h3>
+      <a
+        id="content-mappings-and-scene-flow"
+        class="anchor"
+        aria-hidden="true"
+        href="#content-mappings-and-scene-flow"
+      ></a
+      >Content mappings and scene flow
+    </h3>
+    <p>
+      When a new scene is created, a message is sent from Kernel to Renderer specifying the data
+      that's going to be needed to assemble a full asset url from a single local asset path. The
+      data looks roughly like this:
+    </p>
+    <pre><code>{
+    // Here the value can vary depending on the connected realm
+    &quot;baseUrl&quot;:&quot;https://peer.decentraland.org/contents&quot;,
+
+    &quot;contents&quot;:
+    {
+        &quot;asset.gltf&quot;:&quot;QmHash1&quot;,
+        &quot;asset.png&quot;:&quot;QmHash2&quot;,
+        &quot;weapons/firearm1.gltf&quot;:&quot;QmHash3&quot;
+    } 
+}
+</code></pre>
+    <p>
+      This data is stored in a <code>ContentProvider</code> object
+      <a
+        href="https://github.com/decentraland/explorer/blob/b1545f8ae65d8e1198caeb18086fcde1d0be20f3/unity-client/Assets/Scripts/MainScripts/DCL/Controllers/Scene/ContentProvider/ContentProvider.cs#L9"
+        >(see code).</a
+      >
+    </p>
+    <p>Then, further down the line, a component can be sent with a payload that looks like this:</p>
+    <pre><code>{
+    &quot;src&quot;:&quot;asset.gltf&quot;
+}
+</code></pre>
+    <p>
+      In runtime we can receive this payload for any scene object. In order to download the object,
+      we must resolve the full URL for it, like this:
+    </p>
+    <pre><code>baseUrl + resolved hash
+</code></pre>
+    <p>The resolved hash is obtained querying a dictionary with the local asset path.</p>
+    <p>
+      This dictionary is scoped to the scene. Meaning that any scene will have a specific dictionary
+      of content mapping pairs and a determined <code>baseUrl</code>. The mapping pairs and the
+      baseUrl are fetched from Kernel using our catalyst scene endpoints and then passed over to
+      explorer's renderer.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Catalyst-&gt;&gt;Kernel: Kernel picks realm url
+  Catalyst-&gt;&gt;Kernel: Kernel fetches mapping pairs
+  Kernel-&gt;&gt;Renderer: send LoadParcelScenes message\nwith baseUrl and content mappings
+  Kernel-&gt;&gt;Renderer: create any sdk component\nwith src payload
+  Renderer-&gt;&gt;Renderer: Use baseUrl and mappings\nto solve full asset url.
+</code></pre>
+    <p>This approach works fine for most of the cases. However, some issues can be observed:</p>
+    <ol>
+      <li>
+        <p>
+          For big scenes, a pretty big content mappings payload have to be sent over to Renderer.
+          This can produce performance hiccups.
+        </p>
+      </li>
+      <li>
+        <p>
+          For content coming from dynamic and user made sources (i.e.: builder or builder in world)
+          the chance of local asset path collisions is very high.
+        </p>
+      </li>
+      <li>
+        <p>
+          For the builder in-world feature we need to update the mappings in real time, and
+          currently we don't have a nice mechanism of doing that without sending the monolithic
+          mappings message scoped to the scene. Also, see (2).
+        </p>
+      </li>
+    </ol>
+    <p>
+      In this document we are going to review the decided approach for dealing with those issues in
+      short and long term stages.
+    </p>
+    <h2>
+      <a id="considered-options" class="anchor" aria-hidden="true" href="#considered-options"></a
+      >Considered Options
+    </h2>
+    <ul>
+      <li>Use <code>UpdateParcelsScene</code> message for updating mappings.</li>
+      <li>Use alternative components to deal with the builder in-world requirements.</li>
+      <li>
+        For the builder in-world, add an additional message that binds a component to a specific
+        mappings provider.
+      </li>
+      <li>
+        Migrate all our pipeline to use a more robust asset catalog approach, like the one used by
+        Builder.
+      </li>
+    </ul>
+    <h3>
+      <a id="use" class="anchor" aria-hidden="true" href="#use"></a>Use
+      <code>UpdateParcelsScene</code> message for updating mappings
+    </h3>
+    <h4><a id="overview" class="anchor" aria-hidden="true" href="#overview"></a>Overview</h4>
+    <p>
+      In this approach, we can re-use the existing <code>UpdateParcelScenes</code> message with a
+      complete mappings payload to update the existing mappings for the scene.
+    </p>
+    <p>
+      This approach don't solve any of the presented issues (1) (2) (3). However, it can enable the
+      correct resolution of mappings for dynamically added assets.
+    </p>
+    <p>
+      The local asset path collision will be a possibility, hiccups will persist and made more
+      prominent with the builder in-world. This will happen because in the multiplayer experience,
+      the assets are going to be updated more often.
+    </p>
+    <p>
+      A redesign of the approach is <em>still</em> going to be needed to support custom user-made
+      assets. So we are going to be back to square one more sooner than later.
+    </p>
+    <h3>
+      <a
+        id="use-alternative-components-to-deal-with-the-builder-in-world-requirements"
+        class="anchor"
+        aria-hidden="true"
+        href="#use-alternative-components-to-deal-with-the-builder-in-world-requirements"
+      ></a
+      >Use alternative components to deal with the builder in-world requirements
+    </h3>
+    <h4><a id="overview" class="anchor" aria-hidden="true" href="#overview"></a>Overview</h4>
+    <p>
+      Here, a duplicate component of the existing ones will be created solely for the purpose of
+      supporting the needs of the builder in-world feature.
+    </p>
+    <p>
+      The idea is that we have a catalog data store that's going to contain all the builder in-world
+      assets. Then, the alternate component will resolve its assets using the catalog instead of the
+      scene mappings data.
+    </p>
+    <p>With this, we are effectively addressing (2) and (3).</p>
+    <p>
+      The issue of this approach is first a violation of the DRY principle, and technical debt will
+      be generated.
+    </p>
+    <p>
+      However, the idea of having a data store for mappings is a good one, as the builder in-world
+      already has to get the asset catalog from the builder in order to show the asset palette. The
+      idea of using the catalog is going to be carried over to the next considered options.
+    </p>
+    <h3>
+      <a
+        id="for-the-builder-in-world-add-an-additional-message-that-binds-a-component-to-a-specific-mappings-provider"
+        class="anchor"
+        aria-hidden="true"
+        href="#for-the-builder-in-world-add-an-additional-message-that-binds-a-component-to-a-specific-mappings-provider"
+      ></a
+      >For the builder in-world, add an additional message that binds a component to a specific
+      mappings provider
+    </h3>
+    <h4><a id="overview" class="anchor" aria-hidden="true" href="#overview"></a>Overview</h4>
+    <p>
+      Here, we play with the idea of adding a new message type that's only going to be available in
+      the builder in-world flow. The message will be sent before any component message with a local
+      asset path reference in its payload.
+    </p>
+    <p>
+      The idea of the asset catalog is back, and we assume the catalog will be sent at the start of
+      the experience with the totality of the assets.
+    </p>
+    <p>
+      The idea is that the message will <em>bind</em> the component to an specific
+      <code>assetId</code> that's going to be used to query the asset catalog. The asset catalog
+      will return the specific <code>ContentProvider</code> needed for that component.
+    </p>
+    <p>
+      Finally, the <code>ContentProvider</code> is going to be used to resolve the local asset path
+      and construct the full url.
+    </p>
+    <p>We are going to analyze the flow to address the following use cases:</p>
+    <ul>
+      <li>A given user puts a new asset in a builder-in world stateful scene</li>
+      <li>
+        The builder-in world stateful scene is loaded, and must deliver the state to Unity using SDK
+        messages.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="flow-1-stateful-scene-is-loaded"
+        class="anchor"
+        aria-hidden="true"
+        href="#flow-1-stateful-scene-is-loaded"
+      ></a
+      >Flow #1: Stateful scene is loaded
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Kernel-&gt;&gt;Renderer: Send catalog JSON with all the assets
+  Renderer-&gt;&gt;Renderer: Maps json info to &lt;assetId, ContentProvider&gt;
+  Kernel-&gt;&gt;Kernel: Stateful scene load begins
+  Kernel-&gt;&gt;Renderer: Map assetId to component id using special message
+  Kernel-&gt;&gt;Renderer: Update component
+  Renderer-&gt;&gt;Renderer: Component checks if any assetId was mapped to this component id
+  Renderer-&gt;&gt;Renderer: Inject mapped ContentProvider to LoadableShapeuse scene ContentProvider otherwise
+</code></pre>
+    <h4>
+      <a
+        id="flow-2-any-user-puts-an-asset-and-the-state-has-to-be-delivered-to-the-stateful-scene"
+        class="anchor"
+        aria-hidden="true"
+        href="#flow-2-any-user-puts-an-asset-and-the-state-has-to-be-delivered-to-the-stateful-scene"
+      ></a
+      >Flow #2: Any user puts an asset, and the state has to be delivered to the stateful scene
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Kernel-&gt;&gt;Renderer: Send catalog JSON\nwith all the assets
+  Renderer-&gt;&gt;Renderer: User places any asset into the world
+  Renderer-&gt;&gt;Renderer: Map assetId to component id\nin the internal map
+  Renderer-&gt;&gt;Kernel: Sends special message to\nreflect the assetId mapping
+  Renderer-&gt;&gt;Kernel: Update component with { src:string } using stateful\nmessages.
+  Renderer-&gt;&gt;Renderer: Component checks if any assetId was mapped to this component id
+  Renderer-&gt;&gt;Renderer: Inject mapped ContentProvider to LoadableShape use scene ContentProvider otherwise
+</code></pre>
+    <p>
+      Code mock-up of how the integration is going to look like in <code>LoadableShape</code> code:
+    </p>
+    <pre><code class="language-csharp"><span class="hljs-comment">// Catalog will fill this dictionary. </span>
+<span class="hljs-comment">// We can have a specialized catalog class for this responsibility.</span>
+<span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Dictionary&lt;<span class="hljs-built_in">string</span>, ContentProvider&gt; assetIds;
+
+<span class="hljs-comment">// Special message will fill-up this dictionary</span>
+<span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">string</span>&gt; componentToAssetId;
+
+<span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">AttachShape</span>(<span class="hljs-params">DecentralandEntity entity</span>)</span>
+{
+    ContentProvider provider;
+
+    <span class="hljs-keyword">if</span> (componentToAssetId.ContainsKey(id))
+    {
+        provider = assetIds[componentToAssetId[id]];
+    }
+    <span class="hljs-keyword">else</span>
+    {
+        provider = scene.contentProvider;
+    }
+
+</code></pre>
+    <p>
+      This would solve (2) and (3). Trying to solve (1) would involve a re-design of this decision,
+      as we are adding a new message, and this will clash with the scene workers messaging specs.
+    </p>
+    <p>
+      Here it was discussed about having a monolithic asset catalog message. The monolithic message
+      approach can work in short term, but as new assets are started to be added with the community,
+      this catalog message payload can grow to an unmanageable size. Also, this is already started
+      to happen with our wearables specifications.
+    </p>
+    <h3>
+      <a
+        id="migrate-all-our-pipeline-to-use-a-more-robust-asset-catalog-approach-like-the-one-used-by-builder"
+        class="anchor"
+        aria-hidden="true"
+        href="#migrate-all-our-pipeline-to-use-a-more-robust-asset-catalog-approach-like-the-one-used-by-builder"
+      ></a
+      >Migrate all our pipeline to use a more robust asset catalog approach, like the one used by
+      Builder
+    </h3>
+    <h4><a id="overview" class="anchor" aria-hidden="true" href="#overview"></a>Overview</h4>
+    <ul>
+      <li>
+        Have an asset catalog Kernel&lt;&gt;Renderer messaging pipeline for adding and removing
+        assets lazily as needed.
+      </li>
+      <li>
+        Make all our components receive <code>assetId</code> references that are going to be mapped
+        to this catalog to retrieve the proper <code>ContentProvider</code> and solve our asset
+        urls.
+      </li>
+      <li>
+        Our <code>LoadParcelScenes</code> flow will no longer provide the mappings. All the asset
+        ids management responsibilities are going to come from the asset catalog flow.
+      </li>
+    </ul>
+    <p>
+      This is arguably the best solution in terms of solving (1) (2) and (3). However, the refactor
+      cost is high. We would have to adapt all the components to this new approach and re-design the
+      LoadParcelScenes message.
+    </p>
+    <p>We can split this approach in different stages.</p>
+    <h4>
+      <a
+        id="stage-1-mvp-for-builder-in-world"
+        class="anchor"
+        aria-hidden="true"
+        href="#stage-1-mvp-for-builder-in-world"
+      ></a
+      >Stage 1: MVP for builder in-world
+    </h4>
+    <ul>
+      <li>Add an optional <code>assetId</code> to <code>GLTFShape</code> payload.</li>
+      <li>Add basic messages of the catalog flow for adding/removing assets.</li>
+      <li>
+        If the <code>assetId</code> field is not empty, the catalog will be queried for the proper
+        <code>ContentProvider</code>
+      </li>
+      <li>
+        If the <code>assetId</code> field is missing, the scene mappings will be used. This will
+        keep the <code>LoadParcelScenes</code> flow compatibility.
+      </li>
+    </ul>
+    <p>Example code:</p>
+    <pre><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">new</span> <span class="hljs-keyword">class</span> <span class="hljs-title">Model</span> : <span class="hljs-title">BaseShape.Model</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> src;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> assetId;
+}
+
+...
+
+<span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">AttachShape</span>(<span class="hljs-params">DecentralandEntity entity</span>)</span>
+{
+    ContentProvider provider;
+
+    <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">string</span>.IsNullOrEmpty(model.assetId))
+    {
+        provider = AssetCatalog.GetContentProviderForId(model.assetId);
+    }
+    <span class="hljs-keyword">else</span>
+    {
+        provider = scene.contentProvider; <span class="hljs-comment">// Keep compatibility with the SDK approach</span>
+    }
+</code></pre>
+    <p>
+      This first stage will address (2) and (3) and pave the way for a solution that address (1) in
+      the future.
+    </p>
+    <h4>
+      <a
+        id="stage-2-full-approach"
+        class="anchor"
+        aria-hidden="true"
+        href="#stage-2-full-approach"
+      ></a
+      >Stage 2: Full approach
+    </h4>
+    <ul>
+      <li>Add <code>assetId</code> for all components with a <code>src</code> field.</li>
+      <li>All components will use this <code>assetId</code> to query the catalog</li>
+      <li>Mappings are going to be removed from <code>LoadParcelScenes</code> message.</li>
+      <li>
+        For SDK mode: If any component needs an unknown local asset path, kernel will be queried for
+        it using fast messages (i.e. native). This will be needed for the local paths referenced
+        inside GLTFs. In a normal user made scene, we don't know the GLTF references until we import
+        it.
+      </li>
+      <li>
+        For builder in-world mode: The catalog will be populated on advance, so no queries will be
+        needed. This is because the asset catalog already has the proper dependency information.
+      </li>
+    </ul>
+    <p>
+      In the stage two, we build upon the first stage, and unify the asset catalog approach so its
+      used widely in our SDK code path too. This will reduce the complexity of the flow, making it
+      easier to maintain, and solve (1).
+    </p>
+    <h2>
+      <a id="decision-outcome" class="anchor" aria-hidden="true" href="#decision-outcome"></a
+      >Decision Outcome
+    </h2>
+    <p>The outcome is to advance on the Stage 1 of the <b>robust asset catalog approach</b>.</p>
+    <p>We argue that this approach has the best return of investment, because:</p>
+    <ul>
+      <li>Stage 1 task size is about the same compared with the other options discussed.</li>
+      <li>
+        Stage 1 gives a clear roadmap on improving the system scalability while keeping tabs on
+        simplicity for Stage 2.
+      </li>
+      <li>Reaching Stage 2 will solve all the presented issues.</li>
+    </ul>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Nico Chamo</li>
+      <li>Brian Amadori</li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Withdrawn
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

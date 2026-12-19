@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SDK 7 Custom UI Components</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-237" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-237" />
+    <meta property="og:title" content="SDK 7 Custom UI Components" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-237: SDK 7 Custom UI Components</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-05-23T00:00:00.000Z">2023-05-23</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-237"
+              >https://adr.decentraland.org/adr/ADR-237</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/gonpombo8">gonpombo8</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-237-ui-custom-components.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-237-ui-custom-components.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-237-ui-custom-components.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p>
+      In the current SDK7 library for Decentraland, we have implemented a custom react-reconciler
+      library, where components are defined in a JSX format. This approach allows for the creation
+      of reusable, composable components that can be imported into any scene.
+    </p>
+    <p>
+      However, an issue has arisen with an external library that defines components as game objects
+      using classes. These class-based components do not return JSX.Elements, which is inconsistent
+      with the rest of our codebase and limits the composability.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      We have decided to enforce a rule that all components, whether internal or external, must
+      return JSX.Elements. This decision is based on the following reasons:
+    </p>
+    <ol>
+      <li>
+        <p>
+          <b>Consistency</b>: All components in our codebase should follow the same pattern. This
+          makes the code easier to understand and maintain.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Composability</b>: Components that return JSX.Elements can be composed together to
+          create complex UIs. This is a key feature of React and should be leveraged in our library.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Interoperability</b>: Components that return JSX.Elements can be used seamlessly with
+          other React components. This increases the utility of our library and makes it easier for
+          developers to integrate it into their projects.
+        </p>
+      </li>
+    </ol>
+    <h2>
+      <a id="implications" class="anchor" aria-hidden="true" href="#implications"></a>Implications
+    </h2>
+    <p>This decision will have the following implications:</p>
+    <ol>
+      <li>
+        <p>
+          <b>Refactoring</b>: The external library will need to be refactored to comply with this
+          rule. This will involve some effort, but it is a necessary step to ensure consistency and
+          composability across our codebase.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Documentation</b>: Our documentation will need to be updated to clearly state that all
+          components must return JSX.Elements and to explain the theme system. This will provide
+          clarity to developers on our design decisions and how to use our library correctly.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Guidance</b>: We may need to provide guidance or resources to developers who are not
+          familiar with this pattern. This could include examples, tutorials, or other educational
+          resources.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>Validation</b>: We will need to implement a mechanism to validate that all components
+          return JSX.Elements. This could be done through static type checking, unit tests, or other
+          methods.
+        </p>
+      </li>
+    </ol>
+    <h2><a id="links" class="anchor" aria-hidden="true" href="#links"></a>Links</h2>
+    <ul>
+      <li><a href="https://adr.decentraland.org/adr/ADR-124">React UI ADR</a></li>
+      <li><a href="https://react.dev">React docs</a></li>
+      <li>
+        <a href="https://react.dev/learn/reacting-to-input-with-state">React State changes</a>
+      </li>
+      <li>
+        <a
+          href="https://decentraland.notion.site/dApps-Standards-760ee6551c9f4c00aa71f7d9c50a7646#61b8471f12cc4bf598be06f81f49ea07"
+          >DApps React standards</a
+        >
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="theme-system-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#theme-system-implementation"
+      ></a
+      >Theme System Implementation
+    </h2>
+    <p>Here's how we propose to implement a light and dark theme system:</p>
+    <p>First, create a <code>ThemeContext</code>:</p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-title class_">ReactEcs</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/sdk/react-ecs&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react&quot;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Theme</span> = <span class="hljs-string">&quot;light&quot;</span> | <span class="hljs-string">&quot;dark&quot;</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">ThemeContextProps</span> = {
+  <span class="hljs-attr">theme</span>: <span class="hljs-title class_">Theme</span>
+  <span class="hljs-attr">toggleTheme</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">void</span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title class_">ThemeContext</span> = <span class="hljs-title class_">React</span>.<span class="hljs-property">createContext</span>&lt;<span class="hljs-title class_">ThemeContextProps</span> | <span class="hljs-literal">undefined</span>&gt;(<span class="hljs-literal">undefined</span>)
+</code></pre>
+    <p>
+      Next, create a <code>ThemeProvider</code> component that will provide the theme to its
+      children:
+    </p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-title class_">ReactEcs</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/sdk/react-ecs&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react&quot;</span>
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Theme</span>, <span class="hljs-title class_">ThemeContext</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./ThemeContext&quot;</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">ThemeProvider</span>(<span class="hljs-params">{ children }: <span class="hljs-title class_">React</span>.<span class="hljs-title class_">PropsWithChildren</span>&lt;{}&gt;</span>) {
+  <span class="hljs-keyword">const</span> [theme, setTheme] = <span class="hljs-title class_">React</span>.<span class="hljs-property">useState</span>&lt;<span class="hljs-title class_">Theme</span>&gt;(<span class="hljs-string">&quot;light&quot;</span>)
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">toggleTheme</span> = (<span class="hljs-params"></span>) =&gt; {
+    <span class="hljs-title function_">setTheme</span>(theme === <span class="hljs-string">&quot;light&quot;</span> ? <span class="hljs-string">&quot;dark&quot;</span> : <span class="hljs-string">&quot;light&quot;</span>)
+  }
+
+  <span class="hljs-keyword">const</span> value = { <span class="hljs-attr">theme</span>: theme, <span class="hljs-attr">toggleTheme</span>: toggleTheme }
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ThemeContext.Provider</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{value}</span>&gt;</span>{children}<span class="hljs-tag">&lt;/<span class="hljs-name">ThemeContext.Provider</span>&gt;</span></span>
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title class_">ThemeProvider</span>
+</code></pre>
+    <p>
+      Now, you can use the <code>useContext</code> hook in any functional component to access the
+      current theme and the <code>toggleTheme</code> function:
+    </p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-title class_">ReactEcs</span>, { <span class="hljs-title class_">UiEntity</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/sdk/react-ecs&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">React</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react&quot;</span>
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Color4</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/sdk/math&quot;</span>
+
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ThemeContext</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./ThemeContext&quot;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">Button</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> { theme, toggleTheme } = <span class="hljs-title class_">React</span>.<span class="hljs-title function_">useContext</span>(<span class="hljs-title class_">ThemeContext</span>) || {}
+
+  <span class="hljs-keyword">if</span> (!theme || !toggleTheme) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Button must be used within a ThemeProvider&quot;</span>)
+  }
+  <span class="hljs-keyword">const</span> buttonStylesDependOnTheme = {
+    <span class="hljs-attr">light</span>: {
+      <span class="hljs-attr">color</span>: <span class="hljs-string">&quot;#ffffffff&quot;</span>,
+      <span class="hljs-attr">otherProps</span>: {}
+    },
+    <span class="hljs-attr">dark</span>: {
+      <span class="hljs-attr">color</span>: <span class="hljs-string">&quot;#000000ff&quot;</span>,
+      <span class="hljs-attr">otherprops</span>: {}
+    }
+  }[theme]
+
+  <span class="hljs-keyword">const</span> uiTransform = { <span class="hljs-attr">height</span>: <span class="hljs-number">100</span>, <span class="hljs-attr">width</span>: <span class="hljs-number">100</span> }
+  <span class="hljs-keyword">const</span> uiBackground = { <span class="hljs-attr">color</span>: <span class="hljs-title class_">Color4</span>.<span class="hljs-title function_">fromHexString</span>(buttonStylesDependOnTheme.<span class="hljs-property">color</span>) }
+  <span class="hljs-keyword">const</span> uiText = { <span class="hljs-attr">value</span>: theme }
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">UiEntity</span>
+      <span class="hljs-attr">uiTransform</span>=<span class="hljs-string">{uiTransform}</span>
+      <span class="hljs-attr">uiBackground</span>=<span class="hljs-string">{uiBackground}</span>
+      <span class="hljs-attr">onMouseDown</span>=<span class="hljs-string">{toggleTheme}</span>
+      <span class="hljs-attr">uiText</span>=<span class="hljs-string">{uiText}</span>
+    /&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title class_">Button</span>
+</code></pre>
+    <p>Finally, wrap your app with the <code>ThemeProvider</code> component:</p>
+    <pre><code class="language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-title class_">ReactEcs</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@dcl/sdk/react-ecs&quot;</span>
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ThemeProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./ThemeProvider&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">Button</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./Button&quot;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">uiComponent</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ThemeProvider</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ThemeProvider</span>&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> uiComponent
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

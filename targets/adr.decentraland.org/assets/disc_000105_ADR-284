@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Private voice chat</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-284" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-284" />
+    <meta property="og:title" content="Private voice chat" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-284: Private voice chat</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-06-30T00:00:00.000Z">2025-06-30</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-284"
+              >https://adr.decentraland.org/adr/ADR-284</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/aleortega">aleortega</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-284-private-voice-chat.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-284-private-voice-chat.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-284-private-voice-chat.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This specification defines the private voice chat protocol, designed to provide voice
+      communication between two users in the Explorer, simulating a two person call.
+    </p>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p>
+      After having had the voice chat for nearby users in previous versions of Decentraland, the
+      need of having private voice conversations between users was identified as an important
+      feature.
+    </p>
+    <p>
+      In this new feature, a user is able to ring another user (from now on the <b>caller</b> and
+      <b>callee</b>, respectively), initiating the call flow. The callee has the capability of
+      rejecting this call or accepting it and the caller can cancel the process at any time. If the
+      callee rejects the call or the caller cancels it, the ringing process ends, notifying the user
+      of the action taken by the other party. Case contrary, by accepting the call, the callee and
+      the caller will both receive tokens to connect to the real time service that will facilitate
+      the call (<a href="https://livekit.io/">LiveKit</a> at the time of this ADR). Either user can
+      end the call at any time, disconnecting the other and finalizing the call.
+    </p>
+    <p>
+      The feature includes certain restrictions that must be enforced to improve the user
+      experience:
+    </p>
+    <ul>
+      <li>A user can't participate in more than one private voice chat simultaneously.</li>
+      <li>A user can't be ringing or receiving a call from multiple users simultaneously.</li>
+      <li>
+        A user can't start a private voice chat with another user if they are not friends and either
+        of them has enabled the <em>only friends</em> privacy setting.
+      </li>
+      <li>A user can't initiate or receive a call unless it is connected in-world.</li>
+    </ul>
+    <p>
+      Following the user restrictions mentioned above, there are some restrictions for the voice
+      chat that are required to be enforced as well:
+    </p>
+    <ul>
+      <li>Unattended ringing private voice chats will automatically expire after a set period.</li>
+      <li>
+        If a user fails to connect within an expected timeframe, the private voice chat will be
+        terminated.
+      </li>
+      <li>
+        If a user disconnects due to connectivity issues, the chat will expire if not reconnected in
+        time.
+      </li>
+      <li>
+        If a user intentionally disconnects, the private voice chat will be immediately terminated.
+      </li>
+    </ul>
+    <p>
+      These restrictions are enforced by either the Social Services (<em
+        >via private voice chat updates</em
+      >) or the Comms Gatekeeper (<em>via LiveKit actions</em>).
+    </p>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <p>
+      This section specifies the interaction between the Explorer and the Social Service for the
+      purposes of ringing someone, receiving voice chat updates, and using LiveKit for real-time
+      voice interactions.
+    </p>
+    <h3>
+      <a
+        id="starting-a-private-voice-chat"
+        class="anchor"
+        aria-hidden="true"
+        href="#starting-a-private-voice-chat"
+      ></a
+      >Starting a private voice chat
+    </h3>
+    <p>
+      Starting a private voice chat is done by performing the <code>StartPrivateVoiceChat</code> RPC
+      call with the callee address to the Social Service. If the process complies with the
+      requirements mentioned in the (<em>Context</em>)[#Context] section, the call process will
+      initiate successfully.
+    </p>
+    <p>
+      It must be taken into consideration that this is an asynchronous flow, meaning that if the
+      start process is successful, it will return immediately with a call ID. This call ID can be
+      used to identify the call and end it. The callee will be notified through the updates
+      subscription mechanism mentioned in the (<em>Subscribing private voice chats updates</em
+      >)[#Subscribing-private-voice-chats-updates] section.
+    </p>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">  sequenceDiagram
+    participant U1 as Caller
+    participant SS as Social Service
+
+    U1-&gt;&gt;SS: Start private voice chat with callee
+    alt Caller or callee allow only calls from friends and they&#x27;re not friends
+      SS--&gt;&gt;U1: Forbidden error
+    else Caller or callee are ringing another user
+      SS--&gt;&gt;U1: Conflicting error
+    else Caller or callee are in another private voice chat
+      SS--&gt;&gt;U1: Conflicting error
+    else Callee and caller can start a conversation
+      SS--&gt;&gt;U1: Call id
+    end
+</code></pre>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">StartPrivateVoiceChatPayload</span> {
+  User callee = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">StartPrivateVoiceChatResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    ConflictingError conflicting_error = <span class="hljs-number">4</span>;
+    ForbiddenError forbidden_error = <span class="hljs-number">5</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> StartPrivateVoiceChat(StartPrivateVoiceChatPayload) <span class="hljs-keyword">returns</span> (StartPrivateVoiceChatResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="rejecting-a-private-voice-chat"
+        class="anchor"
+        aria-hidden="true"
+        href="#rejecting-a-private-voice-chat"
+      ></a
+      >Rejecting a private voice chat
+    </h3>
+    <p>
+      Rejecting a private voice chat is done by performing the
+      <code>RejectPrivateVoiceChat</code> RPC call to the Social Service with the call id of the
+      ringing voice chat. If successful, it will end the ringing process without returning any
+      errors. The caller will be notified through the updates subscription mechanism mentioned in
+      the (<em>Subscribing private voice chats updates</em
+      >)[#Subscribing-private-voice-chats-updates] section.
+    </p>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  actor U2 as Callee
+  participant SS as Social Server
+
+  U2-&gt;&gt;SS: Reject call
+  alt The call doesn&#x27;t exist
+      SS--&gt;&gt;U2: Not found error
+    else The call exists
+      SS--&gt;&gt;U2: Ok
+    end
+</code></pre>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">RejectPrivateVoiceChatPayload</span> {
+  <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">RejectPrivateVoiceChatResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    NotFoundError not_found = <span class="hljs-number">4</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> RejectPrivateVoiceChat(RejectPrivateVoiceChatPayload) <span class="hljs-keyword">returns</span> (RejectPrivateVoiceChatResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="accepting-a-private-voice-chat"
+        class="anchor"
+        aria-hidden="true"
+        href="#accepting-a-private-voice-chat"
+      ></a
+      >Accepting a private voice chat
+    </h3>
+    <p>
+      Accepting a private voice chat is done by performing the
+      <code>AcceptPrivateVoiceChat</code> RPC call to the Social Service with the call id of the
+      ringing voice chat. If successful, it will return the connection URL, which is composed of
+      LiveKit's connection URL and the token to connect to the LiveKit room. Case contrary, the
+      voice chat must be finished in the client, as this means that the voice chat had either
+      expired or been cancelled.
+    </p>
+    <p>
+      This process will result in the caller being notified through the subscription's updates
+      mechanism mentioned in the (<em>Subscribing private voice chats updates</em
+      >)[#Subscribing-private-voice-chats-updates] section with the connection URL as well.
+    </p>
+    <p>
+      Upon receiving the connection URL, the client must connect to the LiveKit room using any
+      LiveKit's client implementation. To communicate via voice, users must publish audio tracks in
+      the room and process the audio tracks for which they're already subscribed. Check the
+      <a href="https://docs.livekit.io/home/">LiveKit's documentation</a> on how to do this.
+    </p>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  actor U2 as Callee
+  participant SS as Social Server
+  participant LK as LiveKit
+
+  U2-&gt;&gt;SS: Accept private voice chat using the id
+  alt The private voice chat doesn&#x27;t exist
+        SS--&gt;&gt;U2: Not found error
+    else The private voice chat exists
+        SS--&gt;&gt;U2: Connection URL
+    end
+  U2-&gt;&gt;LK: Connect to the room
+</code></pre>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">AcceptPrivateVoiceChatPayload</span> {
+  <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">AcceptPrivateVoiceChatResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+    PrivateVoiceChatCredentials credentials = <span class="hljs-number">2</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    NotFoundError not_found = <span class="hljs-number">4</span>;
+    ForbiddenError forbidden_error = <span class="hljs-number">5</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> AcceptPrivateVoiceChat(AcceptPrivateVoiceChatPayload) <span class="hljs-keyword">returns</span> (AcceptPrivateVoiceChatResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="ending-a-private-voice-chat"
+        class="anchor"
+        aria-hidden="true"
+        href="#ending-a-private-voice-chat"
+      ></a
+      >Ending a private voice chat
+    </h3>
+    <p>
+      Ending a private voice chat can be done through the Social Service in any of their states
+      (ringing or on going) or through LiveKit if the user is already on an on going private voice
+      chat.
+    </p>
+    <h4>
+      <a
+        id="ending-a-private-voice-chat-through-the-social-service"
+        class="anchor"
+        aria-hidden="true"
+        href="#ending-a-private-voice-chat-through-the-social-service"
+      ></a
+      >Ending a private voice chat through the Social Service
+    </h4>
+    <p>
+      Ending a private voice chat is done by performing the <code>EndPrivateVoiceChat</code> RPC
+      call to the Social Service with the call id of the voice chat. A voice chat can be ended at
+      any state by any of the participants, but the callee should use the reject operation if they
+      want to reject a private voice chat. This process will result in the caller being notified
+      through the subscription's updates mechanism mentioned in the
+      <a href="#Subscribing-private-voice-chats-updates"
+        ><em>Subscribing private voice chats updates</em></a
+      >
+      section with the call id that is being terminated.
+    </p>
+    <p>This RPC call can be used in two different states of a private voice chat:</p>
+    <ol>
+      <li>The voice chat is in the ringing state.</li>
+      <li>The user is in an on going private voice chat (connected to LiveKit).</li>
+    </ol>
+    <p>For each of these states the client must react to them in the following way:</p>
+    <ul>
+      <li>In the first case, the ringing process must be ended.</li>
+      <li>
+        In the second case, the voice chat must be ended by issuing a voluntarily disconnection from
+        LiveKit.
+      </li>
+    </ul>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    actor U1 as Caller or calle
+    participant SS as Social Server
+    participant LK as LiveKit
+
+  U1-&gt;&gt;SS: End private voice chat with id
+  break Private voice chat exists
+        SS--&gt;&gt;U1: Ok
+    end
+    LK-&gt;&gt;U1: Room destroyed
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">EndPrivateVoiceChatPayload</span> {
+  <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">EndPrivateVoiceChatResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    NotFoundError not_found = <span class="hljs-number">3</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> EndPrivateVoiceChat(EndPrivateVoiceChatPayload) <span class="hljs-keyword">returns</span> (EndPrivateVoiceChatResponse) </span>{}
+</code></pre>
+    <h4>
+      <a
+        id="ending-a-private-voice-chat-through-livekit"
+        class="anchor"
+        aria-hidden="true"
+        href="#ending-a-private-voice-chat-through-livekit"
+      ></a
+      >Ending a private voice chat through LiveKit
+    </h4>
+    <p>
+      An on going LiveKit private voice chat can be ended by issuing a voluntarily disconnection
+      from the room. This action is monitored by our services and will result in the LiveKit room
+      being destroyed.
+    </p>
+    <p>
+      The client must be listening to the LiveKit room events to react upon disconnection. In this
+      case, the reason for the disconnection will be set as the destruction of the room, which the
+      client must treat as the end of the private voice chat.
+    </p>
+    <h3>
+      <a
+        id="getting-incoming-private-voice-chats"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-incoming-private-voice-chats"
+      ></a
+      >Getting incoming private voice chats
+    </h3>
+    <p>
+      At least for now, we can't know if a user is connected or not to the Social Service;
+      therefore, we can't strictly enforce the requirement to prevent users from starting private
+      voice chats with disconnected users. To circumvent this issue, the Explorer must request the
+      client for any incoming private voice chats the user has when connecting to the Social
+      Service. This call is done through the <code>GetIncomingPrivateVoiceChatRequest</code> RPC
+      call.
+    </p>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    actor U1 as Callee
+  participant SS as Social Service
+
+    U1-&gt;&gt;SS: Get incoming private voice chat
+    alt There is an incoming private voice chat
+        SS--&gt;&gt;U1: Private voice chat id
+    else There isn&#x27;t an incoming private voice chat
+        SS--&gt;&gt;U1: Not found error
+    end
+</code></pre>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetIncomingPrivateVoiceChatRequestResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    User caller = <span class="hljs-number">1</span>;
+    <span class="hljs-type">string</span> call_id = <span class="hljs-number">2</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    NotFoundError not_found = <span class="hljs-number">2</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">3</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetIncomingPrivateVoiceChatRequest(google.protobuf.Empty) <span class="hljs-keyword">returns</span> (GetIncomingPrivateVoiceChatRequestResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="subscribing-private-voice-chats-updates"
+        class="anchor"
+        aria-hidden="true"
+        href="#subscribing-private-voice-chats-updates"
+      ></a
+      >Subscribing private voice chats updates
+    </h3>
+    <p>
+      Subscribing to the private voice chats updates stream is critical for the voice chat flow to
+      work. This subscription is done by performing the
+      <code>SubscribeToPrivateVoiceChatUpdates</code> RPC call to the Social Service. Both the
+      callee and the caller need to be subscribed. We recommend this subscription to be done upon
+      connecting to the client.
+    </p>
+    <p>Here's the interaction flow of the Explorer and the Social Service:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    actor U1 as Callee
+    actor U2 as Caller
+    participant SS as Social Service
+
+    U1-&gt;&gt;SS: Subscribe to private voice updates
+    U2--&gt;&gt;SS: Subscribe to private voice updates
+    alt Start private voice chat published
+        SS--&gt;&gt;U1: Notify voice chat started with id and caller address
+    else Private voice chat accepted published
+        SS--&gt;&gt;U2: Notify voice chat accepted with credentials
+    else Private voice chat rejected published
+        SS--&gt;&gt;U2: Notify voice chat rejected with id
+    else Private voice chat ended published
+        alt Voice chat ended due to disconnection
+            SS--&gt;&gt;U1: Notify voice chat ended with id
+            SS--&gt;&gt;U2: Notify voice chat ended with id
+        else Voice chat ended by callee
+            SS--&gt;&gt;U2: Notify voice chat ended with id
+        else Voice chat ended by caller
+            SS--&gt;&gt;U1: Notify voice chat ended with id
+        end
+    else Private voice chat expired published
+        SS--&gt;&gt;U1: Notify voice chat expired with id
+        SS--&gt;&gt;U2: Notify voice chat expired with id
+    end
+</code></pre>
+    <p>
+      Each update implies performing a different action, here is an explanation on how to act upon
+      receiving them:
+    </p>
+    <ul>
+      <li>
+        <b>Voice chat started</b>: A caller started a conversation with the user. Start the ringing
+        process in the client by using the address of the caller retrieved from the update and store
+        the call id in case the user decides to reject or accept the private voice chat.
+      </li>
+      <li>
+        <b>Private voice chat accepted</b>: The callee accepted the private voice chat. Check that
+        the call id coming from the update belongs to the private voice chat the caller has created,
+        and then connect to the LiveKit room using the connection url which comes with the update as
+        well.
+      </li>
+      <li>
+        <b>Private voice chat ended</b>: The caller or the callee ended the private voice chat. If
+        the user is connected to LiveKit, issue a disconnection and end the voice chat. If the user
+        has not connected yet, end the ringing process. This update can come from the intentional
+        process of ending a call or from any of the users disconnecting from the Social Service.
+      </li>
+      <li>
+        <b>Private voice chat expired</b>: The callee didn't answer the voice chat request. End the
+        ringing process in the client.
+      </li>
+    </ul>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">PrivateVoiceChatUpdate</span> {
+  <span class="hljs-type">string</span> call_id = <span class="hljs-number">1</span>;
+  PrivateVoiceChatStatus status = <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">optional</span> User caller = <span class="hljs-number">3</span>;
+  <span class="hljs-keyword">optional</span> User callee = <span class="hljs-number">4</span>;
+  <span class="hljs-keyword">optional</span> PrivateVoiceChatCredentials credentials = <span class="hljs-number">5</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> SubscribeToPrivateVoiceChatUpdates(google.protobuf.Empty) <span class="hljs-keyword">returns</span> (stream PrivateVoiceChatUpdate) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="recovering-from-a-disconnection"
+        class="anchor"
+        aria-hidden="true"
+        href="#recovering-from-a-disconnection"
+      ></a
+      >Recovering from a disconnection
+    </h3>
+    <p>
+      Any user connected to a LiveKit room can experience an abrupt disconnection due to
+      connectivity issues. Our services will be monitoring the connection and disconnection of users
+      from rooms. If a user has been abruptly disconnected from the room and wasn't able to
+      reconnect for a period of time, our service will issue the room as destroyed. Any users in the
+      room will be disconnected with the room destroyed reason, which they must handle and act upon
+      it, ending the voice chat.
+    </p>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

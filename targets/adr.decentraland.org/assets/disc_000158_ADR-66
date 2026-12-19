@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Emotes System for Renderer (Unity)</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-66" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-66" />
+    <meta property="og:title" content="Emotes System for Renderer (Unity)" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-66: Emotes System for Renderer (Unity)</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-04-07T00:00:00.000Z">2022-04-07</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-66"
+              >https://adr.decentraland.org/adr/ADR-66</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/AjimenezDCL">AjimenezDCL</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-66-emotes-system-for-renderer.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-66-emotes-system-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-66-emotes-system-for-renderer.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      NFT emotes are arriving to Decentraland with a whole new set of requirements and challenges.
+      This documentation serves as a guide for an implementation that include the new features while
+      following the principles and standards for the <em>Renderer</em>.
+    </p>
+    <h2>
+      <a id="problem-statement" class="anchor" aria-hidden="true" href="#problem-statement"></a
+      >Problem Statement
+    </h2>
+    <p>
+      Emotes are in the essence just <em>wearables</em> with some extra data. The same UX expected
+      from <em>wearables</em> are now expected from emotes. They have representations, rarity, tags,
+      you can sell or trade them...
+    </p>
+    <p>
+      Renderer now longer will contain all the emotes embedded, most of them will live in the
+      <em>ContentServer</em> and this process must be invisible to the user.
+    </p>
+    <p>
+      Additionally due to memory limitations, the users can now equip up to ten emotes. Any emote
+      not equipped cannot be played.
+    </p>
+    <h2><a id="needs" class="anchor" aria-hidden="true" href="#needs"></a>Needs</h2>
+    <ul>
+      <li>Receiving and understanding Emotes metadata properly.</li>
+      <li>Distinct them from Wearables.</li>
+      <li>Download and catalog emotes from the <em>ContentServer.</em></li>
+      <li>Minimize the usage in memory by dispossing any downloaded emote not in use.</li>
+      <li>Give a good UX with a revamped UI allowing you to preview and equip your emotes.</li>
+    </ul>
+    <h2><a id="glossary" class="anchor" aria-hidden="true" href="#glossary"></a>Glossary</h2>
+    <ul>
+      <li>
+        <em>Emote</em>: An emote is a special kind of wearable holding animations to be played by
+        the users. The animation itself is contained in a .gltf or .glb model.
+      </li>
+      <li>
+        <em>Plugin</em>: A feature implemented in a pattern followed by the renderer:
+        <a href="/adr/ADR-56">ADR</a>.
+      </li>
+      <li>
+        <em>DataStore:</em> Containers for Data, accessible project-wide without business logic.
+      </li>
+    </ul>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <h3>
+      <a
+        id="tracking-emotes-usage"
+        class="anchor"
+        aria-hidden="true"
+        href="#tracking-emotes-usage"
+      ></a
+      >Tracking Emotes usage
+    </h3>
+    <p>Knowing which emotes are equipped is important to optimize the memory usage.</p>
+    <p>
+      A new collection has been implemented to ease this task:
+      <code>RefCountedCollection</code> track the amount of uses for a <code>key</code>. This allows
+      prioritization of what emotes must be loaded and disposed.
+    </p>
+    <p>
+      Therefore, the <em>DataStore</em> contains an <code>emotesOnUse : RefCountedCollection</code>.
+    </p>
+    <h3>
+      <a
+        id="emotes-animations-plugin"
+        class="anchor"
+        aria-hidden="true"
+        href="#emotes-animations-plugin"
+      ></a
+      >Emotes Animations Plugin
+    </h3>
+    <p>The GLTFs carrying the animation must be downloaded for the ones on use.</p>
+    <p>
+      A plugin has been implemented to react to changes in <code>emotesOnUse</code>, download the
+      <em>GLTF</em>, retrieve the animation and place it for usage.
+    </p>
+    <p>
+      Any animation already retrieved and ready will be collected in a <em>Dictionary</em> in the
+      <em>DataStore</em>, allowing completely decoupling with the plugin itself for every
+      <em>Animation</em> consumer.
+    </p>
+    <p><img src="resources/ADR-66/emotes-diagram.png" alt="EmotesDiagram" /></p>
+    <p>
+      *When unloading animations, the disposal of GLTF takes effect after the removal of the anim
+      (so every system using the animation can react before it gets unloaded). For readability sakes
+      in the diagram, it has been placed inversely.
+    </p>
+    <h3><a id="avatar" class="anchor" aria-hidden="true" href="#avatar"></a>Avatar</h3>
+    <p>
+      Emotes are tied to the avatar itself. The ones equipped by a user will be retrieved along the
+      other wearables in the profile and they must be treated specifically as emotes. Also, the
+      bodyshape affects the representation used in the GLTF downloaded and due to the limitations in
+      the legacy animation flow, animations must be prewarmed at an specific point in the avatar
+      loading process.
+    </p>
+    <p>
+      The Avatar System is complex enough to be explained in its own
+      <a href="/adr/ADR-65">ADR-65</a>.
+    </p>
+    <p>
+      The usage of runtime animations forced the GLTFImporter implementation to rely in legacy
+      animations. There’s lot of accesible bibliography on this matter but basically the old system
+      uses an <code>Animation</code> component and the new one uses an
+      <code>Animator</code> component based on Mechanim. There's an on-going research to evaluate if
+      newer Unity’s versions allow the usage of runtime animations with an <code>Animator</code> but
+      at the moment, the implementation is tied to the legacy one.
+    </p>
+    <h3><a id="ui" class="anchor" aria-hidden="true" href="#ui"></a>UI</h3>
+    <p>
+      Most of the UI complexity is just Unity specific and falls over the ADR’s scope. The key
+      requirement from the architecture is already constrained by the use of DataStore.
+    </p>
+    <p>
+      UI can request emotes to be loaded (in the backpack for example) with
+      <code>EmotesOnUse</code> and known when an animation is ready by listening to changes in
+      <code>Animations</code>.
+    </p>
+    <h2><a id="tests" class="anchor" aria-hidden="true" href="#tests"></a>Tests</h2>
+    <p>
+      The systems created are easily testable thanks to the architecture used. The Data Driven
+      Design taking place in the DataStore allows the dependencies to be mocked entirely leaving the
+      test suite as simple as possible.
+    </p>
+    <p><em>e.g.</em></p>
+    <ul>
+      <li>
+        <code>EmotesAnimationPlugin</code> can be fully tested by mocking emote requests in
+        <code>EmotesOnUse</code>
+      </li>
+      <li>
+        Every UI can be also tested by injecting embedded animations in
+        <code>Animations</code> without the need of <code>EmotesAnimationPlugin</code>
+      </li>
+    </ul>
+    <h2><a id="benefits" class="anchor" aria-hidden="true" href="#benefits"></a>Benefits</h2>
+    <p>
+      Giving the spotlight to the data itself, instead of the systems, permit easy decoupling
+      between all the actors working with emotes. It also eases the testing process because mocked
+      data can be injected at any time in the flow.
+    </p>
+    <p>
+      <code>EmotesAnimationPlugin</code> also includes embedded emotes making the rest of the system
+      completely agnostic to them. Embedded emotes allows on-going discussions such as “how to
+      handle base-wearables in a decentralized way” to be meditated properly without becoming a
+      blocker.
+    </p>
+    <h2>
+      <a id="competition" class="anchor" aria-hidden="true" href="#competition"></a>Competition
+    </h2>
+    <p>
+      Downloading animations, controlling their lifecycle and disposing them is the heavy lifting of
+      this system. There's a handful of valid approaches to this problem and few reasons to pick one
+      over another; even a singleton (forbidden word) would solve it in a fairly clean way.
+    </p>
+    <p>
+      Since the plugin system is already consolidated in the renderer architecture, there's no need
+      to stray apart from it. You can read about the benefits of using it
+      <a href="/adr/ADR-56">here</a>.
+    </p>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The emotes system described here, which relied on
+      DataStore and the old plugin approach, has been replaced by a Mecanim-based AnimatorController
+      system with EmotePlayer and CharacterEmoteComponent in the new explorer client
+      (decentraland/unity-explorer). Refer to
+      <a href="/adr/ADR-293">ADR-293: Explorer emotes system</a> for the current architecture.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

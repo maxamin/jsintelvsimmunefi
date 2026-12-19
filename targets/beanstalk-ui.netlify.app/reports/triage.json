@@ -1,0 +1,81 @@
+[
+  {
+    "host": "beanstalk-ui.netlify.app",
+    "risk_score": 1672,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1652,
+      "endpoints": 20,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 7,
+      "high": 1,
+      "medium": 84,
+      "low": 24
+    },
+    "finding_count": 116,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 534 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 635 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 642 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...1204 (len 17)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...1228 (len 17)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1235 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1276 (len 21)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 4 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 22,
+    "sensitive_endpoints": [
+      "/graphql",
+      "/v1/config",
+      "/v1/session",
+      "/v1/session/challenge",
+      "/v1/session/verify"
+    ]
+  }
+]

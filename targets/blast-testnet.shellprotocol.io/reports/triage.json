@@ -1,0 +1,80 @@
+[
+  {
+    "host": "blast-testnet.shellprotocol.io",
+    "risk_score": 218,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 198,
+      "endpoints": 20,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 3,
+      "medium": 6,
+      "low": 6
+    },
+    "finding_count": 15,
+    "top_findings": [
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[web...ureL (len 120)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna... 172 (len 37)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 45)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca... 172 (len 41)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 37)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "md5_...5213 (len 32)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 28,
+    "sensitive_endpoints": [
+      "/accountant-bg.9221a3b7a02e080a491fc5fb2b0d919d.png",
+      "/accountant.4dc016546f11018f8421e7db1283a7d5.png",
+      "/users/123",
+      "/users/456",
+      "https://staging-points-api.shellprotocol.io/points/prices/current"
+    ]
+  }
+]

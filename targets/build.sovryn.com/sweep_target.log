@@ -1,0 +1,48 @@
+2026-10-14T07:38:50Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T07:38:50Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T07:38:50Z [INFO] Crawl scope anchored to authorized scope: build.sovryn.com
+2026-10-14T07:38:51Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T07:38:53Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/assets/services.txt
+2026-10-14T07:38:53Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T07:38:55Z [INFO] Seed https://build.sovryn.com resolved to https://build.sovryn.com/builder-portal
+2026-10-14T07:38:56Z [INFO] Crawl scope (registered domains): build.sovryn.com
+2026-10-14T07:38:56Z [INFO] Crawling with katana (depth 5)
+2026-10-14T07:38:56Z [INFO] Verbose crawl of: https://build.sovryn.com/builder-portal
+2026-10-14T07:39:16Z [INFO] Crawler saw 1 total URLs before asset filtering
+  crawled: https://build.sovryn.com/builder-portal
+2026-10-14T07:39:16Z [INFO] Crawler discovered 1 candidate assets
+2026-10-14T07:39:17Z [INFO] Classified 1 assets
+2026-10-14T07:39:18Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T07:39:20Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+2026-10-14T07:40:10Z [INFO] Discovery round 1: fetched 39 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T07:40:22Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+2026-10-14T07:43:49Z [INFO] Discovery round 2: fetched 139 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T07:44:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+2026-10-14T07:44:30Z [INFO] Discovery round 3: fetched 0 new in-scope asset(s)
+2026-10-14T07:44:30Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T07:44:30Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T07:44:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: build.sovryn.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com [scope=['build.sovryn.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 14862 finding(s); 350 in-scope path(s); 20000 candidate(s); 20000 request(s); 2546 interesting; 80 error(s).
+INFO   directory  20000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports/fuzz.json
+2026-10-14T08:45:46Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports/fuzz.json
+2026-10-14T08:45:46Z [INFO] Active form stage (fill + trigger JS/XHR; scope: build.sovryn.com)
+{"pages_probed": 114, "forms_found": 113, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "build.sovryn.com", "top_score": 66}
+2026-10-14T08:46:01Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports (see triage.html)

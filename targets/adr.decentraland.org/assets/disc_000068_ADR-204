@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>New Comms Architecture</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-204" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-204" />
+    <meta property="og:title" content="New Comms Architecture" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-204: New Comms Architecture</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2024-08-21T00:00:00.000Z">2024-08-21</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-204"
+              >https://adr.decentraland.org/adr/ADR-204</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/mikhail-dcl">mikhail-dcl</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-204-comms-architecture.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-204-comms-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-204-comms-architecture.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The current Decentraland client communication protocol effectively supports user scaling but
+      has inherent design limitations that restrict certain functionalities in Genesis City, such as
+      content casting for in-world streaming, serverless multiplayer experiences, and being able to
+      handle scene-hosted events with speaker moderators. This ADR explores the architectural
+      decisions behind a new communication protocol designed to overcome these limitations.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      The new architecture, incompatible with the existing implementation (<a
+        href="https://github.com/decentraland/protocol/tree/main/proto/decentraland/kernel/comms/v3"
+        >comms-v3</a
+      >,
+      <a
+        href="https://github.com/decentraland/unity-renderer/tree/dev/browser-interface/packages/shared/comms"
+        >unity-renderer</a
+      >), will be deployed in a forthcoming client version and become the new standard.The objective
+      is to incorporate the following functionalities without overburdening the client
+      implementation with additional complexities, while maintaining the ability to stream the world
+      and visualize users in surrounding areas. This entails:
+    </p>
+    <ul>
+      <li>
+        <b>Enable Content Casting</b>: Facilitate voice and video streaming in a scene, even when
+        multiple clusters (islands) of users are present.
+      </li>
+      <li>
+        <b>Authorization Management</b>: Empower scene owners or their authorized third parties to
+        manage content casting and moderate voice chat accessibility within a scene.
+      </li>
+      <li>
+        <b>Consistency</b>: Ensure consistent perception of avatars/users within a scene, including
+        scene state, content casting, and proximity of avatars.
+      </li>
+      <li>
+        <b>Scalability</b>: Retain a clustering mechanism to ensure efficient crowd management when
+        islands reach maximum occupancy.
+      </li>
+      <li>
+        <b>Message Handling</b>: Effectively manage the influx of messages received by peers within
+        a cluster, preventing congestion and data transfer inefficiencies.
+      </li>
+      <li>
+        <b>Uniform Communication Transport</b>: Maintain consistency across all environments
+        (in-world, DCL editor, etc.) to ensure uniform features and behaviors.
+      </li>
+    </ul>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <h3>
+      <a
+        id="archipelago-background"
+        class="anchor"
+        aria-hidden="true"
+        href="#archipelago-background"
+      ></a
+      >Archipelago Background
+    </h3>
+    <p>
+      The communications system in Decentraland relies on the
+      <a href="https://github.com/decentraland/archipelago-workers">Archipelago protocol</a>, which
+      clusters users into <code>islands</code> based on their positions. An island is essentially a
+      group of users, and the communication between them happens within this group. The islands are
+      not static; they are dynamically recalculated in real time as users move.
+    </p>
+    <p>
+      To handle scalability, the Archipelago protocol allows islands to overlap when the user limit
+      of an island is reached, ensuring that large groups of users in the same area are still
+      supported. The maximum number of users per island can be adjusted to optimize client
+      performance by balancing how many avatars the client can render without degrading rendering
+      performance. The protocol uses several heuristics to manage island behavior—such as
+      calculating the center of an island, assigning users to islands, creating new islands based on
+      user distance from the center, shifting the island center as users move, and merging islands
+      when necessary.
+    </p>
+    <p>
+      The Archipelago protocol scales efficiently due to its dynamic island calculations and users
+      grouping, but a key limitation is that scenes have no direct authority over the communication
+      channel. This prevents features like managing speaker permissions, streaming content to
+      members of a cluster, or sharing metadata such as the states of objects within a scene. If
+      scene-specific data were tied to the island, the island could shift its center to a different
+      scene, leading to conflicts in data consistency or permissions, as the island's dynamic nature
+      might affect scene control.
+    </p>
+    <h3><a id="solution" class="anchor" aria-hidden="true" href="#solution"></a>Solution</h3>
+    <p>
+      Maintain the current Archipelago implementation while establishing a new scene room connection
+      specific to the active scene. The Archipelago channel should be reserved solely for receiving
+      avatar positions, profile update notifications, and nearby chat messages with the objective to
+      be able to interact with users beyond the limits of a scene. All communications, including
+      voice chat, scene objects state, and streams, will be shared within the scene channel. This
+      new model grants scene owners authority over the communication channel, allowing them to share
+      content streams, share object states or handling speakers, providing a consistent experience
+      for all users visiting the scene.
+    </p>
+    <p>
+      At any given moment, a user can maintain up to two connections: one with the current scene and
+      another with the island. When the scene changes, the existing connection to the previous scene
+      should be closed, and a new connection to the current scene must be established.
+    </p>
+    <p><img src="/resources/ADR-204/comms.png" alt="comms" /></p>
+    <p>
+      In the illustrated scenario, Peers 1, 2, and 3 are connected to the scene room
+      <code>E1</code>. Additionally, Peer 1 establishes a connection to the island <code>I1</code>,
+      while Peers 2 and 3 are linked to the island <code>I2</code>. This example serves as a
+      simplified illustration. Users may be far apart within the same scene, but this aims to
+      demonstrate that if a peer is at the edge of a scene, they will be able to see other players
+      who are not within the scene but are within viewing range. On the other hand, the scene
+      channel will be there to share consistent data among the visitors, like a stream of video on a
+      texture or the state of an object like a door that can be opened or closed besides also
+      sharing information about the users visiting the scene. Below are more details about the
+      illustrated example:
+    </p>
+    <p><b>Peer1</b>:</p>
+    <ul>
+      <li>
+        Can see, share the scene state, view the streaming, communicate via audio, and chat with
+        <code>Peer2</code> and <code>Peer3</code> since they are in the same scene room
+        <code>E1</code>.
+      </li>
+      <li>
+        Can also see and chat with <code>Peer4</code> since they are in the same island,
+        <code>I1</code>.
+      </li>
+      <li>Won't see or can interact with <code>Peer5</code> and <code>Peer6</code>.</li>
+    </ul>
+    <p><b>Peer2</b>:</p>
+    <ul>
+      <li>
+        Can see, share the scene state, view the streaming, communicate via audio, and chat with
+        <code>Peer3</code> and <code>Peer1</code>through the scene room <code>E1</code>.
+      </li>
+      <li>
+        Can also see and chat with <code>Peer5</code> and <code>Peer6</code> since they are in the
+        same island, <code>I2</code>.
+      </li>
+      <li>Won't see or can interact with <code>Peer4</code>.</li>
+    </ul>
+    <p><b>Peer3</b>:</p>
+    <ul>
+      <li>
+        Can see, share the scene state, view the streaming, communicate via audio, and chat with
+        <code>Peer2</code> and <code>Peer1</code> through the scene room <code>E1</code>.
+      </li>
+      <li>
+        Can also see and chat with <code>Peer5</code> and <code>Peer6</code> since they are in the
+        same island, <code>I2</code>.
+      </li>
+      <li>Won't see or can interact with <code>Peer4</code>.</li>
+    </ul>
+    <p><b>Peer4</b>:</p>
+    <ul>
+      <li>
+        Can see and chat with <code>Peer1</code> because they are in the same island,
+        <code>I1</code>.
+      </li>
+      <li>
+        Won't see or can interact with <code>Peer2</code>, <code>Peer3</code>,
+        <code>Peer5</code> and <code>Peer6</code>.
+      </li>
+    </ul>
+    <p><b>Peer5</b>:</p>
+    <ul>
+      <li>
+        Can see and chat with <code>Peer2</code>, <code>Peer3</code>, and <code>Peer6</code> since
+        they are in the same island, <code>I2</code>.
+      </li>
+      <li>Won't see or can interact with <code>Peer1</code> and <code>Peer4</code>.</li>
+    </ul>
+    <p><b>Peer6</b>:</p>
+    <ul>
+      <li>
+        Can see and chat with <code>Peer2</code>, <code>Peer3</code>, and <code>Peer5</code> since
+        they are in the same island, <code>I2</code>.
+      </li>
+      <li>Won't see or can interact with <code>Peer1</code> and <code>Peer4</code>.</li>
+    </ul>
+    <p>The table below outlines the information that will be communicated through each channel.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Protocol Messages</th>
+          <th>island</th>
+          <th>scene-room</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Positions/Movements</td>
+          <td>✅</td>
+          <td>✅</td>
+        </tr>
+        <tr>
+          <td>Profile Events</td>
+          <td>✅</td>
+          <td>✅</td>
+        </tr>
+        <tr>
+          <td>Voice</td>
+          <td></td>
+          <td>✅</td>
+        </tr>
+        <tr>
+          <td>Cast Stream</td>
+          <td></td>
+          <td>✅</td>
+        </tr>
+        <tr>
+          <td>Scene State</td>
+          <td></td>
+          <td>✅</td>
+        </tr>
+        <tr>
+          <td>Nerby Chat</td>
+          <td>✅</td>
+          <td>✅</td>
+        </tr>
+      </tbody>
+    </table>
+    <blockquote>
+      <p>
+        Note: The Scene State (CRDT State) is serverless and shared directly between peers, with no
+        data stored on any server. Connected peers hold the state and share it with others in
+        real-time. For more information, see the CRDTs
+        <a href="https://adr.decentraland.org/adr/ADR-117">ADR-117</a>.
+      </p>
+    </blockquote>
+    <h4>
+      <a
+        id="design-considerations"
+        class="anchor"
+        aria-hidden="true"
+        href="#design-considerations"
+      ></a
+      >Design Considerations
+    </h4>
+    <p>
+      The establishment of the connection with the island remains unchanged, as that portion of the
+      protocol is the same. The key difference lies in the types of messages sent through the
+      channel. To establish a connection with a scene-room, a new service called
+      <a href="https://github.com/decentraland/comms-gatekeeper/">Gatekeeper</a> will be introduced
+      to manage token permissions for the transport layer (<a href="https://livekit.io/">LiveKit</a
+      >). Only one scene room can be active at a time, as a user can only be present in one scene at
+      any given moment. The scene room operates similarly to the communication service
+      implementation used in worlds, where each scene has its own dedicated room. The Gatekeeper
+      service will also allow scene owners to create authorizations for users, which will be
+      reflected in the LiveKit token. This capability will enable them to moderate voice
+      interactions and data streams within the scene effectively.
+    </p>
+    <p><img src="/resources/ADR-204/comms-services.png" alt="comms-services" /></p>
+    <ul>
+      <li>
+        <b><a href="https://github.com/decentraland/realm-provider/">Realm Provider</a></b
+        >: This small service is responsible for delivering a realm description in accordance with
+        <a href="https://adr.decentraland.org/adr/ADR-110">ADR-110</a>. It specifies the list of
+        services required to connect to Decentraland and provides the communications adapter, which
+        points to the Archipelago workers stack.
+      </li>
+      <li>
+        <b>WebSocket connector</b>: Entry Point for the Communications Backend. This component
+        exposes the WebSocket defined in the <code>commsAdapter</code> section of the realm
+        description and in accordance with
+        <a href="https://adr.decentraland.org/adr/ADR-180">ADR-180 Communication protocol</a>.
+        Connected users send their positions through this channel and receive an Archipelago island
+        ID, along with the necessary settings to connect to the LiveKit room (transport) where
+        island messages will be exchanged with the cluster of users.
+      </li>
+      <li>
+        <b>Core</b>: Implements all Archipelago heuristics to calculate and assign an island to a
+        user based on their position.
+      </li>
+      <li>
+        <b>Stats</b>: A service that exposes users' positions and islands to display realm
+        statistics, providing insights into hot scenes and identifying where crowds are gathering.
+      </li>
+      <li>
+        <b><a href="https://nats.io/">NATS</a></b
+        >: Message broker to exchange information between services.
+      </li>
+    </ul>
+    <p>
+      <b>Room Limits</b>: The transport layer (LiveKit) does not impose a strict limit on the number
+      of participants in a single room. The real constraint comes from the end user’s bandwidth and
+      the client’s ability to process data efficiently to render nearby players. In Archipelago,
+      islands are capped at a maximum of 100 players, a limitation originally introduced to prevent
+      performance degradation when rendering large numbers of avatars simultaneously. With the new
+      implementation, clients will receive data from up to 100 players through Archipelago, but the
+      scene room currently has no predefined limit. Clients are free to define rendering strategies
+      and possible limits or optimizations, e.g. render the closest N users and dynamically
+      adjusting based on proximity.
+    </p>
+    <h2>
+      <a
+        id="general-connection-flow"
+        class="anchor"
+        aria-hidden="true"
+        href="#general-connection-flow"
+      ></a
+      >General Connection Flow
+    </h2>
+    <p>
+      The user logs into the platform, retrieves a realm description, and initiates a connection
+      handshake with the backend. In parallel, the user establishes both the Archipelago connection
+      and the scene connection to begin exchanging information with other users connected across
+      different clusters.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+actor User
+participant C as Decentraland Client
+participant R as Realm Provider
+participant WS as WebSocket Connector
+participant N as NATS
+participant A as Archipelago Core
+participant L as LiveKit 
+participant G as GateKeeper 
+User-&gt;&gt;C: log in
+Note over A: Initialize LiveKit Transport
+A-&gt;&gt;N: subscribe: peer.*.heartbeat/disconnect
+C-&gt;&gt;R: get realm /main/about
+R--&gt;&gt;C: realm { comms: adapter: ... }
+critical Handshake
+    C-&gt;&gt;WS: Start Handshake: Authenticate /ws challenge Request
+    WS--&gt;&gt;C: challengeResponse: messageToSign
+    C-&gt;&gt;WS: signedChallenge  
+    WS-&gt;&gt;WS: validateSignature 
+    WS--&gt;&gt;C: Welcome
+end	
+par Archipelago Room
+    C-&gt;&gt;WS: Heartbeat with position 
+    WS-&gt;&gt;N: publish: peer.0x....heartbeat
+    WS-&gt;&gt;N: subscribe: peer.0x...island_changed 
+    A-&gt;&gt;N: publish: peer.0x...island_change: islandId &amp; connStr 
+
+    N--&gt;&gt;WS: islandID &amp; connectionStr
+    WS--&gt;&gt;C: IslandId &amp; connectionStr
+    C-&gt;&gt;L: connect to LiveKit room Id = islandId
+    L--&gt;&gt;C: roomConnection
+    C-&gt;&gt;L: msgs to roomId: movement / nearby chat
+    L--&gt;&gt;L: broadcast msg to roomId participants 
+and Scene Room
+    User-&gt;&gt;C: move to parcel 
+    C-&gt;&gt;G: Get sceneRoom 
+    G--&gt;&gt;C: room connectionStr
+    C-&gt;&gt;L: Connect to Scene Room (realm:sceneId): connectionStr
+    L--&gt;&gt;C: roomConnection
+    C-&gt;&gt;L: send message: movement / playEmote / chat / voice / announceProfileV
+    L--&gt;&gt;L: broadcast msg to roomId participants 
+end
+</code></pre>
+    <h2>
+      <a
+        id="sequence-diagram-breakdown"
+        class="anchor"
+        aria-hidden="true"
+        href="#sequence-diagram-breakdown"
+      ></a
+      >Sequence Diagram Breakdown
+    </h2>
+    <h4>
+      <a id="1.-handshake" class="anchor" aria-hidden="true" href="#1.-handshake"></a>1. Handshake
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+actor User
+participant C as Decentraland Client
+participant R as Realm Provider
+participant WS as WebSocket Connector
+User-&gt;&gt;C: log in
+C-&gt;&gt;R: get realm /main/about
+R--&gt;&gt;C: realm { comms: adapter: ... }
+critical Handshake
+    C-&gt;&gt;WS: Start Handshake: Authenticate /ws challenge Request
+    WS--&gt;&gt;C: challengeResponse: messageToSign
+    C-&gt;&gt;WS: signedChallenge  
+    WS-&gt;&gt;WS: validateSignature 
+    WS--&gt;&gt;C: Welcome
+end	
+</code></pre>
+    <h4>
+      <a
+        id="2.-archipelago-island"
+        class="anchor"
+        aria-hidden="true"
+        href="#2.-archipelago-island"
+      ></a
+      >2. Archipelago Island
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+participant C as Decentraland Client
+participant R as Realm Provider
+participant WS as WebSocket Connector
+participant N as NATS
+participant A as Archipelago Core
+participant L as LiveKit 
+Note over A: Initialize LiveKit Transport
+  A-&gt;&gt;N: subscribe: peer.*.heartbeat/disconnect
+  C-&gt;&gt;WS: Heartbeat with position 
+    WS-&gt;&gt;N: publish: peer.0x....heartbeat
+    WS-&gt;&gt;N: subscribe: peer.0x...island_changed 
+    A-&gt;&gt;N: publish: peer.0x...island_change: islandId &amp; connStr 
+    N--&gt;&gt;WS: islandID &amp; connectionStr
+    WS--&gt;&gt;C: IslandId &amp; connectionStr
+    C-&gt;&gt;L: connect to LiveKit room Id = islandId
+    L--&gt;&gt;C: roomConnection
+    C-&gt;&gt;L: msgs to roomId: movement / nearby chat / announce profile version
+    L--&gt;&gt;L: broadcast messages to roomId participants
+    C-&gt;&gt;L: set
+    L--&gt;&gt;L: broadcast metadata to roomId participants 
+</code></pre>
+    <h4>
+      <a id="3.-scene-room" class="anchor" aria-hidden="true" href="#3.-scene-room"></a>3. Scene
+      Room
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+actor User
+participant C as Decentraland Client
+participant G as GateKeeper 
+participant L as LiveKit 
+
+  User-&gt;&gt;C: move to parcel 
+    C-&gt;&gt;G: Get sceneRoom 
+    G--&gt;&gt;C: room connectionStr
+    C-&gt;&gt;L: Connect to Scene Room (realm:sceneId): connectionStr
+    L--&gt;&gt;C: roomConnection 
+    C-&gt;&gt;L: send message: movement / playEmote / chat / voice / announce profile version
+    L--&gt;&gt;L: broadcast msg to roomId participants
+    C-&gt;&gt;L: set metadata
+    L--&gt;&gt;L: broadcast metadata to roomId participants 
+</code></pre>
+    <h2><a id="metadata" class="anchor" aria-hidden="true" href="#metadata"></a>Metadata</h2>
+    <p>
+      Metadata is supplementary data which is static or rarely changed, and is aimed to complement
+      Protocol Messages per peer-basis (only one instance of metadata is set per LiveKit user at a
+      time). Thus, the optimal usage of bandwidth is ensured as transmitting of non-changed data is
+      prevented. Metadata is provided in <code>JSON</code> format, and can be extended as
+      Decentraland Client develops over time.
+    </p>
+    <p>
+      Metadata is set via
+      <a href="https://docs.livekit.io/client-sdk-js/classes/LocalParticipant.html#setMetadata"
+        >setMetadata</a
+      >
+      method of the LiveKit Client SDK every time any of metadata components are changed. Metadata
+      is written to both Scene and Island rooms.
+    </p>
+    <p>
+      Every component is described in detail in the corresponding section of the Protocol Message it
+      compliments.
+    </p>
+    <h2>
+      <a id="protocol-messages" class="anchor" aria-hidden="true" href="#protocol-messages"></a
+      >Protocol Messages
+    </h2>
+    <p>
+      The protocol messages for profiles, positions, and updates have been optimized for client
+      performance, aiming to minimize data transmission through the channels. In this new
+      implementation, profiles' data is no longer sent through the island and is instead retrieved
+      from the Catalyst network. When a user updates their profile, a notification is sent, and the
+      updated profile is downloaded from the servers. This approach ensures that avatar
+      impersonation is prevented, as the signed profile is retrieved from a trusted Catalyst node.
+    </p>
+    <h3>
+      <a
+        id="profile-announcement"
+        class="anchor"
+        aria-hidden="true"
+        href="#profile-announcement"
+      ></a
+      >Profile Announcement
+    </h3>
+    <p>
+      Before a remote peer is able to see another peer a profile version should be announced. This
+      action is mandatory, if the version is not announced, the remote client is unable to visualize
+      any other messages.
+    </p>
+    <p><b>Communication Diagram</b></p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  actor B as Bob
+  actor A as Alice
+  participant C as Catalyst
+  loop 
+    A-&gt;&gt;A: Profile version is changed?
+    A-&gt;&gt;B: Broadcast ProfileVersion($version)
+    B-&gt;&gt;B: Do I have Alice&#x27;s profile version==$version?
+    alt is Yes
+        B-&gt;&gt;B: Do nothing
+    else is No    
+        B-&gt;&gt;C: Request a new profile from Catalyst
+        C-&gt;&gt;B: Profile Response
+        B-&gt;&gt;B: Cache the new Alice Profile
+    end    
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">AnnounceProfileVersion</span> {
+  <span class="hljs-type">uint32</span> profile_version = <span class="hljs-number">1</span>;
+}
+</code></pre>
+    <p>
+      <code>AnnounceProfileVersion</code> is sent to both <code>Island</code> and
+      <code>Scene</code> rooms. The profile version should match the version sent to the catalyst.
+    </p>
+    <p>The process on the client looks like following:</p>
+    <pre><code class="language-mermaid">flowchart LR
+id1[&quot;Make Profile Changes&quot;] --&gt; id2[&quot;Increment Version&quot;] --&gt; id3[&quot;Publish to Catalyst&quot;] --&gt; id4[&quot;Announce Profile Version&quot;]
+</code></pre>
+    <p><b>Metadata</b></p>
+    <p>
+      To ensure that peers will be able to retrieve the updated profile version from the correct
+      Catalyst, <code>lambdasEndpoint</code> should be set in <code>Metadata</code>. It is equal to
+      the <code>lambdas.publicUrl</code> received from <code>/about</code> response. It is
+      sufficient to set this data only once per user session as it does not change while the session
+      is active.
+    </p>
+    <p>
+      <code>lambdasEndpoint</code> is optional and can be omitted: in this case it's not guaranteed
+      that the profile received on a peer end will reflect the most recent changes, as it may take
+      time to propagate profile changes through all available Catalysts.
+    </p>
+    <pre><code>{
+  ...
+  &quot;lambdasEndpoint&quot;: &lt;serverAbout.lambdas.publicUrl&gt;,
+  ...
+}
+</code></pre>
+    <h3>
+      <a id="player-emote" class="anchor" aria-hidden="true" href="#player-emote"></a>Player Emote
+    </h3>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">PlayerEmote</span> {
+  <span class="hljs-type">uint32</span> incremental_id = <span class="hljs-number">1</span>;
+  <span class="hljs-type">string</span> urn = <span class="hljs-number">2</span>;
+}
+</code></pre>
+    <p>
+      <code>PlayerEmote</code> is sent to both <code>Island</code> and <code>Scene</code> rooms.
+    </p>
+    <p>
+      This message is used to notify other peers that a user is performing an emote. The
+      <code>incremental_id</code> is a monotonic counter that grows with every sent message.
+    </p>
+    <ul>
+      <li>
+        <code>incremental_id</code>: A monotonic counter that grows with every sent message. It is
+        used for messages deduplication
+      </li>
+      <li><code>urn</code>: The Uniform Resource Name (URN) of the emote being performed.</li>
+    </ul>
+    <p><b>Looping Emotes Replication</b></p>
+    <p>
+      For a looping emote this message should be replicated every cycle to ensure its visibility for
+      a newly joined peer.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  actor A as Peer
+  participant B as LiveKit  
+  A-&gt;&gt;A: Play Emote &quot;Dance&quot;
+  A-&gt;&gt;A: Increment ID
+  A-&gt;&gt;B: Broadcast PlayerEmote(incremental_id, &quot;Dance&quot;)
+  A-&gt;&gt;A: Is the emote looping?
+  alt is Yes
+    loop every emote cycle
+        A-&gt;&gt;A: Don&#x27;t increment ID
+        A-&gt;&gt;B: Broadcast PlayerEmote(incremental_id, &quot;Dance&quot;)
+    end
+  end    
+  
+</code></pre>
+    <blockquote>
+      <p>
+        Note: when a peer joins a room they will miss information about emotes currently being
+        played. If an emote is looping they will receive it with the next message
+      </p>
+    </blockquote>
+    <h3>
+      <a id="movement-compressed" class="anchor" aria-hidden="true" href="#movement-compressed"></a
+      >Movement (Compressed)
+    </h3>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">MovementCompressed</span> {
+  <span class="hljs-type">int32</span> temporal_data = <span class="hljs-number">1</span>; <span class="hljs-comment">// bit-compressed: timestamp + animations </span>
+  <span class="hljs-type">int64</span> movement_data = <span class="hljs-number">2</span>; <span class="hljs-comment">// bit-compressed: position + velocity </span>
+}
+</code></pre>
+    <p>
+      <code>Movement</code> message is used to synchronize character position in the world and its
+      animation state. The animation state is fully driven by a sender, a recipient does not infer
+      anything on its own but fully follows the state received from another peer.
+    </p>
+    <p>
+      This is a complex message that encodes all possible states of a player in a compressed format.
+      Thus, the client keeps reasonable amount of data being transferred.
+    </p>
+    <p>
+      <code>MovementCompressed</code> is sent to both <code>Island</code> and
+      <code>Scene</code> rooms.
+    </p>
+    <h4>
+      <a
+        id="compression-algorithms"
+        class="anchor"
+        aria-hidden="true"
+        href="#compression-algorithms"
+      ></a
+      >Compression algorithms
+    </h4>
+    <p><b>Float quantization</b></p>
+    <p>
+      The goal of quantization is to preserve the original <code>value</code> with the given
+      accuracy which is defined by:
+    </p>
+    <ul>
+      <li><code>minValue</code> - the minimum value that can be represented</li>
+      <li><code>maxValue</code> - the maximum value that can be represented</li>
+      <li>
+        <code>sizeInBits</code> - the number of bits used to represent the value, the higher the
+        number the higher the accuracy
+      </li>
+    </ul>
+    <p>
+      When the value is quantized it is compressed to the range
+      <code>[0, 2^sizeInBits - 1]</code> and then decompressed back to the original value.
+    </p>
+    <pre><code class="language-csharp">        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-built_in">int</span> <span class="hljs-title">Compress</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> <span class="hljs-keyword">value</span>, <span class="hljs-built_in">float</span> minValue, <span class="hljs-built_in">float</span> maxValue, <span class="hljs-built_in">int</span> sizeInBits</span>)</span>
+        {
+            <span class="hljs-built_in">int</span> maxStep = (<span class="hljs-number">1</span> &lt;&lt; sizeInBits) - <span class="hljs-number">1</span>;
+            <span class="hljs-built_in">float</span> normalizedValue = (<span class="hljs-keyword">value</span> - minValue) / (maxValue - minValue);
+            <span class="hljs-keyword">return</span> Mathf.RoundToInt(Mathf.Clamp01(normalizedValue) * maxStep);
+        }
+        
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-built_in">float</span> <span class="hljs-title">Decompress</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> compressed, <span class="hljs-built_in">float</span> minValue, <span class="hljs-built_in">float</span> maxValue, <span class="hljs-built_in">int</span> sizeInBits</span>)</span>
+        {
+            <span class="hljs-built_in">float</span> maxStep = (<span class="hljs-number">1</span> &lt;&lt; sizeInBits) - <span class="hljs-number">1f</span>;
+            <span class="hljs-built_in">float</span> normalizedValue = compressed / maxStep;
+            <span class="hljs-keyword">return</span> (normalizedValue * (maxValue - minValue)) + minValue;
+        }
+</code></pre>
+    <h4>
+      <a id="data-breakdown" class="anchor" aria-hidden="true" href="#data-breakdown"></a>Data
+      breakdown
+    </h4>
+    <p>
+      For every property it is vital to define <code>minValue</code> and <code>maxValue</code> as
+      close as possible to the practical range as it will increase the accuracy of the transmitted
+      value within a fixed <code>sizeInBits</code>
+    </p>
+    <p><b>temporal_data</b>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bits position</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 - 14</td>
+          <td>
+            <b>Timestamp</b>: used for interpolation<br />TIMESTAMP_QUANTUM = 0.02f<br />TIMESTAMP_BITS
+            = 15
+          </td>
+        </tr>
+        <tr>
+          <td>15 - 16</td>
+          <td>
+            <b>Movement Kind</b>: Represents one of the movement states in the binary format:<br />00
+            = IDLE<br />01 = WALK<br />10 = JOG<br />11 = RUN
+          </td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td><b>Sliding Bit</b>: is set when the avatar is sliding according to the animations</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td><b>Stunned Bit</b>: is set when the avatar is stunned (after a long jump)</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td><b>Long Jump Bit</b></td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td><b>Falling Bit</b></td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td><b>Long Falling Bit</b></td>
+        </tr>
+        <tr>
+          <td>22 - 27</td>
+          <td>
+            <b>Rotation around Y-axis</b><br />Sent explicitly to identify cases when the avatar
+            rotates without movement<br />Uses Float Quantization algorithm:<br /><code
+              >minValue = 0</code
+            ><br /><code>maxValue = 360</code><br /><code>sizeInBits = 6</code>
+          </td>
+        </tr>
+        <tr>
+          <td>28 - 29</td>
+          <td>Two bits to identify the velocity tier</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Timestamp encoding:</p>
+    <p>
+      The TimestampEncoder algorithm implements a circular buffer for encoding and decoding
+      timestamps to fit within a fixed bit-length constraint.
+    </p>
+    <ul>
+      <li>
+        <p>Key Concepts:</p>
+        <ul>
+          <li>
+            Uses a circular buffer with a size defined by
+            <code>2^TIMESTAMP_BITS * TIMESTAMP_QUANTUM</code>.
+          </li>
+          <li>Normalizes timestamps within the buffer range during encoding.</li>
+          <li>Handles buffer wraparound during decoding to maintain continuity.</li>
+        </ul>
+      </li>
+    </ul>
+    <pre><code class="language-csharp">        <span class="hljs-keyword">private</span> <span class="hljs-keyword">const</span> <span class="hljs-built_in">float</span> WRAPAROUND_THRESHOLD = <span class="hljs-number">0.75f</span>;
+        
+        <span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> steps =&gt; <span class="hljs-number">1</span> &lt;&lt; settings.TIMESTAMP_BITS; <span class="hljs-comment">// 2^TIMESTAMP_BITS</span>
+        <span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> mask =&gt; steps - <span class="hljs-number">1</span>;
+
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> BufferSize =&gt; steps * settings.TIMESTAMP_QUANTUM;
+        
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> <span class="hljs-title">Compress</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> timestamp</span>)</span>
+        {
+            <span class="hljs-built_in">float</span> normalizedTimestamp = timestamp % BufferSize; <span class="hljs-comment">// Normalize timestamp within the round buffer</span>
+            <span class="hljs-keyword">return</span> Mathf.RoundToInt(normalizedTimestamp / settings.TIMESTAMP_QUANTUM) % steps;
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">Decompress</span>(<span class="hljs-params"><span class="hljs-built_in">long</span> data</span>)</span>
+        {
+            <span class="hljs-built_in">float</span> decompressedTimestamp = (<span class="hljs-built_in">int</span>)(data &amp; mask) * settings.TIMESTAMP_QUANTUM % BufferSize;
+            <span class="hljs-built_in">float</span> adjustedTimestamp = decompressedTimestamp + timestampOffset;
+
+            <span class="hljs-comment">// Adjust to buffer wraparound</span>
+            <span class="hljs-keyword">if</span> (adjustedTimestamp &lt; lastOriginalTimestamp - (BufferSize * WRAPAROUND_THRESHOLD))
+            {
+                timestampOffset += BufferSize;
+                adjustedTimestamp += BufferSize;
+            }
+
+            lastOriginalTimestamp = adjustedTimestamp;
+            <span class="hljs-keyword">return</span> adjustedTimestamp;
+        }
+</code></pre>
+    <p><b>movement_data</b>:</p>
+    <p>
+      Compression parameters of movement are based on the velocity of the avatar, and they are split
+      into 3 tiers. Splitting provides higher accuracy if the avatar is moving slowly. Each tier
+      defines the following values:
+    </p>
+    <ul>
+      <li>
+        <code>MAX_SPEED</code> - speed (not a vector) threshold for the tiered settings, measured in
+        meters per second
+      </li>
+      <li>
+        <code>XZ_BITS</code> - number of bits used to represent the X and Z components of the
+        position relative to the parcel
+      </li>
+      <li>
+        <code>Y_BITS</code> - number of bits used to represent the Y component of the absolute
+        position
+      </li>
+      <li>
+        <code>VELOCITY_BITS</code> - number of bits used to represent each component of the velocity
+      </li>
+    </ul>
+    <p>Defined tiers:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>MAX_SPEED</th>
+          <th>XZ_BITS</th>
+          <th>Y_BITS</th>
+          <th>VELOCITY_BITS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>4</td>
+          <td>10</td>
+          <td>13</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>12</td>
+          <td>8</td>
+          <td>13</td>
+          <td>6</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>50</td>
+          <td>8</td>
+          <td>13</td>
+          <td>6</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <code>50 m/s</code> is a theoretical speed limit for the avatar, and it is not expected to be
+      reached in practice.
+    </p>
+    <p>
+      In order to select the right tier they should be sorted by <code>MAX_VELOCITY</code> and the
+      first one that does not exceed the current speed should be selected. There always should be
+      one upper-most tier defined which will be selected if the speed exceeds the last defined tier.
+    </p>
+    <p>To properly decode <code>movement_data</code> settings must be shared between clients.</p>
+    <p>
+      <code>PARCEL_SIZE = 16 (m)</code> is a constant that defines the size of the parcel in meters.
+      Parcel has a square shape.
+    </p>
+    <p>
+      <code>PARCEL_BITS = 17</code> is a constant that defines the number of bits used to represent
+      the parcel index. <code>17</code> bits are enough to encode the whole Genesis City.
+    </p>
+    <p>
+      <code>Y_MAX = 200</code> is a constant that defines the practical maximum height the avatars
+      can reach in the world.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bit Position</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 - (PARCEL_BITS - 1)</td>
+          <td><b>Parcel Index</b>: Linearized parcel index</td>
+        </tr>
+        <tr>
+          <td>PARCEL_BITS - (PARCEL_BITS + XZ_BITS - 1)</td>
+          <td>
+            <b>X Relative Position</b>:<br />
+            Uses Float Quantization:<br /><code>minValue = 0</code><br /><code
+              >maxValue = PARCEL_SIZE</code
+            ><br /><code>sizeInBits = XZ_BITS</code>
+          </td>
+        </tr>
+        <tr>
+          <td>(PARCEL_BITS + XZ_BITS) - (PARCEL_BITS + 2 * XZ_BITS - 1)</td>
+          <td>
+            <b>Z Relative Position</b>:<br />
+            Uses Float Quantization:<br /><code>minValue = 0</code><br /><code
+              >maxValue = PARCEL_SIZE</code
+            ><br /><code>sizeInBits = XZ_BITS</code>
+          </td>
+        </tr>
+        <tr>
+          <td>(PARCEL_BITS + 2 * XZ_BITS) - (PARCEL_BITS + 2 * XZ_BITS + Y_BITS - 1)</td>
+          <td>
+            <b>Y Absolute Position</b>:<br />
+            Uses Float Quantization:<br /><code>minValue = 0</code><br /><code
+              >maxValue = Y_MAX</code
+            ><br /><code>sizeInBits = Y_BITS</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            (PARCEL_BITS + 2 * XZ_BITS + Y_BITS) - (PARCEL_BITS + 2 * XZ_BITS + Y_BITS +
+            VELOCITY_BITS - 1)
+          </td>
+          <td>
+            <b>X Velocity</b>:<br />
+            Uses Velocity Compression:<br /><code>minValue = 0</code><br /><code
+              >maxValue = MAX_SPEED</code
+            ><br /><code>sizeInBits = VELOCITY_BITS</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            (PARCEL_BITS + 2 * XZ_BITS + Y_BITS + VELOCITY_BITS) - (PARCEL_BITS + 2 * XZ_BITS +
+            Y_BITS + 2 * VELOCITY_BITS - 1)
+          </td>
+          <td>
+            <b>Y Velocity</b>:<br />
+            Uses Velocity Compression:<br /><code>minValue = 0</code><br /><code
+              >maxValue = MAX_SPEED</code
+            ><br /><code>sizeInBits = VELOCITY_BITS</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            (PARCEL_BITS + 2 * XZ_BITS + Y_BITS + 2 * VELOCITY_BITS) - (PARCEL_BITS + 2 * XZ_BITS +
+            Y_BITS + 3 * VELOCITY_BITS - 1)
+          </td>
+          <td>
+            <b>Z Velocity</b>:<br />
+            Uses Velocity Compression:<br /><code>minValue = 0</code><br /><code
+              >maxValue = MAX_SPEED</code
+            ><br /><code>sizeInBits = VELOCITY_BITS</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p><b>Parcel Linearization</b></p>
+    <pre><code class="language-csharp">        <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MinX =&gt; MAP_SIZE.MIN_PARCEL.x - terrainData.borderPadding;
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MinY =&gt; MAP_SIZE.MIN_PARCEL.y - terrainData.borderPadding;
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MaxX =&gt; MAP_SIZE.MAX_PARCEL.x + terrainData.borderPadding;
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MaxY =&gt; MAP_SIZE.MAX_PARCEL.y + terrainData.borderPadding;
+        
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> <span class="hljs-title">Encode</span>(<span class="hljs-params">Vector2Int parcel</span>)</span> =&gt;
+            parcel.x - MinX + ((parcel.y - MinY) * width);
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> Vector2Int <span class="hljs-title">Decode</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> index</span>)</span> =&gt;
+            <span class="hljs-keyword">new</span> ((index % width) + MinX, (index / width) + MinY);
+</code></pre>
+    <p><code>terrainData.borderPadding = 2</code>.</p>
+    <p>
+      <code>MAP_SIZE</code> should be determined based on the realm <code>/about</code> response:
+    </p>
+    <ul>
+      <li>
+        It should be inferred from the node <code>configurations.map.sizes</code> if it's not empty:
+      </li>
+    </ul>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;configurations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;map&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;sizes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-150</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-150</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">62</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">158</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">162</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">151</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">151</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">163</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">59</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      The corresponding minimum and maximum from all array elements must be considered as the
+      <code>MAP_SIZE</code>.
+    </p>
+    <ul>
+      <li>
+        Otherwise, <code>MAP_SIZE</code> should be inferred from the parcels of the scenes listed in
+        <code>configurations.scenesUrn</code> node:
+      </li>
+    </ul>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;scenesUrn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;urn:decentraland:entity:bafkreigtsjzulx4mx2myoh74kjqezffaujtn5ae4tfzy4regpcaofw2hhe?=&amp;baseUrl=https://worlds-content-server.decentraland.org/contents/&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      Parcels for each scene are defined in the <code>scene.json</code> file and retrieved from the
+      <code>/content/</code> endpoint:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;scene&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;parcels&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;-19,-7&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;base&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;-19,-7&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      As each scene can contain multiple parcels and there can be multiple &quot;scenesUrn&quot;
+      elements, minimum and maximum coordinates from all of them approximated by the rectangular
+      shape must be considered as <code>MAP_SIZE</code>
+    </p>
+    <p><b>Velocity Compression</b></p>
+    <pre><code class="language-csharp">        <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-built_in">int</span> <span class="hljs-title">CompressedVelocity</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> velocity, <span class="hljs-built_in">int</span> range, <span class="hljs-built_in">int</span> sizeInBits</span>)</span>
+        {
+            <span class="hljs-built_in">int</span> withoutSignBits = sizeInBits - <span class="hljs-number">1</span>;
+            <span class="hljs-built_in">float</span> absVelocity = Mathf.Abs(velocity);
+            <span class="hljs-built_in">int</span> compressed = FloatQuantizer.Compress(absVelocity, <span class="hljs-number">0</span>, range, withoutSignBits);
+            compressed &lt;&lt;= <span class="hljs-number">1</span>;
+            compressed |= NegativeSignFlag(velocity);
+            <span class="hljs-keyword">return</span> compressed;
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-built_in">float</span> <span class="hljs-title">DecompressedVelocity</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> compressed, <span class="hljs-built_in">int</span> range, <span class="hljs-built_in">int</span> sizeInBits</span>)</span>
+        {
+            <span class="hljs-built_in">bool</span> negativeSign = (compressed &amp; <span class="hljs-number">1</span>) == <span class="hljs-number">1</span>;
+            <span class="hljs-built_in">int</span> withoutSign = compressed &gt;&gt; <span class="hljs-number">1</span>;
+            <span class="hljs-built_in">int</span> withoutSignBits = sizeInBits - <span class="hljs-number">1</span>;
+            <span class="hljs-built_in">float</span> decompressed = FloatQuantizer.Decompress(withoutSign, <span class="hljs-number">0</span>, range, withoutSignBits);
+            <span class="hljs-keyword">if</span> (negativeSign) decompressed *= <span class="hljs-number">-1</span>;
+            <span class="hljs-keyword">return</span> decompressed;
+        }
+</code></pre>
+    <p><code>CompressedVelocity</code>:</p>
+    <ul>
+      <li>Takes a float velocity, a range, and bit size as inputs.</li>
+      <li>
+        Calculates the absolute value of the velocity and quantizes it into an integer
+        representation using a specified range and bit precision (excluding the sign bit).
+      </li>
+      <li>Encodes the sign of the original velocity into the least significant bit (LSB).</li>
+      <li>Returns a compressed integer representing both the magnitude and sign.</li>
+    </ul>
+    <p><code>DecompressedVelocity</code>:</p>
+    <ul>
+      <li>Takes a compressed integer, a range, and bit size as inputs.</li>
+      <li>
+        Extracts the sign information from the LSB and shifts the remaining bits to isolate the
+        magnitude.
+      </li>
+      <li>Decompresses the magnitude back to a float using the original range and precision.</li>
+      <li>Restores the original sign of the velocity and returns the decompressed value.</li>
+    </ul>
+    <p>
+      These functions achieve efficient storage and retrieval of signed floating-point velocities by
+      encoding the sign in the LSB and compressing the magnitude with quantization.
+    </p>
+    <h3><a id="movement" class="anchor" aria-hidden="true" href="#movement"></a>Movement</h3>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Movement</span> {
+  <span class="hljs-comment">// command number</span>
+  <span class="hljs-type">float</span> timestamp = <span class="hljs-number">1</span>;
+  <span class="hljs-comment">// world position</span>
+  <span class="hljs-type">float</span> position_x = <span class="hljs-number">2</span>;
+  <span class="hljs-type">float</span> position_y = <span class="hljs-number">3</span>;
+  <span class="hljs-type">float</span> position_z = <span class="hljs-number">4</span>;
+  <span class="hljs-comment">// velocity</span>
+  <span class="hljs-type">float</span> velocity_x = <span class="hljs-number">5</span>;
+  <span class="hljs-type">float</span> velocity_y = <span class="hljs-number">6</span>;
+  <span class="hljs-type">float</span> velocity_z = <span class="hljs-number">7</span>;
+  <span class="hljs-comment">// animations</span>
+  <span class="hljs-type">float</span> movement_blend_value = <span class="hljs-number">8</span>;
+  <span class="hljs-type">float</span> slide_blend_value = <span class="hljs-number">9</span>;
+  <span class="hljs-type">bool</span> is_grounded = <span class="hljs-number">10</span>;
+  <span class="hljs-type">bool</span> is_jumping = <span class="hljs-number">11</span>;
+  <span class="hljs-type">bool</span> is_long_jump = <span class="hljs-number">12</span>;
+  <span class="hljs-type">bool</span> is_long_fall = <span class="hljs-number">13</span>;
+  <span class="hljs-type">bool</span> is_falling = <span class="hljs-number">14</span>;
+
+  <span class="hljs-type">bool</span> is_stunned = <span class="hljs-number">15</span>;
+  
+  <span class="hljs-type">float</span> rotation_y = <span class="hljs-number">16</span>;
+}
+</code></pre>
+    <p>
+      Uncompressed <code>Movement</code> message can be used for debugging purposes, and it is
+      optional to implement. It represents right the same values as the compressed version but
+      without quantization and other compression techniques.
+    </p>
+    <p>
+      Implementing this message is not sufficient to be compatible with this version of comms as its
+      processing can be fully disabled in the production mode. To ensure full functionality we
+      should implement <code>MovementCompressed</code> as a main way to pass the data between
+      clients
+    </p>
+    <h3>
+      <a id="chat-message" class="anchor" aria-hidden="true" href="#chat-message"></a>Chat Message
+    </h3>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Chat</span> {
+  <span class="hljs-type">string</span> message = <span class="hljs-number">1</span>;
+  <span class="hljs-type">double</span> timestamp = <span class="hljs-number">2</span>;
+}
+</code></pre>
+    <p>
+      Chat message is used to send text messages to all peers connected to the same room as we are.
+      <code>Chat</code> message is sent to both <code>Island</code> and <code>Scene</code> rooms.
+    </p>
+    <ul>
+      <li>Can contain emojis</li>
+      <li>
+        Receiver should deduplicate messages received from both <code>Island</code> and
+        <code>Scene</code> rooms from the same sender
+      </li>
+      <li>
+        <code>timestamp</code> is total seconds since Unix Epoch (UTC), used to properly order
+        messages in the chat history
+      </li>
+      <li>
+        Messages with the following symbols are ignored as they are used as control symbols in the
+        previous client:
+        <ul>
+          <li>'␐'</li>
+          <li>'␆'</li>
+          <li>'␑'</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>
+      <a id="scene-message" class="anchor" aria-hidden="true" href="#scene-message"></a>Scene
+      Message
+    </h3>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Scene</span> {
+  <span class="hljs-type">string</span> scene_id = <span class="hljs-number">1</span>;
+  <span class="hljs-type">bytes</span> data = <span class="hljs-number">2</span>;
+}
+</code></pre>
+    <p>
+      <code>Scene</code> message is used to synchronize the state of the scene (Network Entities)
+      between peers. <code>Scene</code> message is sent to the <code>Scene</code> room only.
+    </p>
+    <ul>
+      <li><code>data</code> can contain a big chunk of arbitrary data</li>
+      <li>
+        <code>scene_id</code> is used to identify the scene in case multiple ones are connected to
+        the same LiveKit room (e.g. in a custom world/realm)
+      </li>
+    </ul>
+    <h4>
+      <code><a id="data" class="anchor" aria-hidden="true" href="#data"></a>data</code> breakdown:
+    </h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Bit Position</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 - 7</td>
+          <td>
+            <b>Message Type Byte</b>:<br />1 - <code>String</code>, Message is encoded as a
+            <code>UTF8</code> string<br />2 - <code>Binary</code>
+          </td>
+        </tr>
+        <tr>
+          <td>8 - END</td>
+          <td><b>Message Itself</b>: must be transmitted directly to the scene code itself</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2><a id="deadline" class="anchor" aria-hidden="true" href="#deadline"></a>Deadline</h2>
+    <p>Date: Q4 2025</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <ul>
+      <li>
+        The protocol and architecture for the communication services will undergo significant
+        changes with this implementation. This means that users connecting through clients built on
+        the previous version of the protocol will not be able to interact with those using clients
+        on this new version.
+      </li>
+      <li>
+        Voice chat will be routed through the scene room. If one user is on a road and another is on
+        the floor, each in different scenes, they won’t be able to hear each other. This decision
+        was made to give the scene owners the control over the voice chat on their scenes.
+      </li>
+      <li>
+        Duplicated messages, such as positions, profiles, and text chats, may be transmitted across
+        both island and scene rooms. This can lead to inefficient data transfer; however, it can be
+        optimized on the client side by adjusting the message frequency for each channel based on
+        the number of active connections. This design trade-off was necessary to meet all the
+        criteria and enable visualization and interaction with users both within the scene and near
+        its boundaries.
+      </li>
+      <li>
+        LiveKit rooms will be protected by a Gatekeeper, which will oversee token permissions,
+        empowering scene owners to manage access within their environments effectively. This setup
+        allows Decentraland Cast to connect seamlessly to scene rooms, enabling the sharing of
+        streams and management of speakers.
+      </li>
+      <li>
+        The scene room could become a bottleneck during periods of high user influx. To address this
+        challenge, the system can scale by implementing broadcasting across multiple rooms, which
+        will require design and rigorous testing to ensure effectiveness.
+      </li>
+      <li>
+        The extensibility of this model supports new use cases. The cast application could evolve
+        into a comprehensive show management system, facilitating the orchestration of events.
+        Additionally, a new party-mode could be created through a dedicated channel via the
+        Gatekeeper, enabling communication features within private user groups.
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

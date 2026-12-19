@@ -1,0 +1,26 @@
+2026-10-15T04:45:35Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T04:45:35Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T04:45:35Z [INFO] Crawl scope anchored to authorized scope: claim.renzoprotocol.com
+2026-10-15T04:45:36Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-15T04:45:38Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/assets/services.txt
+2026-10-15T04:45:38Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T04:45:41Z [INFO] Seed https://claim.renzoprotocol.com resolved to https://claim.renzoprotocol.com/
+2026-10-15T04:45:41Z [INFO] Crawl scope (registered domains): claim.renzoprotocol.com
+2026-10-15T04:45:41Z [INFO] Crawling with katana (depth 5)
+2026-10-15T04:45:41Z [INFO] Verbose crawl of: https://claim.renzoprotocol.com/
+2026-10-15T04:50:30Z [INFO] Crawler saw 11076 total URLs before asset filtering
+2026-10-15T04:50:31Z [INFO] Crawler discovered 14 candidate assets
+2026-10-15T04:50:31Z [INFO] Classified 26 assets
+2026-10-15T04:50:33Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/reports/assets.json
+2026-10-15T04:50:38Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/reports
+2026-10-15T04:50:48Z [INFO] Discovery round 1: fetched 15 new in-scope asset(s)
+2026-10-15T04:50:53Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/reports
+2026-10-15T04:50:53Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-15T04:50:53Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T04:50:53Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-15T04:50:58Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: claim.renzoprotocol.com)
+2026-10-15T05:27:15Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/reports/fuzz.json
+2026-10-15T05:27:15Z [INFO] Active form stage (fill + trigger JS/XHR; scope: claim.renzoprotocol.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-15T05:27:20Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/claim.renzoprotocol.com/reports (see triage.html)

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Items in Decentraland tooling</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-281" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-281" />
+    <meta property="og:title" content="Items in Decentraland tooling" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-281: Items in Decentraland tooling</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-01-16T00:00:00.000Z">2025-01-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-281"
+              >https://adr.decentraland.org/adr/ADR-281</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/cazala">cazala</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-281-items.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-281-items.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-281-items.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes the Items abstraction in Decentraland tooling, which provides a way to
+      add pre-configured entities with components into scenes through a drag-and-drop interface,
+      without requiring coding knowledge.
+    </p>
+    <h1><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h1>
+    <p>
+      Decentraland provides an Entity Component System (ECS) SDK for building interactive scenes.
+      Items are an abstraction built on top of this ECS system, allowing creators to easily add
+      pre-configured entities with components into their scenes through a drag-and-drop interface,
+      without requiring coding knowledge. When an item is dropped into a scene, it creates one or
+      more entities and applies the appropriate components to them.
+    </p>
+    <h1>
+      <a id="types-of-items" class="anchor" aria-hidden="true" href="#types-of-items"></a>Types of
+      Items
+    </h1>
+    <h2>
+      <a id="static-items" class="anchor" aria-hidden="true" href="#static-items"></a>Static Items
+    </h2>
+    <p>Basic 3D models with no interactive behavior, including but not limited to:</p>
+    <ul>
+      <li>Building elements: windows, doors, beams, decks, fences</li>
+      <li>Furniture: chairs, tables, beds, benches, drawers</li>
+      <li>Nature: trees, plants, mountains, terrain variations</li>
+      <li>Decorative: vases, lamps, statues, cultural items</li>
+      <li>Infrastructure: train tracks, mine carts, street elements</li>
+      <li>Materials: wood, stone, metal, glass variations</li>
+      <li>Props: books, tools, weapons, musical instruments</li>
+    </ul>
+    <h3>
+      <a id="smart-items" class="anchor" aria-hidden="true" href="#smart-items"></a>Smart Items
+    </h3>
+    <p>
+      Interactive items with programmable behaviors, primarily defined through actions and triggers.
+      They can include various types:
+    </p>
+    <ul>
+      <li>Interactive objects (e.g., &quot;Wooden Door&quot; with open/close actions)</li>
+      <li>Media items (e.g., Custom Text, Image, Video items)</li>
+      <li>Game elements (e.g., Health Bar with state management)</li>
+    </ul>
+    <p>Smart items typically include:</p>
+    <ul>
+      <li>Predefined actions (e.g., toggle, play animation)</li>
+      <li>Trigger conditions</li>
+      <li>State management</li>
+      <li>User interaction handling</li>
+    </ul>
+    <h3>
+      <a id="custom-items" class="anchor" aria-hidden="true" href="#custom-items"></a>Custom Items
+    </h3>
+    <p>User-created items that can be either static or interactive, allowing creators to:</p>
+    <ul>
+      <li>Create reusable components from existing entities</li>
+      <li>Share and reuse complex setups</li>
+      <li>Maintain consistency across scenes</li>
+    </ul>
+    <h2>
+      <a id="item-sources" class="anchor" aria-hidden="true" href="#item-sources"></a>Item Sources
+    </h2>
+    <h3>
+      <a
+        id="asset-packs-repository"
+        class="anchor"
+        aria-hidden="true"
+        href="#asset-packs-repository"
+      ></a
+      >Asset Packs Repository
+    </h3>
+    <ul>
+      <li>
+        Central storage for default items and smart items (<a
+          href="https://github.com/decentraland/asset-packs"
+          >asset-packs repository</a
+        >)
+      </li>
+      <li>Organized in themed collections (cyberpunk, fantasy, etc.)</li>
+      <li>Distributed via npm package <code>@dcl/asset-packs</code></li>
+      <li>Accessible through CDN at builder-items.decentraland.org</li>
+    </ul>
+    <p>
+      Custom items can be added to the default asset-packs registry by copying their folder and
+      contents from the custom items folder into the appropriate asset-pack folder in the
+      <a href="https://github.com/decentraland/asset-packs">asset-packs repository</a>.
+    </p>
+    <h3>
+      <a
+        id="custom-items-storage"
+        class="anchor"
+        aria-hidden="true"
+        href="#custom-items-storage"
+      ></a
+      >Custom Items Storage
+    </h3>
+    <p>Custom items are stored locally with the following structure:</p>
+    <pre><code>custom/
+  item-name/
+    data.json      # metadata
+    composite.json # entity data
+    thumbnail.png  # preview image
+    resources/     # associated assets (models, textures, etc.)
+</code></pre>
+    <h2>
+      <a
+        id="technical-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#technical-implementation"
+      ></a
+      >Technical Implementation
+    </h2>
+    <h3><a id="composites" class="anchor" aria-hidden="true" href="#composites"></a>Composites</h3>
+    <p>
+      Items are defined using composites - a versioned collection of components and their values:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Composite</span> {
+  <span class="hljs-attr">version</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-attr">components</span>: <span class="hljs-title class_">Array</span>&lt;{
+    <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+    <span class="hljs-attr">data</span>: {
+      [<span class="hljs-attr">entityId</span>: <span class="hljs-built_in">string</span>]: {
+        <span class="hljs-attr">json</span>: <span class="hljs-built_in">any</span>
+      }
+    }
+  }&gt;
+}
+</code></pre>
+    <h3>
+      <a id="id-mapping-system" class="anchor" aria-hidden="true" href="#id-mapping-system"></a>ID
+      Mapping System
+    </h3>
+    <p>When instantiating items, the system handles entity references through special notation:</p>
+    <ul>
+      <li><code>{self}</code> references the self entity once instantiated in runtime</li>
+      <li>
+        <code>{self:componentName}</code> (e.g., <code>{self:Actions}</code>) references a component
+        in the self entity
+      </li>
+      <li>
+        <code>{entityId:componentName}</code> (e.g., <code>{512:Actions}</code>) references a
+        component on another entity by their composite ID (which differs from runtime ID)
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="resource-path-management"
+        class="anchor"
+        aria-hidden="true"
+        href="#resource-path-management"
+      ></a
+      >Resource Path Management
+    </h3>
+    <ul>
+      <li>Resources are stored with relative paths</li>
+      <li>Uses <code>{assetPath}</code> notation for template paths</li>
+      <li>Automatically maps paths during instantiation</li>
+      <li>Components can have resources in arbitrary properties at any nesting level</li>
+      <li>Requires manual tracking of which properties contain resources</li>
+    </ul>
+    <h3>
+      <a
+        id="custom-item-creation"
+        class="anchor"
+        aria-hidden="true"
+        href="#custom-item-creation"
+      ></a
+      >Custom Item Creation
+    </h3>
+    <p>The process involves:</p>
+    <ol>
+      <li>Selecting existing entities in the scene</li>
+      <li>Creating a composite from the selection</li>
+      <li>Processing and copying all required resources</li>
+      <li>Generating metadata and thumbnails</li>
+      <li>Storing the item in the custom items directory</li>
+    </ol>
+    <h2><a id="usage" class="anchor" aria-hidden="true" href="#usage"></a>Usage</h2>
+    <h3>
+      <a id="library-integration" class="anchor" aria-hidden="true" href="#library-integration"></a
+      >Library Integration
+    </h3>
+    <p>Items are available through a drag-and-drop interface where users can:</p>
+    <ul>
+      <li>Browse available items by category</li>
+      <li>Preview items before placement</li>
+      <li>Drag items directly into the scene</li>
+      <li>Configure smart item properties</li>
+    </ul>
+    <h3>
+      <a id="instantiation" class="anchor" aria-hidden="true" href="#instantiation"></a
+      >Instantiation
+    </h3>
+    <p>When an item is added to a scene:</p>
+    <ol>
+      <li>The composite is loaded</li>
+      <li>New entities are created</li>
+      <li>Components are instantiated with proper references</li>
+      <li>Resources are loaded with correct paths</li>
+      <li>For smart items, behaviors are initialized</li>
+    </ol>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <h3><a id="positive" class="anchor" aria-hidden="true" href="#positive"></a>Positive</h3>
+    <ul>
+      <li>Reusable components improve scene creation efficiency</li>
+      <li>Smart items enable non-technical users to add complex interactions</li>
+      <li>Custom items allow sharing of complex setups</li>
+      <li>Standardized storage format ensures compatibility</li>
+    </ul>
+    <h3><a id="negative" class="anchor" aria-hidden="true" href="#negative"></a>Negative</h3>
+    <ul>
+      <li>
+        Resource management adds significant complexity:
+        <ul>
+          <li>Properties containing resources can be nested at any level</li>
+          <li>No standard way to identify resource properties</li>
+          <li>New SDK components with resource fields require manual tracking</li>
+          <li>Resource copying and path mapping needs careful handling</li>
+        </ul>
+      </li>
+      <li>Multiple item sources require consistent handling</li>
+    </ul>
+    <h1><a id="references" class="anchor" aria-hidden="true" href="#references"></a>References</h1>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/asset-packs"
+          >Decentraland Asset Packs Repository</a
+        >
+      </li>
+      <li>
+        <a href="https://github.com/decentraland/js-sdk-tooling">Decentraland SDK Repository</a>
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

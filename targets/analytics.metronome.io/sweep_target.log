@@ -1,0 +1,74 @@
+2026-10-11T07:49:25Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T07:49:25Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T07:49:25Z [INFO] Crawl scope anchored to authorized scope: analytics.metronome.io
+2026-10-11T07:49:25Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T07:49:27Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/assets/services.txt
+2026-10-11T07:49:27Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T07:49:30Z [INFO] Seed https://analytics.metronome.io resolved to https://analytics.metronome.io/
+2026-10-11T07:49:30Z [INFO] Crawl scope (registered domains): analytics.metronome.io
+2026-10-11T07:49:30Z [INFO] Crawling with katana (depth 5)
+2026-10-11T07:49:30Z [INFO] Verbose crawl of: https://analytics.metronome.io/
+2026-10-11T07:49:53Z [INFO] Crawler saw 27 total URLs before asset filtering
+  crawled: https://analytics.metronome.io/
+  crawled: https://analytics.metronome.io/?C=D;O=A
+  crawled: https://analytics.metronome.io/?C=N;O=D
+  crawled: https://analytics.metronome.io/?C=S;O=A
+  crawled: https://analytics.metronome.io/?C=M;O=A
+  crawled: https://analytics.metronome.io/matomo/
+  crawled: https://analytics.metronome.io/matomo/header.php
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getNonCoreJs&cb=5f2c1c41cd9d560ea8e291f7201596dc
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getCss&cb=6076caba7eca6512ab1bb356bc6ed0a6
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getUmdJs&chunk=1&cb=5f2c1c41cd9d560ea8e291f7201596dc
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getUmdJs&chunk=2&cb=5f2c1c41cd9d560ea8e291f7201596dc
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getUmdJs&chunk=0&cb=5f2c1c41cd9d560ea8e291f7201596dc
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Proxy&action=getCoreJs&cb=5f2c1c41cd9d560ea8e291f7201596dc
+  crawled: https://analytics.metronome.io/matomo/config/config.ini.php
+  crawled: https://analytics.metronome.io/matomo/index.php?module=Overlay&period=
+  crawled: https://analytics.metronome.io/matomo/console
+  crawled: https://analytics.metronome.io/matomo/index.php?module=MultiSites&action=getEvolutionGraph&period=
+  crawled: https://analytics.metronome.io/matomo/index.php?module=LanguagesManager&action=saveLanguage
+  crawled: https://analytics.metronome.io/matomo/index.php?module=CoreHome&action=index&date=
+  crawled: https://analytics.metronome.io/matomo/index.php?module=SitesManager&action=index&showaddsite=1&period=
+  crawled: https://analytics.metronome.io/matomo/index.php?module=TagManager&action=exportContainerVersion&idContainer=
+  crawled: https://analytics.metronome.io/matomo/plugins/Morpheus/stylesheets/simple_structure.css
+  crawled: https://analytics.metronome.io/matomo/index.php?module=CorePluginsAdmin&action=plugins
+  crawled: https://analytics.metronome.io/matomo/index.php?module=CorePluginsAdmin&action=showLicense&pluginName=
+  crawled: https://analytics.metronome.io/matomo/index.php?module=CoreUpdater&action=newVersionAvailable
+  crawled: https://analytics.metronome.io/matomo/index.php?module=CoreAdminHome&format=json&action=uploadCustomLogo
+  crawled: https://analytics.metronome.io/matomo/index.php?module=UsersManager&action=userSecurity
+2026-10-11T07:49:53Z [INFO] Crawler discovered 25 candidate assets
+2026-10-11T07:49:54Z [INFO] Classified 25 assets
+2026-10-11T07:50:06Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T07:50:11Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports
+2026-10-11T07:50:18Z [INFO] Discovery round 1: fetched 3 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T07:50:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports
+2026-10-11T07:50:23Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T07:50:23Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T07:50:23Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T07:50:27Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: analytics.metronome.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io [scope=['analytics.metronome.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 216 finding(s); 18 in-scope path(s); 20000 candidate(s); 20000 request(s); 23 interesting; 81 error(s).
+INFO   directory  3435 candidate(s)
+INFO   file       251 candidate(s)
+INFO   generic    12000 candidate(s)
+INFO   parameter  4314 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports/fuzz.json
+2026-10-11T08:32:19Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports/fuzz.json
+2026-10-11T08:32:19Z [INFO] Active form stage (fill + trigger JS/XHR; scope: analytics.metronome.io)
+{"pages_probed": 2, "forms_found": 2, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "analytics.metronome.io", "top_score": 11}
+2026-10-11T08:32:24Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/analytics.metronome.io/reports (see triage.html)

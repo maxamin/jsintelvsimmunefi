@@ -1,0 +1,26 @@
+2026-10-10T20:04:09Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T20:04:09Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T20:04:09Z [INFO] Crawl scope anchored to authorized scope: alpha-staging.sovryn.app
+2026-10-10T20:04:09Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-10T20:04:12Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/assets/services.txt
+2026-10-10T20:04:12Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T20:04:13Z [INFO] Seed https://alpha-staging.sovryn.app resolved to https://alpha-staging.sovryn.app/
+2026-10-10T20:04:13Z [INFO] Crawl scope (registered domains): alpha-staging.sovryn.app
+2026-10-10T20:04:13Z [INFO] Crawling with katana (depth 5)
+2026-10-10T20:04:13Z [INFO] Verbose crawl of: https://alpha-staging.sovryn.app/
+2026-10-10T20:04:51Z [INFO] Crawler saw 644 total URLs before asset filtering
+2026-10-10T20:04:51Z [INFO] Crawler discovered 4 candidate assets
+2026-10-10T20:04:51Z [INFO] Classified 6 assets
+2026-10-10T20:04:56Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/reports/assets.json
+2026-10-10T20:06:16Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/reports
+2026-10-10T20:06:28Z [INFO] Discovery round 1: fetched 14 new in-scope asset(s)
+2026-10-10T20:07:21Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/reports
+2026-10-10T20:07:21Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-10T20:07:21Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T20:07:21Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-10T20:07:25Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: alpha-staging.sovryn.app)
+2026-10-10T20:56:43Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/reports/fuzz.json
+2026-10-10T20:56:43Z [INFO] Active form stage (fill + trigger JS/XHR; scope: alpha-staging.sovryn.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-10T20:56:47Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/alpha-staging.sovryn.app/reports (see triage.html)

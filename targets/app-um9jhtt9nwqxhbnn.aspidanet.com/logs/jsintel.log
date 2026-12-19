@@ -1,0 +1,24 @@
+2026-10-11T17:57:49Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T17:57:49Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T17:57:49Z [INFO] Crawl scope anchored to authorized scope: app-um9jhtt9nwqxhbnn.aspidanet.com
+2026-10-11T17:57:49Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T17:57:52Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app-um9jhtt9nwqxhbnn.aspidanet.com/assets/services.txt
+2026-10-11T17:57:52Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T17:58:12Z [INFO] Seed https://app-um9jhtt9nwqxhbnn.aspidanet.com resolved to https://app-um9jhtt9nwqxhbnn.aspidanet.com/
+2026-10-11T17:58:12Z [INFO] Crawl scope (registered domains): app-um9jhtt9nwqxhbnn.aspidanet.com
+2026-10-11T17:58:12Z [INFO] Crawling with katana (depth 5)
+2026-10-11T17:58:12Z [INFO] Verbose crawl of: https://app-um9jhtt9nwqxhbnn.aspidanet.com/
+2026-10-11T17:58:32Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-11T17:58:32Z [INFO] Crawler discovered 1 candidate assets
+2026-10-11T17:58:33Z [INFO] Classified 1 assets
+2026-10-11T17:59:38Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app-um9jhtt9nwqxhbnn.aspidanet.com/reports/assets.json
+2026-10-11T17:59:38Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app-um9jhtt9nwqxhbnn.aspidanet.com/reports
+2026-10-11T17:59:38Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T17:59:38Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T17:59:39Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T17:59:44Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app-um9jhtt9nwqxhbnn.aspidanet.com)
+2026-10-11T17:59:45Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app-um9jhtt9nwqxhbnn.aspidanet.com/reports/fuzz.json
+2026-10-11T17:59:45Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app-um9jhtt9nwqxhbnn.aspidanet.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T17:59:47Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app-um9jhtt9nwqxhbnn.aspidanet.com/reports (see triage.html)

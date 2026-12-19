@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Implementation And Analysis Of The Sommelier SIPS-002 Proposal - Governance - Sommelier Finance</title>
+    <meta name="description" content="The Volume team took the initiative to work on the airdrop proposal outlined by the Sommelier community in SIPS-002. Check out the original post for details on the motivation and discussion. In this follow-up post, we wa…">
+    <meta name="generator" content="Discourse 2026.10.0-latest - https://github.com/discourse/discourse version 60cbc8e4e4e52253d3fa2175b7f2431a38cb9487">
+<link rel="icon" type="image/jpeg" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_32x32.jpeg">
+<link rel="apple-touch-icon" type="image/png" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/c9b454ac088d65970a005ddd32a455467a96537c_2_180x180.jpeg">
+<meta name="theme-color" media="all" content="#121214">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402" />
+
+<meta name="discourse-track-view-session-id" content="I7wcKrygpKQtiCPXS4zVYbRO9vke85hn">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://community.sommelier.finance/opensearch.xml" title="Sommelier Finance Search">
+
+    
+    <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/color_definitions_dark_1_1_65aa73123d982b0f0aca2be742316235e9f80674.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="1"/>
+
+<link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/checklist_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-adplugin_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-adplugin"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-cakeday_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-details_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-github_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-lazy-videos_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-local-dates_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-narrative-bot_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-presence_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-solved_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/footnote_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/hosted-site_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/spoiler-alert_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_mobile_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-ai_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/discourse-reactions_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/poll_desktop_36eaa097095107cbe425962102e0bf1032c9030b.css?__ws=community.sommelier.finance" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/common_theme_1_209ccb505fa8f3abbcd0cf35c010e9aa4b3ddab0.css?__ws=community.sommelier.finance" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  <link href="https://yyz2.discourse-cdn.com/flex030/stylesheets/mobile_theme_1_9e05e8586f2cf98ec55d2ee061da947a887db1e7.css?__ws=community.sommelier.finance" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="1" data-theme-name="sommelier"/>
+  
+
+    
+    
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Implementation And Analysis Of The Sommelier SIPS-002 Proposal&#39;" href="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402.rss" />
+    <meta property="og:site_name" content="Sommelier Finance" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/d0939ad09d80806a54e703df1eb645bd9a027a23.png" />
+<meta property="og:image" content="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/381e5341538fb397b72b1e2945689f1d522bcba5.svg" />
+<meta property="og:image:width" content="170" />
+<meta property="og:image:height" content="26" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:url" content="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402" />
+<meta name="twitter:url" content="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402" />
+<meta property="og:title" content="Implementation And Analysis Of The Sommelier SIPS-002 Proposal" />
+<meta name="twitter:title" content="Implementation And Analysis Of The Sommelier SIPS-002 Proposal" />
+<meta property="og:description" content="The Volume team took the initiative to work on the airdrop proposal outlined by the Sommelier community in SIPS-002. Check out the original post for details on the motivation and discussion. In this follow-up post, we wanted to propose an implementation of the airdrop which we made to match the proposal as closely as possible. We seek the community’s feedback on this approach with our analysis below.  Introduction The Volume team took the initiative to work on the airdrop proposal outlined by th..." />
+<meta name="twitter:description" content="The Volume team took the initiative to work on the airdrop proposal outlined by the Sommelier community in SIPS-002. Check out the original post for details on the motivation and discussion. In this follow-up post, we wanted to propose an implementation of the airdrop which we made to match the proposal as closely as possible. We seek the community’s feedback on this approach with our analysis below.  Introduction The Volume team took the initiative to work on the airdrop proposal outlined by th..." />
+<meta property="og:article:section" content="Governance" />
+<meta property="og:article:section:color" content="4C0805" />
+<meta name="twitter:label1" value="Reading time" />
+<meta name="twitter:data1" value="3 mins 🕑" />
+<meta name="twitter:label2" value="Likes" />
+<meta name="twitter:data2" value="3 ❤" />
+<meta property="article:published_time" content="2021-11-24T16:00:50+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402.md">
+    
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">Sommelier Finance</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402">Implementation And Analysis Of The Sommelier SIPS-002 Proposal</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/governance/4" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #4C0805'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Governance</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+      </div>
+
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Implementation And Analysis Of The Sommelier SIPS-002 Proposal'>
+      <link itemprop='url' href='https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402'>
+      <meta itemprop='datePublished' content='2021-11-24T16:00:50Z'>
+      <meta itemprop='keywords' content=''>
+          <meta itemprop='articleSection' content='Governance'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='Sommelier Caymans LTD'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/d0939ad09d80806a54e703df1eb645bd9a027a23.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/IPlayNaked'><span itemprop="name">IPlayNaked</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/IPlayNaked'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://community.sommelier.finance/t/implementation-and-analysis-of-the-sommelier-sips-002-proposal/402">
+
+                <link itemprop="image" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/381e5341538fb397b72b1e2945689f1d522bcba5.svg">
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2021-11-24T16:00:50Z' class='post-time'>
+                    November 24, 2021,  4:00pm
+                  </time>
+                  <meta itemprop='dateModified' content='2025-11-26T19:50:14Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>The Volume team took the initiative to work on the airdrop proposal outlined by the Sommelier community in SIPS-002. Check out the original post for details on the motivation and discussion. In this follow-up post, we wanted to propose an implementation of the airdrop which we made to match the proposal as closely as possible. We seek the community’s feedback on this approach with our analysis below.</p>
+<h1><a name="p-946-introduction-1" class="anchor" href="#p-946-introduction-1" aria-label="Heading link"></a>Introduction</h1>
+<p>The Volume team took the initiative to work on the airdrop proposal outlined by the Sommelier community in <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/272">SIPS-002</a>. Check out the original post for details on the motivation and discussion. In this follow-up post, we wanted to propose an implementation of the airdrop which we made to match the proposal as closely as possible. We seek the community’s feedback on this approach with our analysis below.</p>
+<p>The github repo for reproducing our analysis is <a href="https://github.com/VolumeFi/somm_airdrop" rel="noopener nofollow ugc">VolumeFi/somm_airdrop</a>.</p>
+<p>There are three types of wallet addresses that qualify for the SOMM community reward:</p>
+<ol>
+<li>Sommelier Pairings app wallets that interact with the Pairings vyper contracts</li>
+<li>Uniswap V3 LPs wallets (on specific pools)</li>
+<li>Osmosis LPs wallets (on specific pools)</li>
+</ol>
+<p>At a high level, all three types of wallet addresses receive a reward based on the amount of liquidity and duration (how long they provided that liquidity). Group 1 (Sommelier Pairings app wallets) additionally receive a flat participation reward. The distribution is meant to reward and encourage early Sommelier wallets as well as to encourage LPs on Uniswap V3 and Osmosis to bring their liquidity to Sommelier for the upcoming launch of Cellars on Uniswap v3 and Osmosis.</p>
+<p>Let’s dive into how we’re distributing tokens to the three groups, one-by-one. We’ll start with Sommelier app wallets.</p>
+<h1><a name="p-946-distribution-to-sommelier-pairings-app-wallets-2" class="anchor" href="#p-946-distribution-to-sommelier-pairings-app-wallets-2" aria-label="Heading link"></a>Distribution to Sommelier Pairings App Wallets</h1>
+<h2><a name="p-946-participation-reward-3" class="anchor" href="#p-946-participation-reward-3" aria-label="Heading link"></a>Participation Reward</h2>
+<p>Every Ethereum address that provided liquidity through the Sommelier Pairings app before October 31, 2021 will receive a flat participation reward. As per SIPS-002, this total reward amount is 3,200,000 SOMM. That means each address receives:</p>
+<div align="center">
+<img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/381e5341538fb397b72b1e2945689f1d522bcba5.svg" data-base62-sha1="80rI0xWbvCvGprUI7VRa8sAkysR" height="70" width="457">
+</div>
+<p>Concretely there are 881 Sommelier app wallet addresses that added liquidity through the Sommelier app, meaning each address will receive 3632 SOMM as a participation reward.</p>
+<h2><a name="p-946-position-weighted-reward-4" class="anchor" href="#p-946-position-weighted-reward-4" aria-label="Heading link"></a>Position-weighted Reward</h2>
+<p>Each Sommelier Pairings application wallet that successfully added liquidity receives a reward related to the liquidity amount and duration of their liquidity position. In general, we wanted to avoid rewarding liquidity mercenaries’ wallets - these are addresses that provided large liquidity amounts for a very short period of time. We therefore opted to incentivize LP position duration more than liquidity. The <strong>value of a position (p)</strong> is:</p>
+<div align="center">
+<img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c62962d255dee8bc6f6a6fd8104ac82de47c18ee.svg" data-base62-sha1="sh1cUFP3JNDV3Ob9zDH9P77JJbE" height="30" width="116">
+</div>
+<p>The value of each wallet’s positions will be used to compute the fraction of the total SOMM reward that goes to that wallet.</p>
+<p>The way to think about this value function is that the following two positions are rewarded equally:</p>
+<ol>
+<li>Liquidity L for duration D.</li>
+<li>Liquidity L/4 for duration 2D.</li>
+</ol>
+<p>In other words, a wallet  which provides a quarter of the liquidity for twice as long receives  the same reward.</p>
+<p>A wallet’s total position-weighted value is obtained by computing</p>
+ 
+<div align="center">
+<img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/7f2f6320a2a185771dbc1f1f810ed2382e15dc94.svg" data-base62-sha1="i98afLdthuCdRvwLhYl3CSzlEBS" height="30" width="58">
+</div>
+<p>for each of the wallet’s positions and summing. We then divide that wallet’s value by the total value across all wallets to get the fraction of the total <strong>2,000,000 SOMM</strong> that the wallet receives. The position-weighted reward to wallet i is therefore:</p>
+<div align="center">
+<img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/d798bddcb3b00e82cbdee526ce7d47de1da6c5ac.svg" data-base62-sha1="uLfU1vXvuiiqzHu5lzQ9B7MkeKg" height="95" width="638">
+</div>
+<p>The final token reward to each wallet is the sum of the participation reward and the position-weighted reward.</p>
+<h2><a name="p-946-implementation-details-5" class="anchor" href="#p-946-implementation-details-5" aria-label="Heading link"></a>Implementation Details</h2>
+<p>There were several challenges to computing the metrics described above. Firstly, while wallets entered positions using the Sommelier Pairings application, in most cases they closed their positions directly on Uniswap. To account for this, for every Sommelier application mint that didn’t have a Sommelier application burn, we searched directly on Uniswap for a corresponding burn. For Uniswap V3 mints we selected burns that matched the liquidity. For Uniswap V2 mints we don’t necessarily have a one-to-one correspondence with burns. For V2 we took a conservative approach and attributed all a wallet’s Uniswap V2 burns to their Sommelier app mint. The second challenge is that we can’t directly compare liquidity across pools (and across V2/V3). The solution we decided on is to convert all token values to USD (using the current token price). This allows us to compare between Uniswap V2/V3 and across different pools/pairs.</p>
+<h2><a name="p-946-results-6" class="anchor" href="#p-946-results-6" aria-label="Heading link"></a>Results</h2>
+<p>After aggregating the liquidity size/duration reward and the participation reward, we get the following reward distribution. We have additionally imposed a maximum reward of 50k SOMM to a single address.</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/620ca9556827ef632564c6181d66340e2b6f6c2e.png" data-download-href="/uploads/short-url/dZnUZeyF5Z82dMbasFmiO6Aokvs.png?dl=1" title="Plot SOMM app" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/620ca9556827ef632564c6181d66340e2b6f6c2e_2_690x431.png" alt="Plot SOMM app" data-dominant-color="ECF3F8" width="690" height="431" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/620ca9556827ef632564c6181d66340e2b6f6c2e_2_690x431.png, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/620ca9556827ef632564c6181d66340e2b6f6c2e_2_1035x646.png 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/620ca9556827ef632564c6181d66340e2b6f6c2e_2_1380x862.png 2x"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">Plot SOMM app</span><span class="informations">4800×3000 121 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>For more information on why we did this, see the section “Whale Cap” in the Uniswap V3 distribution discussion below.</p>
+<p>The raw SOMM rewards to each address that provided liquidity using the Sommelier app can be found <a href="https://raw.githubusercontent.com/VolumeFi/somm_airdrop/main/token_rewards/somm_app_rewards.json" rel="noopener nofollow ugc">here</a>.</p>
+<h1><a name="p-946-distribution-to-uniswap-v3-liquidity-providers-7" class="anchor" href="#p-946-distribution-to-uniswap-v3-liquidity-providers-7" aria-label="Heading link"></a>Distribution to Uniswap V3 Liquidity Providers</h1>
+<p>For Uniswap V3 LPs on the pools specified in the SIPS-002 proposal, we followed an approach similar to the Sommelier App wallets. In particular, we use the duration times square-root-liquidity value function.</p>
+<p>For this group we don’t need to convert token values to USD because we aren’t aggregating across pools. Rather, each pool splits a reward of 300,000 SOMM amongst the LPs. Again, for each wallet we compute the sum of the values of each position, and divide by the total value across all wallets.</p>
+<h2><a name="p-946-whale-cap-8" class="anchor" href="#p-946-whale-cap-8" aria-label="Heading link"></a>Whale Cap</h2>
+<p>When we followed the above approach, we found the following reward distribution:</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/1a941ff0ef65ff3d9dbb2a4eb626e264d871ce12.png" data-download-href="/uploads/short-url/3N7LKdxITQ3KJzUy2C4W5RX8hEe.png?dl=1" title="Plot No-Cap" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/1a941ff0ef65ff3d9dbb2a4eb626e264d871ce12_2_690x431.png" alt="Plot No-Cap" data-dominant-color="F0F6F9" width="690" height="431" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/1a941ff0ef65ff3d9dbb2a4eb626e264d871ce12_2_690x431.png, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/1a941ff0ef65ff3d9dbb2a4eb626e264d871ce12_2_1035x646.png 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/1a941ff0ef65ff3d9dbb2a4eb626e264d871ce12_2_1380x862.png 2x"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">Plot No-Cap</span><span class="informations">4800×3000 106 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>Notice there are a handful of outlier liquidity providers who are soaking up a large proportion of the rewards. Given that the majority of the distribution tails at the 40,000 - 50,000 SOMM reward, we felt that any whales above this cut-off would not enjoy a greater marginal utility from the additional token rewards and broder community participation would increase community satisfaction with the distribution. We decided to impose an upper bound cap of 50,000 SOMM for each wallet and redistribute the excess uniformly to all other wallets.</p>
+<h2><a name="p-946-results-9" class="anchor" href="#p-946-results-9" aria-label="Heading link"></a>Results</h2>
+<p>After imposing the whale cap, we get the following distribution with greater distribution for smaller liquidity providers.</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/695dcfb83cfc670f027f61521777fbe7c6e869f6.png" data-download-href="/uploads/short-url/f277IdiahQq9u7tlvEXTWGd8jum.png?dl=1" title="Plot UNI v3" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/695dcfb83cfc670f027f61521777fbe7c6e869f6_2_690x431.png" alt="Plot UNI v3" data-dominant-color="E9F1F7" width="690" height="431" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/695dcfb83cfc670f027f61521777fbe7c6e869f6_2_690x431.png, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/695dcfb83cfc670f027f61521777fbe7c6e869f6_2_1035x646.png 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/695dcfb83cfc670f027f61521777fbe7c6e869f6_2_1380x862.png 2x"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">Plot UNI v3</span><span class="informations">4800×3000 125 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>The raw SOMM rewards to each address that participated in the selected Uniswap V3 pools can be found <a href="https://raw.githubusercontent.com/VolumeFi/somm_airdrop/main/token_rewards/somm_app_rewards.json?token=AF44WVD4E2D2AZHPPC47MQDBURT5Y" rel="noopener nofollow ugc">here</a></p>
+<h1><a name="p-946-distribution-to-osmosis-liquidity-providers-10" class="anchor" href="#p-946-distribution-to-osmosis-liquidity-providers-10" aria-label="Heading link"></a>Distribution to Osmosis Liquidity Providers</h1>
+<p>With the Osmosis liquidity providers, in accordance with the SIPS-002 proposal, we were unable to account for liquidity duration. Instead, we obtained a snapshot of active Osmosis liquidity providers for the pools listed in the SIPS-002 proposal. The reward to each Osmosis LP is the LP’s pool share (fraction of liquidity in the pool) multiplied by the 200,000 SOMM. We additionally imposed the same whale cap described previously of 50,000 SOMM.</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/7fde74803fee48af5cca1e4ca8666349aa93cd98.png" data-download-href="/uploads/short-url/ifbfhMCJBq7Knt78DrPoausxzzq.png?dl=1" title="Plot Osmosis" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/7fde74803fee48af5cca1e4ca8666349aa93cd98_2_690x431.png" alt="Plot Osmosis" data-dominant-color="F1F6FA" width="690" height="431" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/7fde74803fee48af5cca1e4ca8666349aa93cd98_2_690x431.png, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/7fde74803fee48af5cca1e4ca8666349aa93cd98_2_1035x646.png 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/7fde74803fee48af5cca1e4ca8666349aa93cd98_2_1380x862.png 2x"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">Plot Osmosis</span><span class="informations">4800×3000 120 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>The raw SOMM rewards to each osmosis address can be found <a href="https://raw.githubusercontent.com/VolumeFi/somm_airdrop/main/token_rewards/osmosis_pool_rewards.json?token=AF44WVGECHPVV6LBNYEEDILBURTSO" rel="noopener nofollow ugc">here</a>.</p>
+<h1><a name="p-946-conclusion-11" class="anchor" href="#p-946-conclusion-11" aria-label="Heading link"></a>Conclusion</h1>
+<p>The Volume team hopes that its initiative to explore the <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/272">SIPS-002 proposal</a> with a design implementation is an important step to successful decentralization of Sommelier and the launch of the Sommelier DAO. Volume does not hold any SOMM tokens, but our interest is to continue to add value to the Sommelier community and to play a valuable role in helping liquidity and activity find its way to the Sommelier Cellars.</p>
+<p>We invite the community to review our analysis and our data to share their comments. We welcome their feedback and wish to continue to explore continued implementation of the airdrop by the community imposed deadline of December 31, 2021.</p>
+<p>To learn more about Volume, please visit <a href="https://volume.finance" rel="noopener nofollow ugc">https://volume.finance</a></p>
+<p>To participate in the Volume community, please join us on Discord: <a href="https://discord.gg/3rBmQPAwXh" class="inline-onebox" rel="noopener nofollow ugc">Discord</a></p>
+<p>To follow the project on Github, please star the project:</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://github.com/VolumeFi">
+  <header class="source">
+      <img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/bad3e5f9ad67c1ddf145107ce7032ac1d7b22563.svg" class="site-icon" alt="" data-dominant-color="" width="32" height="32">
+
+      <a href="https://github.com/VolumeFi" target="_blank" rel="noopener nofollow ugc">GitHub</a>
+  </header>
+
+  <article class="onebox-body">
+    <img width="280" height="280" src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/af15aed9689eb5a019e3106da917b53236935b58.png" class="thumbnail onebox-avatar" alt="" data-dominant-color="0035C3">
+
+<h3><a href="https://github.com/VolumeFi" target="_blank" rel="noopener nofollow ugc">Volume Finance</a></h3>
+
+  <p>Volume Finance Software for Decentralized Exchanges - Volume Finance</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<h2><a name="p-946-about-volume-12" class="anchor" href="#p-946-about-volume-12" aria-label="Heading link"></a>About Volume</h2>
+<p>Volume delivers software tools and user experiences that increase protocol token utility and community engagement, measured by protocol transaction volume growth. Volume was founded in 2021 and works with community efforts to increase participation in protocols such as Curve, Uniswap, Sommelier, and many others.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="3" />
+                <span class='post-likes'>3 Likes</span>
+              </div>
+
+                <div class='crawler-linkback-list'>
+                    <div>
+                      <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/272/63">[SIPS-002] A Proposal for a Sommelier Token Airdrop of SOMM to Select Liquidity Providers</a>
+                    </div>
+                    <div>
+                      <a href="https://community.sommelier.finance/t/sips-003-move-community-pool-funds-in-preparation-of-somm-token-airdrop/499">[SIPS-003] - Move Community Pool Funds in Preparation of SOMM Token Airdrop</a>
+                    </div>
+                </div>
+
+            
+
+
+          </div>
+          <div id='post_2' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/SpartakBGN'><span itemprop="name">SpartakBGN</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/SpartakBGN'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2021-11-24T19:34:54Z' class='post-time'>
+                    November 24, 2021,  7:34pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-24T19:34:54Z'>
+              <span itemprop="position">2</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Thanks for great job done!</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_3' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/SpartakBGN'><span itemprop="name">SpartakBGN</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/SpartakBGN'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2021-11-24T19:38:21Z' class='post-time'>
+                    November 24, 2021,  7:38pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-24T19:38:21Z'>
+              <span itemprop="position">3</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <aside class="quote no-group" data-username="IPlayNaked" data-post="1" data-topic="402">
+<div class="title">
+<div class="quote-controls"></div>
+<img loading="lazy" alt="" width="24" height="24" src="https://yyz2.discourse-cdn.com/flex030/user_avatar/community.sommelier.finance/iplaynaked/48/79_2.png" class="avatar"> IPlayNaked:</div>
+<blockquote>
+<p>The raw SOMM rewards to each address that provided liquidity using the Sommelier app can be found here</p>
+</blockquote>
+</aside>
+<p>I think “here” you forgot to add link, it is for Position-weighted Reward</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_4' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/eminsblock'><span itemprop="name">eminsblock</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/eminsblock'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2021-11-24T20:39:53Z' class='post-time'>
+                    November 24, 2021,  8:39pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-24T20:39:53Z'>
+              <span itemprop="position">4</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Thanks Volume team for putting so much effort to come up with this calculation. I think it is a fair calculation that has covered most of edge cases (large whale caps and etc.).</p>
+<p>Are there plans on actual distribution itself as well? Has the SOMM team decided if it should be based on claim basis, where if wallet doesn’t claim the rewards for lets say 6 months then they loose the chance to get it?</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_5' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/IPlayNaked'><span itemprop="name">IPlayNaked</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/IPlayNaked'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2021-11-24T20:47:43Z' class='post-time'>
+                    November 24, 2021,  8:47pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-24T20:47:43Z'>
+              <span itemprop="position">5</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>Thanks. I just added that link.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+          <div id='post_6' itemprop="comment" itemscope="itemscope" itemtype="http://schema.org/Comment" class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://community.sommelier.finance/u/delucci'><span itemprop="name">delucci</span></a>
+                  <meta itemprop='url' content='https://community.sommelier.finance/u/delucci'>
+                
+              </span>
+
+
+
+              <span class="crawler-post-infos">
+                  <time itemprop="datePublished" datetime='2021-11-27T22:46:24Z' class='post-time'>
+                    November 27, 2021, 10:46pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-27T22:46:24Z'>
+              <span itemprop="position">6</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <p>overall, i like this proposal. i think we should consider taking a page out of the dydx playbook and make all those receiving tokens via the uniswap/osmosis buckets have to provide liquidity via sommelier once in order to actually claim the airdrop. use it to incentivize getting people to use the protocol seems like a nice carrot to dangle</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-272">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/272' class='title raw-link raw-topic-link'>[SIPS-002] A Proposal for a Sommelier Token Airdrop of SOMM to Select Liquidity Providers</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>58</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>30775</span>
+            </td>
+            <td>
+              August 9, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-876">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-008-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-early-sommelier-pairings-app-users/876' class='title raw-link raw-topic-link'>[SIPS-008] A Proposal for a Sommelier Token Airdrop of SOMM to Early Sommelier Pairings App Users</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>34</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>2587</span>
+            </td>
+            <td>
+              August 16, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-834">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/retrospective-airdrop-for-sommelier-early-users/834' class='title raw-link raw-topic-link'>Retrospective airdrop for Sommelier early users</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>29</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>1688</span>
+            </td>
+            <td>
+              August 16, 2022
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-393">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sommelier-announcement-11-22-2021-weekly-protocol-update-3-somm-airdrop-update/393' class='title raw-link raw-topic-link'>SOMMELIER ANNOUNCEMENT 11/22/2021: Weekly Protocol Update #3 &amp; SOMM Airdrop Update</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/8' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BC5449'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>983</span>
+            </td>
+            <td>
+              November 22, 2021
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-499">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://community.sommelier.finance/t/sips-003-move-community-pool-funds-in-preparation-of-somm-token-airdrop/499' class='title raw-link raw-topic-link'>[SIPS-003] - Move Community Pool Funds in Preparation of SOMM Token Airdrop</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/governance/4' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #4C0805'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Governance</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>8</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>1917</span>
+            </td>
+            <td>
+              January 22, 2022
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+  <div class="wrap">
+    <div class="flexbox">
+    <div class="footer_container"><p style="text-align:left;width:100%;">© 2023 Sommelier<span style="float:right;"><a href="https://sommelier.finance/blog/">Blog</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://t.me/getsomm">Telegram</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://discord.gg/ZcAYgSBxvY">Discord</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://twitter.com/sommfinance">Twitter</a></span></p></div>
+    <p><br><br><br>
+      This website does not constitute an offer to sell or a solicitation of interest to purchase any securities in any country or jurisdiction in which such offer or solicitation is not permitted by law. Nothing on this website is meant to be construed as investment advice and we do not provide investment advisory services, nor are we regulated or permitted to do so. This website is provided for convenience only. Sommelier does not manage any portfolios. You must make an independent judgment as to whether to add liquidity to portfolios.<br>
+<br>
+Users of the Sommelier website should familiarize themselves with smart contracts to further consider the risks associated with smart contracts before adding liquidity to any portfolios.<br>
+<br>
+Note that the website may change, and we are under no obligation to update or advise as to these changes. There is no guarantee that the Sommelier Mainnet, including any software, products or token use cases mentioned on the website, will be built, or offered by Sommelier. In particular, actual results and developments may be materially different from any forecast, opinion or expectation expressed in this website, or documents contained in it, and the past performance of any portfolio must not be relied on as a guide to its future performance.<br>
+<br>
+To the extent permitted by law, the company and its directors, officers, employees, agents exclude all liability for any loss or damage arising from the use of, or reliance on, the material contained on this website whether or not caused by a negligent act or omission. The release, publication or distribution of this website and any materials herein may be restricted in some jurisdiction and therefore you must inform yourself of and observe any such restrictions.<br>
+</p>
+    </div>
+  </div>
+    
+  </body>
+  
+</html>

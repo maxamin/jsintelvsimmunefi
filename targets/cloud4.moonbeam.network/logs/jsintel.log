@@ -1,0 +1,24 @@
+2026-10-15T22:13:55Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T22:13:55Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T22:13:55Z [INFO] Crawl scope anchored to authorized scope: cloud4.moonbeam.network
+2026-10-15T22:13:56Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-15T22:13:58Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/cloud4.moonbeam.network/assets/services.txt
+2026-10-15T22:13:58Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T22:14:04Z [INFO] Seed https://cloud4.moonbeam.network resolved to https://cloud4.moonbeam.network/
+2026-10-15T22:14:04Z [INFO] Crawl scope (registered domains): cloud4.moonbeam.network
+2026-10-15T22:14:04Z [INFO] Crawling with katana (depth 5)
+2026-10-15T22:14:04Z [INFO] Verbose crawl of: https://cloud4.moonbeam.network/
+2026-10-15T22:14:18Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-15T22:14:18Z [INFO] Crawler discovered 1 candidate assets
+2026-10-15T22:14:19Z [INFO] Classified 1 assets
+2026-10-15T22:14:28Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/cloud4.moonbeam.network/reports/assets.json
+2026-10-15T22:14:30Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/cloud4.moonbeam.network/reports
+2026-10-15T22:14:30Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-15T22:14:30Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T22:14:32Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-15T22:14:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: cloud4.moonbeam.network)
+2026-10-15T22:14:37Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/cloud4.moonbeam.network/reports/fuzz.json
+2026-10-15T22:14:37Z [INFO] Active form stage (fill + trigger JS/XHR; scope: cloud4.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-15T22:14:39Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/cloud4.moonbeam.network/reports (see triage.html)

@@ -1,0 +1,1617 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>rewards - pSTAKE</title>
+	<atom:link href="https://blog.pstake.finance/tag/rewards/feed/" rel="self" type="application/rss+xml" />
+	<link>https://blog.pstake.finance</link>
+	<description>Unlocking Liquidity for Staked Assets</description>
+	<lastBuildDate>Tue, 23 Jul 2024 09:22:07 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+
+<image>
+	<url>https://blog.pstake.finance/wp-content/uploads/2024/06/cropped-512-x-512-light-32x32.png</url>
+	<title>rewards - pSTAKE</title>
+	<link>https://blog.pstake.finance</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>stkETH Public Testnet Launch: User Guide</title>
+		<link>https://blog.pstake.finance/2022/04/22/stketh-public-testnet-launch-user-guide/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Fri, 22 Apr 2022 15:20:28 +0000</pubDate>
+				<category><![CDATA[Product]]></category>
+		<category><![CDATA[Staked ETH]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[ETH]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[PoS]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2797</guid>
+
+					<description><![CDATA[<p>pSTAKE's implementation of Ethereum 2.0 liquid staking, stkETH, is now live on testnet. We welcome community members to begin stress-testing the application prior to our mainnet launch.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/04/22/stketh-public-testnet-launch-user-guide/">stkETH Public Testnet Launch: User Guide</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p>The pSTAKE team is excited to announce that we’ve launched the testnet version of the stkETH implementation on Ethereum 2.0. Our end goal of deploying this integration is to allow ETH holders to stake their assets in return for stkETH, the underlying representative token of ETH, as a liquid-staked asset.&nbsp;</p>
+
+
+
+<p>As a result, this will expand the pSTAKE liquid staking ecosystem and open avenues for the ETH community to benefit from earning additional rewards through staked native tokens.</p>
+
+
+
+<p>Today, we’ll be providing potential participants and community members with an overview of how the testnet implementation will work and how users can support this initiative by stress-testing the underlying application before the mainnet launch.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/73avrmibci_dqHj2CCH7rn--KZsqfaIabvnT0KTQUnaHeJck8aBqn-Wlt3u0iBFWhoiWL3HFJcPmhJyVFNozO4HH4sOX78Nz2MDBCHvj0l-CVziOex4fhVnurMJrv2H9hev51fo4" alt=""/></figure>
+
+
+
+<h2 id="user-test-cases" class="wp-block-heading">User Test Cases</h2>
+
+
+
+<p>Below are the two different test cases for users testing pSTAKE’s stkETH implementation on the testnet.</p>
+
+
+
+<ul class="wp-block-list"><li>Users are required to stake ETH<ul><li>Fewer than 32 ETH</li><li>More than 32 ETH and less than 5% of the total staking pool</li><li>More than 32 ETH and greater than 5% of the total staking pool</li></ul></li></ul>
+
+
+
+<ul class="wp-block-list"><li>LPs (liquidity providers) need to deposit liquidity to the PSTAKE/stkETH Uniswap pool.</li></ul>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/73avrmibci_dqHj2CCH7rn--KZsqfaIabvnT0KTQUnaHeJck8aBqn-Wlt3u0iBFWhoiWL3HFJcPmhJyVFNozO4HH4sOX78Nz2MDBCHvj0l-CVziOex4fhVnurMJrv2H9hev51fo4" alt=""/></figure>
+
+
+
+<h2 id="minting-stketh-user-case-scenarios" class="wp-block-heading">Minting stkETH: User Case Scenarios</h2>
+
+
+
+<h3 id="how-stketh-minting-works" class="wp-block-heading">How stkETH Minting Works:</h3>
+
+
+
+<ul class="wp-block-list"><li>The pSTAKE protocol checks the amount of ETH staked by the user:<ul><li><strong>Case 1a:</strong> If a user stakes fewer than 32ETH, their stkETH tokens are minted by the pSTAKE protocol and provided instantaneously.</li><li><strong>Case 1b: </strong>If a user stakes 32 ETH or more, but less than 5% of the ETH present in the staking pool, their stkETH tokens are minted by the pSTAKE protocol and provided instantaneously.</li><li><strong>Case 1c:</strong> If a user stakes 32 ETH or more, and greater than 5% of the ETH within the staking pool, the pSTAKE protocol waits until the new validators have been activated (typically around 24-48 hours). After activation, the user can claim their stkETH by submitting a claim transaction on the pSTAKE app.</li></ul></li></ul>
+
+
+
+<h3 id="case-1a-1b" class="wp-block-heading">Case 1a/1b</h3>
+
+
+
+<p><em>Fewer than 32 ETH </em><strong><em><span style="text-decoration: underline" class="underline">or</span></em></strong><em> more than 32 ETH but less than 5% of the total pSTAKE stake pool.&nbsp;</em></p>
+
+
+
+<ol class="wp-block-list"><li>Start by navigating to the <a href="http://testnet.eth.pstake.finance/">pSTAKE testnet app</a>.</li><li>Connect your MetaMask wallet and select <strong>Goerli </strong>as your network.</li><li>If you don’t have ETH tokens on the Goerli network, you can get some via the <a href="https://goerli-faucet.pk910.de/">Goerli PoW Faucet</a>.</li><li>Click the <strong>Stake</strong> button to stake your ETH.</li><li>Once the transaction is confirmed, you will receive stkETH in your wallet.</li><li>To view your balance in MetaMask:<ul><li>Open the <strong>Assets </strong>section of MetaMask and click on <strong>Import Tokens</strong></li><li>Paste the stkETH token address <strong><em>0x20cD69d52164e2707A90C1C5fA7f95e8943ae72F</em></strong><strong> </strong>in the <strong>Token Contract Address</strong> field and click <strong>Add Custom Token</strong></li></ul></li></ol>
+
+
+
+<h3 id="case-1c" class="wp-block-heading">Case 1c</h3>
+
+
+
+<p><em>More than 32 ETH and greater than 5% of the total pSTAKE stake pool.</em></p>
+
+
+
+<ol class="wp-block-list"><li>Go to the <a href="http://testnet.eth.pstake.finance/">pSTAKE testnet app</a>.</li><li>Connect your MetaMask wallet and select Goerli as your network.</li><li>If you don’t have Goerli ETH, you can get some via the <a href="https://goerli-faucet.pk910.de/">Goerli PoW Faucet</a>.</li><li>Click the <strong>Stake</strong> button to stake your ETH.</li><li>Wait 24 to 48 hours. Your tokens will be locked as stkETH won’t be minted until a new validator is active.&nbsp;</li><li>Once the validator is active, the <strong>Redeem</strong> button will be activated</li><li>Press the button and sign the transaction in your MetaMask wallet to claim your minted tokens.</li></ol>
+
+
+
+<h3 id="case-2a" class="wp-block-heading">Case 2a</h3>
+
+
+
+<p><em>Provide liquidity to the PSTAKE/stkETH pool on Uniswap V3.</em></p>
+
+
+
+<ol class="wp-block-list"><li>After following the above steps to mint stkETH, you will automatically be sent some testnet $PSTAKE tokens to your wallet within one hour.</li><li>Once received, follow <a href="https://app.uniswap.org/#/add/0x9225AeE0523A202c09A76D987F9D57C43Afd12B7/0x20cD69d52164e2707A90C1C5fA7f95e8943ae72F?chain=goerli">this link</a> to open Uniswap V3 to provide liquidity.<ol><li>Make sure your MetaMask is connected to the Goerli test network.</li></ol></li><li>Confirm the token addresses are correct (testnet):<br><strong>stkETH: </strong>0x20cD69d52164e2707A90C1C5fA7f95e8943ae72F<br><strong>PSTAKE:</strong> 0x9225AeE0523A202c09A76D987F9D57C43Afd12B7</li><li>Select the 0.3% fee tier and click the &#8216;full range&#8217; button at the bottom left or manually adjust price data, then follow the instructions to provide liquidity.</li></ol>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/73avrmibci_dqHj2CCH7rn--KZsqfaIabvnT0KTQUnaHeJck8aBqn-Wlt3u0iBFWhoiWL3HFJcPmhJyVFNozO4HH4sOX78Nz2MDBCHvj0l-CVziOex4fhVnurMJrv2H9hev51fo4" alt=""/></figure>
+
+
+
+<h2 id="join-us" class="wp-block-heading">Join Us</h2>
+
+
+
+<p>We invite users to participate in exploring and testing pSTAKE’s stkETH implementation on the public testnet to provide valuable feedback on bugs and issues before we go live. This is where our dedicated community plays a crucial role in contributing to key developments aimed at boosting the technology powering our liquid staking protocol.</p>
+
+
+
+<p>Users are highly encouraged to note any issues, feedback, or support requests directly within the <strong>#stketh_discussion</strong> channel of our <a href="https://discord.com/invite/qXRmTTGcYD">Discord server</a> (under ‘PSTAKE’).</p>
+
+
+
+<p>Join us today at <a href="http://testnet.eth.pstake.finance/">http://testnet.eth.pstake.finance</a> to get started.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/73avrmibci_dqHj2CCH7rn--KZsqfaIabvnT0KTQUnaHeJck8aBqn-Wlt3u0iBFWhoiWL3HFJcPmhJyVFNozO4HH4sOX78Nz2MDBCHvj0l-CVziOex4fhVnurMJrv2H9hev51fo4" alt=""/></figure>
+
+
+
+<h3 id="about-pstake" class="wp-block-heading">About pSTAKE</h3>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+
+<h3 id="developed-by-persistence" class="wp-block-heading">Developed by Persistence</h3>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> is a Tendermint-based, specialised Layer-1 network powering an ecosystem of DeFi applications focused on unlocking the liquidity of staked assets. Persistence facilitates the issuance and deployment of liquid-staked stkASSETs, allowing users to earn staking rewards while participating in DeFi primitives, such as lending/borrowing and liquidity provisioning on DEXs.</p>
+
+
+
+<p>Persistence aims to offer a seamless staking and DeFi experience for PoS (Proof-of-Stake) users and enable developers to build innovative applications around stkASSETs.</p>
+
+
+
+<p><strong>Join Our Movement</strong><br><a href="https://twitter.com/PersistenceOne">Twitter</a> |<a href="https://www.linkedin.com/company/persistenceone/"> LinkedIn</a> |<a href="https://t.me/PersistenceOne"> Telegram</a> |<a href="https://bit.ly/2JihxUq"> YouTube</a> |<a href="https://www.reddit.com/r/PersistenceOne/"> Reddit</a> | hello@persistence.one</p><p>The post <a href="https://blog.pstake.finance/2022/04/22/stketh-public-testnet-launch-user-guide/">stkETH Public Testnet Launch: User Guide</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>pSTAKE: Terra DeFi Deep Dive</title>
+		<link>https://blog.pstake.finance/2022/04/21/pstake-terra-defi-deep-dive/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Thu, 21 Apr 2022 14:21:25 +0000</pubDate>
+				<category><![CDATA[Archive]]></category>
+		<category><![CDATA[Anchor]]></category>
+		<category><![CDATA[ATOM]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[PoS]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2789</guid>
+
+					<description><![CDATA[<p>Liquid-staked $ATOM lets you further explore DeFi in the Terra ecosystem and beyond. We’ve highlighted key strategies to help maximize the utility for both $stkATOM and $bATOM.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/04/21/pstake-terra-defi-deep-dive/">pSTAKE: Terra DeFi Deep Dive</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p>pSTAKE’s liquid-staked assets allow users to leverage their native tokens to participate in additional DeFi opportunities across its ecosystem. pSTAKE already supports the native $ATOM token on our platform, and holders can now benefit more broadly from the effects of $ATOM liquid staking.</p>
+
+
+
+<p>The entire process begins by staking $ATOM through pSTAKE to mint stkATOM &#8211; from there, the opportunities are endless. Users can leverage their stkATOM to earn rewards or convert them into $bATOM (the representative token of $ATOM on the Terra blockchain), via the Wormhole bridge to continue exploring DeFi strategies.</p>
+
+
+
+<p>In this article, we’re covering all of the available DeFi opportunities for $ATOM holders within the pSTAKE and Terra ecosystems so you can explore all possible options to earn and thrive.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/UiSGIeoJmcI1EW0CBUah5BYZm7kBZosQt-68tzaVVXb2gt9PlFUcwc2V6hY4ylvEKxPU2YdEIOnOqmIZkrJNMwfWr7PIoDk-uBT1TgPphVZqh-nEQCa8WZznqWYnUB-YcB9c_QjT" alt=""/></figure>
+
+
+
+<h2 id="stkatom-defi-strategies" class="wp-block-heading">stkATOM DeFi Strategies</h2>
+
+
+
+<h3 id="pstake" class="wp-block-heading">pSTAKE</h3>
+
+
+
+<p><a href="https://pstake.finance">pSTAKE</a> users can stake their $ATOM tokens on our platform and receive stkATOM in return &#8211; for those who are unfamiliar, stkATOM is the liquid representative token of staked $ATOM only available via pSTAKE.&nbsp;</p>
+
+
+
+<p>Once successfully converted, you can use your stkATOM tokens to pursue other yield-generating opportunities in DeFi. Simply holding stkATOM allows you to earn 12% staking rewards on your native $ATOM.</p>
+
+
+
+<p><em>*Please note that stkATOM staking rewards only add to your $ATOM balance &#8211; your staked stkATOM balance will remain the same.</em></p>
+
+
+
+<h3 id="sushiswap" class="wp-block-heading">SushiSwap</h3>
+
+
+
+<p>Outside of the pSTAKE platform, users can leverage their tokens by depositing them within the <a href="https://app.sushi.com/add/ETH/0x44017598f2AF1bD733F9D87b5017b4E7c1B28DDE">stkATOM/ETH liquidity pool</a> on the SushiSwap DEX (decentralized exchange). In return for providing liquidity, users can earn 12% in staking rewards and 9% in external incentives on stkATOM.</p>
+
+
+
+<p>This is just one example of how stkASSETs can be utilized outside of the pSTAKE ecosystem on the Ethereum network, with much more to come in the pipeline.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/V3J9drrMSyjf9jL77dyEqHFGQXty6EXiI4wyeyEn33RPwFXGIRyQjp8h0yAQSFiMfpfPgo4LkR-Q8mD7VJ0MUMr0GW2YrE90y7BBujVHMX1mu1qsdJtj60HPDXiD9s52F9CXF6kn" alt=""/></figure>
+
+
+
+<h2 id="batom-ust-entering-the-terra-ecosystem" class="wp-block-heading">$bATOM &amp; $UST: Entering the Terra Ecosystem</h2>
+
+
+
+<p>pSTAKE has now successfully expanded $ATOM DeFi onto the Terra blockchain, currently amassing over <a href="https://defillama.com/chain/Terra">$22.19 billion in TVL</a> (Total Value Locked) at the time of writing. This undoubtedly boosts utility for $ATOM holders across the board and allows them to tap into a variety of new opportunities across its dApp (decentralized application) product line.</p>
+
+
+
+<h3 id="batom-integration-anchor-protocol" class="wp-block-heading">$bATOM Integration &amp; Anchor Protocol</h3>
+
+
+
+<p>Just last month, <a href="https://blog.pstake.finance2022/03/23/introducing-batom-staked-atom-on-terra/">$bATOM</a> was integrated on Anchor Protocol to be used as collateral to borrow $UST, Terra’s largest and most popular dollar-pegged stablecoin. This means users can now <a href="https://blog.pstake.finance2022/04/07/minting-collateralizing-batom-user-guide/">convert their stkATOM to $bATOM</a> through pSTAKE, then collateralize $bATOM to receive $UST as a loan on Anchor Protocol.</p>
+
+
+
+<p>This marked a major milestone for pSTAKE and presented the first decentralized use case for borrowing against $ATOM &amp; staked $ATOM. Subsequently, users can deposit their $UST for aUST (essentially a claim on $UST) on Anchor Protocol to earn ~20% yield via staking directly on Anchor Protocol.</p>
+
+
+
+<p>Furthermore, acquiring $UST via $bATOM is the very first stepping stone to diving deeper into the Terra ecosystem in order to fully leverage even more DeFi opportunities that exist on its network.</p>
+
+
+
+<h3 id="anchor-protocol-liquidity-pool" class="wp-block-heading">Anchor Protocol Liquidity Pool</h3>
+
+
+
+<p>In the <a href="https://app.anchorprotocol.com/gov">governance section of the Anchor Protocol app</a>, users can provide liquidity within the $ANC/$UST pool in equal amounts of each token.&nbsp;</p>
+
+
+
+<p>Currently, the APR is just over 30%, providing one of the highest yields available for earning on your $UST, while also giving you exposure to the $ANC native governance token to help contribute to and run the overall protocol network.</p>
+
+
+
+<h3 id="mirror-protocol" class="wp-block-heading">Mirror Protocol</h3>
+
+
+
+<p><a href="https://mirrorprotocol.app/#/trade">Mirror Protocol</a> is a decentralized synthetic assets protocol built on the Terra blockchain where users can trade, borrow, and farm “mAssets,” or the underlying synthetic representations of popular real-world assets, such Apple and Tesla stocks.</p>
+
+
+
+<p>Users can deposit their $UST or aUST as collateral in order to mint or create these mAssets in the form of a loan, providing yet another avenue to acquire additional capital. If, for example, the value of the mAsset increases above the value of your collateral (where the percentage relative to the mAsset can be set by the user and may vary), then the users’ position (collateral) will be liquidated.</p>
+
+
+
+<p>In addition to collateralization, users can participate in short and long farming on Mirror Protocol to provide liquidity in more lucrative ways.&nbsp;</p>
+
+
+
+<p>Long farming is where users can provide liquidity to receive LP (liquidity provider) tokens, which can then be staked to earn rewards in MIR, Mirror’s governance token. To long farm, users need to provide an equivalent amount of liquidity to the pool, denominated in the mAsset and $UST.&nbsp;</p>
+
+
+
+<p>Short farming is where minted mAssets are instantly sold, where any generated profit is locked within the protocol for a 2-week period and used to rebuy the mAssets. The process is generally simpler than long farming, where users use $UST or aUST and select the amount they want to collateralize, collateral ratio, and value of the respective mAsset they want to short (this process can only be executed during regular market hours).</p>
+
+
+
+<p>Once the short position has been created, users can earn rewards in the form of MIR.</p>
+
+
+
+<h3 id="liquidity-providing-on-astroport" class="wp-block-heading">Liquidity Providing on Astroport</h3>
+
+
+
+<p><a href="https://astroport.fi/en">Astroport</a> is a decentralized, permissionless, and open-source DEX protocol built on the Terra blockchain. Liquidity providers participating in pools on the DEX receive Liquidity Provider (LP) tokens and share in the trading fees. Additionally, users can be granted additional $ASTRO (the protocol’s native token), depending on the type of pool.</p>
+
+
+
+<p>The dual liquidity mining feature allows LPs to deposit their tokens in ASTRO Generators, which forward them into third-party staking contracts. As a result, LPs can claim dual governance token rewards (both $ASTRO and tokens coming from other communities. e.g. $ANC, $MIR).</p>
+
+
+
+<p>Liquidity can be provided in a variety of Terra ecosystem tokens, such as $UST, $LUNA, $ANC, and more.</p>
+
+
+
+<h3 id="pylon-protocol" class="wp-block-heading">Pylon Protocol</h3>
+
+
+
+<p>Pylon Protocol is a dApp running on the Terra blockchain made up of a suite of DeFi savings and payments products that builds upon many of the network’s yield-generating products. The protocol ensures ecosystem participants (users and creators) are satisfied through long-term value exchanges through user deposits and paying out consistent, stable yields. $MINE is the native utility and governance token that helps power the underlying network.</p>
+
+
+
+<p>Users can leverage their $UST tokens in various ways to benefit from Pylon’s DeFi offerings. One method is to provide liquidity to its $MINE/$UST pool by depositing an equal amount of both tokens, currently earning rewards of up to 60% APY in $MINE-$UST LP tokens.</p>
+
+
+
+<p>Furthermore, these LP tokens can be staked directly on the Pylon platform in order to earn additional rewards, offering more incentives to contribute to and power the overall network.</p>
+
+
+
+<p>Next is Pylon Gateway, a decentralized project crowdfunding and early-stage token farming launchpad where investors can contribute to projects at their very early stages by providing capital. This is facilitated by $UST holders staking their assets to receive launchpad project tokens as a reward &#8211; the teams of these projects receive revenue in the form of yield derived from the initial deposits of investors.</p>
+
+
+
+<h3 id="mars-protocol" class="wp-block-heading">Mars Protocol</h3>
+
+
+
+<p><a href="https://marsprotocol.io/">Mars Protocol</a> is an autonomous credit protocol built on Terra that allows users to lend, borrow, and earn &#8211; these are made possible via 2 types of borrowing.</p>
+
+
+
+<p>The first is Contract-to-Borrower (C2B), where users can borrow funds in a non-custodial manner by overcollateralizing their assets &#8211; this is a standard practice alongside other protocols on the market. On Mars Protocol, users can deposit their $UST, $LUNA, or $ANC tokens to utilize in order to borrow against the same set of assets, where a maximum of 75% of the deposited collateral can be borrowed.</p>
+
+
+
+<p>The second is Contract-to-Contract borrowing (C2C), which is inherently unique to Mars Protocol &#8211; this is because it allows users to leverage their LP or contract tokens as collateral so the initially deposited collateral is liquid for use in other DeFi areas. As an example, users can take their LP tokens from TerraSwap (that were acquired using borrowing $UST, $LUNA, mAssets, etc.) and use them as collateral on Mars Protocol.</p>
+
+
+
+<p>Additionally, the protocol will be able to allow leveraged LPs to operate by using borrowed funds. This would enable users to participate in yield-farming opportunities by depositing Terra ecosystem assets (i.e. $UST &amp; $LUNA) and, in return, receive $MARS tokens as a reward.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/UiSGIeoJmcI1EW0CBUah5BYZm7kBZosQt-68tzaVVXb2gt9PlFUcwc2V6hY4ylvEKxPU2YdEIOnOqmIZkrJNMwfWr7PIoDk-uBT1TgPphVZqh-nEQCa8WZznqWYnUB-YcB9c_QjT" alt=""/></figure>
+
+
+
+<h2 id="osmosis-liquidity-mining" class="wp-block-heading">Osmosis Liquidity Mining</h2>
+
+
+
+<p>$UST holders have the ability to participate in liquidity mining on the <a href="https://app.osmosis.zone/">Osmosis DEX</a>, a decentralized P2P (peer-to-peer) blockchain where users can engage in DeFi through IBC-enabled assets.</p>
+
+
+
+<p>These opportunities are available within the Osmosis liquidity pools, which allow you to earn high yields on your deposited assets.</p>
+
+
+
+<p>Users can leverage their borrowed $UST from collateralizing their $bATOM and provide liquidity to a variety of pools, including:</p>
+
+
+
+<ul class="wp-block-list"><li>$XPRT/$UST (~200% APR)</li><li>$LUNA/$UST (~40% APR)</li><li>$CMDX/$UST (~25% APR)</li></ul>
+
+
+
+<p>Liquidity mining rewards are denominated in $OSMO, the native governance token on Osmosis.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/UiSGIeoJmcI1EW0CBUah5BYZm7kBZosQt-68tzaVVXb2gt9PlFUcwc2V6hY4ylvEKxPU2YdEIOnOqmIZkrJNMwfWr7PIoDk-uBT1TgPphVZqh-nEQCa8WZznqWYnUB-YcB9c_QjT" alt=""/></figure>
+
+
+
+<h2 id="whats-your-atom-defi-strategy" class="wp-block-heading">What’s your $ATOM DeFi Strategy?</h2>
+
+
+
+<p>With such a wide array of options for $ATOM holders on pSTAKE to choose from, the benefits of liquid staking become far more apparent and enticing. Branching out into the Terra ecosystem demonstrates our commitment to extending our liquid staking solutions into other DeFi realms, providing continuous value-adds for users to make the most out of their stkASSETs.</p>
+
+
+
+<p>This is only the beginning of what we have planned this year and beyond, as we’re continuing to build upon the very foundation that will bring our liquid staking economy to the masses.</p>
+
+
+
+<p>So what’s your $ATOM DeFi strategy? <a href="https://pstake.finance/">Start</a> by converting your $ATOM to stkATOM and dive deeper into the plethora of possibilities in both the pSTAKE and Terra ecosystems.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/UiSGIeoJmcI1EW0CBUah5BYZm7kBZosQt-68tzaVVXb2gt9PlFUcwc2V6hY4ylvEKxPU2YdEIOnOqmIZkrJNMwfWr7PIoDk-uBT1TgPphVZqh-nEQCa8WZznqWYnUB-YcB9c_QjT" alt=""/></figure>
+
+
+
+<h3 id="about-pstake" class="wp-block-heading"><strong>About pSTAKE</strong></h3>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+
+<h3 id="developed-by-persistence" class="wp-block-heading"><strong>Developed by Persistence</strong></h3>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> is a Tendermint-based, specialised Layer-1 network powering an ecosystem of DeFi applications focused on unlocking the liquidity of staked assets. Persistence facilitates the issuance and deployment of liquid-staked stkASSETs, allowing users to earn staking rewards while participating in DeFi primitives, such as lending/borrowing and liquidity provisioning on DEXs.</p>
+
+
+
+<p>Persistence aims to offer a seamless staking and DeFi experience for PoS (Proof-of-Stake) users and enable developers to build innovative applications around stkASSETs.</p>
+
+
+
+<p><strong>Join Our Movement</strong><br><a href="https://twitter.com/PersistenceOne">Twitter</a> |<a href="https://www.linkedin.com/company/persistenceone/"> LinkedIn</a> |<a href="https://t.me/PersistenceOne"> Telegram</a> |<a href="https://bit.ly/2JihxUq"> YouTube</a> |<a href="https://www.reddit.com/r/PersistenceOne/"> Reddit</a> | hello@persistence.one</p><p>The post <a href="https://blog.pstake.finance/2022/04/21/pstake-terra-defi-deep-dive/">pSTAKE: Terra DeFi Deep Dive</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Citadel.one Has Integrated pSTAKE</title>
+		<link>https://blog.pstake.finance/2022/04/15/citadel-one-has-integrated-pstake/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Fri, 15 Apr 2022 17:15:33 +0000</pubDate>
+				<category><![CDATA[Community]]></category>
+		<category><![CDATA[Citadel.one]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[PoS]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2778</guid>
+
+					<description><![CDATA[<p>Citadel.one has released a pSTAKE extension for their staking &#038; DeFi platform. Users can now seamlessly utilize pSTAKE’s liquid staking functionality from directly within the Citadel.one app.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/04/15/citadel-one-has-integrated-pstake/">Citadel.one Has Integrated pSTAKE</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p>Citadel.one has released a pSTAKE extension for their <a href="https://app.citadel.one/">staking &amp; DeFi platform</a>. Users can now seamlessly utilize <a href="https://pstake.finance/">pSTAKE</a>’s liquid staking functionality from directly within the Citadel.one app.</p>
+
+
+
+<p>pSTAKE has joined the likes of Osmosis, Uniswap and PancakeSwap as the next DeFi/PoS extension on the Citadel.one platform. This integration broadens the accessibility of pSTAKE and provides a direct onramp for Citadel.one’s community of 60,000+ users.</p>
+
+
+
+<p>Liquid staking is now more accessible than ever.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/DZ5Efy_NLTh42cLkig048Iw6LN0e24_XELzMXVQxh8p5KF0PhthNEr9E8ICnXUjernqHqcoKXZV4RRECchb2FEaRnvWSUGKgJG_wko6KEDY_MeXxC-IJdCTt_nlXr3ibXMUaqWku" alt=""/></figure>
+
+
+
+<h2 id="what-is-citadel-one" class="wp-block-heading">What is Citadel.one?</h2>
+
+
+
+<p><a href="https://citadel.one/">Citadel.one</a> is a comprehensive staking &amp; DeFi platform for the management and storage of crypto assets, offering users a unified UX across multiple networks. Users can create public addresses for all supported networks with one seed phrase, connect their Ledger or Trezor device, or import an address generated by another wallet.</p>
+
+
+
+<p>One of the primary functions of the Citadel.one platform is participation in PoS consensus — users can stake and delegate their assets, claim rewards, and follow the latest network proposals in the voting tab.</p>
+
+
+
+<p>Citadel.one also offers a range of extensions to allow their users to utilize DeFi and PoS services from directly within the app. pSTAKE is the latest addition to their integrations.&nbsp;</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/DZ5Efy_NLTh42cLkig048Iw6LN0e24_XELzMXVQxh8p5KF0PhthNEr9E8ICnXUjernqHqcoKXZV4RRECchb2FEaRnvWSUGKgJG_wko6KEDY_MeXxC-IJdCTt_nlXr3ibXMUaqWku" alt=""/></figure>
+
+
+
+<h2 id="how-to-use-pstake-on-citadel-one" class="wp-block-heading">How to Use pSTAKE on Citadel.one</h2>
+
+
+
+<p>Launching and utilizing the pSTAKE extension within Citadel.one is seamless. When logged into your Citadel.one account, simply navigate to the <a href="https://app.citadel.one/extensions">extensions tab</a>, click the pSTAKE extension, and begin utilizing pSTAKE natively within the app.</p>
+
+
+
+<p>Citadel has released a comprehensive guide, covering how to execute the following:&nbsp;</p>
+
+
+
+<ul class="wp-block-list"><li>Launch the pSTAKE extension&nbsp;</li><li>Deposit and stake assets&nbsp;</li><li>Claim staking rewards&nbsp;</li><li>Unstake and withdraw assets&nbsp;</li></ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p><em>Learn how to utilize the pSTAKE extension and more about the features available with Citadel’s dedicated guide here: </em><a href="https://t.co/GWMNQ7C928"><em>http://link.medium.com/HGoeobrk8ob</em></a></p></blockquote>
+
+
+
+<p>If you have any further questions, feel free to drop a message in the <a href="https://t.me/citadelofficial">Citadel.one Telegram group</a> or reach out to the team at support@citadel.one.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/DZ5Efy_NLTh42cLkig048Iw6LN0e24_XELzMXVQxh8p5KF0PhthNEr9E8ICnXUjernqHqcoKXZV4RRECchb2FEaRnvWSUGKgJG_wko6KEDY_MeXxC-IJdCTt_nlXr3ibXMUaqWku" alt=""/></figure>
+
+
+
+<h3 id="about-pstake" class="wp-block-heading">About pSTAKE</h3>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+
+<p><a href="https://pstake.finance/">Website</a> | <a href="https://twitter.com/pStakeFinance">Twitter</a> | <a href="https://t.me/pstakefinancechat">Telegram</a> | <a href="https://discord.com/invite/SaBKpjbnhH">Discord</a> | <a href="https://blog.pstake.finance">Blog</a> | <a href="https://www.youtube.com/channel/UC5wqI1ZRdkCjWWVOCQdhxLQ">YouTube</a> | <a href="https://forum.pstake.finance/">Forum</a></p><p>The post <a href="https://blog.pstake.finance/2022/04/15/citadel-one-has-integrated-pstake/">Citadel.one Has Integrated pSTAKE</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Ethereum 2.0: Fueling the PoS Ecosystem</title>
+		<link>https://blog.pstake.finance/2022/04/13/ethereum-2-0-fueling-the-proof-of-stake-ecosystem/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Wed, 13 Apr 2022 15:02:32 +0000</pubDate>
+				<category><![CDATA[Product]]></category>
+		<category><![CDATA[Staked ETH]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[ETH]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[PoS]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<category><![CDATA[stkETH]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2765</guid>
+
+					<description><![CDATA[<p>With pSTAKE's launch of liquid staking for $ETH next in the pipeline, let's explore how Ethereum 2.0 is poised to fuel the advancement of the PoS ecosystem.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/04/13/ethereum-2-0-fueling-the-proof-of-stake-ecosystem/">Ethereum 2.0: Fueling the PoS Ecosystem</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p>By virtue of its massive user base and network, Ethereum has long been a dominant player in the crypto space, particularly in DeFi (Decentralized Finance). It currently sits as the second-largest blockchain network behind Bitcoin with a <a href="https://coinmarketcap.com/currencies/ethereum/">market capitalization of over $370 billion</a> and <a href="https://ycharts.com/indicators/ethereum_daily_active_addresses#:~:text=The%20Ethereum%20Daily%20Active%20Addresses,from%20539591.0%20one%20year%20ago.">472,000+ active users</a> at the time of writing.</p>
+
+
+
+<p><a href="https://blog.ethereum.org/2022/01/24/the-great-eth2-renaming/">A recent announcement from the Ethereum Foundation</a> revealed that the current Ethereum mainnet is set to merge with the beacon chain, which uses a PoS (Proof of Stake) consensus mechanism, as soon as <a href="https://decrypt.co/97709/ethereum-merge-pushed-to-q3-as-final-chapter-of-proof-of-work-looms">Q3 2022</a>. This has been long-awaited by many and would signify a major upgrade to the entire network, initiating the beginning phases of this transition.</p>
+
+
+
+<p>Today, we’ll be providing an overview of what Ethereum 2.0 is, the key mechanics behind this upgrade, and the ultimate impact it’s expected to have on the PoS ecosystem moving forward.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/pfiar1HL6EG2I2mkBX9oLijYai8jDpgG-Rs_Tm2QYY2M10z-04VefhB9lHwoF1LX17mMGvXewNTLsw5iJeTAvNkt022-HxR3be4Vu-wVmqsYSQ0YU6pNfVQAsujBOnm2kxeL1UWd" alt=""/></figure>
+
+
+
+<h2 id="what-is-ethereum-2-0" class="wp-block-heading">What is Ethereum 2.0?</h2>
+
+
+
+<p>Ethereum 2.0 (now officially deemed “<a href="https://ethereum.org/en/upgrades/merge/">The Merge</a>”) has been long-awaited by the community and is years in the making. As a general overview, the network upgrade over time will be the full switch to PoS consensus for Ethereum.</p>
+
+
+
+<p>This is important because it pivots away from PoW mining on the network, which consumes tremendous amounts of energy to confirm and validate transactions; this has been the cause of slower transaction speeds and often incredibly high gas fees. To many, Ethereum has been unusable because of these inefficiencies, especially for retail users who are unable to pay around hundreds of dollars in gas fees alone.</p>
+
+
+
+<p>With the upgrade on the way, the PoS consensus mechanism will allow for validators to use staked ETH to secure the underlying network, therefore enabling a far more secure, scalable, sustainable chain. Throughput across the entire network will substantially increase, as the node that records every transaction will be selected by an algorithm, thereby increasing the possibility of selection if a node owner holds more ETH.&nbsp;</p>
+
+
+
+<p>Given the fact that each node is staking, an attack on the network becomes far more expensive and unattractive to hackers. Moreover, this transition is expected to ignite a tremendous increase in the adoption and usability of Ethereum.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/pfiar1HL6EG2I2mkBX9oLijYai8jDpgG-Rs_Tm2QYY2M10z-04VefhB9lHwoF1LX17mMGvXewNTLsw5iJeTAvNkt022-HxR3be4Vu-wVmqsYSQ0YU6pNfVQAsujBOnm2kxeL1UWd" alt=""/></figure>
+
+
+
+<h2 id="key-implementations-timing" class="wp-block-heading">Key Implementations &amp; Timing</h2>
+
+
+
+<p>Ethereum developers are working on implementing several key features and changes for The Merge, which are poised to fundamentally enhance and improve efficiencies across the board for the entire network.</p>
+
+
+
+<p>Currently, only the Beacon chain is live as the first step in this process, but it and the Ethereum 1.0 (current PoW) chains are both separated. The Beacon chain is connected to the current PoW chain through the Ethereum 2.0 deposit contract, which was deployed by the Ethereum community.&nbsp;</p>
+
+
+
+<p>The full launch of Ethereum 2.0 will be executed in several phases &#8211; users staking ETH today won’t be able to unstake their tokens. Moreover, unstaking (in addition to ETH withdrawals) will go live after an update once the Ethereum 1.0 and 2.0 Beacon chains are merged.</p>
+
+
+
+<p>If a user has less than 32 ETH, they cannot participate in staking directly. Instead, they will need to stake their assets via a staking pool, such as pSTAKE, Rocket Pool, or Lido.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/ke30vXcIpCEl8WL6p5ea-ASxhQs_iK3eFNSY2M5CvJJ9e3C8y-f-Y20cIWk9Fhq3OFHVphak2r0pR3M-sc172T0nx8lKrittfvkoVp9HLhuSs2M8rwBE67R-lRfIyDs9DmwGCAr1" alt=""/></figure>
+
+
+
+<p>Here’s a quick step-by-step look at what’s expected in the pipeline:</p>
+
+
+
+<ol class="wp-block-list"><li><strong>The Merge (Beacon Chain x Mainnet): </strong>The Beacon chain is currently live and is the primary step towards the introduction of PoS on Ethereum, increasing the security of the network and allowing ETH holders to stake their tokens and earn rewards while participating in the network consensus. At the moment, the Beacon chain is separate from the current Ethereum mainnet &#8211; however, a “merge” is <a href="https://decrypt.co/97709/ethereum-merge-pushed-to-q3-as-final-chapter-of-proof-of-work-looms">expected in Q3 2022</a> where both chains will connect to the PoS system controlled by the Beacon chain.</li><li><strong>Sharding: </strong>Sharding is a technique that aims to improve Ethereum’s efficiency. By implementing shard chains, Ethereum 2.0 will split data verification tasks amongst various nodes &#8211; each node will be responsible for verifying each data set received. This will allow for the parallel processing of transactions, which will significantly reduce latency and improve the network’s capacity, while also expected to significantly reduce gas fees. Moreover, anyone can run a node given the fact that validators only need to store and run data for the specific shard they’re validating, increasing speeds and reducing the amount of hardware needed. This helps increase network participation while also providing more options to run a node through non-advanced personal devices. Sharding is expected to be released sometime in 2023.&nbsp;</li><li><strong>eWASM Replacing EVM: </strong>The EVM (Ethereum Virtual Machine) is a software platform where developers can create their own network dApps &#8211; however, it’s known to be a rather complex system to utilize. Ethereum 2.0 is expected to implement eWASM, a web assembly language system, sometime in 2023. This will allow its developers to execute Ethereum’s application code directly in their web browsers and select between various coding languages. As a result, this will simplify the entire process, as developers won’t be limited to a strict Ethereum-only language.</li></ol>
+
+
+
+<p>As the withdrawals after making a validator are disabled, many liquid staking solutions are coming into the market to increase the stability of Ethereum 2.0’s Beacon solution while providing stakers with liquidity via staked assets.</p>
+
+
+
+<p>Based on the Ethereum Foundation’s current timelines, the Ethereum 2.0 upgrade is progressing and set to make shock waves across the blockchain space.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/pfiar1HL6EG2I2mkBX9oLijYai8jDpgG-Rs_Tm2QYY2M10z-04VefhB9lHwoF1LX17mMGvXewNTLsw5iJeTAvNkt022-HxR3be4Vu-wVmqsYSQ0YU6pNfVQAsujBOnm2kxeL1UWd" alt=""/></figure>
+
+
+
+<h2 id="a-profound-impact-on-liquid-staking" class="wp-block-heading">A Profound Impact on Liquid Staking</h2>
+
+
+
+<p>The launch of Ethereum 2.0 has the potential to dramatically increase demand for liquid staking across the board. Existing crypto and DeFi users will be attracted to engaging and interacting with liquid staking protocols, given the fact that Ethereum will have higher efficiency and throughput, including gas fees that are expected to be drastically lower.</p>
+
+
+
+<p>As a whole, liquid staking and layer-2 protocols on Ethereum are expected to flourish, with a wave of new and existing investors pouring in to capitalize on DeFi opportunities allowing them to maximize the use case for their liquid-staked assets. As previously noted, Ethereum’s total market capitalization currently exceeds <a href="https://coinmarketcap.com/currencies/ethereum/">$386 billion</a>, meaning a colossal amount of capital that will soon be available for liquid staking.</p>
+
+
+
+<p>In many ways, the current version of Ethereum has significantly deterred investors given its inefficiencies, which have rippled across all protocols and dApps (decentralized applications) built on the network. Ethereum 2.0 is breaking the shackles and opening new avenues of opportunity for everyone in the blockchain space.</p>
+
+
+
+<p>This, in turn, signifies promise for <a href="https://pstake.finance/">pSTAKE</a>’s liquid staking ecosystem and other related protocols built on or connected to the Ethereum network. pSTAKE will soon be <a href="https://blog.pstake.finance2022/06/08/stketh-user-guide-eth-liquid-staking-tutorial/">launching stkETH</a> (liquid staked asset for ETH) in Q2 2022, which will ultimately capitalize on the massive opportunity that lies ahead by tapping into Ethereum’s vast ecosystem.</p>
+
+
+
+<p>This is only the beginning of much more to come and is setting the next chapter for liquid staking to become the industry’s preferred staking mechanism and dominate the DeFi realm.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/pfiar1HL6EG2I2mkBX9oLijYai8jDpgG-Rs_Tm2QYY2M10z-04VefhB9lHwoF1LX17mMGvXewNTLsw5iJeTAvNkt022-HxR3be4Vu-wVmqsYSQ0YU6pNfVQAsujBOnm2kxeL1UWd" alt=""/></figure>
+
+
+
+<h3 id="about-pstake" class="wp-block-heading"><strong>About pSTAKE</strong></h3>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p><p>The post <a href="https://blog.pstake.finance/2022/04/13/ethereum-2-0-fueling-the-proof-of-stake-ecosystem/">Ethereum 2.0: Fueling the PoS Ecosystem</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Introducing bATOM: Staked ATOM on Terra</title>
+		<link>https://blog.pstake.finance/2022/03/23/introducing-batom-staked-atom-on-terra/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Wed, 23 Mar 2022 10:44:09 +0000</pubDate>
+				<category><![CDATA[Archive]]></category>
+		<category><![CDATA[Anchor]]></category>
+		<category><![CDATA[Anchor Protocol]]></category>
+		<category><![CDATA[ATOM]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2726</guid>
+
+					<description><![CDATA[<p>A proposal to onboard bATOM (wrapped stkATOM) as collateral on Anchor Protocol has been submitted.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/03/23/introducing-batom-staked-atom-on-terra/">Introducing bATOM: Staked ATOM on Terra</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p>A proposal to onboard bATOM (wrapped stkATOM) as collateral on Anchor Protocol has been submitted. This carries profound implications for the Anchor Protocol community, ATOM stakers and UST.<br><br><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f310.png" alt="🌐" class="wp-smiley" style="height: 1em; max-height: 1em;" /> Proposal: <a href="https://forum.anchorprotocol.com/t/proposal-onboarding-batom-as-collateral/3786">https://forum.anchorprotocol.com/t/proposal-onboarding-batom-as-collateral/3786</a></p>
+
+
+
+<p>Read below to learn more about bATOM and how it’s poised to benefit the ecosystem.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/18VxLGkZ6bOci5g7DBa5DBbcM4Znxe6YVA50zfeAVTv9ORy6NEMXD8zmOjJe8iTAo6TC1BaActEijxeeK7Ez0vkBSZLXOi41GKDZd3sSbsZ7EBtu_w78AXA0PCozpQoRDrdOHA97" alt=""/></figure>
+
+
+
+<h2 id="introducing-batom" class="wp-block-heading"><strong>Introducing bATOM</strong></h2>
+
+
+
+<p>bATOM is wrapped stkATOM on the Terra chain (essentially staked ATOM on Terra). By onboarding bATOM as collateral, Anchor Protocol would be the <strong>first DeFi lending option for ATOM stakers</strong>, enabling new opportunities for the Cosmos community.</p>
+
+
+
+<p>ATOM holders can stake via <a href="https://pstake.finance/">pSTAKE</a> in order to mint stkATOM, a representative ERC20 token pegged 1:1 to a native ATOM being staked on Cosmos. stkATOM becomes bATOM when bridged over to the Terra network. bATOM could then be used as collateral on Anchor to borrow UST.</p>
+
+
+
+<p>Demand for stkATOM is soaring. With 1.3 million ATOM having been staked via pSTAKE, pSTAKE has quickly grown to become the most prominent ATOM liquid staking solution.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/IHheuj4ARK7vR-IRdbmAnqRG-4fSLqusieHLBkhPhG6TbMDTiup_oYIteJx23MzTgWOuJt1cew_q_vOALjUeZPFX0Rlh0q6HpTwdaUfWSuu-Eh9gvgxL2-AhFF7M6D3ZZBAsqygG" alt=""/></figure>
+
+
+
+<p>This growth is reflective of:</p>
+
+
+
+<p><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2666.png" alt="♦" class="wp-smiley" style="height: 1em; max-height: 1em;" />Increased demand for liquidity for staked assets<br><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2666.png" alt="♦" class="wp-smiley" style="height: 1em; max-height: 1em;" />The growth of ATOM and traction of the Cosmos ecosystem</p>
+
+
+
+<p>Alongside this increase in traction comes an increased demand for yield-generating DeFi opportunities for stkATOM. Onboarding bATOM as collateral on Anchor Protocol is a prospect which would not only benefit ATOM stakers, but also Anchor and UST.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/yJuATEIYPl-aINSZ2iVilWIeOzxvGLSwSnUUrxttAgrvllT72DmtxpuKheaHk3Yvm3C1fwJ2iLGVPWkw6VbMOZVBlm0OXuMcKi4yL9p8ve0_iFLWwSpv7Hh2AxVm9tR7zPsodGR4" alt=""/></figure>
+
+
+
+<h2 id="unlocking-new-defi-opportunities" class="wp-block-heading"><strong>Unlocking New DeFi Opportunities</strong></h2>
+
+
+
+<p>Using pSTAKE and Anchor, ATOM holders could stake while being able to participate in DeFi using UST, incentivizing more ATOM holders to stake in order to take advantage of the new opportunity.</p>
+
+
+
+<p>Example yield strategies using UST:</p>
+
+
+
+<p><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2666.png" alt="♦" class="wp-smiley" style="height: 1em; max-height: 1em;" />Deposit onto Anchor for ~20% APY<br><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2666.png" alt="♦" class="wp-smiley" style="height: 1em; max-height: 1em;" />Farm on DEXs including Osmosis &amp; Astroport<br><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2666.png" alt="♦" class="wp-smiley" style="height: 1em; max-height: 1em;" />Provide liquidity on Mirror Protocol to farm MIR</p>
+
+
+
+<p>The UST could also be traded to increase the user&#8217;s ATOM position or gain exposure to other assets.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/xs5Q1fHdRbcCPRJyfPv6oMLktpiWQ5WApSc1VzuMuGhWXlKbm3hsUuglMjUs_LfIjsJ61avAY6BmlRTHZXniVtquVe4sxfghtuMmq51S6xIUCpxfasUksb92IfJJ0rHMOKJmIyUk" alt=""/></figure>
+
+
+
+<h2 id="bringing-more-users-to-both-anchor-protocol-and-pstake" class="wp-block-heading"><strong>Bringing More Users to Both Anchor Protocol and pSTAKE</strong></h2>
+
+
+
+<p>Cosmos is a top-10 network in terms of staked value, with <a href="https://www.stakingrewards.com/earn/cosmos/">over 63%</a> of the ATOM supply ($5.2B+) staked. The addressable market is significant, as is the growing demand for generating extra yield on staked ATOM.</p>
+
+
+
+<p>While pSTAKE facilitates the creation of liquid staked PoS assets, Anchor enables holders to utilize such assets in DeFi for more opportunities. bATOM on Anchor minted by pSTAKE would bring more users and TVL to both Anchor and pSTAKE.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/yJuATEIYPl-aINSZ2iVilWIeOzxvGLSwSnUUrxttAgrvllT72DmtxpuKheaHk3Yvm3C1fwJ2iLGVPWkw6VbMOZVBlm0OXuMcKi4yL9p8ve0_iFLWwSpv7Hh2AxVm9tR7zPsodGR4" alt=""/></figure>
+
+
+
+<h2 id="accelerating-the-growth-of-ust" class="wp-block-heading"><strong>Accelerating the Growth of UST</strong></h2>
+
+
+
+<p>UST has quickly risen to become the largest decentralized stablecoin by market capitalization, driven by the growth of the thriving Terra ecosystem.</p>
+
+
+
+<p>Onboarding bATOM to Anchor would increase the utilization ratio of deposited UST and spur demand for UST within the Cosmos ecosystem, further accelerating growth.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/eoxOXOD9Keh71zMIg29CqKEG7Sb4silEVdMNr1AYMZi2lx-7KheyFE5zXimWumcIUcY7RZcS-m885CwahukoncYNSNvWGB5ijBH1_3gD25kVAaYu8Kv-vXN4WrSbGCcb8gAUKKox" alt=""/></figure>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/We4GvK3a7tewHde2-XV_MxzhzmtRyXYogWxaElv9Vzt9cAowvjFxA0PNTSZSNnrqvUxrlEbeZ3wGmkdMFibnjFSD_x9WvTEM1ajjo9aV5HUQMn5dsM6fwWSWiS_VZr_4XVdm68jV" alt=""/></figure>
+
+
+
+<h2 id="strengthening-defi-on-multiple-fronts" class="wp-block-heading"><strong>Strengthening DeFi on Multiple Fronts</strong></h2>
+
+
+
+<p>The intersection of pSTAKE and Anchor would bring multi-fold benefits to the Terra and Cosmos ecosystems.</p>
+
+
+
+<p>bATOM being onboarded to Anchor as collateral would broaden the DeFi opportunities for ATOM sakers while increasing demand for UST and further bridging the Cosmos &amp; Terra networks.</p>
+
+
+
+<p>Would you like to see bATOM on Anchor? Share your thoughts on the <a href="https://forum.anchorprotocol.com/t/proposal-onboarding-batom-as-collateral/3786">Anchor forum</a>.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/4_O1TygbMNx-tcAlzfOdVI7LhnX1WFPE51B5wcvXKig4wcnDS2_LOXBSpPTbJTLLMm3wEL9hsE5Fuv_-C1qd2eNYgQ3bpWgxXqKdopQcoTCT2GZ300j2V3eH9FkaP93WQpNDg0BY" alt=""/></figure>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/7HMBAfyVEKp0uSWAvIHRw6YmBN4-DCwH1LXAkxccMbS4JIHR6S9wyPqEf0IRov-XMekNICLdRSu8tlR_ZIjU2pktn8WwixCW8W-bBs2F1B6FYlux8c1qWjA0PgzXf3Yv0YZQMPYw" alt=""/></figure>
+
+
+
+<h3 id="about-pstake" class="wp-block-heading"><strong>About pSTAKE</strong></h3>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+
+<h3 id="developed-by-persistence" class="wp-block-heading"><strong>Developed by Persistence</strong></h3>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> is a Tendermint-based, specialised Layer-1 network powering an ecosystem of DeFi applications focused on unlocking the liquidity of staked assets. Persistence facilitates the issuance and deployment of liquid-staked stkASSETs, allowing users to earn staking rewards while participating in DeFi primitives, such as lending/borrowing and liquidity provisioning on DEXs.</p>
+
+
+
+<p>Persistence aims to offer a seamless staking and DeFi experience for PoS (Proof-of-Stake) users and enable developers to build innovative applications around stkASSETs.</p>
+
+
+
+<p><strong>Join Our Movement</strong><br><a href="https://twitter.com/PersistenceOne">Twitter</a> |<a href="https://www.linkedin.com/company/persistenceone/"> LinkedIn</a> |<a href="https://t.me/PersistenceOne"> Telegram</a> |<a href="https://bit.ly/2JihxUq"> YouTube</a> |<a href="https://www.reddit.com/r/PersistenceOne/"> Reddit</a> | hello@persistence.one</p><p>The post <a href="https://blog.pstake.finance/2022/03/23/introducing-batom-staked-atom-on-terra/">Introducing bATOM: Staked ATOM on Terra</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>$PSTAKE Token Airdrop Explained</title>
+		<link>https://blog.pstake.finance/2022/02/18/pstake-airdrop-explained-2/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Fri, 18 Feb 2022 14:14:09 +0000</pubDate>
+				<category><![CDATA[Community]]></category>
+		<category><![CDATA[Rewards]]></category>
+		<category><![CDATA[airdrop]]></category>
+		<category><![CDATA[liquid staking]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[PSTAKE token]]></category>
+		<category><![CDATA[rewards]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2595</guid>
+
+					<description><![CDATA[<p>Read the full details of the $PSTAKE airdrop, including the allocation breakdown and distribution mechanism, here.</p>
+<p>The post <a href="https://blog.pstake.finance/2022/02/18/pstake-airdrop-explained-2/">$PSTAKE Token Airdrop Explained</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<h2 class="wp-block-heading" id="tl-dr"><span id="tldr"><strong>TL;DR</strong></span></h2>
+
+
+
+<h3 class="wp-block-heading" id="allocation"><strong>Allocation</strong></h3>
+
+
+
+<ul class="wp-block-list"><li>pSTAKE’s governance token, $PSTAKE, will be distributed to key stakeholders within the pSTAKE ecosystem.</li><li>30M $PSTAKE (6% of the total genesis supply) will be distributed, based on the snapshots previously taken.</li><li>21.25M $PSTAKE will be distributed to eligible stakers of ATOM, XPRT and OSMO.</li><li>5M $PSTAKE will be distributed to the communities of certain DeFi protocols (Aave and Curve Finance).</li><li>750K $PSTAKE will be equally distributed amongst all eligible early adopters of the pSTAKE protocol.</li><li>450K $PSTAKE will be distributed to our Cosmos StakeDrop campaign participants, with 50K additional tokens distributed to those who delegated with AUDIT.one during the StakeDrop.</li><li>2.5M $PSTAKE tokens have been set aside in a Strategic Reserve for future airdrops.</li></ul>
+
+
+
+<h3 class="wp-block-heading" id="distribution"><strong>Distribution</strong></h3>
+
+
+
+<ul class="wp-block-list"><li>All airdrop tokens will be distributed directly on the Persistence Core-1 chain. Eligible airdrop recipients will need to create and submit a Persistence wallet addresses (except for StakeDrop participants and XPRT stakers).</li><li>Airdrop tokens are vested over 6 months and released monthly, with the first distribution taking place on or around March 8th, 2022.</li><li>To be eligible for distributions in months 2-6, recipients must deposit and stake at least <strong>20 ATOM OR 100 XPRT</strong> via pSTAKE (mint 20 stkATOM or 100 stkXPRT) in the eligible ERC20 wallet before 20th March 2022 (only required<strong> once</strong> to receive the remaining 5 distributions). A dedicated article will be released for ATOM, XPRT and OSMO stakers (who do not have an eligible ERC20 address) after the first airdrop distribution (which will be <strong>sent to all eligible airdrop recipients</strong>).&nbsp;</li></ul>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/fcOxRM5IjDXyjzPeDQwFlO40ixgy_075JSugrnjRcA78GhElCPJt2nkDhuhZ1iYOjAd6xndS225u_70PMDAWW1NEIZjW0P78Fqo-xzTRNSDlL6Felz_WLovxBNhY1-echGvMZLjA" alt=""/></figure>
+
+
+
+<p>With the launch of pSTAKE’s governance token, $PSTAKE, we previously <a href="https://blog.pstake.finance2021/09/10/pstake-airdrop/">announced</a> a retroactive token airdrop to the critical stakeholders within the protocol’s ecosystem to ensure alignment of incentives and foster long-term growth of the protocol.</p>
+
+
+
+<p>You can learn more about $PSTAKE’s token utility, value accrual, and the critical stakeholders in our previous article <a href="https://blog.pstake.finance2021/09/09/introducing-pstake/">here</a>.</p>
+
+
+
+<p>pSTAKE has allocated 6% of the token’s total genesis supply (30M $PSTAKE) for various airdrops to be distributed based on the snapshots previously taken (read below for details).&nbsp;</p>
+
+
+
+<p>Following community feedback, the parameters of the airdrop have been adjusted in order to better align the priorities of pSTAKE with airdrop recipient communities and to incentivise the stakers who are the core supporters of relevant ecosystems.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/MKk_tQrlwBPzDLZM3vMZ-LEotiiaWw76qI5Fi_NB9pva_PmAoodcRDbIQYSVO1se7lYovsslIEfJQlmHxBnzG8OMAVGJe4jWifWl1THpua17Ertq2MTUSonhnlpq0_L_uRwz9UCc" alt=""/></figure>
+
+
+
+<p>This article will further expand on the details of the $PSTAKE airdrop campaign, focusing on the distribution mechanism.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/yg8MOZeokaoG5dQsRiKOe4gzI2zunHCytJoBeFOyKE1UkLsq2Dxc8Nl1lZtm3LvHRm2w7CQu4fxzPrKgAIgIS67VPUh2Vy33l6GZ0zM9nHGe7y_1PVLEx4ZggDFLoRD5y7TrLoZJ" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="cosmos-ecosystem"><strong>Cosmos Ecosystem</strong></h2>
+
+
+
+<p>21.25M $PSTAKE will be distributed to Cosmos ecosystem stakers, which includes stakers of ATOM, XPRT and OSMO.</p>
+
+
+
+<p>Stakers are the core active supporters of the underlying PoS networks. We have therefore decided to divert the allocation previously reserved for holders of ATOM and XPRT to <strong>stakers of ATOM, XPRT and OSMO</strong>, based on feedback received from the community. This will incentivize the core primary supporters of the relevant ecosystems to become active pSTAKE supporters and ecosystem participants.</p>
+
+
+
+<p>Allocations for ATOM and XPRT stakers will be determined via a fairdrop mechanism (inspired by the OSMO fairdrop carried out by Osmosis) to ensure fair distribution of the allocated tokens and prevent potential centralization with large token holdings. The amount of $PSTAKE to be received by each address will be proportional to the square root of its total ATOM or XPRT balance at the snapshot time.&nbsp;</p>
+
+
+
+<p>The allocation for OSMO stakers will be distributed equally to all eligible participants.</p>
+
+
+
+<h3 class="wp-block-heading" id="atom-stakers-14-5m-pstake"><strong>ATOM Stakers (14.5M $PSTAKE)</strong></h3>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> (the developer team behind pSTAKE) is one of the earliest contributors to the Cosmos ecosystem. The support of the Cosmos community has been instrumental to our success thus far and they will continue to play a major role as pSTAKE users and ecosystem participants. Thus, ATOM stakers are being rewarded with an airdrop allocation to further align the Persistence/pSTAKE and Cosmos communities.</p>
+
+
+
+<p>For an ATOM staker to be eligible to receive the airdrop, they must have been staking at least 100 ATOM at the time of the snapshot. Furthermore, we have implemented a max cap of 2000 ATOM per wallet; thus, a maximum balance of 2000 ATOM will be considered while calculating the eligible airdrop amount.&nbsp;</p>
+
+
+
+<p><strong>Snapshot date: </strong>2nd September 2021, 12PM UTC</p>
+
+
+
+<p>The eligible airdrop amounts for ATOM stakers will be calculated based on the following fairdrop formula:</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/WcuX4ZtEIrcaPONKxNNxZI-thdYYUWI41AVvOn265i92xCWco8_A8teSSR5akQeacZKD4xBU-4lfOK4uEodqHWMtNvEy1b_v4_VL9SfO4RinTfdMCTDFflqM4YjC-vVGh_ugQP8f" alt=""/></figure>
+
+
+
+<h3 class="wp-block-heading" id="xprt-stakers-3-5m-pstake"><strong>XPRT Stakers (3.5M $PSTAKE)</strong></h3>
+
+
+
+<p>XPRT stakers are the core supporters of the Persistence chain and ecosystem, including pSTAKE. With an implementation of the pSTAKE protocol soon launching on the Persistence Core-1 chain and XPRT being pSTAKE’s second currently supported PoS asset, the pSTAKE and Persistence communities will continue to become more tightly interwoven. XPRT stakers are being incentivised via the airdrop to continue their ongoing support in bolstering the security of the Persistence ecosystem.</p>
+
+
+
+<p>For an XPRT staker to be eligible to receive the airdrop, they must have been staking at least 100 XPRT at the time of the snapshot. Furthermore, we have implemented a max cap of 10000 XPRT per wallet; thus, a maximum balance of 10000 XPRT will be considered while calculating the eligible airdrop amount.</p>
+
+
+
+<p><strong>Snapshot date: </strong>2nd September 2021, 12PM UTC</p>
+
+
+
+<p>The eligible airdrop amounts for XPRT stakers will be calculated based on the following fairdrop formula:</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/efGQasEzAmkc8wjtA5GKoXDTkeAhXG81txXDdvkwCtDBRmRFNPP-cfk-d5gBUrjMOUujBnHDQefzsVQAFsKAj0m3lCHMvOgMx1fcVhf1KNymGW4KqKQOe_JzeGzsnq8yBDoHDdtM" alt=""/></figure>
+
+
+
+<p>Note: All constants in the above formulae have been derived to ensure fair allocation of the allocated airdrop amount amongst the eligible wallet owners.</p>
+
+
+
+<h3 class="wp-block-heading" id="osmo-stakers-3-25m-pstake"><strong>OSMO Stakers (3.25M $PSTAKE)</strong></h3>
+
+
+
+<p>Osmosis has continued to see significant growth since its launch, emerging as the primary DEX in the Cosmos ecosystem and forming a vital piece of the backbone of Cosmos DeFi. With many synergies between pSTAKE and Osmosis to explore (e.g. listing of stkASSETs on Osmosis), OSMO stakers are receiving an airdrop in order to further align our two communities in preparation for upcoming collaboration opportunities.</p>
+
+
+
+<p>For an OSMO staker to be eligible to receive the airdrop, they must have been staking at least 750 OSMO at the time of the snapshot.&nbsp;</p>
+
+
+
+<p>The allocation for OSMO stakers will be distributed equally to all eligible participants.</p>
+
+
+
+<p><strong>Snapshot date: </strong>2nd February 2022, 12PM UTC</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/npc5Dv1TeJLuTpOhLZwBudjZf2zglbueMpnWjaHLiQerq0TDWzDaFwC5l6T4ODp7NNOAwfdYUIDbC_nIDr3kua7SRu6BHigEvThk0BYTyA8r8Hv-AbYpskcIYApPdeRYodXLHvte" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="defi-power-users"><strong>DeFi Power Users</strong></h2>
+
+
+
+<p>5M $PSTAKE will be distributed to eligible users of specific DeFi protocols. In consideration of current DeFi integration priorities, we have decided to divert the allocation reserved previously for xSUSHI holders and instead focus on the Aave and Curve Finance communities. The Strategic Reserve will potentially be used to align incentives with further synergistic DeFi protocols moving forward.</p>
+
+
+
+<p>The Aave and Curve communities have been selected as they are some of the most active in DeFi lending, which is a strong use-case for pSTAKE’s stkASSETs. Thus, we are airdropping $PSTAKE to the Aave and Curve communities to attract an active user base within the Ethereum ecosystem and to pave the way for leveraging potential future synergies with the DeFi protocols.&nbsp;</p>
+
+
+
+<p>Details of the protocols selected and the respective eligibility criteria for each user base can be found below:</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/zrsPlLsHWZepORtaSOq1bNqZ-v1Hr_EFMlwZ9D66DIQG_kcbwyuCTtm3o6UXgTQJdCros_OjBfa-xRrh1duKrliQCNmjsfh6oIxj3rMECwKCo9wQ5ort7FQlFY199b-vTuS0k3Ko" alt=""/></figure>
+
+
+
+<p><em>Rewards = ($PSTAKE allocated for the category) / (number of eligible wallets)</em></p>
+
+
+
+<p><strong>Snapshot date:</strong> 2nd September, 2021 12PM UTC</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/f0jZqltdOwBdnBM12DeeyUaUukgs61VrHyGslz_YmIhNMfsoYHwwGv5d0dAmXRI5yA6s9zLdXhbhDhHY8K_UfEZWLhngzFv_aYno2_5jCaMgdAikBYgj79efF46urTkOi8X8tyJe" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="pstake-early-adopters"><strong>pSTAKE Early Adopters</strong></h2>
+
+
+
+<p>pSTAKE’s early adopters have played a vital role in providing the application with the necessary head start for its long-term growth. Not only have early adopters assisted in bootstrapping the TVL of pSTAKE and liquidity for stkASSETs, but their constant feedback has been invaluable on our path to creating a robust protocol. The $PSTAKE airdrop will reward these early adopters for their confidence in taking on risk of using an early-stage DeFi protocol and their continued active support of pSTAKE.</p>
+
+
+
+<p>A sizable portion of the airdrop total, 750K $PSTAKE, will be equally distributed amongst all eligible early adopters of the protocol. All Ethereum wallet address holders with at least 10 stkATOM or 10 stkXPRT in their wallets at the time of the respective snapshot will be eligible to receive the airdrop. The allocation for early adopters will be distributed equally to all eligible participants.</p>
+
+
+
+<p><strong>stkATOM snapshot: </strong>2nd September 2021, 12PM UTC</p>
+
+
+
+<p><strong>stkXPRT snapshot: </strong>31st October 2021, 12PM UTC</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/1ZfohkdDlRnr9f0KYRNMe5d2iUqZZNa-ojlI7pJE-y_9pxtifA-vjIzjDTKOdt1t8ILVxXItaErgQhoeN4yre8saeNAfsafXVtFSmBp7xD_52HQRKEbvFCWNYnfHEe0YMZKUKZHc" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="cosmos-stakedrop-participants"><strong>Cosmos StakeDrop Participants</strong></h2>
+
+
+
+<p>A total of 500K $PSTAKE has been designated to reward all Cosmos (ATOM) stakers who participated in Persistence’s Cosmos StakeDrop campaign. 50K $PSTAKE tokens will be dropped exclusively to all the Cosmos StakeDrop participants who staked their assets through Persistence’s validator arm, <a href="https://audit.one/">AUDIT.one</a>, with the remaining 450K being distributed across all Cosmos StakeDrop participants.</p>
+
+
+
+<p>These participants were helping to bootstrap the overall Persistence ecosystem before the Persistence Core-1 chain itself even went live. The airdrop is a step towards incentivizing early and long-term participants of the Persistence ecosystem to keep contributing towards its growth. With every such step, we aim to build a stronger community that collectively supports the growth of the ecosystem and together reaps the benefits.</p>
+
+
+
+<p>The $PSTAKE amount will be distributed equally to eligible wallets at the time of distribution without the need for any additional steps from the participants. There is no minimum stake requirement in terms of the number of $ATOM staked during the StakeDrop.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/ws42PRwZ9PjzUpEHT_Brhknyrp5dlInuuCz6_nmOzfRu-s9luiMmnofB17GVbVCUkz8BAihQycEfT-gQuG_ispmvEvrPkhO9ohy7TSNnPV6BT0P9eLvq6JGPFRyW3cXjIh8YrQq4" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="strategic-reserve"><strong>Strategic Reserve</strong></h2>
+
+
+
+<p>2.5M $PSTAKE has been set aside in a Strategic Reserve intended to incentivize users of DeFi protocols that are identified as strategic partners in the future, who will help further the growth of the pSTAKE protocol. Details of allocations from the Reserve will be shared in the future.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/hVJNiftKiQxgxeHGXAFOLNOTIMW1dd3oYy1HTD1_4TqN2jwfOTRnODuQyL56wGRiFW7mzbOIuilgQdfAGo79fdvTTkhW0RSxBnkfS2VQLOzpKkqXRgxC3rhmyrC9kJf2sFHjFq0h" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="distribution-mechanism"><strong>Distribution Mechanism</strong></h2>
+
+
+
+<ul class="wp-block-list"><li>6-month monthly vesting schedule for eligible wallets (equal number of tokens released every 30 days beginning on or around March 8th, 2022).</li><li>All airdrop tokens will be distributed directly on the Persistence Core-1 chain. Eligible airdrop recipients will need to create a Persistence wallet address (except for StakeDrop participants and XPRT stakers). Wallet creation tutorial:</li></ul>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="How to Create a Persistence Wallet Using Keplr (Tutorial)" width="1200" height="675" src="https://www.youtube.com/embed/u-6hzCvuu3k?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<ul class="wp-block-list"><li><strong>Exchange addresses are not valid</strong> and will be discarded automatically. You must submit a Persistence wallet address created on-chain, not one provided by an exchange.</li><li><strong>All participants</strong> must submit their Persistence wallet address at <a href="https://airdrop.pstake.finance/">airdrop.pstake.finance</a>.</li><li>The address submission process is straightforward:&nbsp;<ul><li>Navigate to <a href="https://airdrop.pstake.finance/">airdrop.pstake.finance</a></li><li>Input your address (ATOM, XPRT, OSMO, and/or ERC20) to check eligibility</li><li>If eligible, <a href="https://youtu.be/u-6hzCvuu3k">create a Persistence wallet address</a></li><li>Submit your address by signing a transaction using Keplr or MetaMask (depending on which category you are eligible for &#8211; if ATOM staker, then sign a Cosmos TX by submitting the Persistence wallet address)</li><li>Once done, you will receive your first distribution directly on or around March 8th, 2022</li></ul></li><li>If a participant fails to provide a Persistence chain wallet address for the first distribution by 15th March 2022, their airdrop amount will be moved to<strong> </strong>the Strategic Reserve for future airdrops.</li><li>First month allocation will be dropped directly to eligible wallets.</li><li>To be eligible for the distributions in months 2-6:<ul><li>Users must <strong>deposit and stake at least <strong>20 ATOM OR 100 XPRT</strong> </strong>via <a href="https://pstake.finance/">pSTAKE</a> (mint 20 stkATOM <strong>or</strong> 100 stkXPRT) in the eligible ERC20 wallet <strong>before</strong> <strong>20th March 2022 </strong>(only required<strong> once</strong> to receive the remaining 5 distributions).<strong> </strong>A dedicated article will be released for ATOM, XPRT and OSMO stakers (who do not have an eligible ERC20 address) after the first airdrop distribution (which will be <strong>sent to all eligible airdrop recipients</strong>).&nbsp;</li><li>The wallet verification interface will prompt the user to sign a <strong>one-time transaction</strong> (either using Keplr or MetaMask) to <strong>provide the TX hash of the stkATOM minting transaction and Persistence chain address </strong>for wallet verification. A detailed guide will be shared at a later date.</li><li>The above signing TX is <strong>necessary</strong> to receive the remaining allocation for months 2-6 (signing is <strong>only required once</strong>).</li></ul></li><li>If a user fails to perform the verification, their remaining airdrop amount will be moved to the Strategic Reserve for future airdrops.</li></ul>
+
+
+
+<p><em>Disclaimer: Notwithstanding the above, your eligibility to participate in the $PSTAKE airdrop is subject to your acceptance of and compliance with the terms and conditions of the $PSTAKE airdrop as set out at </em><a href="https://airdrop.pstake.finance/"><em>airdrop.pstake.finance</em></a><em>.</em></p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/hVJNiftKiQxgxeHGXAFOLNOTIMW1dd3oYy1HTD1_4TqN2jwfOTRnODuQyL56wGRiFW7mzbOIuilgQdfAGo79fdvTTkhW0RSxBnkfS2VQLOzpKkqXRgxC3rhmyrC9kJf2sFHjFq0h" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="about-pstake"><strong>About pSTAKE</strong></h2>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/hVJNiftKiQxgxeHGXAFOLNOTIMW1dd3oYy1HTD1_4TqN2jwfOTRnODuQyL56wGRiFW7mzbOIuilgQdfAGo79fdvTTkhW0RSxBnkfS2VQLOzpKkqXRgxC3rhmyrC9kJf2sFHjFq0h" alt=""/></figure>
+
+
+
+<h2 class="wp-block-heading" id="developed-by-persistence"><strong>Developed by Persistence</strong></h2>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> is a Tendermint-based, specialised Layer-1 network powering an ecosystem of DeFi applications focused on unlocking the liquidity of staked assets. Persistence facilitates the issuance and deployment of liquid-staked stkASSETs, allowing users to earn staking rewards while participating in DeFi primitives, such as lending/borrowing and liquidity provisioning on DEXs.</p>
+
+
+
+<p>Persistence aims to offer a seamless staking and DeFi experience for PoS (Proof-of-Stake) users and enable developers to build innovative applications around stkASSETs.</p>
+
+
+
+<p><strong>Join Our Movement</strong><br><a href="https://twitter.com/PersistenceOne">Twitter</a> |<a href="https://www.linkedin.com/company/persistenceone/"> LinkedIn</a> |<a href="https://t.me/PersistenceOne"> Telegram</a> |<a href="https://bit.ly/2JihxUq"> YouTube</a> |<a href="https://www.reddit.com/r/PersistenceOne/"> Reddit</a> | hello@persistence.one</p><p>The post <a href="https://blog.pstake.finance/2022/02/18/pstake-airdrop-explained-2/">$PSTAKE Token Airdrop Explained</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>$PSTAKE Sale on CoinList: Step-by-Step Guide</title>
+		<link>https://blog.pstake.finance/2021/12/10/pstake-sale-on-coinlist-step-by-step-guide/</link>
+		
+		<dc:creator><![CDATA[pSTAKE Team]]></dc:creator>
+		<pubDate>Fri, 10 Dec 2021 17:51:30 +0000</pubDate>
+				<category><![CDATA[Guides]]></category>
+		<category><![CDATA[PSTAKE]]></category>
+		<category><![CDATA[$PSTAKE]]></category>
+		<category><![CDATA[defi]]></category>
+		<category><![CDATA[PoS]]></category>
+		<category><![CDATA[pSTAKE]]></category>
+		<category><![CDATA[rewards]]></category>
+		<category><![CDATA[token sale]]></category>
+		<guid isPermaLink="false">https://blog.pstake.finance?p=2491</guid>
+
+					<description><![CDATA[<p>Get up to speed on everything you need to know about registering for the $PSTAKE public sale on CoinList.</p>
+<p>The post <a href="https://blog.pstake.finance/2021/12/10/pstake-sale-on-coinlist-step-by-step-guide/">$PSTAKE Sale on CoinList: Step-by-Step Guide</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p><a href="https://pstake.finance/">pSTAKE</a>’s native governance token, $PSTAKE, is making its public debut on<a href="https://coinlist.co/"> CoinList</a> in the upcoming public sale. You can learn more about the role of $PSTAKE <a href="https://blog.pstake.finance2021/09/09/introducing-pstake/">here</a>.</p>
+
+
+
+<p><strong>5% of the total genesis supply (25M $PSTAKE)</strong> has been allocated for the public sale. The details of the sale structure can be found <a href="https://coinlist.co/pstake">here</a>.</p>
+
+
+
+<p>While the intention of the sale is wide distribution of $PSTAKE tokens, we would also like to take this opportunity to stand by our promise of incentivising early pSTAKE users (both existing and new) to get involved with the pSTAKE ecosystem and contribute to the growth of the protocol. This will be achieved via a priority queue, as outlined below.</p>
+
+
+
+<p>Read ahead to learn how to register for the $PSTAKE token sale on CoinList and for details about how you can access the priority queue by getting hands-on with the pSTAKE protocol.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh5.googleusercontent.com/WdRCJK1KFs56fLk5dmevHpYUi8r-tmnsiHCo-MPS17Py1Ax_WUSltN606aHHzWt5nMSi0Kovgo0Vi75CAw--bqwUqsNGLzfkTKiuwH0abxBTwgiNf_f42YEBZj6Irk5YpKTf2AbP" alt=""/></figure>
+</div>
+
+
+<h2 id="contents" class="wp-block-heading">Contents</h2>
+
+
+
+<ol class="wp-block-list"><li>CoinList Registration</li><li>$PSTAKE Public Sale Registration</li><li>Priority Queue Registration</li></ol>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh5.googleusercontent.com/WdRCJK1KFs56fLk5dmevHpYUi8r-tmnsiHCo-MPS17Py1Ax_WUSltN606aHHzWt5nMSi0Kovgo0Vi75CAw--bqwUqsNGLzfkTKiuwH0abxBTwgiNf_f42YEBZj6Irk5YpKTf2AbP" alt=""/></figure>
+</div>
+
+
+<h2 id="1-coinlist-registration" class="wp-block-heading">1. <strong>CoinList Registration</strong></h2>
+
+
+
+<p>First-time users on CoinList will first have to register as a user and complete the KYC process using a government-issued ID.</p>
+
+
+
+<p>Existing users can directly log into their account on the CoinList website, and find the $PSTAKE public sale registration link under ‘<strong>Token Sales’. </strong>Click on the link and skip to the ‘$PSTAKE Public Sale Registration’ section below.</p>
+
+
+
+<h3 id="step-1-create-an-account" class="wp-block-heading"><strong>Step 1 &#8211; Create an Account</strong></h3>
+
+
+
+<p>If you are new to CoinList, <a href="https://coinlist.co/pstake-token-sale">click here</a> to begin the registration process.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/WN1Hi1nHHJvFGysfls50q2WgAFKuoe3WaJvmEapjlJ_VlZv1ZWPzcWqy6ltvkk-pA4jz_aKH2gi2X3cyCfhMk7E7Gu4bFh3sZff5eDdz7GQTm4MFTzHX0tl6Bf6ZnGeIXlZvXmCx" alt=""/></figure>
+
+
+
+<h3 id="step-2-check-participant-requirements" class="wp-block-heading"><strong>Step 2 &#8211; Check Participant Requirements</strong>&nbsp;</h3>
+
+
+
+<p>Review the participant requirements displayed on the page to confirm you are eligible.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/uEKz98DlFXbxHvY1lZaqapiDY4V4JPMCh6GGsN6Kyls3B65t0Tl2TLh9Wv371PMyk3aq2Jbh4vpMrDgcUKa83l1HaonntHDrrBjj-VSoiRiW_qPF3qpalklayvrtzEFTpocJq92k" alt=""/></figure>
+
+
+
+<p><strong>Note: </strong>You will need to have the following to complete the verification process.&nbsp;</p>
+
+
+
+<ul class="wp-block-list"><li>Webcam</li><li>Your passport or other government-issued photo ID</li></ul>
+
+
+
+<h3 id="step-3-verify-identity" class="wp-block-heading"><strong>Step 3 &#8211; Verify Identity</strong></h3>
+
+
+
+<p>Enter your information in the corresponding fields.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/uEKz98DlFXbxHvY1lZaqapiDY4V4JPMCh6GGsN6Kyls3B65t0Tl2TLh9Wv371PMyk3aq2Jbh4vpMrDgcUKa83l1HaonntHDrrBjj-VSoiRiW_qPF3qpalklayvrtzEFTpocJq92k" alt=""/></figure>
+
+
+
+<h3 id="step-4-complete-kyc" class="wp-block-heading"><strong>Step 4 &#8211; Complete KYC</strong></h3>
+
+
+
+<p>Complete the KYC process by verifying your documents and photo.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/3cYdu8KoNsY0yuBP8jvUIZee1Hn6AR4eP_XVwj9aqZGh-UF-g-tbPISOXVsMmdUuUoMwcH8tpGjXCh4r6JUiEPzXHHdy-GpH3oU-r5io8nbdPNydEx86dausYzVd73LNw9Ex2YVA" alt=""/></figure>
+
+
+
+<p>Once successfully verified, you are ready to register for the $PSTAKE token sale on CoinList.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh5.googleusercontent.com/WdRCJK1KFs56fLk5dmevHpYUi8r-tmnsiHCo-MPS17Py1Ax_WUSltN606aHHzWt5nMSi0Kovgo0Vi75CAw--bqwUqsNGLzfkTKiuwH0abxBTwgiNf_f42YEBZj6Irk5YpKTf2AbP" alt=""/></figure>
+</div>
+
+
+<h2 id="2-pstake-public-sale-registration" class="wp-block-heading">2. <strong>$PSTAKE Public Sale Registration</strong></h2>
+
+
+
+<p>The next stage of the process is registering for the $PSTAKE token sale itself. Existing users can directly log into their account on the CoinList website, and find the $PSTAKE public sale registration link under ‘<strong>Token Sales’.</strong></p>
+
+
+
+<h3 id="step-5-complete-the-quiz" class="wp-block-heading"><strong>Step 5 &#8211; Complete the Quiz</strong></h3>
+
+
+
+<p>Complete the qualification quiz by answering the multiple choice questions displayed.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/gt5NVYxczEFDxA_JlGwCMFO9bsAlU6VTJFRAjoVhAE4KnulQU0gqC9VNscvA4BD8JILVFX23qqItsSVfbryF4tHkoBnFkdn2dNvJnhbbuCkTUGYGAGaFj0nckuAA8JMdKTZeerzl" alt=""/></figure>
+
+
+
+<h3 id="step-6-set-up-google-authenticator" class="wp-block-heading"><strong>Step 6 &#8211; Set Up Google Authenticator</strong></h3>
+
+
+
+<p>In order to secure your account, you must follow the instructions displayed to connect your Google Authenticator app to your CoinList account. Enter the authentication code shown on your app in the field and click ‘Enable’.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/A1BukPLdKqKydoETyNVXH3b1hTC7BNtR6AdBhaFUO4mowbho5dIQz8r6rKOj-chvRpfRAT8q_qCAyWW1yIhJCRc5JeFrwVKoUUCNWSWGwHt8FyiJGvaUh565ob-xwQES5lZCvZcz" alt=""/></figure>
+
+
+
+<h3 id="step-7-set-up-coinlist-wallet" class="wp-block-heading"><strong>Step 7- Set Up CoinList Wallet</strong></h3>
+
+
+
+<p>Click the ‘Set up CoinList wallet’ button to complete the process.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh3.googleusercontent.com/brm_GYrlN9To0nDUj6iJLApQnE15EvwZNrkSet9X6Km84-H8Q3O429IuQMcvtR6dltFrh1-CMCGxxdSYoGPOkD22eYawUHXJYb5h8wyZCOunqV2_FsR7MYR2fona5ni2ExLyb_a7" alt=""/></figure>
+
+
+
+<p>After setting up your wallet, your registration for the $PSTAKE public sale will be complete.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh5.googleusercontent.com/nzEL194ppDjEttAKxOrNHuM7Gje6sV2AZ-G6KN0tIctJhIF3D9tRwNgcy5wi6l_HfMm2bXsyfTvNxdkYR7mSi3WUIeRXA6eoSQCwLJUuBeKa1V7Ju8SYS1XI04Vc4hEAiqAcZJGx" alt=""/></figure>
+
+
+
+<p>You’re now ready to register for the priority queue, if you wish to do so.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh5.googleusercontent.com/WdRCJK1KFs56fLk5dmevHpYUi8r-tmnsiHCo-MPS17Py1Ax_WUSltN606aHHzWt5nMSi0Kovgo0Vi75CAw--bqwUqsNGLzfkTKiuwH0abxBTwgiNf_f42YEBZj6Irk5YpKTf2AbP" alt=""/></figure>
+</div>
+
+
+<h2 id="3-priority-queue-registration" class="wp-block-heading">3. <strong>Priority Queue Registration</strong></h2>
+
+
+
+<p>CoinList public sales are generally very popular and are thus competitive to gain entry to. However, we would like to grant privileges to our active supporters who have contributed towards pSTAKE’s growth. We have therefore devised a mechanism to allow protocol users to gain access to a priority queue for the sale.&nbsp;</p>
+
+
+
+<p><a href="https://blog.coinlist.co/new-the-priority-queue-for-coinlist-token-sales/">CoinList priority queue</a> is an invite-only queue that is significantly shorter than the main sale queue, running in parallel to the main queue, giving the invitees a much higher chance of securing an allocation.</p>
+
+
+
+<p>Priority queue invites are usually only granted to long-term CoinList users. For the $PSTAKE sale, however, pSTAKE protocol users will also be given access to the priority queue (in addition to <a href="https://coinlist.co/help/who-will-receive-priority-access-for-the-pstake-sale-and-how-will-it-work">other select individuals</a>, as determined by CoinList), based on pre-determined eligibility criteria.</p>
+
+
+
+<p><strong><em>Note: Both new and existing pSTAKE users can meet the eligibility criteria, as outlined below.</em></strong></p>
+
+
+
+<h3 id="eligibility-criteria" class="wp-block-heading"><strong>Eligibility Criteria</strong></h3>
+
+
+
+<h4 id="for-existing-pstake-users" class="wp-block-heading"><strong>For existing pSTAKE users:</strong></h4>
+
+
+
+<p>All users who have performed <strong>ANY ONE</strong> of the following actions via the <a href="https://app.pstake.finance/">pSTAKE application</a> before the announcement of the $PSTAKE token sale are automatically eligible for the priority queue:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Deposit</strong> native assets (ATOM or XPRT) to mint pTOKENs.</li><li><strong>Stake</strong> pTOKENs to mint stkTOKENs.</li><li><strong>Claim rewards</strong> accrued on the staked stkTOKENs.</li><li><strong>Unstake</strong> stkTOKENs to mint pTOKENs.</li><li><strong>Withdraw</strong> pTOKENs to withdraw native assets.</li></ul>
+
+
+
+<p><strong><em>Note: Snapshot was taken at 00:00 UTC 8th December, 2021.</em></strong></p>
+
+
+
+<h4 id="for-new-pstake-users" class="wp-block-heading"><strong>For new pSTAKE users:</strong></h4>
+
+
+
+<p>If you have not used pSTAKE yet,<strong> you can still be eligible</strong> by executing <strong>ANY ONE</strong> of the below actions before the $PSTAKE public sale registration deadline (<strong>December 13 at 23:59 UTC)</strong>:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Mint stkATOM:</strong> Use the pSTAKE application to mint stkATOM by depositing ATOM (purchasing stkATOM from existing liquidity pools is not an eligible action).</li><li><strong>Mint stkXPRT:</strong> Use the pSTAKE application to mint stkXPRT by depositing XPRT (purchasing stkXPRT from existing liquidity pools is not an eligible action).</li><li><strong>Supply liquidity to the </strong><a href="https://app.sushi.com/add/ETH/0x44017598f2AF1bD733F9D87b5017b4E7c1B28DDE"><strong>stkATOM/ETH pool</strong></a><strong> on SushiSwap:</strong> After providing liquidity in the pool, you must <a href="https://docs.pstake.finance/Using%20Stake%20LP%20feature/">stake your LP tokens</a> with pSTAKE or else you will be deemed ineligible.&nbsp;</li><li><strong>Supply liquidity to the </strong><a href="https://app.sushi.com/add/ETH/0x45e007750Cc74B1D2b4DD7072230278d9602C499"><strong>stkXPRT/ETH pool</strong></a><strong> on SushiSwap:</strong> After providing liquidity in the pool, you must <a href="https://docs.pstake.finance/Using%20Stake%20LP%20feature/">stake your LP tokens</a> with pSTAKE or else you will be deemed ineligible.</li></ul>
+
+
+
+<p>See our <a href="https://blog.pstake.finance2021/12/10/pstake-zero-to-one/">pSTAKE: Zero to One article</a> or our <a href="https://docs.pstake.finance/How%20to%20connect%20a%20blockchain%20wallet/">documentation</a> for guidance on how to use pSTAKE. pSTAKE user video tutorials are available <a href="https://youtu.be/lFkLL2Fjag4">here</a> (for Keplr users) and <a href="https://youtu.be/a6uxQkN4ljs?t=122">here</a> (for Ledger users).</p>
+
+
+
+<p><strong>Note: Entry into the priority queue DOES NOT guarantee an allocation during the sale.</strong></p>
+
+
+
+<h2 id="submitting-signature" class="wp-block-heading"><strong>Submitting Signature</strong></h2>
+
+
+
+<p>Once you have fulfilled any of the abovementioned eligibility criteria, you must register for the priority queue by submitting your signature so we can confirm the action has been completed, as outlined below.</p>
+
+
+
+<h3 id="step-1-click-submit-wallet-and-signature" class="wp-block-heading"><strong>Step 1 &#8211; Click ‘Submit Wallet and Signature’</strong></h3>
+
+
+
+<p>Once you have successfully registered for the $PSTAKE public sale, you will see an option on the ‘Registration Complete’ page to ‘<strong>Submit Wallet and Signature’</strong>. Click this button.</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh4.googleusercontent.com/bgHUA76az-73gURHx16dFfk1nCaClAQDRQvFksoKMkDKxUhmaKMh0ZN_mBjcbR6svNRiVJxw_VDCEEKQwRdCjeMSzaWy-V52c31tOKfdTe8RseotGjMmKKpGvE4mpKmb6VtQNm3N" alt=""/></figure>
+
+
+
+<h3 id="step-2-enter-your-ethereum-wallet-address" class="wp-block-heading"><strong>Step 2 &#8211; Enter Your Ethereum Wallet Address</strong></h3>
+
+
+
+<p>After clicking on ‘<strong>Submit Wallet and Signature’</strong>, the following pop-up will appear:</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img fetchpriority="high" decoding="async" width="495" height="700" src="https://blog.pstake.financewp-content/uploads/2021/12/pasted-image-0-3-4.png" alt="" class="wp-image-2501" srcset="https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-4.png 495w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-4-212x300.png 212w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-4-380x537.png 380w" sizes="(max-width: 495px) 100vw, 495px" /></figure>
+</div>
+
+
+<p>In the ‘<strong>Wallet Address</strong>’ field, enter the ERC20 wallet address that you used to interact with the pSTAKE protocol (<strong>your MetaMask Ethereum wallet address used with pSTAKE</strong>).</p>
+
+
+
+<h3 id="step-3-connect-metamask-to-myetherwallet" class="wp-block-heading"><strong>Step 3 &#8211; Connect MetaMask to MyEtherWallet</strong></h3>
+
+
+
+<p>To sign the message as required for the ‘Paste signed message here’ field, we are going to make use of a service called <strong>MyEtherWallet. </strong>You must first connect your MetaMask to MyEtherWallet via the directions outlined below.</p>
+
+
+
+<p><strong><em>Note: You must connect your MetaMask Ethereum wallet address that you used to interact with the pSTAKE protocol.</em></strong></p>
+
+
+
+<p>Navigate to the <a href="https://www.myetherwallet.com/">MyEtherWallet website</a>, and click the ‘<a href="https://www.myetherwallet.com/wallet/access">Access My Wallet</a>’ button. You will see the following:</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/75WBfKA0n6uia5uWa81AoFPDVZwtFLHG7t_zgwsi1nn2hUXC3k7rWZR00zEQ111xBWDDw9Wy-zm9axX-3XMY9Ysyy8bxnc5uTWuZC-_VsLTH8rNSXFUyYLJI5TyOEbbUY3_W65DJ" alt=""/></figure>
+
+
+
+<p>Select the ‘<strong>Browser Extension</strong>’ option. A MetaMask pop-up should appear, but if it doesn’t then click the MetaMask icon at the top of your browser. You should see a ‘<strong>Connect With MetaMask’</strong> window.</p>
+
+
+
+<p>Select the relevant account(s) and click ‘<strong>Next’. </strong>Review the access you’re granting, and if you’re happy click ‘<strong>Connect’.</strong><strong><br></strong><strong><br></strong>Your MetaMask wallet should now be connected to MyEtherWallet.</p>
+
+
+
+<h4 id="step-4-sign-message" class="wp-block-heading"><strong>Step 4 &#8211; Sign Message</strong></h4>
+
+
+
+<p>Next we need to sign the message to paste into the ‘Paste signed message here’ field on the CoinList website. Firstly, copy the message from the ‘Copy and sign this message’ field.<br></p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img decoding="async" width="495" height="700" src="https://blog.pstake.financewp-content/uploads/2021/12/pasted-image-0-3-3.png" alt="" class="wp-image-2500" srcset="https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-3.png 495w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-3-212x300.png 212w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-3-3-380x537.png 380w" sizes="(max-width: 495px) 100vw, 495px" /></figure>
+</div>
+
+
+<p>Navigate back to MyEtherWallet and click the ‘<strong>Message</strong>’ drop-down menu item in the left navigation panel and select <strong>‘Sign Message’</strong>:&nbsp;</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="339" height="700" src="https://blog.pstake.financewp-content/uploads/2021/12/pasted-image-0-2.png" alt="" class="wp-image-2496" srcset="https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-2.png 339w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-2-145x300.png 145w" sizes="auto, (max-width: 339px) 100vw, 339px" /></figure>
+</div>
+
+
+<p>In the ‘Signature’ field, paste the message you copied above, and click the ‘<strong>Sign</strong>’ button:</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh3.googleusercontent.com/_w-2t4NPIvpmqnCe9B2QWEhdJsgbR3dXGTbdMuWT9gptSomI5fAzmGF-3xKko2pSbhJAktxlGvXKuWPnU-45TQLJ65ytaW77eiDPd8NtIguPgVEyGsw-ako7hx9YJgxqfwh55XF_" alt=""/></figure>
+</div>
+
+
+<p>Approve the signature transaction via the Metamask pop-up (click ‘<strong>Sign</strong>’):</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="496" height="800" src="https://blog.pstake.financewp-content/uploads/2021/12/pasted-image-0.png" alt="" class="wp-image-2495" srcset="https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0.png 496w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-186x300.png 186w, https://blog.pstake.finance/wp-content/uploads/2021/12/pasted-image-0-380x613.png 380w" sizes="auto, (max-width: 496px) 100vw, 496px" /></figure>
+</div>
+
+
+<p>Once the transaction is approved, the next screen will show a <strong>Message Signed</strong> field.</p>
+
+
+
+<p>Copy the 130 character-long string under “sig”. <strong>Do not use the ‘Copy’ button on MEW.</strong>&nbsp;</p>
+
+
+
+<h3 id="step-5-paste-the-signed-message-into-the-coinlist-form-and-confirm" class="wp-block-heading"><strong>Step 5 &#8211; Paste the Signed Message into the CoinList Form and Confirm</strong></h3>
+
+
+
+<p>Navigate back to the CoinList website and paste this character string under the ‘<strong>4.Paste the Signed message here’ </strong>section.</p>
+
+
+
+<p>Next, click ‘<strong>Verify wallet address</strong>’<strong>.</strong></p>
+
+
+
+<p>After you finish the signature signing process, you will see the following message:</p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://lh6.googleusercontent.com/jF4Q5acQec_SGDnWzMUvIHBf4d1CW4dkd-UZSwQgHF4wzeZPUd0XMZd18HNgq4SJUVdB49LFgWy4RbBh8jjEjDBVpdwQ31z-1hrzHRtvnFhMnC9XKCNvbrYsStiWST-bgFDUFc7r" alt=""/></figure>
+
+
+
+<p>You have now successfully registered for the priority queue.</p>
+
+
+
+<p>A snapshot will be taken after the registration deadline, on<strong> <strong>December 13 at 23:59 UTC</strong>.</strong> The wallet addresses registered for the priority queue will be verified against the snapshot data, and all verified participants will be notified regarding their entry into the priority queue.&nbsp;</p>
+
+
+
+<p><strong><em>Note: Entry into the priority queue DOES NOT guarantee an allocation during the sale.</em></strong></p>
+
+
+
+<p>If you have any further questions, please don’t hesitate to reach out to us in our <a href="https://t.me/pstakefinancechat">Telegram community group</a>.</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh6.googleusercontent.com/TUHPRR9RHdrZ6glLXz1PK3_AB6nN_CYQbQCphP3Khtvep3P3WCxzzrrJ6doyFp8nQ7x9UIjJ_WyfayP-b1E1pEt4rnDDY-cJ2kIJOix7wjdRMLMlXOfbH2akLbnFbDs7qSWHSyJ7" alt=""/></figure>
+</div>
+
+
+<h2 id="about-pstake" class="wp-block-heading"><strong>About pSTAKE</strong></h2>
+
+
+
+<p><a href="https://pstake.finance/">pSTAKE</a> is a liquid staking protocol that unlocks liquidity for your staked assets. With pSTAKE, you can securely stake your Proof-of-Stake (PoS) assets, participate in protocol improvements and security to earn staking rewards, and receive staked underlying representative tokens (stkASSETs) which can be used to explore additional yield opportunities across DeFi.</p>
+
+
+
+<p>At present, pSTAKE supports Binance Chain (BNB), Cosmos (ATOM), Persistence (XPRT), and Ethereum (ETH) networks’ native tokens, with a view to support more chains and assets in the future (SOL, and AVAX).</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter"><img decoding="async" src="https://lh6.googleusercontent.com/gY1n5mbCfhq5KyBMdhHIfz8nat-zUIUMd5lngr13K8mxMaNIi7KNNzkGJTq0Jn9HvTZ8XCXyiiL3Rmy0qv6mG3JwJjqPEG9Xt02Hayst-KRfyAS7obYMu24eXKWwKRA5ZAgTkdrr" alt=""/></figure>
+</div>
+
+
+<h2 id="developed-by-persistence" class="wp-block-heading"><strong>Developed by Persistence</strong></h2>
+
+
+
+<p><a href="https://persistence.one/">Persistence</a> is a Tendermint-based, specialised Layer-1 network powering an ecosystem of DeFi applications focused on unlocking the liquidity of staked assets. Persistence facilitates the issuance and deployment of liquid-staked stkASSETs, allowing users to earn staking rewards while participating in DeFi primitives, such as lending/borrowing and liquidity provisioning on DEXs.</p>
+
+
+
+<p>Persistence aims to offer a seamless staking and DeFi experience for PoS (Proof-of-Stake) users and enable developers to build innovative applications around stkASSETs.</p>
+
+
+
+<p><strong>Join Our Movement</strong><br><a href="https://twitter.com/PersistenceOne">Twitter</a> |<a href="https://www.linkedin.com/company/persistenceone/"> LinkedIn</a> |<a href="https://t.me/PersistenceOne"> Telegram</a> |<a href="https://bit.ly/2JihxUq"> YouTube</a> |<a href="https://www.reddit.com/r/PersistenceOne/"> Reddit</a> | hello@persistence.one</p><p>The post <a href="https://blog.pstake.finance/2021/12/10/pstake-sale-on-coinlist-step-by-step-guide/">$PSTAKE Sale on CoinList: Step-by-Step Guide</a> first appeared on <a href="https://blog.pstake.finance">pSTAKE</a>.</p>]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>

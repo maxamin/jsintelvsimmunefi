@@ -1,0 +1,608 @@
+[
+  {
+    "host": "portal.astar.network",
+    "risk_score": 2638,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 2598,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 9,
+      "high": 9,
+      "medium": 120,
+      "low": 46
+    },
+    "finding_count": 184,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 8 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 201 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 218 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 219 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 220 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 251 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 258 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval... 537 (len 16)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 538 (len 20)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...A0GS (len 34)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 48,
+    "sensitive_endpoints": [
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/convert/tokens",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke",
+      "/v1/token/price/",
+      "/v1/{}/nft/owned/{}?pageKey=1&pageSize=100",
+      "/v1/{}/token/tvl/1"
+    ]
+  },
+  {
+    "host": "burndrop-poc.astar.network",
+    "risk_score": 792,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 756,
+      "endpoints": 36,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 2,
+      "medium": 57,
+      "low": 2
+    },
+    "finding_count": 62,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 59 (len 19)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...1263 (len 46)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...1469 (len 46)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...1226 (len 66)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...1228 (len 66)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...1240 (len 66)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 22 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 23 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 35 (len 36)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 30,
+    "sensitive_endpoints": [
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/convert/tokens",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke"
+    ]
+  },
+  {
+    "host": "lockdrop.astar.network",
+    "risk_score": 383,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 343,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 5,
+      "medium": 4,
+      "low": 1
+    },
+    "finding_count": 11,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...gfT9 (len 92)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...ureL (len 60)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...gfT9 (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "high",
+        "value": "loca...ne 2 (len 43)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 38)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 48,
+    "sensitive_endpoints": [
+      "/AccountId.js",
+      "/AccountIndex.js",
+      "/account",
+      "/account.js",
+      "/accounts",
+      "/accounts/index.js",
+      "/authCipher",
+      "/internal/animate",
+      "/internal/streams/BufferList",
+      "/internal/streams/async_iterator",
+      "/internal/streams/buffer_list",
+      "/internal/streams/destroy",
+      "/internal/streams/from",
+      "/internal/streams/state",
+      "/internal/streams/stream",
+      "/internal/svg-icons/KeyboardArrowLeft",
+      "/internal/svg-icons/KeyboardArrowRight"
+    ]
+  },
+  {
+    "host": "safe.astar.network",
+    "risk_score": 306,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 270,
+      "endpoints": 36,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 2,
+      "medium": 7
+    },
+    "finding_count": 9,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 30)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 28)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 29)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 81,
+    "sensitive_endpoints": [
+      "/_next/static/chunks/pages/settings-63361f329a2594f4.js",
+      "/_next/static/chunks/pages/user-settings-077edb97c3824a8d.js",
+      "/account",
+      "/account/page",
+      "/account/route",
+      "/apps/open?safe=&amp;appUrl=https%3A%2F%2Fapps.safe.protofire.io%2Ftx-builder",
+      "/settings",
+      "/user-settings",
+      "/welcome/accounts"
+    ]
+  },
+  {
+    "host": "gas.astar.network",
+    "risk_score": 254,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 230,
+      "endpoints": 24,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 3,
+      "medium": 1
+    },
+    "finding_count": 5,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...zxwB (len 132)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[../...zxwB (len 92)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...zxwB (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 31,
+    "sensitive_endpoints": [
+      "/AccountId.js",
+      "/AccountIndex.js",
+      "/GraphQLError.mjs",
+      "/account.js",
+      "/accounts/index.js",
+      "/graphql"
+    ]
+  },
+  {
+    "host": "docs.astar.network",
+    "risk_score": 183,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 171,
+      "endpoints": 12,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "medium": 5,
+      "low": 7
+    },
+    "finding_count": 13,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 27 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 31 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 38 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...ndex (len 136)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...less (len 84)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...ass= (len 32)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...bile (len 80)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 5,
+    "sensitive_endpoints": [
+      "/Users/suguruseo/Documents/Astar",
+      "/accounts",
+      "/graphql"
+    ]
+  },
+  {
+    "host": "astar.network",
+    "risk_score": 146,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 110,
+      "endpoints": 36,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 1,
+      "medium": 7
+    },
+    "finding_count": 8,
+    "top_findings": [
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...A0GS (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 8 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 9 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 3 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 304,
+    "sensitive_endpoints": [
+      "/blog/astar-network-s-350-million-token-burn-is-complete-44/",
+      "/blog/astar-network-unveils-astar-surge-a-pre-deposit-campaign-by-key-soneium-projects-driving-ecosystem-growth-160/",
+      "/blog/astr-dynamic-tokenomics-update-194/",
+      "/blog/launching-astar-studio-a-developer-console-with-a-200-k-grant-program-24/",
+      "/blog/tokenomics-3-0-233/",
+      "/ja/blog/astar-network-unveils-astar-surge-a-pre-deposit-campaign-by-key-soneium-projects-driving-ecosystem-growth-160/",
+      "/ja/blog/tokenomics-3-0-234/",
+      "/ko/blog/astar-network-unveils-astar-surge-a-pre-deposit-campaign-by-key-soneium-projects-driving-ecosystem-growth-160/",
+      "/ko/blog/tokenomics-3-0-235/"
+    ]
+  },
+  {
+    "host": "studio.astar.network",
+    "risk_score": 7,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 3,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 1
+    },
+    "finding_count": 1,
+    "top_findings": [
+      {
+        "type": "cloud_bucket_reference",
+        "severity": "low",
+        "value": "gcs:....png (len 74)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 5,
+    "sensitive_endpoints": [
+      "/config.env.365f645576e6074b.js"
+    ]
+  },
+  {
+    "host": "forum.astar.network",
+    "risk_score": 3,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 3,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 1
+    },
+    "finding_count": 1,
+    "top_findings": [
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...ing} (len 70)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 13,
+    "sensitive_endpoints": []
+  },
+  {
+    "host": "yoki.astar.network",
+    "risk_score": 0,
+    "max_severity": "none",
+    "score_breakdown": {
+      "findings": 0,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {},
+    "finding_count": 0,
+    "top_findings": [],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 9,
+    "sensitive_endpoints": []
+  }
+]

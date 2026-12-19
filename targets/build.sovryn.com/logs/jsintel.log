@@ -1,0 +1,44 @@
+2026-10-14T07:38:50Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T07:38:50Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T07:38:50Z [INFO] Crawl scope anchored to authorized scope: build.sovryn.com
+2026-10-14T07:38:51Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-14T07:38:53Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/assets/services.txt
+2026-10-14T07:38:53Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T07:38:55Z [INFO] Seed https://build.sovryn.com resolved to https://build.sovryn.com/builder-portal
+2026-10-14T07:38:56Z [INFO] Crawl scope (registered domains): build.sovryn.com
+2026-10-14T07:38:56Z [INFO] Crawling with katana (depth 5)
+2026-10-14T07:38:56Z [INFO] Verbose crawl of: https://build.sovryn.com/builder-portal
+2026-10-14T07:39:16Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-14T07:39:16Z [INFO] Crawler discovered 1 candidate assets
+2026-10-14T07:39:17Z [INFO] Classified 1 assets
+2026-10-14T07:39:18Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports/assets.json
+2026-10-14T07:39:20Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+2026-10-14T07:40:10Z [INFO] Discovery round 1: fetched 39 new in-scope asset(s)
+2026-10-14T07:40:22Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+2026-10-14T07:43:49Z [INFO] Discovery round 2: fetched 139 new in-scope asset(s)
+2026-10-14T07:44:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports
+Traceback (most recent call last):
+  File "/root/jsintel/modules/discover.py", line 164, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/jsintel/modules/discover.py", line 134, in main
+    cands = [u for u in _candidates(reports, in_scope, existing, a.limit * 4) if u not in attempted][:a.limit]
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jsintel/modules/discover.py", line 90, in _candidates
+    if urlsplit(u).netloc in in_scope:
+       ~~~~~~~~^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 497, in urlsplit
+    scheme, netloc, url, query, fragment = _urlsplit(url, scheme, allow_fragments)
+                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 525, in _urlsplit
+    raise ValueError("Invalid IPv6 URL")
+ValueError: Invalid IPv6 URL
+2026-10-14T07:44:30Z [INFO] Discovery round 3: fetched 0 new in-scope asset(s)
+2026-10-14T07:44:30Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T07:44:30Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-14T07:44:36Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: build.sovryn.com)
+2026-10-14T08:45:46Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports/fuzz.json
+2026-10-14T08:45:46Z [INFO] Active form stage (fill + trigger JS/XHR; scope: build.sovryn.com)
+{"pages_probed": 114, "forms_found": 113, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T08:46:01Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/build.sovryn.com/reports (see triage.html)

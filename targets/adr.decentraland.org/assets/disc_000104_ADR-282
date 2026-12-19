@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Decentraland Inspector</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-282" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-282" />
+    <meta property="og:title" content="Decentraland Inspector" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-282: Decentraland Inspector</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-01-17T00:00:00.000Z">2025-01-17</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-282"
+              >https://adr.decentraland.org/adr/ADR-282</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/cazala">cazala</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-282-inspector.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-282-inspector.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-282-inspector.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      The <code>@dcl/inspector</code> package implements a scene editor interface for Decentraland,
+      built on React, BabylonJS, and TypeScript. It provides a modular architecture that can be
+      integrated into different environments through well-defined RPC interfaces and abstractions.
+    </p>
+    <h1>
+      <a id="core-components" class="anchor" aria-hidden="true" href="#core-components"></a>Core
+      Components
+    </h1>
+    <h2>
+      <a id="entity-hierarchy" class="anchor" aria-hidden="true" href="#entity-hierarchy"></a>Entity
+      Hierarchy
+    </h2>
+    <p>A React component that renders and manages the scene's entity tree. It:</p>
+    <ul>
+      <li>Uses the ECS SDK to track entity relationships and components</li>
+      <li>Manages special entities: <code>ROOT</code>, <code>PLAYER</code>, <code>CAMERA</code></li>
+      <li>Implements entity operations through the SDK components API</li>
+      <li>
+        Supports entity icons based on component composition (e.g., smart items, custom items,
+        tiles)
+      </li>
+      <li>Uses a generic <code>Tree</code> component for rendering hierarchical data</li>
+    </ul>
+    <h3>
+      <a id="component-inspector" class="anchor" aria-hidden="true" href="#component-inspector"></a
+      >Component Inspector
+    </h3>
+    <p>Handles component editing through specialized inspectors:</p>
+    <p>Component-specific inspectors include:</p>
+    <ul>
+      <li><code>TransformInspector</code>: Position, rotation, and scale</li>
+      <li><code>GltfInspector</code>: 3D model configuration</li>
+      <li><code>MaterialInspector</code>: Material properties and textures</li>
+      <li><code>ActionInspector</code>: Smart item action configuration</li>
+      <li><code>TriggerInspector</code>: Smart item trigger setup</li>
+      <li><code>StatesInspector</code>: Smart item state management</li>
+      <li><code>TextShapeInspector</code>: Text rendering properties</li>
+      <li><code>AudioSourceInspector</code>: Sound configuration</li>
+      <li><code>VideoPlayerInspector</code>: Video playback settings</li>
+      <li><code>NftShapeInspector</code>: NFT display configuration</li>
+      <li><code>AnimatorInspector</code>: Animation controls</li>
+      <li><code>PointerEventsInspector</code>: Interaction handling</li>
+      <li><code>CounterInspector</code>: Value tracking</li>
+      <li><code>VisibilityComponentInspector</code>: Display controls</li>
+      <li><code>MeshColliderInspector</code>: Collision properties</li>
+      <li><code>MeshRendererInspector</code>: Rendering settings</li>
+    </ul>
+    <p>
+      A complete list of all available inspectors can be found in the
+      <a
+        href="https://github.com/decentraland/js-sdk-toolchain/tree/main/packages/%40dcl/inspector/src/components/EntityInspector"
+        ><code>EntityInspector</code></a
+      >
+      folder of the SDK repository.
+    </p>
+    <p><b>Features:</b></p>
+    <ul>
+      <li>Dynamically loads inspectors based on attached components</li>
+      <li>Supports both single and multi-entity selection</li>
+      <li>Implements basic/advanced view modes through <code>Config</code> component</li>
+      <li>Uses React hooks for component state management</li>
+    </ul>
+    <h3>
+      <a id="level-editor" class="anchor" aria-hidden="true" href="#level-editor"></a>Level Editor
+    </h3>
+    <p>3D scene visualization and manipulation:</p>
+    <ul>
+      <li>Integrates with the ECS engine for real-time updates</li>
+      <li>Implements transform gizmos using Babylon.js (position, rotation, scale)</li>
+      <li>Handles drag-and-drop through the DataLayer API</li>
+      <li>Manages camera controls and viewport state using Babylon.js scene management</li>
+      <li>Uses Babylon.js for 3D rendering and scene manipulation</li>
+    </ul>
+    <h3>
+      <a id="asset-management" class="anchor" aria-hidden="true" href="#asset-management"></a>Asset
+      Management
+    </h3>
+    <p>The Assets panel provides access to three main sources of content:</p>
+    <ol>
+      <li>
+        <p><b>Local Assets</b></p>
+        <ul>
+          <li>Shows project-specific resources (models, textures, sounds)</li>
+          <li>Provides direct access to files in the project's directory</li>
+          <li>Supports importing new assets from local filesystem</li>
+          <li>Manages asset organization within the project structure</li>
+        </ul>
+      </li>
+      <li>
+        <p><b>Custom Items</b></p>
+        <ul>
+          <li>Displays user-created reusable items</li>
+          <li>Items can be created by selecting entities in the scene</li>
+          <li>Stores items with their complete configuration (components, resources)</li>
+          <li>Supports operations like rename, delete, and reuse</li>
+          <li>Items can be either static or interactive (smart items)</li>
+        </ul>
+      </li>
+      <li>
+        <p><b>Asset Packs</b></p>
+        <ul>
+          <li>Provides access to official Decentraland items</li>
+          <li>Includes both static and smart items</li>
+          <li>Organized in themed collections (cyberpunk, fantasy, etc.)</li>
+          <li>Items are distributed via the <code>@dcl/asset-packs</code> package</li>
+          <li>Available through CDN at builder-items.decentraland.org</li>
+        </ul>
+      </li>
+    </ol>
+    <p>Additional functionality includes:</p>
+    <ul>
+      <li>Asset import interface for adding new resources</li>
+      <li>Asset renaming capabilities</li>
+      <li>Custom item creation workflow</li>
+      <li>Drag-and-drop support for scene placement</li>
+    </ul>
+    <h1>
+      <a
+        id="integration-architecture"
+        class="anchor"
+        aria-hidden="true"
+        href="#integration-architecture"
+      ></a
+      >Integration Architecture
+    </h1>
+    <h2>
+      <a id="data-layer-rpc" class="anchor" aria-hidden="true" href="#data-layer-rpc"></a>Data Layer
+      RPC
+    </h2>
+    <p>
+      The Data Layer provides a complete interface for all editor operations, handling both scene
+      state and asset management. It serves as the primary communication channel between the
+      Inspector and its host environment, responsible for:
+    </p>
+    <ol>
+      <li>
+        <p><b>Scene State Management:</b></p>
+        <ul>
+          <li>Maintains scene entity hierarchy and component data</li>
+          <li>Synchronizes state changes through CRDT streaming</li>
+          <li>Handles undo/redo operations</li>
+          <li>Manages scene saving and loading</li>
+        </ul>
+      </li>
+      <li>
+        <p><b>Asset Management:</b></p>
+        <ul>
+          <li>Creates and modifies custom items</li>
+          <li>Manages the asset catalog</li>
+          <li>Handles asset metadata and thumbnails</li>
+          <li>Controls asset lifecycle (create, rename, delete)</li>
+        </ul>
+      </li>
+    </ol>
+    <p>The Data Layer has two implementations:</p>
+    <ol>
+      <li>
+        <p><b>Local:</b></p>
+        <ul>
+          <li>Runs in the same host as the Inspector (e.g. the browser)</li>
+          <li>Direct function calls without network transport</li>
+        </ul>
+      </li>
+      <li>
+        <p><b>Remote:</b></p>
+        <ul>
+          <li>Communicates with a remote host over network</li>
+          <li>Uses protobuf messages for type-safe communication</li>
+          <li>Supports WebSocket transport</li>
+        </ul>
+      </li>
+    </ol>
+    <p>
+      The storage behavior is determined by the File System Interface implementation used, not by
+      the Data Layer type. For example:
+    </p>
+    <ul>
+      <li>
+        <p>A Local Data Layer could use:</p>
+        <ul>
+          <li>An in-memory File System Interface for testing</li>
+          <li>A Node.js File System Interface for desktop apps</li>
+          <li>An RPC-based File System Interface for web apps</li>
+        </ul>
+      </li>
+      <li>
+        <p>A Remote Data Layer typically uses:</p>
+        <ul>
+          <li>Whatever File System Interface is implemented on the remote host</li>
+        </ul>
+      </li>
+    </ul>
+    <p>
+      The remote Data Layer is implemented as a protobuf-defined RPC service to ensure type safety
+      and versioning:
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">service </span><span class="hljs-title class_">DataService</span> {
+  <span class="hljs-comment">// Scene state synchronization</span>
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> CrdtStream(stream CrdtStreamMessage) <span class="hljs-keyword">returns</span> (stream CrdtStreamMessage)
+
+  // Asset management
+  <span class="hljs-keyword">rpc</span> CreateCustomAsset(CreateCustomAssetRequest) <span class="hljs-keyword">returns</span> (CreateCustomAssetResponse)
+  <span class="hljs-keyword">rpc</span> GetCustomAssets(Empty) <span class="hljs-keyword">returns</span> (GetCustomAssetsResponse)
+  <span class="hljs-keyword">rpc</span> GetAssetCatalog(Empty) <span class="hljs-keyword">returns</span> (AssetCatalogResponse)
+  <span class="hljs-keyword">rpc</span> DeleteCustomAsset(DeleteCustomAssetRequest) <span class="hljs-keyword">returns</span> (Empty)
+  <span class="hljs-keyword">rpc</span> RenameCustomAsset(RenameCustomAssetRequest) <span class="hljs-keyword">returns</span> (Empty)
+
+  // File operations
+  <span class="hljs-keyword">rpc</span> GetFiles(GetFilesRequest) <span class="hljs-keyword">returns</span> (GetFilesResponse)
+  <span class="hljs-keyword">rpc</span> SaveFile(SaveFileRequest) <span class="hljs-keyword">returns</span> (Empty)
+  <span class="hljs-keyword">rpc</span> GetFile(GetFileRequest) <span class="hljs-keyword">returns</span> (GetFileResponse)
+  <span class="hljs-keyword">rpc</span> CopyFile(CopyFileRequest) <span class="hljs-keyword">returns</span> (Empty)
+
+  // Editor state
+  <span class="hljs-keyword">rpc</span> Undo(Empty) <span class="hljs-keyword">returns</span> (UndoRedoResponse)
+  <span class="hljs-keyword">rpc</span> Redo(Empty) <span class="hljs-keyword">returns</span> (UndoRedoResponse)
+  <span class="hljs-keyword">rpc</span> Save(Empty) <span class="hljs-keyword">returns</span> (Empty)
+}
+</span></code></pre>
+    <h3>
+      <a
+        id="file-system-interface"
+        class="anchor"
+        aria-hidden="true"
+        href="#file-system-interface"
+      ></a
+      >File System Interface
+    </h3>
+    <p>
+      The File System Interface is a lower-level abstraction focused solely on file operations. It
+      has three distinct implementations:
+    </p>
+    <ol>
+      <li>
+        <p>
+          In-Memory (<a
+            href="https://github.com/decentraland/js-sdk-toolchain/tree/main/packages/@dcl/inspector/src/lib/data-layer/client/feeded-local-fs.ts"
+            ><code>feeded-local-fs.ts</code></a
+          >):
+        </p>
+        <ul>
+          <li>Uses Map data structures to store files in memory</li>
+          <li>Simulates a complete file system</li>
+          <li>Used for development and testing</li>
+          <li>No persistence between sessions</li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          Node.js (<a
+            href="https://github.com/decentraland/js-sdk-toolchain/blob/main/packages/%40dcl/sdk-commands/src/commands/start/data-layer/fs.ts"
+            ><code>sdk-commands/start/data-layer/fs.ts</code></a
+          >):
+        </p>
+        <ul>
+          <li>Direct implementation using Node.js <code>fs</code> module</li>
+          <li>Used by the CLI for local development</li>
+          <li>Handles file watching and hot reloading</li>
+          <li>Provides real filesystem access</li>
+        </ul>
+      </li>
+      <li>
+        <p>
+          IFrame (<a
+            href="https://github.com/decentraland/js-sdk-toolchain/tree/main/packages/@dcl/inspector/src/lib/logic/storage/iframe.ts"
+            ><code>iframe-storage.ts</code></a
+          >):
+        </p>
+        <ul>
+          <li>Uses mini-rpc library for communication</li>
+          <li>Delegates file operations to parent window through postMessage</li>
+          <li>
+            Parent window implements actual storage:
+            <ul>
+              <li>Web Editor: Uses Builder Server API</li>
+              <li>Creators Hub: Uses Electron's Node.js <code>fs</code> module</li>
+            </ul>
+          </li>
+          <li>Enables browser and desktop support through abstraction</li>
+        </ul>
+      </li>
+    </ol>
+    <p>The interface definition remains intentionally simple:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">FileSystemInterface</span> = {
+  <span class="hljs-attr">dirname</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">path</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">basename</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">join</span>: <span class="hljs-function">(<span class="hljs-params">...<span class="hljs-attr">paths</span>: <span class="hljs-built_in">string</span>[]</span>) =&gt;</span> <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">existFile</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">boolean</span>&gt;
+  <span class="hljs-attr">readFile</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Buffer</span>&gt;
+  <span class="hljs-attr">writeFile</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">content</span>: <span class="hljs-title class_">Buffer</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;
+  <span class="hljs-attr">readdir</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">dirPath</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;{ <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">isDirectory</span>: <span class="hljs-built_in">boolean</span> }[]&gt;
+  <span class="hljs-attr">rm</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;
+  <span class="hljs-attr">cwd</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">string</span>
+}
+</code></pre>
+    <h3>
+      <a id="additional-rpcs" class="anchor" aria-hidden="true" href="#additional-rpcs"></a
+      >Additional RPCs
+    </h3>
+    <p>
+      All additional RPCs are implemented using the
+      <a href="https://github.com/decentraland/mini-rpc"><code>@dcl/mini-rpc</code></a> library,
+      which provides type-safe client/server communication. These include:
+    </p>
+    <ol>
+      <li>Storage RPC: Implements the IFrame file system interface</li>
+      <li>Camera RPC: Controls viewport and screenshots</li>
+      <li>UI RPC: Manages Inspector UI state</li>
+      <li>Scene Metrics RPC: Reports scene statistics</li>
+    </ol>
+    <p>
+      Each RPC uses postMessage for transport in IFrame implementations and follows the mini-rpc
+      pattern of:
+    </p>
+    <ul>
+      <li>Type-safe method definitions</li>
+      <li>Client/server architecture</li>
+      <li>Event emission capabilities</li>
+    </ul>
+    <h3>
+      <a
+        id="relationship-between-layers"
+        class="anchor"
+        aria-hidden="true"
+        href="#relationship-between-layers"
+      ></a
+      >Relationship Between Layers
+    </h3>
+    <p>The Data Layer uses the File System Interface but adds:</p>
+    <ul>
+      <li>Scene-specific operations (CRDT streaming, undo/redo)</li>
+      <li>Asset management (custom items, catalogs)</li>
+      <li>Editor state management</li>
+      <li>Higher-level abstractions for scene editing</li>
+    </ul>
+    <p>Example:</p>
+    <ul>
+      <li>
+        When creating a custom item, the Data Layer:
+        <ol>
+          <li>Handles the item metadata and composition</li>
+          <li>Uses the File System Interface to store resources</li>
+          <li>Manages thumbnails and previews</li>
+          <li>Updates the asset catalog</li>
+        </ol>
+      </li>
+    </ul>
+    <p>
+      While the File System Interface would only handle the raw file operations without
+      understanding the asset structure or scene context.
+    </p>
+    <h1>
+      <a id="integration-types" class="anchor" aria-hidden="true" href="#integration-types"></a
+      >Integration Types
+    </h1>
+    <h2>
+      <a id="iframe-integration" class="anchor" aria-hidden="true" href="#iframe-integration"></a
+      >IFrame Integration
+    </h2>
+    <p>
+      The parent application embeds the Inspector in an IFrame and communicates through postMessage:
+    </p>
+    <h3>
+      <a id="storage-rpc-setup" class="anchor" aria-hidden="true" href="#storage-rpc-setup"></a
+      >Storage RPC Setup
+    </h3>
+    <p>The parent application needs to set up the RPC bridge to handle file system operations:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">initRpc</span>(<span class="hljs-params"><span class="hljs-attr">iframe</span>: <span class="hljs-title class_">HTMLIFrameElement</span></span>) {
+  <span class="hljs-keyword">const</span> transport = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MessageTransport</span>(<span class="hljs-variable language_">window</span>, iframe.<span class="hljs-property">contentWindow</span>!)
+  <span class="hljs-keyword">const</span> storage = <span class="hljs-keyword">new</span> <span class="hljs-title class_">StorageRPC</span>(transport)
+
+  <span class="hljs-comment">// Handle file operations</span>
+  storage.<span class="hljs-title function_">handle</span>(<span class="hljs-string">&quot;read_file&quot;</span>, <span class="hljs-title function_">async</span> ({ path }) =&gt; {
+    <span class="hljs-keyword">return</span> fs.<span class="hljs-title function_">readFile</span>(path)
+  })
+
+  storage.<span class="hljs-title function_">handle</span>(<span class="hljs-string">&quot;write_file&quot;</span>, <span class="hljs-title function_">async</span> ({ path, content }) =&gt; {
+    <span class="hljs-keyword">await</span> fs.<span class="hljs-title function_">writeFile</span>(path, content)
+  })
+
+  storage.<span class="hljs-title function_">handle</span>(<span class="hljs-string">&quot;exists&quot;</span>, <span class="hljs-title function_">async</span> ({ path }) =&gt; {
+    <span class="hljs-keyword">return</span> fs.<span class="hljs-title function_">exists</span>(path)
+  })
+
+  storage.<span class="hljs-title function_">handle</span>(<span class="hljs-string">&quot;delete&quot;</span>, <span class="hljs-title function_">async</span> ({ path }) =&gt; {
+    <span class="hljs-keyword">await</span> fs.<span class="hljs-title function_">rm</span>(path)
+  })
+
+  storage.<span class="hljs-title function_">handle</span>(<span class="hljs-string">&quot;list&quot;</span>, <span class="hljs-title function_">async</span> ({ path }) =&gt; {
+    <span class="hljs-keyword">const</span> files = <span class="hljs-keyword">await</span> fs.<span class="hljs-title function_">readdir</span>(path)
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>(
+      files.<span class="hljs-title function_">map</span>(<span class="hljs-title function_">async</span> (name) =&gt; ({
+        name,
+        <span class="hljs-attr">isDirectory</span>: <span class="hljs-keyword">await</span> fs.<span class="hljs-title function_">isDirectory</span>(path.<span class="hljs-title function_">join</span>(path, name))
+      }))
+    )
+  })
+
+  <span class="hljs-keyword">return</span> {
+    storage,
+    <span class="hljs-attr">dispose</span>: <span class="hljs-function">() =&gt;</span> storage.<span class="hljs-title function_">dispose</span>()
+  }
+}
+</code></pre>
+    <h3>
+      <a
+        id="react-component-integration"
+        class="anchor"
+        aria-hidden="true"
+        href="#react-component-integration"
+      ></a
+      >React Component Integration
+    </h3>
+    <p>Example of embedding the Inspector in a React application:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">CONTENT_URL</span> = <span class="hljs-string">&quot;http://localhost:3000&quot;</span> <span class="hljs-comment">// URL to your iframe content</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">InspectorComponent</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> iframeRef = <span class="hljs-title function_">useRef</span>()
+
+  <span class="hljs-keyword">const</span> handleIframeRef = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function">(<span class="hljs-params">iframe</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (iframe) {
+      iframeRef.<span class="hljs-property">current</span> = <span class="hljs-title function_">initRpc</span>(iframe)
+    }
+  }, [])
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> iframeRef.<span class="hljs-property">current</span>?.<span class="hljs-title function_">dispose</span>()
+  }, [])
+
+  <span class="hljs-keyword">const</span> params = <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>({
+    <span class="hljs-attr">dataLayerRpcParentUrl</span>: <span class="hljs-variable language_">window</span>.<span class="hljs-property">location</span>.<span class="hljs-property">origin</span> <span class="hljs-comment">// this is the url of the parent application</span>
+  })
+  <span class="hljs-keyword">const</span> url = <span class="hljs-string">`<span class="hljs-subst">${CONTENT_URL}</span>?<span class="hljs-subst">${params}</span>`</span> <span class="hljs-comment">// url where the inspector is being served</span>
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">onLoad</span>=<span class="hljs-string">{handleIframeRef}</span> <span class="hljs-attr">src</span>=<span class="hljs-string">{url}</span> /&gt;</span></span>
+}
+</code></pre>
+    <h2>
+      <a id="cli-integration" class="anchor" aria-hidden="true" href="#cli-integration"></a>CLI
+      Integration
+    </h2>
+    <p>
+      The CLI integration provides a development-focused approach using WebSocket communication:
+    </p>
+    <h3>
+      <a id="server-setup" class="anchor" aria-hidden="true" href="#server-setup"></a>Server Setup
+    </h3>
+    <p>Using the Decentraland CLI (<code>@dcl/sdk-commands</code>):</p>
+    <pre><code class="language-bash"><span class="hljs-comment"># Start the CLI server with data layer enabled</span>
+npx sdk-commands start --data-layer --port 8001
+</code></pre>
+    <p>This creates:</p>
+    <ul>
+      <li>A WebSocket server for the Data Layer</li>
+      <li>A file watcher for hot reloading</li>
+      <li>A local development server</li>
+      <li>A FileSystemInterface implementation using Node.js <code>fs</code></li>
+    </ul>
+    <h3><a id="usage" class="anchor" aria-hidden="true" href="#usage"></a>Usage</h3>
+    <ol>
+      <li>Serve the inspector. You can do so by running:</li>
+    </ol>
+    <pre><code class="language-bash"><span class="hljs-built_in">cd</span> packages/@dcl/inspector
+npm start
+</code></pre>
+    <p>
+      Or you can also install the <code>@dcl/inspector</code> package in your project, and then
+      serve it from node_modules, like:
+    </p>
+    <pre><code class="language-bash">npm install @dcl/inspector
+npx http-server node_modules/@dcl/inspector/public
+</code></pre>
+    <ol start="2">
+      <li>Access the Inspector with CLI integration by visiting:</li>
+    </ol>
+    <p>
+      Now access the inspector from the browser, passing the
+      <code>dataLayerRpcWsUrl</code> parameter to connect to the CLI's WebSocket server:
+    </p>
+    <pre><code>http://localhost:3000/?dataLayerRpcWsUrl=ws://127.0.0.1:8001/data-layer
+</code></pre>
+    <p>
+      Where <code>localhost:3000</code> is the Inspector and <code>127.0.0.1:8001</code> is the
+      CLI's WebSocket server.
+    </p>
+    <p>The Inspector will automatically:</p>
+    <ul>
+      <li>Connect to the CLI's WebSocket server</li>
+      <li>Use the CLI's filesystem implementation</li>
+      <li>Receive real-time updates from file changes</li>
+      <li>Handle scene state through the Data Layer</li>
+    </ul>
+    <h1>
+      <a id="configuration" class="anchor" aria-hidden="true" href="#configuration"></a
+      >Configuration
+    </h1>
+    <p>
+      The Inspector can be configured through URL parameters or by injecting a global
+      <code>InspectorConfig</code> object:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">InspectorConfig</span> = {
+  <span class="hljs-comment">// Data Layer Configuration</span>
+  <span class="hljs-attr">dataLayerRpcWsUrl</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// WebSocket URL for CLI integration</span>
+  <span class="hljs-attr">dataLayerRpcParentUrl</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// Parent window URL for IFrame integration</span>
+
+  <span class="hljs-comment">// Smart Items Configuration</span>
+  <span class="hljs-attr">binIndexJsUrl</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// URL to smart items runtime (used for development of the @dcl/asset-packs module)</span>
+  <span class="hljs-attr">disableSmartItems</span>: <span class="hljs-built_in">boolean</span> <span class="hljs-comment">// Disable smart items functionality</span>
+
+  <span class="hljs-comment">// Content Configuration</span>
+  <span class="hljs-attr">contentUrl</span>: <span class="hljs-built_in">string</span> <span class="hljs-comment">// URL for asset packs content</span>
+
+  <span class="hljs-comment">// Analytics Configuration</span>
+  <span class="hljs-attr">segmentKey</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// Segment.io write key</span>
+  <span class="hljs-attr">segmentAppId</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// Application identifier</span>
+  <span class="hljs-attr">segmentUserId</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// User identifier</span>
+  <span class="hljs-attr">projectId</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> <span class="hljs-comment">// Current project identifier</span>
+}
+</code></pre>
+    <h2>
+      <a id="url-parameters" class="anchor" aria-hidden="true" href="#url-parameters"></a>URL
+      Parameters
+    </h2>
+    <p>Example URL with parameters:</p>
+    <pre><code>https://localhost:8000/?dataLayerRpcWsUrl=ws://127.0.0.1:8001/data-layer&amp;disableSmartItems=true
+</code></pre>
+    <h2>
+      <a id="global-object" class="anchor" aria-hidden="true" href="#global-object"></a>Global
+      Object
+    </h2>
+    <p>Example global configuration:</p>
+    <pre><code class="language-typescript">globalThis.<span class="hljs-property">InspectorConfig</span> = {
+  <span class="hljs-attr">dataLayerRpcWsUrl</span>: <span class="hljs-string">&quot;ws://127.0.0.1:8001/data-layer&quot;</span>,
+  <span class="hljs-attr">contentUrl</span>: <span class="hljs-string">&quot;https://builder-items.decentraland.org&quot;</span>
+}
+</code></pre>
+    <p>The configuration is resolved in the following order:</p>
+    <ol>
+      <li>URL parameters</li>
+      <li>Global object</li>
+      <li>Default values</li>
+    </ol>
+    <h1>
+      <a
+        id="real-world-integration-examples"
+        class="anchor"
+        aria-hidden="true"
+        href="#real-world-integration-examples"
+      ></a
+      >Real-World Integration Examples
+    </h1>
+    <p>
+      This section provides concrete examples of how different applications have integrated the
+      Inspector, demonstrating the flexibility of its architecture. Each example showcases a
+      different integration approach, from CLI-based development environments to web and desktop
+      applications, illustrating how the Inspector's modular design accommodates various use cases.
+    </p>
+    <h2>
+      <a id="vscode-extension" class="anchor" aria-hidden="true" href="#vscode-extension"></a>VSCode
+      Extension
+    </h2>
+    <p>The VSCode extension is a separate product that:</p>
+    <ul>
+      <li>Uses the CLI as its backend server</li>
+      <li>Launches the CLI's <code>start</code> command with the <code>--data-layer</code> flag</li>
+      <li>Connects to the CLI's WebSocket server</li>
+      <li>Embeds the Inspector in a VSCode webview</li>
+      <li>Inherits all functionality through the CLI's server implementation</li>
+    </ul>
+    <h2><a id="web-editor" class="anchor" aria-hidden="true" href="#web-editor"></a>Web Editor</h2>
+    <p>The Web Editor integration:</p>
+    <ul>
+      <li>Embeds the Inspector in an IFrame within the web application</li>
+      <li>Uses postMessage for RPC communication between Inspector and parent window</li>
+      <li>
+        Implements the FileSystemInterface server against the Builder Server's API:
+        <ul>
+          <li>File operations are translated to API calls</li>
+          <li>Assets and resources are stored in the Builder's backend</li>
+          <li>Handles user authentication and project permissions</li>
+        </ul>
+      </li>
+      <li>Provides custom UI controls through the UI RPC</li>
+    </ul>
+    <h2>
+      <a id="creators-hub" class="anchor" aria-hidden="true" href="#creators-hub"></a>Creators Hub
+    </h2>
+    <p>The Creators Hub integration:</p>
+    <ul>
+      <li>Embeds the Inspector in an IFrame within the Electron application</li>
+      <li>Uses postMessage for RPC communication between Inspector and parent window</li>
+      <li>
+        Implements the FileSystemInterface server using Electron's Node.js capabilities:
+        <ul>
+          <li>Direct access to local filesystem through Node.js <code>fs</code> module</li>
+          <li>Local storage of assets and resources</li>
+        </ul>
+      </li>
+      <li>Takes screenshots of the scene to generate thumbnails for the projects</li>
+    </ul>
+    <h1>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h1>
+    <h2><a id="positive" class="anchor" aria-hidden="true" href="#positive"></a>Positive</h2>
+    <ul>
+      <li>Decoupled architecture through RPC interfaces</li>
+      <li>Flexible backend implementations</li>
+      <li>Consistent API across platforms</li>
+      <li>Type-safe communication through protobuf</li>
+    </ul>
+    <h2><a id="negative" class="anchor" aria-hidden="true" href="#negative"></a>Negative</h2>
+    <ul>
+      <li>Complex RPC layer management</li>
+      <li>Multiple transport mechanisms to maintain</li>
+      <li>Potential version mismatches between implementations</li>
+      <li>Performance overhead from RPC communication</li>
+    </ul>
+    <h1><a id="references" class="anchor" aria-hidden="true" href="#references"></a>References</h1>
+    <ul>
+      <li>
+        <a href="https://github.com/decentraland/js-sdk-tooling">Decentraland SDK Repository</a>
+      </li>
+      <li>
+        <a href="https://github.com/decentraland/js-sdk-toolchain/tree/main/packages/@dcl/inspector"
+          >Inspector Package</a
+        >
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

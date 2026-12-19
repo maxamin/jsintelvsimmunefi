@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<!-- All three faces render above the fold on every route (Book = body,
+		     Medium = headings/labels, Bold = font-semibold/bold accents); preload
+		     so text paints styled instead of swapping after CSS parse. The
+		     crossorigin attribute is required even same-origin — font requests use
+		     CORS mode, and a mismatch makes the browser fetch each file twice. -->
+		<link rel="preload" href="/fonts/PPNeueMontreal-Book.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/PPNeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<script>
+			// Browser shim for legacy wallet libs (e.g. WalletConnect v1) that
+			// reference Node's `global` at module init. Safer than vite's
+			// `define: { global: 'globalThis' }`, which does AST substitution
+			// that can stomp on local identifiers.
+			if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
+				window.global = window;
+			}
+		</script>
+		<!--12qhfyh--><link rel="icon" type="image/png" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/> <link rel="apple-touch-icon" href="/brand/Pact_BrandKit_Logomark_Blue-200x200.png"/><!----><!--1bpnej--><meta name="robots" content="noindex, nofollow"/><!----><!--5oqt2y--><meta name="description" content="The launcher every Pact pool is created from. Anyone can use it, and it only builds pools from approved blueprints."/><!----><title>Factory · Products · Pact Docs</title>
+		<link href="../../_app/immutable/assets/0.IXHl8lxV.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/3.wVnKuon-.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><!--[0--><!--[--><div class="docs-root min-h-screen"><header class="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-[color:var(--color-bg)]/85 backdrop-blur"><div class="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 sm:px-6"><button type="button" class="-ml-1 rounded-md p-1.5 text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)] lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="docs-drawer"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><!--[-1--><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"></path><!--]--></svg></button> <a href="/docs" class="flex shrink-0 items-center gap-3"><img src="/brand/Pact_BrandKit_HorizontalLockup_White.png" alt="Pact" class="h-5 w-auto"/> <span class="h-4 w-px bg-[color:var(--color-border-strong)]" aria-hidden="true"></span> <span class="text-sm font-medium text-[color:var(--color-text-bright)]">Docs</span></a> <div class="ml-auto w-full max-w-xs sm:max-w-sm lg:ml-10 lg:max-w-md"><div class="relative w-full"><label class="sr-only" for="docs-search">Search docs</label> <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[color:var(--color-text-subtle)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="m14 14 4 4" stroke-linecap="round"></path></svg> <input value="" id="docs-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search docs" role="combobox" aria-expanded="false" aria-controls="docs-search-results" class="h-9 w-full rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-surface)] pr-12 pl-9 text-sm text-[color:var(--color-text-bright)] placeholder:text-[color:var(--color-text-subtle)] focus:border-[color:var(--color-accent-ring)] focus:ring-0 focus:outline-none"/> <kbd class="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-[color:var(--color-border-strong)] px-1.5 text-[0.65rem] text-[color:var(--color-text-subtle)] sm:block">/</kbd> <!--[-1--><!--]--></div><!----></div> <a href="/" class="ml-auto hidden shrink-0 items-center gap-1 rounded-md border border-[color:var(--color-border-strong)] px-3 py-1.5 text-sm text-[color:var(--color-text-bright)] transition-colors hover:border-[color:var(--color-accent-ring)] hover:text-[color:var(--color-accent)] md:inline-flex">Launch app <span aria-hidden="true">→</span></a></div></header> <div class="mx-auto flex max-w-[90rem]"><aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-[color:var(--color-border)] px-3 py-8 lg:block"><nav aria-label="Documentation" class="flex flex-col gap-6 text-sm"><ul><li><a href="/docs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Introduction</a></li></ul> <!--[--><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Products</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/products/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors bg-[color:var(--color-accent-soft)] font-medium text-[color:var(--color-accent)]" aria-current="page">Factory</a></li><li><a href="/docs/products/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/products/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Weighted Pools</a></li><li><a href="/docs/products/concentrated-liquidity" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Concentrated Liquidity</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">Developers</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/developers/factory" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Factory</a></li><li><a href="/docs/developers/vault" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Vault</a></li><li><a href="/docs/developers/weighted-pools" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Weighted Pools</a></li><!--]--></ul></div><div><p class="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--color-text-subtle)] uppercase">References</p> <ul class="flex flex-col gap-0.5"><!--[--><li><a href="/docs/references/glossary" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Glossary</a></li><li><a href="/docs/references/fees" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">Fees</a></li><li><a href="/docs/references/arc-56-specs" class="block rounded-md px-3 py-1.5 text-sm transition-colors text-[color:var(--color-text-muted)] hover:bg-[color:var(--color-surface-overlay)] hover:text-[color:var(--color-text-bright)]">ARC-56 specs</a></li><!--]--></ul></div><!--]--></nav><!----></aside> <!--[-1--><!--]--> <div class="min-w-0 flex-1"><!--[--><div class="flex"><article class="min-w-0 flex-1 px-4 py-10 sm:px-8 lg:px-12"><div class="mx-auto max-w-3xl"><header class="mb-10"><p class="mb-3 text-sm font-medium text-[color:var(--color-accent)]">Products</p> <h1 class="text-3xl font-semibold tracking-tight text-balance text-[color:var(--color-text-bright)] sm:text-4xl">Factory</h1> <!--[0--><p class="mt-3 text-lg leading-relaxed text-pretty text-[color:var(--color-text-muted)]">The launcher every Pact pool is created from. Anyone can use it, and it only builds pools from approved blueprints.</p><!--]--></header> <div class="docs-prose"><!----><h2 id="what-the-factory-does">What the factory does<a class="docs-anchor" href="#what-the-factory-does" aria-label="Link to this section">#</a></h2>
+<p>The factory is the contract that <strong>creates new pools</strong>. Instead of each pool being deployed by hand, anyone can ask the factory for a new pool: pick the kind of pool you want, choose the two tokens and the fee, and the factory builds it.</p>
+<p>Every pool made this way is set up the same trusted way, is connected to the same <a href="/docs/products/vault">Vault</a>, and can be found by anyone looking at the factory&#39;s history.</p>
+<h2 id="templates-approved-blueprints">Templates: approved blueprints<a class="docs-anchor" href="#templates-approved-blueprints" aria-label="Link to this section">#</a></h2>
+<p>The factory doesn&#39;t invent pool code. It keeps a small library of <strong>templates</strong>, one per kind of pool (for example <a href="/docs/products/weighted-pools">Weighted Pools</a>). A template is the finished, compiled code of that pool type.</p>
+<p>Before a template can be used:</p>
+<ol>
+<li>The Pact team registers it and records a <strong>fingerprint</strong> of the exact code.</li>
+<li>The code is uploaded in pieces.</li>
+<li>The factory checks the uploaded code against the fingerprint. Only an exact match is switched on.</li>
+</ol>
+<p>So a pool created from a template is guaranteed to run exactly the code that was approved. New pool types can be added over time without replacing the factory.</p>
+<div class="docs-callout docs-callout-note" role="note"><p class="docs-callout-title">Note</p><p>Updating a template only affects pools created <strong>after</strong> the update. Pools that already exist keep running the code they were created with.</p>
+</div>
+<h2 id="creating-a-pool">Creating a pool<a class="docs-anchor" href="#creating-a-pool" aria-label="Link to this section">#</a></h2>
+<p>Creating a pool is open to everyone. In the Pact app it&#39;s a single confirmation, which does the following:</p>
+<ol>
+<li>You choose a template, the two tokens, and a fee tier.</li>
+<li>You pay a one-time deposit that covers the storage the new pool needs on Algorand.</li>
+<li>The factory creates the pool, funds it, and lets it finish its setup (a weighted pool creates its LP token at this point).</li>
+<li>The new pool is announced on-chain and appears in the app.</li>
+</ol>
+<p>If either token hasn&#39;t been used on Pact before, the app first adds it to the Vault in the same confirmation.</p>
+<h2 id="what-it-costs">What it costs<a class="docs-anchor" href="#what-it-costs" aria-label="Link to this section">#</a></h2>
+<div class="docs-table"><table><thead><tr><th>Cost</th><th>Roughly</th><th>Why</th></tr></thead><tbody><tr><td>Pool storage deposit</td><td>a little under 1 ALGO for a weighted pool</td><td>Algorand requires every app and account to hold a minimum balance for the data it stores.</td></tr><tr><td>New token in the Vault</td><td>about 0.3 ALGO per token, once ever</td><td>The Vault opts into the token and opens a ledger for it. Only paid by whoever uses a token first.</td></tr><tr><td>Network fees</td><td>a few thousandths of an ALGO</td><td>Standard Algorand transaction fees.</td></tr></tbody></table></div>
+<p>These deposits pay for storage on the network. They are not a fee to Pact.</p>
+<h2 id="safety-switches">Safety switches<a class="docs-anchor" href="#safety-switches" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Pause.</strong> The factory can be paused, which stops new pools from being created. Existing pools keep working normally.</li>
+<li><strong>Turning off a template.</strong> A single template can be switched off if a problem is found, without touching the others.</li>
+</ul>
+<h2 id="who-controls-what">Who controls what<a class="docs-anchor" href="#who-controls-what" aria-label="Link to this section">#</a></h2>
+<div class="docs-table"><table><thead><tr><th>Role</th><th>Can</th></tr></thead><tbody><tr><td>Anyone</td><td>Create pools from active templates.</td></tr><tr><td>Contract manager</td><td>Add and approve templates, pause pool creation, and set the default protocol fee for new pools. Also the admin of every pool the factory created: it can adjust a pool&#39;s protocol fee and upgrade its code.</td></tr><tr><td>Admin</td><td>Upgrade the factory, move templates to new versions, choose the Vault that new pools use, and hand over roles.</td></tr></tbody></table></div>
+<p>Pool creators can&#39;t give themselves either role, and can&#39;t choose which vault their pool uses: the pool reads those from the factory when it&#39;s created.</p>
+<p>Role changes are two-step: the current holder proposes a new address, and that address must accept. A typo can&#39;t hand control to an address nobody owns.</p>
+<p>Building on the factory? See the <a href="/docs/developers/factory">Factory developer reference</a>.</p>
+<!----></div> <!--[-1--><!--]--> <!--[0--><nav aria-label="Pagination" class="mt-16 grid gap-3 border-t border-[color:var(--color-border)] pt-8 sm:grid-cols-2"><!--[-1--><span></span><!--]--> <!--[0--><a href="/docs/products/vault" class="group flex flex-col gap-1 rounded-md border border-[color:var(--color-border)] px-4 py-3 transition-colors hover:border-[color:var(--color-accent-ring)] sm:items-end sm:text-right"><span class="text-xs text-[color:var(--color-text-subtle)]">Next →</span> <span class="text-sm font-medium text-[color:var(--color-text-bright)] group-hover:text-[color:var(--color-accent)]">Vault</span></a><!--]--></nav><!--]--><!----></div></article> <aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto py-10 pr-6 xl:block"><!--[0--><nav aria-label="On this page" class="text-sm"><p class="mb-3 text-xs font-semibold tracking-wide text-[color:var(--color-text-bright)]">On this page</p> <ul class="flex flex-col border-l border-[color:var(--color-border)]"><!--[--><li><a href="#what-the-factory-does" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">What the factory does</a></li><li><a href="#templates-approved-blueprints" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Templates: approved blueprints</a></li><li><a href="#creating-a-pool" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Creating a pool</a></li><li><a href="#what-it-costs" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">What it costs</a></li><li><a href="#safety-switches" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Safety switches</a></li><li><a href="#who-controls-what" class="-ml-px block border-l py-1 leading-snug transition-colors pl-3 border-transparent text-[color:var(--color-text-subtle)] hover:text-[color:var(--color-text-bright)]">Who controls what</a></li><!--]--></ul></nav><!--]--><!----></aside></div><!--]--><!----></div></div></div><!--]--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_9px1au = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						env: {"PUBLIC_HAYSTACK_REFERRER_ADDRESS":"W3Y27TI4AAVNXKMG6ZU4JSY5HW3UUR2HAD7NLFDGK66TZCZXOEINLGTLNU","PUBLIC_HAYSTACK_API_KEY":"400e04fc-1549-40f7-96cb-02c58558735b"}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.ClDBtmuf.js"),
+						import("../../_app/immutable/entry/app.Bpkl1kub.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3, 30],
+							data: [null,null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

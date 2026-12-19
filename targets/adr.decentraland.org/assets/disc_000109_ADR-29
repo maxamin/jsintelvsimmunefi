@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Refactor HUD control</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-29" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-29" />
+    <meta property="og:title" content="Refactor HUD control" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-29: Refactor HUD control</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-06-18T00:00:00.000Z">2021-06-18</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-29"
+              >https://adr.decentraland.org/adr/ADR-29</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/kuruk-mm">kuruk-mm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/BrianAmadori">BrianAmadori</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-29-refactor-hud-controller.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-29-refactor-hud-controller.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-29-refactor-hud-controller.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      Currently, the Kernel controls the UI in Unity, with a component inside Unity named
+      <code>HUDController</code>. It has many responsibilities breaking the single responsibility
+      principle, making it challenging to adapt and change. Besides that, the architecture doesn't
+      take into account a way of making the HUDs variables for different platforms.
+    </p>
+    <p>
+      To deal with those problems, we're going to split those responsibilities and modify the
+      architecture of the <code>HUDController</code> to be extendable to different platform
+      implementations, like desktop or mobile, and port the control of the HUD from Kernel to Unity
+      progressively to make Kernel smaller and less responsible.
+    </p>
+    <h2><a id="needs" class="anchor" aria-hidden="true" href="#needs"></a>Needs</h2>
+    <ul>
+      <li>Remove unnecessary responsibilities from Kernel.</li>
+      <li>Split <code>HUDController</code> responsibilities.</li>
+      <li>
+        Make a <code>HUD System</code> extendable to different platform implementations, like
+        desktop or mobile.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="current-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#current-implementation"
+      ></a
+      >Current implementation
+    </h2>
+    <h3>
+      <a
+        id="kernel-and-renderer-communication"
+        class="anchor"
+        aria-hidden="true"
+        href="#kernel-and-renderer-communication"
+      ></a
+      >Kernel and Renderer communication
+    </h3>
+    <p>We have multiple HUDs synced between Kernel and Renderer.</p>
+    <p>
+      When we start Decentraland Explorer, the Kernel will send a message to Unity to pre-load and
+      show some HUDs that they live in <code>InitialScene</code> with a
+      <code>HUDController</code> script. Then, the Kernel can hide or show those HUDs as it needs.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  Kernel-&gt;Renderer: Load and show MinimapHUD
+  Kernel-&gt;Renderer: Load SignupHUD
+  Kernel-&gt;Renderer: Load SettingsPanelHUD
+  Kernel-&gt;Renderer: ...
+  Kernel-&gt;Renderer: Show SettingsPanelHUD
+</code></pre>
+    <h3>
+      <a
+        id="hudcontroller-architecture"
+        class="anchor"
+        aria-hidden="true"
+        href="#hudcontroller-architecture"
+      ></a
+      >HUDController architecture
+    </h3>
+    <p>
+      <code>HUDController</code> is a <code>MonoBehavior</code> that lives in the
+      <code>InitialScene</code>. It is responsible for creating HUDs, keeping each HUD's lifecycle,
+      reacting to the Kernel messages, and different interconnecting HUDs.
+    </p>
+    <h3><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h3>
+    <p>
+      Keeping the objectives in mind, we need to create a way to refactor the
+      <code>HUD System</code> progressively. Thus, we will divide it into three stages.
+    </p>
+    <h4>
+      <a id="first-stage" class="anchor" aria-hidden="true" href="#first-stage"></a>First stage
+    </h4>
+    <p>
+      This stage's idea is to split the instantiation responsibilities of
+      <code>HUDController</code> and make it extendable.
+    </p>
+    <p>
+      So, to accomplish this goal, the <code>abstract factory design pattern</code> will be
+      implemented.
+    </p>
+    <p>The classes will look like the following:</p>
+    <ul>
+      <li><code>IHUDFactory</code>: Abstract Factory pattern, to create <code>HUDs</code>.</li>
+      <li><code>HUDFactory</code>: Default implementation of the <code>HUDs</code> factory.</li>
+      <li>
+        <code>HUDController</code>: It will keep the life cycle of the <code>HUDs</code>. It will
+        have the dependency of <code>IHUDFactory</code> injected.
+      </li>
+    </ul>
+    <p>Example of extension of the factory:</p>
+    <ul>
+      <li>
+        <code>HUDDesktopFactory</code>: Extended implementation of <code>HUDFactory</code> who adds
+        variations of it.
+      </li>
+    </ul>
+    <p>
+      So we can add more implementations depending on each platform. If we want to change the HUD's
+      behaviour completely, you can overwrite how the HUD behaves and shows adding a new
+      implementation of <code>IHUDFactory</code>.
+    </p>
+    <p><img src="resources/ADR-29/diagram-2.svg" alt="resources/ADR-29/diagram-2.svg" /></p>
+    <h4>
+      <a id="second-stage" class="anchor" aria-hidden="true" href="#second-stage"></a>Second stage
+    </h4>
+    <p>
+      This stage aims to remove the responsibility from the <code>HUDController</code> to
+      communicate with the Kernel.
+    </p>
+    <ul>
+      <li><code>IHUDBridge</code>: Abstract implementation of the communication of the HUD's</li>
+      <li><code>HUDKernelBridge</code>: Contains the communication with Kernel.</li>
+    </ul>
+    <p>Example of this system being extendable:</p>
+    <ul>
+      <li>
+        <code>HUDDesktopKernelBridge</code>: Extended implementation of
+        <code>HUDKernelBridge</code>.
+      </li>
+    </ul>
+    <p>
+      If we want to have different behaviour against Kernel, we just overwrite/extend the
+      <code>HUDKernelBridge</code> class.
+    </p>
+    <h4>
+      <a id="third-stage" class="anchor" aria-hidden="true" href="#third-stage"></a>Third stage
+    </h4>
+    <p>
+      Port the kernel responsibility of managing HUDs to Unity, and maybe implement a HUD's state
+      machine between Kernel and Unity.
+    </p>
+    <p>We're going to discuss this stage in another ADR.</p>
+    <h2><a id="benefit" class="anchor" aria-hidden="true" href="#benefit"></a>Benefit</h2>
+    <ul>
+      <li>Make Kernel smaller and simpler</li>
+      <li>Have a way to extend different implementations of the HUD's for each platform</li>
+    </ul>
+    <h2>
+      <a id="participants" class="anchor" aria-hidden="true" href="#participants"></a>Participants
+    </h2>
+    <ul>
+      <li>Mateo Miccino</li>
+      <li>Brian Amadori</li>
+    </ul>
+    <h2>
+      <a id="deprecation-reason" class="anchor" aria-hidden="true" href="#deprecation-reason"></a
+      >Deprecation Reason
+    </h2>
+    <p>
+      This ADR has been marked as <b>Deprecated</b> as of 2026-03-23 due to the deprecation of the
+      old Decentraland client (unity-renderer). The HUDController pattern described here has been
+      replaced by a new MVC architecture with ControllerBase/ViewBase in the new explorer client
+      (decentraland/unity-explorer).
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Deprecated
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "host": "config.safe.astar.network",
+    "risk_score": 73,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 49,
+      "endpoints": 24,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 1,
+      "low": 3
+    },
+    "finding_count": 4,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...ne 2 (len 18)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...xt=/ (len 39)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 2 (len 69)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 2 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 10,
+    "sensitive_endpoints": [
+      "/accounts/login/?next=/",
+      "/static/drf-yasg/swagger-ui-dist/oauth2-redirect.html",
+      "/static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js",
+      "/static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js",
+      "/static/drf-yasg/swagger-ui-dist/swagger-ui.css",
+      "/static/drf-yasg/swagger-ui-init.js"
+    ]
+  }
+]

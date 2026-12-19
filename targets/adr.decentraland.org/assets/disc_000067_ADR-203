@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Authentication Mechanism for Friendship WebSocket Service</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-203" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-203" />
+    <meta property="og:title" content="Authentication Mechanism for Friendship WebSocket Service" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-203: Authentication Mechanism for Friendship WebSocket Service
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-03-31T00:00:00.000Z">2023-03-31</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-203"
+              >https://adr.decentraland.org/adr/ADR-203</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/Julieta11">Julieta11</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/jmoguilevsky">jmoguilevsky</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/lauti7">lauti7</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/2fd">2fd</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/kuruk-mm">kuruk-mm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/moliva">moliva</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-203-social-ws-login.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-203-social-ws-login.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-203-social-ws-login.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The objective of this document is to define the Mechanism that the Friendship WebSocket Server
+      will use to authenticate their users.
+    </p>
+    <p>
+      This document contains the analysis of different solutions for authenticating a client and
+      managing the token required for Authentication in a WebSocket Server. Each solution will be
+      evaluated based on its pros and cons and their cost, including aspects such as scalability,
+      security, and complexity.
+    </p>
+    <p>
+      All the proposed solutions here are thought as part of an exhaustive analysis of the
+      Authentication section of <a href="/adr/ADR-189">Social Service M2</a>. Anyway, the
+      investigation done in this document can be the starting point for anyone at Decentraland who
+      is creating a WebSocket Server.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Authentication will be done using the same mechanism as Matrix, meaning that the user needs to
+      send an <code>AuthChain</code> to login, leveraging the work in
+      <a href="/adr/ADR-143">Social Service Authentication</a>.
+    </p>
+    <p>
+      In the current flow for the Chat in Matrix, the user is responsible for obtaining the Token,
+      and then sending it on every HTTP Rest request made to the server when using the chat, for
+      example sending a message:
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    User-&gt;&gt;+Social service: POST /login with AuthChain
+    Social service-&gt;&gt;+Matrix: Login with AuthChain
+    Matrix-&gt;&gt;-Social service: SynapseToken
+    Social service-&gt;&gt;+Cache: Store token + userID
+    Social service--&gt;&gt;-User: SynapseToken
+    User-&gt;&gt;+Social service: POST /messages with SynapseToken
+</code></pre>
+    <p>
+      Once the token is received, the service queries Synapse to retrieve the corresponding
+      <code>user_id</code> and handles all queries using that user's credentials. To prevent
+      overloading Synapse, that information is cached in Redis.
+    </p>
+    <p>
+      This document focuses on possible solutions for authenticating the user with the Matrix Auth
+      Mechanism.
+    </p>
+    <p>
+      Note: The usage of Synapse is meant to be deprecated, but in the maintime the Social Service
+      needs the Synapse credentials in order to create rooms and send messages.
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>The solutions are categorized according to the client flow for obtaining the token:</p>
+    <ol>
+      <li>The Client obtains the token before creating the WebSocket connection.</li>
+      <li>The Client obtains the token before sending a message to the Service.</li>
+      <li>
+        The Client logins against the service, and the SynapseToken is not sent to the final user.
+      </li>
+    </ol>
+    <h3>
+      <a
+        id="solution-1-the-client-obtains-the-token-before-creating-the-websocket-connection"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-1-the-client-obtains-the-token-before-creating-the-websocket-connection"
+      ></a
+      >Solution 1: The Client obtains the token before creating the WebSocket connection
+    </h3>
+    <p>
+      Using the already mentioned flow, the user obtains the Token from the request to the social
+      server <code>POST /login</code> Rest HTTP endpoint.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    User-&gt;&gt;+Social service: POST /login with AuthChain
+    Social service-&gt;&gt;+Matrix: Login with AuthChain
+    Matrix-&gt;&gt;-Social service: SynapseToken
+    Social service-&gt;&gt;+Cache: Store token + userID
+    Social service--&gt;&gt;-User: SynapseToken (+ setCookie)
+</code></pre>
+    <p>
+      In this solution group, the connection will only be stablished when it's iniciated with a
+      valid token.
+    </p>
+    <h4>
+      <a
+        id="solution-1-authenticate-the-websocket-connection"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-1-authenticate-the-websocket-connection"
+      ></a
+      >Solution 1: Authenticate the WebSocket Connection
+    </h4>
+    <p>
+      To prioritize minimizing requests to Redis and Synapse while taking advantage of an open
+      connection to send the token only once and not having to send it with each message, a possible
+      solution is to authenticate the WebSocket connection when it is opened. This way, only one
+      WebSocket connection with the server is allowed when authenticated, and if no token is sent or
+      it is incorrect, the connection is closed.
+    </p>
+    <p>
+      To achieve this, the client that opens the connection must send the Authentication Token via a
+      header:
+    </p>
+    <ul>
+      <li>
+        The client must make an HTTP request to the server with the Authentication header to request
+        an upgrade to a WebSocket connection.
+      </li>
+      <li>
+        The server validates the token, and if it is correct, allows the connection to be upgraded
+        to a WebSocket connection and keeps the connection open. If the token is incorrect, the
+        connection is closed.
+      </li>
+      <li>
+        With the connection open, the client can send messages as desired without having to send the
+        token again.
+      </li>
+    </ul>
+    <p>
+      The native browser client does not allow headers to be added when creating a WebSocket
+      connection. Therefore, the proposed solution is to use cookies when using browser:
+    </p>
+    <ul>
+      <li>
+        The client obtains the token through the social service HTTP endpoint <code>/login</code>,
+        where the response includes the header
+        <code
+          >Set-Cookie: friendships-Authorization=&lt;Token&gt;; Domain=social.decentraland.org</code
+        >.
+      </li>
+      <li>
+        Then, when the client initializes the WebSocket, since the cookie is configured, the header
+        <code>Cookie: friendships-Authorization=&lt;Token&gt;</code> is sent, and the server
+        validates the token and obtains the user_id for the entire connection. Example of proto
+        file:
+      </li>
+    </ul>
+    <pre><code class="language-proto"><span class="hljs-keyword">service </span><span class="hljs-title class_">FriendshipsService</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriends(google.protobuf.Empty) <span class="hljs-keyword">returns</span> (stream Users) </span>{}
+}
+</code></pre>
+    <p><b>Advantages</b></p>
+    <ul>
+      <li>Sends the request to Redis/Synapse only once</li>
+      <li>Does not allow more than one connection per user (prevents simple DOS)</li>
+      <li>No need to send the token as part of the message</li>
+    </ul>
+    <p><b>Disadvantages</b></p>
+    <ul>
+      <li>The client must support cookies or be able to send the Authorization header.</li>
+      <li>
+        There is currently so much struggle while mixing cookies and WebSockets. It is not a
+        straight forward implementation in <em>most</em> languages
+      </li>
+      <li>
+        <a href="https://docs.decentraland.org/contributor/auth/authchain/">AuthChain</a> signatures
+        is the unequivocal way to authenticate user in Decentraland, the
+        <code>/login</code> endpoint would have to use the AuthChain anyways. Diverging from the
+        canonical mechanism wouldn't be sensible on this scenario.
+      </li>
+      <li>
+        Authenticating the transport (ws via cookie) would not enable change of transports. Even
+        though the case of changing WS is unlikely going to happen, it is the same as TLS vs
+        Application layer security
+      </li>
+      <li>
+        Native implementations of WS do not handle cookies correctly, using an RPC would make it way
+        easier to implement other clients.
+      </li>
+      <li>Security implications of what stealing the tokens can cause.</li>
+    </ul>
+    <h3>
+      <a
+        id="solution-2-the-client-obtains-the-token-before-sending-a-message-to-the-service"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-2-the-client-obtains-the-token-before-sending-a-message-to-the-service"
+      ></a
+      >Solution 2: The Client obtains the token before sending a message to the service
+    </h3>
+    <h4>
+      <a
+        id="2.a-use-a-login-message"
+        class="anchor"
+        aria-hidden="true"
+        href="#2.a-use-a-login-message"
+      ></a
+      >2.a: Use a login message
+    </h4>
+    <p>
+      To send the token, this solution proposes to expand the current <code>.proto</code> definition
+      with a mandatory login message that must be sent as the first message when establishing a
+      WebSocket connection. The client sends its token in this message, and the service validates it
+      against Synapse to obtain the corresponding <code>user_id</code>. This
+      <code>user_id</code> remains the same throughout the connection for all subsequent messages,
+      taking advantage of the established WebSocket connection.
+    </p>
+    <p>Example of proto file:</p>
+    <pre><code class="language-proto"><span class="hljs-keyword">service </span><span class="hljs-title class_">FriendshipsService</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Login(Token) <span class="hljs-keyword">returns</span> (google.protobuf.Empty) </span>{}
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriends(google.protobuf.Empty) <span class="hljs-keyword">returns</span> (stream Users) </span>{}
+}
+</code></pre>
+    <p><b>Advantages</b></p>
+    <ul>
+      <li>
+        Takes advantage of the existing state and connection (establishes a relation one to one from
+        connection to user, anyway this have some drawbacks explained in the disadvantages section).
+      </li>
+      <li>
+        Saves sending the token in the payload for each message (only a few bytes), avoiding the
+        need to fetch it from Redis.
+      </li>
+      <li>
+        If a new connection with the same token/user_id arrives, the previous connection can be
+        closed. This is a simple way to avoid DoS.
+      </li>
+    </ul>
+    <p><b>Disadvantages</b></p>
+    <ul>
+      <li>The information is stored in memory, which may be a replication of what is in Redis.</li>
+      <li>
+        <a href="https://github.com/decentraland/rpc-rust">dcl-rpc</a> needs to be expanded to allow
+        connection identification and specific information storage. Currently, a global context is
+        stored for the entire service, but a way to identify the client (there is no IP address or
+        socket, only user_id) needs to be found. Additionally, <code>dcl-rpc</code> currently does
+        not expose the connection because it is abstracted.
+      </li>
+      <li>
+        Client-side logic is more complex, as it must ensure that the first message sent is the
+        login message.
+      </li>
+      <li>
+        As the service has a state, then it makes it more complex to scale horizontally, as a new
+        login is required when reconnecting with another node, even using the same token.
+      </li>
+      <li>
+        WebSockets support automatic reconnection, in this case, if the server restarts and loses
+        the memory state and reconnects to the user, then the login information will be lost.
+      </li>
+    </ul>
+    <h4>
+      <a
+        id="solution-2.b-the-login-message-is-sent-by-the-server"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-2.b-the-login-message-is-sent-by-the-server"
+      ></a
+      >Solution 2.b: the login message is sent by the Server
+    </h4>
+    <p>
+      This solution is analogue to 1.a but the message for the login is sent by the server, so the
+      client must respond with the token. This way the logic for the client-side will be simpler.
+      The rest of the analysis remains the same.
+    </p>
+    <h4>
+      <a
+        id="solution-2.c-include-the-token-on-each-message"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-2.c-include-the-token-on-each-message"
+      ></a
+      >Solution 2.c: include the token on each message
+    </h4>
+    <p>
+      Each message sent to the service includes the token as part of the payload. The client must
+      send the token with each message, and the service validates it against Synapse to obtain the
+      corresponding <code>user_id</code>.
+    </p>
+    <p>Example of proto file:</p>
+    <pre><code class="language-proto"><span class="hljs-keyword">service </span><span class="hljs-title class_">FriendshipsService</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriends(Token) <span class="hljs-keyword">returns</span> (stream Users) </span>{}
+}
+</code></pre>
+    <p><b>Advantages</b></p>
+    <ul>
+      <li>
+        Implementation is simpler, as there is no custom logic on the client side, and reconnections
+        do not require handling.
+      </li>
+      <li>Stateless.</li>
+      <li>More compatible if the service is migrated to HTTP.</li>
+      <li>
+        Supports automatic reconnection or node switching (via Load Balancer) without requiring a
+        new login.
+      </li>
+    </ul>
+    <p><b>Disadvantages</b></p>
+    <ul>
+      <li>
+        The token must be sent with each message, even when the connection is persistent. Anyway,
+        the definition of the proto is a stream, so the message will be sent once and open to hear
+        new updated.
+      </li>
+      <li>
+        The message signature in the <code>.proto</code> file is modified to receive the token as a
+        parameter, so migrating to another .proto definition that excludes that field should be
+        handled correctly.
+      </li>
+      <li>
+        If multiple tokens for different users arrive on the same connection or multiple connections
+        for the same user exist, it becomes more difficult to handle DoS attacks (with the same
+        token and different IP) since connections cannot be rejected if they are for the same user.
+      </li>
+      <li>Validation of token against Synapse or Redis is required for each received message.</li>
+    </ul>
+    <h3>
+      <a
+        id="solution-2.d-hybrid-model"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-2.d-hybrid-model"
+      ></a
+      >Solution 2.d: Hybrid Model
+    </h3>
+    <p>
+      Use a login message to obtain the FriendshipToken, a JWT generated by the service that
+      combines the <code>matrix_token</code> and <code>user_id</code>. Each message requires the
+      FriendshipToken, which eliminates the need to query Redis.
+    </p>
+    <p>
+      If the client sends a message other than the login message, such as <code>GetFriends</code>,
+      the service will respond with <code>Unauthorized</code>. If a connection is established and no
+      login message is received within a certain time frame, the connection will be closed.
+    </p>
+    <p>Example of proto file:</p>
+    <pre><code class="language-proto"><span class="hljs-keyword">service </span><span class="hljs-title class_">FriendshipsService</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Login(SynapseToken) <span class="hljs-keyword">returns</span> (FriendshipToken) </span>{}
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriends(FriendshipToken) <span class="hljs-keyword">returns</span> (stream Users) </span>{}
+}
+</code></pre>
+    <p><b>Advantages</b></p>
+    <ul>
+      <li>
+        Avoids querying Redis since the JWT is generated by the same server, and validation of the
+        JWT is sufficient to obtain the <code>synapse_token</code> and <code>user_id</code>.
+      </li>
+      <li>Stateless.</li>
+      <li>Compatible if we want to migrate it to HTTP.</li>
+      <li>
+        Supports automatic reconnection or node change (through Load Balancer for example) without
+        forcing a reconnection.
+      </li>
+    </ul>
+    <p><b>Disadvantages</b></p>
+    <ul>
+      <li>
+        The implementation is a bit more complex as an additional authentication system and the
+        generation of a JWT by the server is required.
+      </li>
+      <li>
+        If the user changes their token, the <code>FriendshipToken</code> must be regenerated. This
+        can generate a bit more overhead on the server.
+      </li>
+      <li>
+        If the user has multiple tokens (for example, on different devices), then they would have to
+        manually close all connections.
+      </li>
+      <li>
+        If the server crashes, all generated tokens are lost, and clients would have to generate new
+        tokens again.
+      </li>
+    </ul>
+    <h3>
+      <a
+        id="solution-3-the-client-logins-against-the-service-and-the-synapse-token-is-not-sent-to-the-final-user"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-3-the-client-logins-against-the-service-and-the-synapse-token-is-not-sent-to-the-final-user"
+      ></a
+      >Solution 3: The Client logins against the service, and the Synapse Token is not sent to the
+      final user
+    </h3>
+    <p>
+      Although the client must continue to obtain the Synapse token as long as they need to send
+      messages through the chat, it is somewhat confusing and clutters the protocol for them to have
+      to manually handle a Synapse token, as it is an external dependency.
+    </p>
+    <p>
+      For this reason, this proposal seeks to obfuscate the token so that the user logs in with
+      Synapse through the Friendships WebSocket Server, and the server internally handles the token
+      and <code>user_id</code> mapping, storing it in the connection. Then, all messages are sent
+      without any parameters.
+    </p>
+    <p>This solution is analogous to <code>2.b</code> but obscuring the Synapse Token.</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  client--&gt;&gt;server: open ws
+  server--&gt;&gt;client: pleaseSignChallenge(challengeText=randomString())
+  client--&gt;&gt;server: signedChallenge(result=sign(challengeText))
+  server--&gt;&gt;server: authenticate, authorize
+  server--&gt;&gt;server: load modules based on the permissions
+  server--&gt;&gt;client: welcomeMessages(avalableModulesList)
+</code></pre>
+    <pre><code class="language-protobuf">syntax = <span class="hljs-string">&quot;proto3&quot;</span>;
+<span class="hljs-keyword">package</span> decentraland.bff;
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">GetChallengeRequest</span> {
+  <span class="hljs-type">string</span> address = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">GetChallengeResponse</span> {
+  <span class="hljs-type">string</span> challenge_to_sign = <span class="hljs-number">1</span>;
+  <span class="hljs-type">bool</span> already_connected = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">SignedChallenge</span> {
+  <span class="hljs-type">string</span> auth_chain_json = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">WelcomePeerInformation</span> {
+  <span class="hljs-type">string</span> peer_id = <span class="hljs-number">1</span>;
+
+  <span class="hljs-comment">// list of available modules in this BFF</span>
+  <span class="hljs-keyword">repeated</span> <span class="hljs-type">string</span> available_modules = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">service </span><span class="hljs-title class_">BffAuthenticationService</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetChallenge(GetChallengeRequest) <span class="hljs-keyword">returns</span> (GetChallengeResponse) </span>{}
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Authenticate(SignedChallenge) <span class="hljs-keyword">returns</span> (WelcomePeerInformation) </span>{}
+}
+</code></pre>
+    <p><b>Advantages</b></p>
+    <ul>
+      <li>
+        This has a clear advantage of not needing to store a second token, only making use of the
+        already available auth chain to authenticate the users.
+      </li>
+      <li>
+        It will also enable interoperability with the
+        <a href="https://github.com/decentraland/adr/pull/162/files"
+          >scoped permissions for auth chains</a
+        >
+      </li>
+      <li>
+        Since the authentication service already stores a matrix token for the user, signing the
+        challenge would be the only required thing to make internal use of that token without
+        leaking it to the user
+      </li>
+    </ul>
+    <p><b>Disadvantages</b></p>
+    <ul>
+      <li>The information is stored in memory, which may be a replication of what is in Redis.</li>
+      <li>
+        <a href="https://github.com/decentraland/rpc-rust">dcl-rpc</a> needs to be expanded to allow
+        connection identification and specific information storage. Currently, a global context is
+        stored for the entire service, but a way to identify the client (there is no IP address or
+        socket, only user_id) needs to be found. Additionally, <code>dcl-rpc</code> currently does
+        not expose the connection because it is abstracted.
+      </li>
+      <li>
+        As the service has a state, then it makes it more complex to scale horizontally, as a new
+        login is required when reconnecting with another node, even using the same token.
+      </li>
+      <li>
+        WebSockets support automatic reconnection, in this case, if the server restarts and loses
+        the memory state and reconnects to the user, then the login information will be lost.
+      </li>
+      <li>An implementation for dcl-crypto in Rust needs to be done to support this use case.</li>
+    </ul>
+    <h2><a id="conclusion" class="anchor" aria-hidden="true" href="#conclusion"></a>Conclusion</h2>
+    <p>Explored solutions are:</p>
+    <ul>
+      <li>1: Authenticate the WebSocket Connection</li>
+      <li>2.a: Use a login message</li>
+      <li>2.b: the login message is sent by the Server</li>
+      <li>2.c: include the token on each message</li>
+      <li>2.d: Hybrid Model</li>
+      <li>
+        3: The Client logins against the service, and the Synapse Token is not sent to the final
+        user
+      </li>
+    </ul>
+    <p>
+      The primary disadvantages associated with the solution using cookies (<code
+        >1: Authenticate the WebSocket Connection</code
+      >) are due to native libraries that do not ensure header management when initiating a
+      WebSocket connection. While there are different solutions for current clients that work, there
+      is not guarantee the flexibility of this solution for future clients. Furthermore, the
+      benefits of this solution are not significant enough to justify the effort required for
+      implementation. The community typically opts for a solution more similar to the second group
+      when authentication is required in a WebSocket.
+    </p>
+    <p>
+      One of the most straightforward solutions to replace in the future is the
+      <code>2.c: include the token on each message</code> solution. Since that solution is minimally
+      intrusive, the implementation cost is low, and there is no cost associated with its removal.
+    </p>
+    <p>
+      Ideally, the solution should follow an upgrade format initiated by the client, whereby the
+      server asks the client the credentials like AuthChain or the Authentication Token. If the
+      message requesting the token is not received, the service terminates the communication,
+      similar to the HTTP or TLS handshake. Solutions within this category include:
+    </p>
+    <ul>
+      <li><code>2.a: Use a login message</code></li>
+      <li><code>2.b: the login message is sent by the Server</code></li>
+      <li><code>3: The Client logins against the service</code></li>
+    </ul>
+    <p>
+      Among those solutions, the benefit of implementing the third one is that the Synapse Token is
+      opaque to the client, making it something internal that can be removed in the future if
+      Synapse dependency is removed. Anyway, the cost of implementing that solution today implies
+      many changes in new dcl libraries like <code>rpc-rust</code> and
+      <code>decentraland-crypto-rust</code> which may imply a risk for a project as big as Social
+      Service M2.
+    </p>
+    <p>
+      For the Scope of the Social Service M2 Project, the decision is to implement the
+      <code>2.c</code> solution, which will handle the authentication individually on each message,
+      as it is cheaper the implement and the focus and effort is in the robustness and availability
+      of a new WebSocket Server implemented in Rust that is thought to replace the dependency to
+      Synapse when managing friendships and request friendships. The <code>2.c</code> solution does
+      not represent any security risk or concern, as the Synapse Token is already stored on the
+      local storage of the client, and as it will be validated on every message the behavior will be
+      analog to what exists today.
+    </p>
+    <p>
+      In this line, the idea is to revise this solution after Social Service M2 is released and then
+      decide if better Authentication management can be done (like implementing the
+      <code>3</code> solution). So, the <code>.proto</code> definition used to manage the
+      friendships in the Social Service for M2 is for internal use only, and the release will be
+      marked as beta. The token in each message is strictly &quot;optional&quot; in the .proto from
+      day-0, that would make it &quot;always removable&quot;.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

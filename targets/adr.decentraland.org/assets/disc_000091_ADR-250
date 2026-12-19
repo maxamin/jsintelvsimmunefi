@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Explorer Map Standard</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-250" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-250" />
+    <meta property="og:title" content="Explorer Map Standard" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-250: Explorer Map Standard</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2024-05-13T00:00:00.000Z">2024-05-13</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-250"
+              >https://adr.decentraland.org/adr/ADR-250</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/kuruk-mm">kuruk-mm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/leanmendoza">leanmendoza</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-250-map-standard.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-250-map-standard.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-250-map-standard.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This ADR proposes standardizing how the realm SHOULD provide the map data and how the
+      Explorers MAY use it to render it. The objective is to have a standard way of doing that for
+      each Realm and World, not only for Genesis City.
+    </p>
+    <h1><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h1>
+    <p>
+      At the date of publishing this ADR, the Explorers have a Minimap and NavMap specific to
+      Genesis City. The Expansion of Decentraland created new realms and worlds that were not in
+      Genesis City. More general support requires a common way of displaying and computing the Map
+      in the Explorers, including metadata detailing where the districts are, empty parcels, owned
+      lands, and more.
+    </p>
+    <h1><a id="proposal" class="anchor" aria-hidden="true" href="#proposal"></a>Proposal</h1>
+    <p>
+      This proposal maintains compatibility with the current Explorers Minimaps implementation.
+      Also, at the time this is proposed, no known explorer is using the
+      <code>minimap</code> parameters in the <code>/about</code> endpoint.
+    </p>
+    <p>
+      So, to show the Map's data, the protocol for the
+      <a
+        href="https://decentraland.github.io/catalyst-api-specs/#tag/Global/operation/getAboutCatalystInfo"
+        >/about</a
+      >
+      is modified
+      <a
+        href="https://github.com/decentraland/protocol/blob/main/proto/decentraland/realm/about.proto"
+        >here</a
+      >, and the <code>MinimapConfiguration</code> is deprecated. The new
+      <code>MapConfiguration</code> is:
+    </p>
+    <pre><code class="language-proto"><span class="hljs-keyword">message </span><span class="hljs-title class_">MapConfiguration</span> {
+  <span class="hljs-type">bool</span> minimap_enabled = <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">repeated</span> decentraland.common.BorderRect sizes = <span class="hljs-number">2</span>; 
+
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">ImageViewWithZoomLevel</span> {
+    <span class="hljs-type">string</span> version = <span class="hljs-number">1</span>; 
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> base_url = <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> suffix_url = <span class="hljs-number">3</span>;
+    <span class="hljs-keyword">optional</span> Vector2 top_left_offset = <span class="hljs-number">4</span>;
+ }
+  
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">ParcelView</span> {
+    <span class="hljs-type">string</span> version = <span class="hljs-number">1</span>; 
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> image_url = <span class="hljs-number">2</span>;
+ }
+
+  <span class="hljs-keyword">optional</span> ImageViewWithZoomLevel satellite_view = <span class="hljs-number">3</span>;
+  <span class="hljs-keyword">optional</span> ParcelView parcel_view = <span class="hljs-number">4</span>;
+  <span class="hljs-keyword">optional</span> ImageViewWithZoomLevel thumbnail_view = <span class="hljs-number">5</span>;
+}
+
+</code></pre>
+    <p>Example for genesis city:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;sizes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-150</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-150</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">62</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">158</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">162</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">151</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;left&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">151</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">150</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;right&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">163</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;bottom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">59</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;satelliteView&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;baseUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://genesis.city/map/latest&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;suffixUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;.jpg&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;topLeftOffset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;x&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-2</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">-6</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;parcelView&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;imageUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://api.decentraland.org/v1/minimap.png&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h2>
+      <a id="minimap_enabled" class="anchor" aria-hidden="true" href="#minimap_enabled"></a
+      >minimap_enabled
+    </h2>
+    <p>Whether the minimap SHOULD be shown or not.</p>
+    <h2><a id="size" class="anchor" aria-hidden="true" href="#size"></a>size</h2>
+    <p>
+      <code>size</code> MUST be present for well-defined maps. Its purpose is to compute in advance
+      the boundaries of the Map:
+    </p>
+    <ul>
+      <li>The union of all rectangles here represents the places where MAY have scenes</li>
+      <li>
+        All the other parcels are considered empty; for now it is up to the explorer to decide if
+        they are walkable or not
+      </li>
+    </ul>
+    <p>
+      With these parameters, we can compute an vital square, which is the contained one, and the
+      following vertices determine it:
+    </p>
+    <ul>
+      <li>top-left = (minX, maxY)</li>
+      <li>bottom-left = (minX, minY)</li>
+      <li>top-right = (maxX, maxY)</li>
+      <li>bottom-right = (maxX, maxY)</li>
+    </ul>
+    <p>
+      Note: the coordinate system used is the Cartesian coordinate system, where the y-axis
+      increases upwards, not the screen coordinate system, where the origin is at the top-left
+      corner and the y-axis increases downwards.
+    </p>
+    <h2>
+      <a
+        id="image-view-with-zoom-level-version"
+        class="anchor"
+        aria-hidden="true"
+        href="#image-view-with-zoom-level-version"
+      ></a
+      >Image view with zoom-level (version <code>v1</code>)
+    </h2>
+    <p>
+      This option is inspired by the current implementation, which the reference client takes from
+      the <code>genesis.city</code> grant. It takes satellite pictures of the World with
+      Orthographic projection and multiple resolutions.
+    </p>
+    <p>
+      | Note: The specifics of the implementation for image generation are beyond the scope of this
+      proposal and depend on the tools that will be developed. This is ultimately up to the
+      developers. However, the following will outline how the Explorers should utilize the generated
+      data.
+    </p>
+    <p>The endpoint base URL specified in the Realm follows the next schema:</p>
+    <pre><code class="language-javascript"><span class="hljs-keyword">const</span> { baseUrl, suffixUrl } = realmAbout.<span class="hljs-property">map</span>.<span class="hljs-property">satelliteView</span>
+<span class="hljs-keyword">const</span> imageUrl = <span class="hljs-string">`<span class="hljs-subst">${baseUrl}</span>/<span class="hljs-subst">${zoom}</span>/<span class="hljs-subst">${x}</span>,<span class="hljs-subst">${y}</span><span class="hljs-subst">${suffixUrl}</span>`</span>
+</code></pre>
+    <p>
+      Where the zoom is 1 to N (from far to near), and the <code>{x},{y}</code> is the quadrant you
+      want to get. Both <code>baseUrl</code> and <code>suffixUrl</code> are to give flexibility when
+      hosting this service.
+    </p>
+    <p>
+      For <code>zoom=1</code>, the pixel-per-parcel ratio MUST be <code>3.2</code>. This means every
+      32x32 pixels represents 10x10 parcel size (or 160x160 m² area).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Zoom</th>
+          <th>Ratio (pixels per parcel width)</th>
+          <th>10x10 parcels in pixels</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>3.2</td>
+          <td>32x32</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>6.4</td>
+          <td>64x64</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>12.8</td>
+          <td>128x128</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>25.6</td>
+          <td>256x256</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>51.2</td>
+          <td>512x512</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>102.4</td>
+          <td>1024x1024</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The image size provided MUST be 512x512 pixels.</p>
+    <p>
+      The <code>topLeftOffset</code> parameter MUST specify how many additional parcels are in
+      <code>0,0</code> before placing the top-left parcel in the contained square. Its default is
+      <code>(0,0)</code>.
+    </p>
+    <p>It allows the Explorers at least to render a basic shape to Explore every Realm.</p>
+    <h3>
+      <a
+        id="genesis-city-example"
+        class="anchor"
+        aria-hidden="true"
+        href="#genesis-city-example"
+      ></a
+      >Genesis city example
+    </h3>
+    <p>
+      At the date this is publishing, the <code>genesis.city</code> grant provides the
+      <code>0,0</code> image with <code>zoom=6</code> where the parcel (-150, 150) is placed at
+      (204, 204) pixel. This means the (0,0) of the image is mapped to (-152, 152) parcel. From the
+      Map's specification, the top-left of the contained square is: (-150, 158), this means the
+      right <code>topLeftOffset</code> would be (-2, -6).
+    </p>
+    <p><img src="resources/ADR-250/0-0-zoom6-genesis-city.png" alt="image" /></p>
+    <h2>
+      <a id="parcel-view" class="anchor" aria-hidden="true" href="#parcel-view"></a>Parcel view
+    </h2>
+    <p>
+      This option is based on what is implemented in the reference client with colored parcels. Due
+      to the little information needed for each parcel, an RGB pixel is an oversized amount of data.
+      However, a simple and extensible solution is that each pixel represents each parcel.
+    </p>
+    <p>Image specification:</p>
+    <ul>
+      <li>The 0,0 pixel MUST map to the top-left contained square</li>
+      <li>The contained square MUST fit inside</li>
+      <li>
+        The metadata of each MUST follow the next specs (already implemented on
+        <a
+          href="https://github.com/decentraland/atlas-server/blob/af371f2a59745a1f50b0b0b2382984288c4ae891/src/adapters/mini-map-renderer.ts#L27"
+          >https://github.com/decentraland/atlas-server/blob/af371f2a59745a1f50b0b0b2382984288c4ae891/src/adapters/mini-map-renderer.ts#L27</a
+        >):
+        <ol>
+          <li>
+            In the channel red, the <code>top</code> and <code>left</code> specify if there is a
+            separation within parcels in the border
+          </li>
+          <li>
+            In the channel green is specified the type of parcel, if it's a <code>road</code>, a
+            <code>district</code> or an <code>owned</code> parcel.
+          </li>
+        </ol>
+      </li>
+    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Bit Position</th>
+          <th>Bitmask Value</th>
+          <th>Condition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3 (0b1000)</td>
+          <td>8</td>
+          <td><code>top</code></td>
+        </tr>
+        <tr>
+          <td>4 (0b10000)</td>
+          <td>16</td>
+          <td><code>left</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th>Bit Position</th>
+          <th>Bitmask Value</th>
+          <th>Condition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5 (0b100000)</td>
+          <td>32</td>
+          <td><code>district</code></td>
+        </tr>
+        <tr>
+          <td>6 (0b1000000)</td>
+          <td>64</td>
+          <td><code>road</code></td>
+        </tr>
+        <tr>
+          <td>7 (0b10000000)</td>
+          <td>128</td>
+          <td><code>owned</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The next one is an example of a Godot shader to render this image:</p>
+    <pre><code class="language-gdshader">shader_type canvas_item;
+
+varying vec2 world_position;
+uniform mat4 global_transform;
+uniform sampler2D map_data;
+
+uniform float size = 16.0;
+uniform float line_width_px = 1.0;
+
+uniform vec2 selected_tile = vec2(20.0, 20.0);
+
+const vec3[] colors = {
+  vec3(0.0, 0.0, 0.0), // without 
+  vec3(0.314,0.329,0.831), // district
+  vec3(0.439,0.675,0.463), // plaza
+  vec3(0.443,0.424,0.478), // road
+  vec3(0.239,0.227,0.275), // onwed
+  vec3(0.035,0.031,0.039), // unowned
+  vec3(0.0, 0.0, 0.0),
+  vec3(0.0, 0.0, 0.0)
+};
+
+void vertex() {
+  world_position = VERTEX;
+}
+
+void fragment() {
+  float line_width = line_width_px / size;
+  vec2 frag_position = floor(world_position);
+  float fx = frag_position.x / size, fy = (frag_position.y / size) + 1.0;
+  float cx = floor(fx), cy = floor(fy);
+
+  vec4 pixel_data = texelFetch(map_data, ivec2(int(cx), int(cy)), 0);
+  int flagsR = int(pixel_data.r * 255.0);
+  int flagsG = int(pixel_data.g * 255.0);
+
+  bool topMask = (flagsR &amp; 0x8) &gt; 0;
+  bool leftMask = (flagsR &amp; 0x10) &gt; 0;
+
+  vec3 parcel_color;
+  if (flagsG == 32) {
+    parcel_color = colors[1];
+  } else if (flagsG == 64) {
+    parcel_color = colors[3];
+  } else if (flagsG == 128) {
+    parcel_color = colors[4];
+  } else {
+    parcel_color = colors[2];
+  }
+
+  vec4 resolved_color = vec4(parcel_color, COLOR.a);
+
+  bool borderLeft = false;
+  bool borderTop = false;
+
+  if (topMask == false &amp;&amp; leftMask == false) {
+    borderLeft = true;
+    borderTop = true;
+  } else if (topMask &amp;&amp; leftMask) {
+    borderLeft = false;
+    borderTop = false;
+  } else {
+    if (topMask == false) {
+      borderTop = true;
+    }
+
+    if (leftMask == false) {
+      borderLeft = true;
+    }
+  }
+
+  if (borderLeft &amp;&amp; (fx - cx &lt; line_width)) {
+    resolved_color = vec4(0.0, 0.0, 0.0, COLOR.a);
+  }
+
+  if (borderTop &amp;&amp; (fy - cy &lt; line_width)) {
+    resolved_color = vec4(0.0, 0.0, 0.0, COLOR.a);
+  }
+
+  if (selected_tile.x == cx &amp;&amp; selected_tile.y == cy) {
+    resolved_color += vec4(0.7, 0.1, 0.1, COLOR.a);
+  }
+
+  COLOR = resolved_color;
+}
+</code></pre>
+    <h1><a id="conclusion" class="anchor" aria-hidden="true" href="#conclusion"></a>Conclusion</h1>
+    <p>
+      This is an optional feature that Realm can use to specify the Explorers the data needed to
+      render the Map. The example for the Genesis-City is straightforward and ready to be
+      implemented in the <code>/about</code> request.
+    </p>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The keywords &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot; SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

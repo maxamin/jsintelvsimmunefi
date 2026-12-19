@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Introducing ETH Saver - A new home for leveraged staking</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Receive increased staking rewards on your staked ETH tokens through the use of different DeFi lending protocols such as Compound, Aave, or Morpho">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/introducing-eth-saver/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Introducing ETH Saver - A new home for leveraged staking">
+    <meta property="og:description" content="Receive increased staking rewards on your staked ETH tokens through the use of different DeFi lending protocols such as Compound, Aave, or Morpho">
+    <meta property="og:url" content="https://blog.defisaver.com/introducing-eth-saver/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg">
+    <meta property="article:published_time" content="2023-09-22T11:11:24.000Z">
+    <meta property="article:modified_time" content="2025-11-20T11:55:24.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introducing ETH Saver - A new home for leveraged staking">
+    <meta name="twitter:description" content="Receive increased staking rewards on your staked ETH tokens through the use of different DeFi lending protocols such as Compound, Aave, or Morpho">
+    <meta name="twitter:url" content="https://blog.defisaver.com/introducing-eth-saver/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "Introducing ETH Saver - A new home for leveraged staking",
+    "url": "https://blog.defisaver.com/introducing-eth-saver/",
+    "datePublished": "2023-09-22T11:11:24.000Z",
+    "dateModified": "2025-11-20T11:55:24.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "description": "tl;dr: We've launched a new app for leveraged staking strategies, that builds on Aave, Compound, Morpho, Lido (wstETH), Rocketpool (rETH) and Coinbase (cbETH) and provides an accessible UI with a new fee model for these positions. Read on for the full story or jump further below for the details.\n\nFirst introduced when Lido's stETH was added to Aave v2 back in early 2022, the phenomenon of leveraged staking is not really a new thing by now. What's more, it's really not new to DeFi Saver users eit",
+    "mainEntityOfPage": "https://blog.defisaver.com/introducing-eth-saver/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+
+                <h1 class="gh-article-title">Introducing ETH Saver - A new home for leveraged staking</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2023-09-22">Sep 22, 2023</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">4 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2023/09/ethsaver-intro@2x.jpg 300w,
+                    /content/images/size/w720/2023/09/ethsaver-intro@2x.jpg 720w,
+                    /content/images/size/w960/2023/09/ethsaver-intro@2x.jpg 960w,
+                    /content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg 1200w,
+                    /content/images/size/w2000/2023/09/ethsaver-intro@2x.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2023/09/ethsaver-intro@2x.jpg"
+            alt="Introducing ETH Saver - A new home for leveraged staking"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p><em>tl;dr: We've launched a </em><a href="https://ethsaver.com/?ref=blog.defisaver.com"><em>new app</em></a><em> for leveraged staking strategies, that builds on Aave, Compound, Morpho, Lido (wstETH), Rocketpool (rETH) and Coinbase (cbETH) and provides an accessible UI with a new fee model for these positions. Read on for the full story or jump further below for the details.</em></p><p>First introduced when Lido's stETH was added to Aave v2 <a href="https://app.aave.com/governance/proposal/62/?ref=blog.defisaver.com">back in early 2022</a>, the phenomenon of leveraged staking is not really a new thing by now. What's more, it's really not new to DeFi Saver users either, as these kinds of strategies have been supported from day one.</p><p>Over the course of the past year and a half, we've seen this approach grow in popularity, but also variety, with multiple other liquid staking tokens gaining traction (rETH, cbETH) and a growing number of different protocols providing access to or even specialising for these kinds of positions (Compound v3-WETH, Morpho-Aave v2 &amp; v3, Aave v3).</p><p>We've covered this strategy in great depth <a href="https://blog.defisaver.com/lsts-and-leveraged-eth-staking/">earlier this year</a> and our <a href="https://stats.defisaver.com/?leverageType=staking&ref=blog.defisaver.com">DFS Stats platform</a> shows just how popular it has been, but we've also been collecting feedback on how we can improve things for leveraged stakers.</p><p>The shared inputs helped us massively in understanding the existing pain points and figuring out the best way forward and today we're very excited to share what we've been working on over the past few months.</p><h2 id="introducing-eth-saver">Introducing ETH Saver</h2><p><a href="https://ethsaver.com/?ref=blog.defisaver.com">ETH Saver</a> is a <strong>new app in the DeFi Saver ecosystem that specifically focuses on leveraged staking</strong> by providing a new interface optimised for these options, combined with an alternative model that's better suited to these kinds of positions.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2023/09/homepage-with-positions@2x.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="2280" srcset="https://blog.defisaver.com/content/images/size/w600/2023/09/homepage-with-positions@2x.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2023/09/homepage-with-positions@2x.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2023/09/homepage-with-positions@2x.jpg 1600w, https://blog.defisaver.com/content/images/2023/09/homepage-with-positions@2x.jpg 2400w" sizes="(min-width: 720px) 720px"></figure><p>Just like DeFi Saver, <a href="https://help.defisaver.com/features/eth-saver?ref=blog.defisaver.com" rel="noreferrer"><strong>ETH Saver</strong></a><strong> is fully non-custodial</strong>, too, and it's built on our existing architecture, which allowed us to provide support for both most popular LSTs (with wstETH,rETH and cbETH) and lending protocols (with Aave v3, Compound v3-WETH and Morpho-Aave v3 currently available).</p><h3 id="an-optimised-interface">An optimised interface</h3><p>The ETH Saver UI has been streamlined to provide a more approachable access to leveraged staking strategies, but also to enable quicker management together with better overview of position stats and performance.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2023/09/position-older@2x-1.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1125" srcset="https://blog.defisaver.com/content/images/size/w600/2023/09/position-older@2x-1.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2023/09/position-older@2x-1.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2023/09/position-older@2x-1.jpg 1600w, https://blog.defisaver.com/content/images/2023/09/position-older@2x-1.jpg 2400w" sizes="(min-width: 720px) 720px"></figure><p>Our main focus has been on providing detailed information on all important points and risk factors when creating these positions and on displaying accurate information on the position's performance and current health, combined with easy access to all needed management actions.</p><h3 id="a-new-fee-model">A new fee model</h3><p>The standard approach to fees on DeFi Saver has been basically the same since we first went live - if the user is executing a complex transaction (i.e. one that includes multiple protocol interactions) and that transaction includes a token swap, then there'll be a service fee applied. The only change introduced here was the split into two tiers, where swaps between assets correlated in value (e.g. ETH&lt;&gt;(w)stETH&lt;&gt;rETH&lt;&gt;cbETH) now have a 0.1% fee of the swapped amount, while all other pairs are still at 0.25%.</p><p>As this was a fee applied both at the moment of entering and exiting the position, in case of leveraged staking positions it put users in an inconvenient spot where exiting the position in case of an urgency would potentially put them in a loss and there was effectively a breakeven period to consider.</p><p>To mitigate this and provide a fairer environment, <strong>ETH Saver features a performance based fee model, where a 10% performance fee is taken at the point of exiting position(s).</strong></p><p>This kind of approach ensures that users have the flexibility of exiting their positions no matter how recently they opened them.</p><h3 id="migrating-existing-positions-to-eth-saver">Migrating existing positions to ETH Saver</h3><p>Any users with supported leveraged staking positions currently open through DeFi Saver can simply migrate their positions to ETH Saver when wanted (or when gas is low) to enjoy the new interface and to switch to the new fee model.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/2023/09/import@2x-1.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1125" srcset="https://blog.defisaver.com/content/images/size/w600/2023/09/import@2x-1.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2023/09/import@2x-1.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2023/09/import@2x-1.jpg 1600w, https://blog.defisaver.com/content/images/2023/09/import@2x-1.jpg 2400w" sizes="(min-width: 720px) 720px"></figure><p>The balance of the position at the moment of migration will be considered the starting balance at ETH Saver, meaning that any performance fees would only be considered from that moment onwards. The migration itself is free in terms of any kind of service fees, though it does involve network interactions, meaning there'll be some transaction fees to consider.</p><p>Please note that the migration process is currently available from DeFi Saver to <a href="https://help.defisaver.com/features/eth-saver?ref=blog.defisaver.com" rel="noreferrer">ETH Saver</a>, but not the other way around.</p><p>We hope you'll enjoy <a href="https://ethsaver.com/?ref=blog.defisaver.com">ETH Saver</a> as much as we've enjoyed creating a new DeFi app and we're also hoping to hear feedback and comments from you in the <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">DFS discord</a>.</p><p>While we already have plans for a number of additional features that you're perhaps used to seeing at DeFi Saver, your inputs always help us understand where our priorities should be.</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/lsts-and-leveraged-eth-staking/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg 300w,
+                            /content/images/size/w720/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg 720w,
+                            /content/images/size/w960/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg 960w,
+                            /content/images/size/w1200/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg 1200w,
+                            /content/images/size/w2000/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/04/LSTs-and-leveraged-eth-staking-defi-saver.jpg"
+                    alt="LSTs and leveraged ETH staking strategies at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">LSTs and leveraged ETH staking strategies at DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The Ethereum Shanghai upgrade is live and LSTs and leveraged ETH staking strategies are now available in the DeFi Saver app! Check out this article and find out the best way to utilize this feature!</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-04-11">Apr 11, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to long (or short) the ETH-WBTC ratio</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="A comprehensive guide on how to long or short your positions using Compound or Aave protocol in the DeFi Saver app.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://medium.com/@nikola-j/how-to-long-or-short-the-eth-wbtc-ratio-c0d0a470220c">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to long (or short) the ETH-WBTC ratio">
+    <meta property="og:description" content="A guide on longing or shorting asset ratios using Compound or Aave.📊">
+    <meta property="og:url" content="https://medium.com/@nikola-j/how-to-long-or-short-the-eth-wbtc-ratio-c0d0a470220c">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2021/09/0_zOeMEY6z8z_Zucih.png">
+    <meta property="article:published_time" content="2020-11-28T00:00:00.000Z">
+    <meta property="article:modified_time" content="2023-06-13T14:24:54.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to long (or short) the ETH-WBTC ratio">
+    <meta name="twitter:description" content="A guide on longing or shorting asset ratios using Compound or Aave.📊">
+    <meta name="twitter:url" content="https://medium.com/@nikola-j/how-to-long-or-short-the-eth-wbtc-ratio-c0d0a470220c">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2021/09/0_zOeMEY6z8z_Zucih.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "headline": "How to long (or short) the ETH-WBTC ratio",
+    "url": "https://blog.defisaver.com/how-to-long--or-short--the-eth-wbtc-ratio/",
+    "datePublished": "2020-11-28T00:00:00.000Z",
+    "dateModified": "2023-06-13T14:24:54.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2021/09/0_zOeMEY6z8z_Zucih.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Guides",
+    "description": "A guide on longing or shorting asset ratios using Compound or Aave.📊\n",
+    "mainEntityOfPage": "https://blog.defisaver.com/how-to-long--or-short--the-eth-wbtc-ratio/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">How to long (or short) the ETH-WBTC ratio</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2020-11-28">Nov 28, 2020</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">5 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">A guide on longing or shorting asset ratios using Compound or Aave.📊
+</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2021/09/0_zOeMEY6z8z_Zucih.png 300w,
+                    /content/images/size/w720/2021/09/0_zOeMEY6z8z_Zucih.png 720w,
+                    /content/images/size/w960/2021/09/0_zOeMEY6z8z_Zucih.png 960w,
+                    /content/images/size/w1200/2021/09/0_zOeMEY6z8z_Zucih.png 1200w,
+                    /content/images/size/w2000/2021/09/0_zOeMEY6z8z_Zucih.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2021/09/0_zOeMEY6z8z_Zucih.png"
+            alt="How to long (or short) the ETH-WBTC ratio"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p><em>⚠️Before we jump into this guide I want to highlight that this should be considered an advanced trading strategy as leveraging around two volatile assets can get risky much quicker than just leveraging ETH or WBTC against a stablecoin. There’s no way to have a clear liquidation point you can keep track of when both assets’ prices are constantly moving. Please use it carefully.</em></p><p>We talked about creating a long or short position around any single asset supported by the most popular DeFi lending protocols <a href="https://medium.com/defi-saver/how-to-long-or-short-any-asset-using-defi-lending-protocols-812300c9a640?ref=blog.defisaver.com">in a recent article</a>, but with the crypto markets heating up, the option to create a leveraged position around a ratio of two assets might also become interesting to many.</p><p>The goal of creating a leveraged position is simple — to be able to close it out later with a greater balance of assets than what you started with.</p><p>The concept for achieving this is relatively simple and either the value of your supplied asset needs to grow compared to those you borrowed, or the value of the borrowed asset needs to go down compared to those supplied.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long--or-short--the-ETH-WBTC-ratio/1-KYmEQ_mIA-oZnCJj2nG0YA.png" class="kg-image" alt loading="lazy"></figure><p>For example, if you believe that ETH will outperform WBTC over a certain period, you would want to create a long ETH-WBTC position to benefit from that. This is something that would be done by supplying ETH, borrowing WBTC, and then additionally using the borrowed WBTC to obtain more ETH for leverage.</p><p>In this case, your position would become profitable by either ETH going up in value quicker than WBTC, or WBTC dropping in value quicker than ETH. The most beneficial scenario would be for ETH to move up, while WBTC drops, but don’t forget that the complete opposite could happen too, putting you in a very unfavorable spot.</p><p>Specifically, let’s say you have 64 ETH to start with and let’s imagine that 1 ETH is currently worth $500, while 1 WBTC is $18,000. At that point you can create a leveraged position where you borrow 1 WBTC and use it to obtain additional ETH, making your total collateral amount 100 ETH. Your total supply at this point is $50,000 and your debt is $18,000.</p><p>Now, if ETH were to move up by 20% to $600, while WBTC only moves up by 5,5% to $19,000 this will result in your collateral value growing to $60,000 and your debt being at $19,000. At this point you can pay off your total debt with ~31.6 ETH, putting your ETH balance at 68.4 — a nice 4.4 ETH (or 6.8%) increase.</p><p>In this example specifically, the ETH-WBTC ratio would have grown from 0.027 to 0.031 and you would have successfully “longed it” and captured a profit.</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long--or-short--the-ETH-WBTC-ratio/1-nKzaXblV9VXCQtcQXdBhDw.png" class="kg-image" alt loading="lazy"></figure><p>It’s worth highlighting that this is a concept that can be applied to any two assets. You just need to supply the asset that you believe will perform better and that you want “to long”, while borrowing the asset you believe will perform poorer. For example, if you want to long the LINK-MKR ratio, you would want to create a position where you supply LINK and borrow MKR.</p><p>Now, with the theory covered, let’s see how one can actually go about creating a long or short position for the ETH-WBTC ratio.</p><h2 id="setting-up-using-compound">Setting up using Compound</h2><p>Creating a long ETH-WBTC position at Compound is extremely simple if using DeFi Saver.</p><p>If you go to the Compound dashboard, you will see the <em>Create position</em> option in the top right which will allow you to configure your wanted leverage level and have everything set up for you in one single transaction.</p><p><em>(Note that these new assets, supplied ETH and borrowed WBTC, would be added to your current Compound portfolio if you already have assets in Compound.)</em></p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long--or-short--the-ETH-WBTC-ratio/1-roaHL0vhH9eKkyQn-LEnfQ.gif" class="kg-image" alt loading="lazy"><figcaption>Preview of creating a leveraged ETH-WBTC position at Compound using DeFi Saver.</figcaption></figure><p>When you decide it’s time to close this position (be it to take profits or prevent losses if you see markets moving in opposite directions of what you predicted), you can use our Repay feature which will use the supplied ETH to pay off the WBTC debt, after which you would be able to withdraw the remaining ETH balance.</p><h2 id="setting-up-using-aave">Setting up using Aave</h2><p>Alternatively, if you want to go with Aave this process currently takes two steps instead of one, as we’re currently waiting for the Aave v2 release to roll out more Aave-focused features.</p><p>Specifically, if you wanted to long the ETH-WBTC ratio, you would need to supply ETH and then Boost the WBTC/ETH pair. Boosting does the borrow (WBTC), swap (WBTC-&gt;ETH) and supply (ETH) steps all in one transaction.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long--or-short--the-ETH-WBTC-ratio/1-ASjvCOQIIBFIhv5eZ21A3Q.gif" class="kg-image" alt loading="lazy"><figcaption>Preview of Boosting an ETH-WBTC position at Aave using DeFi Saver.</figcaption></figure><p>Similar to Compound, when you decide it’s time to close out the position you can use our Repay option to pay off the WBTC debt using collateralized ETH.</p><h2 id="considerations-on-using-compound-vs-aave">Considerations on using Compound vs Aave</h2><p>For the most part, you wouldn’t notice much difference between these two options when it comes to using either ETH or WBTC.</p><p>Most importantly, in terms of ETH and WBTC, they have the same collateral factors (max LTV) in both protocols:</p><ul><li>ETH: 75% collateral factor / LTV</li><li>WBTC: 60% collateral factor / LTV</li></ul><p>However, if you would like to leverage around different assets, this is where Aave would probably be the better choice. While Compound supports ETH, WBTC, COMP, UNI, ZRX and BAT, Aave further expands that list with YFI, LINK, MKR, SNX, REN, MANA, KNC and ENJ (though there’s no COMP support at Aave as of now).</p><figure class="kg-card kg-image-card"><img src="https://blog.defisaver.com/content/images/downloaded_images/How-to-long--or-short--the-ETH-WBTC-ratio/1-I900KxFt7zV3gzQi4qfpVA.png" class="kg-image" alt loading="lazy"></figure><p>Additionally, there are two more important differences to consider and those are the potential point of liquidation, as well as the liquidation penalty.</p><p>When using Compound, the max LTV ratio is also the liquidation point, but this is not the case in Aave. Whereas the collateral factor for ETH and WBTC in Aave is 75% and 60% respectively, the liquidation thresholds are slightly higher at 80% and 65% for those two assets.</p><p>While this difference isn’t really big, it does translate into slightly lower chances of getting liquidated in Aave.</p><p>And, finally, another important difference is the actual liquidation penalty (or the discount for liquidators, depending which way you look at it). While it’s currently fixed at 8% for all assets at Compound, it’s variable at Aave and it’s 5% for ETH, but as high as 15% for WBTC.</p><p>You can find more info on liquidation mechanisms in DeFi in our recent post <a href="https://medium.com/defi-saver/liquidations-in-defi-how-they-happen-and-how-to-prevent-them-9caddd52de71?ref=blog.defisaver.com">on how different liquidation processes work</a>. Or if you’re specifically looking for Aave liquidation factors, those are available on their <a href="https://docs.aave.com/risk/asset-risk/risk-parameters?ref=blog.defisaver.com">risk parameters</a> page.</p><h3 id="final-notes">Final notes</h3><p>As mentioned right at the beginning, leveraging around a ratio of two volatile assets should be considered an advanced strategy. Things are a lot simpler and easier to keep track of when one side of the position has a fixed value (ie. when it’s a stablecoin).</p><p>One of the options to protect your position against liquidation and unwanted losses are our Automation services which are available both <a href="https://medium.com/defi-saver/introducing-compound-automation-automatic-liquidation-protection-for-compound-is-now-live-6f5e2d22c9e0?ref=blog.defisaver.com">for Compound</a> and <a href="https://medium.com/defi-saver/aavetomation-is-now-live-with-automatic-liquidation-protection-and-leveraging-available-c5c293f3f16e?ref=blog.defisaver.com">for Aave</a>.</p><p>As always, if you have any concerns or questions in general about any of this, please feel free to <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">join the DeFi Saver discord server</a>.</p><p><em>We hope you found this useful and see you soon with more insightful posts! </em>😉</p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a>
+
+</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Pick Realm Algorithm V2</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-145" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-145" />
+    <meta property="og:title" content="Pick Realm Algorithm V2" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-145: Pick Realm Algorithm V2</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-28T00:00:00.000Z">2022-11-28</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-145"
+              >https://adr.decentraland.org/adr/ADR-145</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-145-pick-realm-v2.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-145-pick-realm-v2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-145-pick-realm-v2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This document describes the changes needed in the realm picking algorithm to take into account
+      the resources of the computer and the catalyst version.
+    </p>
+    <p>
+      The logic on the realm scoring algorithm should be improved to take into consideration more
+      variables in order for a server to be more eligible. As with the current model, any added
+      variable needs to be modifiable through Feature Flags so that they can be changed in case of
+      need without a release or a reboot of the server.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>Some aspects that should be considered:</p>
+    <ul>
+      <li>
+        Resources: if a server has either CPU or memory at 90%, don't add more load to that server.
+      </li>
+      <li>
+        Catalyst version: if the version of the node is behind the network, it should be less
+        eligible.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>
+      The current implementation (as described in
+      <a href="/adr/ADR-86">Realm Picking Algorithm ADR</a>) is expansible by adding new links. In
+      this proposal a filter and a new link will be added:
+    </p>
+    <ul>
+      <li>
+        Accepting Users Filter: Will filter out if the amount of resources for that Catalyst is at
+        limit.
+      </li>
+      <li>
+        Version Link: the algorithm will prioritize sending traffic to instances that have the
+        latest version
+      </li>
+    </ul>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <h3>
+      <a
+        id="accepting-users-filter"
+        class="anchor"
+        aria-hidden="true"
+        href="#accepting-users-filter"
+      ></a
+      >Accepting Users Filter
+    </h3>
+    <p><em>Description</em>:</p>
+    <p>
+      Publicly exposing the Catalyst Node's available resources is a security risk, so their
+      estimation should be done in the Catalyst (specifically in the BFF) and not in the Kernel.
+    </p>
+    <p>
+      This way, the BFF will leverage the usage of the field <code>accepting_users</code> in the
+      <code>/about</code> endpoint.
+    </p>
+    <p>
+      The logic from the Kernel side will be simple: it will filter out the catalysts having that
+      value as false.
+    </p>
+    <p>
+      On the other hand, the BFF will have a set of rules to calculate that value. The
+      <code>accepting_users</code> field will be false if:
+    </p>
+    <ul>
+      <li>The max amount of users for the server is reached</li>
+      <li>The CPU is at 90% or higher</li>
+      <li>The memory usage is at 90% or higher</li>
+    </ul>
+    <p><em>Pseudo Code</em>:</p>
+    <p>
+      To filter out a new check will need to be added to:
+      <a href="https://github.com/decentraland/kernel/blob/main/packages/shared/dao/index.ts#L69"
+        >https://github.com/decentraland/kernel/blob/main/packages/shared/dao/index.ts#L69</a
+      >
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchCatalystStatus</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (currentChecks &amp;&amp; result.<span class="hljs-property">accepting_users</span>) {
+    <span class="hljs-comment">// ...</span>
+  }
+
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">undefined</span>
+}
+</code></pre>
+    <p><em>Configuration</em>:</p>
+    <p>This configuration will be at BFF (Catalyst) level</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">AcceptingUsersConfig</span> = {
+  <span class="hljs-attr">config</span>?: { <span class="hljs-attr">maxAmountOfUsers</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">maxCpu</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">maxMemory</span>: <span class="hljs-built_in">number</span> }
+}
+</code></pre>
+    <h3>
+      <a
+        id="catalyst-version-link"
+        class="anchor"
+        aria-hidden="true"
+        href="#catalyst-version-link"
+      ></a
+      >Catalyst Version Link
+    </h3>
+    <p><em>Description</em>:</p>
+    <p>
+      Each Catalyst (BFF) exposes the version of Content and Lambdas that it's using. The Kernel
+      should read that field, compare them and prioritize the ones having the highest value. As
+      Content Server and Lambdas share the same version for each Catalyst and they are using semver,
+      there is always an unique way to sort the candidates.
+    </p>
+    <p><em>Pseudo Code</em>:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">versionLink</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">catalystsWithVersion</span>: { <span class="hljs-attr">realm</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">version</span>: <span class="hljs-built_in">string</span> } = peers.<span class="hljs-title function_">sortByVersion</span>()
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">versionBuckets</span>: <span class="hljs-title class_">PriorityQueue</span>&lt;{ <span class="hljs-attr">realm</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">version</span>: <span class="hljs-built_in">string</span> }[]&gt; =
+    <span class="hljs-title function_">groupByVersions</span>(catalystsWithVersion)
+  <span class="hljs-comment">// This selects randomly between the candidates in the selected bucket</span>
+  <span class="hljs-comment">// And chooses the bucket with the same algorithm used for close peers</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">selectFirstByScore</span>(context, score, definitiveDecisionThreshold)
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Draft
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

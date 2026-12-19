@@ -1,0 +1,24 @@
+2026-10-11T14:01:34Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T14:01:34Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T14:01:34Z [INFO] Crawl scope anchored to authorized scope: api.marketplace.eigenlayer.xyz
+2026-10-11T14:01:34Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T14:01:37Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/api.marketplace.eigenlayer.xyz/assets/services.txt
+2026-10-11T14:01:37Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T14:01:39Z [INFO] Seed https://api.marketplace.eigenlayer.xyz resolved to https://api.marketplace.eigenlayer.xyz/
+2026-10-11T14:01:39Z [INFO] Crawl scope (registered domains): api.marketplace.eigenlayer.xyz
+2026-10-11T14:01:39Z [INFO] Crawling with katana (depth 5)
+2026-10-11T14:01:39Z [INFO] Verbose crawl of: https://api.marketplace.eigenlayer.xyz/
+2026-10-11T14:01:49Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-11T14:01:49Z [INFO] Crawler discovered 1 candidate assets
+2026-10-11T14:01:49Z [INFO] Classified 1 assets
+2026-10-11T14:01:52Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/api.marketplace.eigenlayer.xyz/reports/assets.json
+2026-10-11T14:01:52Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/api.marketplace.eigenlayer.xyz/reports
+2026-10-11T14:01:53Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-11T14:01:53Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T14:01:54Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T14:01:58Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: api.marketplace.eigenlayer.xyz)
+2026-10-11T14:01:59Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/api.marketplace.eigenlayer.xyz/reports/fuzz.json
+2026-10-11T14:01:59Z [INFO] Active form stage (fill + trigger JS/XHR; scope: api.marketplace.eigenlayer.xyz)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T14:02:02Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/api.marketplace.eigenlayer.xyz/reports (see triage.html)

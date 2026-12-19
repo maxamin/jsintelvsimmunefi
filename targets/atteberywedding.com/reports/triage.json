@@ -1,0 +1,82 @@
+[
+  {
+    "host": "atteberywedding.com",
+    "risk_score": 2260,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 2236,
+      "endpoints": 24,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 2,
+      "medium": 199,
+      "low": 22
+    },
+    "finding_count": 224,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval... 116 (len 16)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[Fir...RRWs (len 47)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "goog...RRWs (len 27)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 5 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 10 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 14 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 22 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 23 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 27 (len 36)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 25,
+    "sensitive_endpoints": [
+      "/AuthTokenProvider",
+      "/admin",
+      "/api/generate-auth-token-request",
+      "/authTokens:generate",
+      "/authwrapper",
+      "/useRootClose"
+    ]
+  }
+]

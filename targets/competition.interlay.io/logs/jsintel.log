@@ -1,0 +1,24 @@
+2026-10-16T03:53:48Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T03:53:48Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T03:53:48Z [INFO] Crawl scope anchored to authorized scope: competition.interlay.io
+2026-10-16T03:53:49Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-16T03:53:51Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/competition.interlay.io/assets/services.txt
+2026-10-16T03:53:51Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T03:53:52Z [INFO] Seed https://competition.interlay.io resolved to https://competition.interlay.io/
+2026-10-16T03:53:52Z [INFO] Crawl scope (registered domains): competition.interlay.io
+2026-10-16T03:53:52Z [INFO] Crawling with katana (depth 5)
+2026-10-16T03:53:52Z [INFO] Verbose crawl of: https://competition.interlay.io/
+2026-10-16T03:54:03Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-16T03:54:04Z [INFO] Crawler discovered 1 candidate assets
+2026-10-16T03:54:05Z [INFO] Classified 1 assets
+2026-10-16T03:54:12Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/competition.interlay.io/reports/assets.json
+2026-10-16T03:54:13Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/competition.interlay.io/reports
+2026-10-16T03:54:13Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T03:54:13Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T03:54:13Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-16T03:54:17Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: competition.interlay.io)
+2026-10-16T03:54:17Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/competition.interlay.io/reports/fuzz.json
+2026-10-16T03:54:17Z [INFO] Active form stage (fill + trigger JS/XHR; scope: competition.interlay.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-16T03:54:19Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/competition.interlay.io/reports (see triage.html)

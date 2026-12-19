@@ -1,0 +1,118 @@
+[
+  {
+    "host": "app.pact.fi",
+    "risk_score": 792,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 752,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 1,
+      "medium": 51,
+      "low": 34
+    },
+    "finding_count": 87,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...ne 6 (len 14)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...mQyB (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 3 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 2 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 8 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 200,
+    "sensitive_endpoints": [
+      "/api/v1/admin/analytics/block",
+      "/api/v1/admin/analytics/entity?kind={}&id=${encodeURIComponent",
+      "/api/v1/admin/analytics?chain={}&window=${r",
+      "/api/v1/admin/contracts",
+      "/api/v1/admin/contracts?chain={}",
+      "/api/v1/admin/farms?chain={}",
+      "/api/v1/admin/kanban",
+      "/api/v1/admin/kanban/cards",
+      "/api/v1/admin/kanban/cards?id={}",
+      "/api/v1/admin/kanban/comments",
+      "/api/v1/admin/kanban/comments?cardId={}",
+      "/api/v1/admin/kanban/comments?id={}",
+      "/api/v1/admin/kanban/import",
+      "/api/v1/admin/kanban/labels",
+      "/api/v1/admin/kanban/labels?id={}",
+      "/api/v1/admin/liquidation-exclusions?chain=${encodeURIComponent",
+      "/api/v1/admin/migrations",
+      "/api/v1/admin/migrations?chain=${encodeURIComponent",
+      "/api/v1/admin/nonce",
+      "/api/v1/admin/pool-fees?chain=${encodeURIComponent",
+      "/api/v1/admin/pool-generation?chain=${encodeURIComponent",
+      "/api/v1/admin/session",
+      "/blog/sneak-token.jpg",
+      "/v1/key",
+      "/v1/key/export",
+      "/v1/key/import",
+      "/v1/key/list",
+      "/v1/master-key/export",
+      "/v1/multisig/export",
+      "/v2/accounts",
+      "/v2/accounts/",
+      "/v2/accounts/${encodeURIComponent",
+      "/v2/accounts/{addr}/created-applications",
+      "/v2/accounts/{}",
+      "/v2/accounts/{}/applications/{}",
+      "/v2/accounts/{}/apps-local-state",
+      "/v2/accounts/{}/assets",
+      "/v2/accounts/{}/assets/{}",
+      "/v2/accounts/{}/created-applications",
+      "/v2/accounts/{}/created-assets",
+      "/v2/accounts/{}/transactions",
+      "/v2/accounts/{}/transactions/pending"
+    ]
+  }
+]

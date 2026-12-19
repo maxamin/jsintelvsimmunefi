@@ -1,0 +1,24 @@
+2026-10-10T02:37:41Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-10T02:37:41Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-10T02:37:41Z [INFO] Crawl scope anchored to authorized scope: a.moonriver.moonbeam.network
+2026-10-10T02:37:42Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-10T02:37:44Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/a.moonriver.moonbeam.network/assets/services.txt
+2026-10-10T02:37:44Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-10T02:37:45Z [INFO] Seed https://a.moonriver.moonbeam.network resolved to https://a.moonriver.moonbeam.network/
+2026-10-10T02:37:45Z [INFO] Crawl scope (registered domains): a.moonriver.moonbeam.network
+2026-10-10T02:37:45Z [INFO] Crawling with katana (depth 5)
+2026-10-10T02:37:45Z [INFO] Verbose crawl of: https://a.moonriver.moonbeam.network/
+2026-10-10T02:37:55Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-10T02:37:55Z [INFO] Crawler discovered 1 candidate assets
+2026-10-10T02:37:55Z [INFO] Classified 1 assets
+2026-10-10T02:38:01Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/a.moonriver.moonbeam.network/reports/assets.json
+2026-10-10T02:38:02Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/a.moonriver.moonbeam.network/reports
+2026-10-10T02:38:03Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-10T02:38:03Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-10T02:38:04Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-10T02:38:08Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: a.moonriver.moonbeam.network)
+2026-10-10T02:38:09Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/a.moonriver.moonbeam.network/reports/fuzz.json
+2026-10-10T02:38:09Z [INFO] Active form stage (fill + trigger JS/XHR; scope: a.moonriver.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-10T02:38:10Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/a.moonriver.moonbeam.network/reports (see triage.html)

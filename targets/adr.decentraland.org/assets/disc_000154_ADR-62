@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Merkle proofed entity deployments</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-62" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-62" />
+    <meta property="og:title" content="Merkle proofed entity deployments" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-62: Merkle proofed entity deployments</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-03-16T00:00:00.000Z">2022-03-16</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-62"
+              >https://adr.decentraland.org/adr/ADR-62</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-62-merkle-proofed-entities.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-62-merkle-proofed-entities.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-62-merkle-proofed-entities.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      The Third Party Wearables initiative had the requirement of being able to publish collections
+      containing a big amount of wearables. This big amount of wearables would require multiple
+      transactions to be sent and approved, incurring a high cost in gas and in difficult UX
+      experience.
+    </p>
+    <p>
+      Taking in consideration this requirement, a new solution came up, described in the ADR-58 in
+      where we will be able to publish collections containing a huge amount wearables with a single
+      transaction using a Merkle Tree that will serve as proof for the wearable's metadata and
+      contents to be uploaded into the Catalysts.
+    </p>
+    <p>
+      These ADR describes a broader solution where all entities deployed to the Catalysts could be
+      verified using a Merkle Tree.
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <h3>
+      <a id="merkle-proofing" class="anchor" aria-hidden="true" href="#merkle-proofing"></a>Merkle
+      proofing
+    </h3>
+    <p>
+      In order to avoid changing the entity structure, the proposed solution will leverage the
+      entities' metadata by including a new property, <code>merkleProof</code>, that will contain
+      everything needed to verify the entity against a Merkle Tree.
+    </p>
+    <p>The <code>merkleProof</code> property will be an object with the following schema:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;proof&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;array&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;index&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;hashingKeys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;array&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;entityHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      Where <code>proof</code> is the array of hashes of nodes needed for the verification,
+      <code>index</code> is the index of the entity in the Merkle Tree, <code>hashingKeys</code> is
+      the array of keys of the entity metadata that will be used when computing the hash of the
+      entity and `entityHash.
+    </p>
+    <p>
+      The <code>hashingKeys</code> property exists with the sole purpose of making this solution
+      more flexible, allowing the entity metadata to change while being strict on the required
+      properties when validating the hash. The property works by
+      <b>whitelisting the keys at root level</b> that will be included in the object to be hashed.
+    </p>
+    <blockquote>
+      <p>
+        :warning: <b>Keys order</b>: The hashingKeys will determine the order of the keys on the
+        object to be hashed. Changing the order will result in a different hash.
+      </p>
+    </blockquote>
+    <p>Example of a Wearable entity metadata:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:aviatorstyle&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aviator Style&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aDescription&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;image&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;thumbnail&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;collectionAddress&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x06012c8cf97bead5deae237070f9587f8e7a266d&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;rarity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;unique&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;male&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;man&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;base-wearable&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyewear&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;replaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;hides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;representations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;M_Eyewear_AviatorStyle.glb&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;M_Eyewear_AviatorStyle.glb&quot;</span><span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;i18n&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aviator Style&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;createdAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1646935739</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;updatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1646935739</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metrics&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;triangles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;materials&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;meshes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bodies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;entities&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;textures&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;some-file.glb&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3999dc565303be392b94568fe252fd09482c2329e3381b66d730f870cb6c2afa&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;b9b9563ea35e1f995e272e9c699326ac61b94cfe46dc4f49b5215c94d3209854&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>Example of a Third Party wearable entity metadata with a <code>merkleProof</code>:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:aviatorstyle&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aviator Style&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aDescription&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;image&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;thumbnail&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;male&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;man&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;base-wearable&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyewear&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;replaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;hides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;representations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;M_Eyewear_AviatorStyle.glb&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;M_Eyewear_AviatorStyle.glb&quot;</span><span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;i18n&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aviator Style&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;createdAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1646935739</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;updatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1646935739</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metrics&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;triangles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;materials&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;meshes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bodies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;entities&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;textures&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;some-file.glb&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3999dc565303be392b94568fe252fd09482c2329e3381b66d730f870cb6c2afa&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;b9b9563ea35e1f995e272e9c699326ac61b94cfe46dc4f49b5215c94d3209854&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;merkleProof&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;index&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">61575</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;proof&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;0xc8ae2407cffddd38e3bcb6c6f021c9e7ac21fcc60be44e76e4afcb34f637d562&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x16123d205a70cdeff7643de64cdc69a0517335d9c843479e083fd444ea823172&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x1fbe73f1e71f11fb4e88de5404f3177673bdfc89e93d9a496849b4ed32c9b04f&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0xed60c527e6774dbf6750f7e28dbf93c25a22660085f709c3a0a772606768fd91&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x7aff1c982d6a98544c126a0676ac98102533072b6c4506f31b413757e38f4c30&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x5f5170cdf5fdd7bb25c225d08b48361e41f05477880812f7f5954e75daa6c667&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x08ae25d236fa4105b2c5136938bc42f55d339f8e4d9feb776799681b8a8a48e7&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0xadfcc425df780be50983856c7de4d405a3ec054b74020628a9d13fdbaff35df7&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0xda4ee1c4148a25eefbef12a92cc6a754c6312c1ff15c059f46e049ca4e5ca43b&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x98c363c32c7b1d7914332efaa19ad2bee7e110d79d7690650dbe7ce8ba1002a2&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x0bd810301fbafeb4848f7b60a378c9017a452286836d19a108812682edf8a12a&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x1533c6b3879f90b92fc97ec9a1db86f201623481b1e0dc0eefa387584c5d93da&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x31c2c3dbf88646a964edd88edb864b536182619a02905eaac2a00b0c5a6ae207&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0xc2088dbbecba4f7dd06c689b7c1a1e6a822d20d4665b2f9353715fc3a5f0d588&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x9e191109e34d166ac72033dce274a82c488721a274087ae97b62c9a51944e86f&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x5ff2905107fe4cce21c93504414d9548f311cd27efe5696c0e03acc059d2e445&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;0x6c764a5d8ded16bf0b04028b5754afbd216b111fa0c9b10f2126ac2e9002e2fa&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;hashingKeys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;id&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;name&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;description&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;image&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;thumbnail&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;data&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;i18n&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;createdAt&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;updatedAt&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;metrics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-string">&quot;content&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;entityHash&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;52c312f5e5524739388af971cddb526c3b49ba31ec77abc07ca01f5b113f1eba&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h3>
+      <a
+        id="hashing-the-entity-content-hash"
+        class="anchor"
+        aria-hidden="true"
+        href="#hashing-the-entity-content-hash"
+      ></a
+      >Hashing the entity (content hash)
+    </h3>
+    <p>
+      Alongside the introduction of the Merkle tree property, this solution also defines the
+      metadata as the <b>only information that will be part of the content hash of the entity</b>.
+      In comparison with the ADR32, in which the hash of the entity is built from hashing the JSON
+      string representation of an object containing the entity's metadata and a contents object with
+      the entity's contents (files names and files hashes), this solution specifies that the content
+      hash, that is the hash of the entity, will be the
+      <b>Keccak256 hash of the metadata of the entity</b>.
+    </p>
+    <p>
+      The objective of changing the object that is used to compute the content hash is to be as
+      flexible as possible as there could be entities that don't have content hashes. Changing this
+      object brings the question: how can we check that the files being deployed are the ones that
+      were meant to be deployed? The answer to that question can vary from implementations, but a
+      simple one is to include the <code>content</code> property (a map where the keys are the file
+      names and the values are the hashes of the files) in the entity's metadata. By including the
+      contents when building the entity's metadata, at the moment of verifying a deployment a simple
+      check can be done against the files by checking the current content (the files in the
+      deployment) and the content described in the content property of the metadata, if both of them
+      match (the set of files or content are equal), then the files deployed are valid.
+    </p>
+    <h3>
+      <a id="proof-generation" class="anchor" aria-hidden="true" href="#proof-generation"></a>Proof
+      generation
+    </h3>
+    <p>The following is an example on how to generate a Merkle proof for a given entity.</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">keccak256Hash</span>(<span class="hljs-params">metadata, keys</span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">hash</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(<span class="hljs-title function_">pick</span>(metadata, keys)))
+}
+
+<span class="hljs-comment">// Using the entity, the keys to be hashed and the other node hashes, build the merkle proof for the entity and return a new proofed entity.</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">buildEntityMetadataWithMerkleProof</span>(<span class="hljs-params">baseEntity, keys, otherNodeHashes</span>) {
+  <span class="hljs-keyword">const</span> entityHash = <span class="hljs-title function_">keccak256Hash</span>(baseEntity, keys)
+  <span class="hljs-keyword">const</span> sortedHashes = [...otherNodeHashes, entityHash].<span class="hljs-title function_">sort</span>()
+  <span class="hljs-keyword">const</span> tree = <span class="hljs-title function_">generateTree</span>(sortedHashes)
+  <span class="hljs-keyword">const</span> index = sortedHashes.<span class="hljs-title function_">indexOf</span>(entityHash)
+  <span class="hljs-keyword">const</span> proof = tree.<span class="hljs-title function_">getProof</span>(index, contentHashes[index])
+  <span class="hljs-keyword">return</span> {
+    ...baseEntity,
+    <span class="hljs-attr">merkleProof</span>: {
+      index,
+      proof,
+      <span class="hljs-attr">hashingKeys</span>: keys,
+      entityHash
+    }
+  }
+}
+</code></pre>
+    <h3>
+      <a id="verification" class="anchor" aria-hidden="true" href="#verification"></a>Verification
+    </h3>
+    <p>
+      The following is an example on the list of steps that can be used to validate a merkle proofed
+      entity.
+    </p>
+    <p>These steps include:</p>
+    <ol>
+      <li>
+        Verifying that the extensible list of keys that the metadata can have contain the required
+        keys that the type entity requires.
+      </li>
+      <li>
+        (Optional) Verify that the entity hash provided in the metadata
+        (<code>merkleProof.entityHash</code>) is the same as the hash of the metadata. This can be
+        used to provide an early response to a wrongly generated hash.
+      </li>
+      <li>Verify that the entity belongs to the merkle root.</li>
+    </ol>
+    <pre><code class="language-typescript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">verifyHash</span>(<span class="hljs-params">metadata, requiredKeys</span>) {
+  <span class="hljs-comment">// The keys used to create the hash MUST be present if they&#x27;re required.</span>
+  <span class="hljs-title function_">assert</span>(requiredKeys.<span class="hljs-title function_">every</span>(<span class="hljs-function">(<span class="hljs-params">key</span>) =&gt;</span> metadata.<span class="hljs-property">merkleProof</span>.<span class="hljs-property">hashingKeys</span>.<span class="hljs-title function_">includes</span>(key)))
+  <span class="hljs-keyword">const</span> generatedCrcHash = <span class="hljs-title function_">keccak256Hash</span>(metadata, metadata.<span class="hljs-property">merkleProof</span>.<span class="hljs-property">hashingKeys</span>)
+  <span class="hljs-comment">// The hash provided in the merkleProof for the entity MUST match the hash generated by the validator.</span>
+  <span class="hljs-title function_">assert</span>(metadata.<span class="hljs-property">merkleProof</span>.<span class="hljs-property">entityHash</span> === generatedCrcHash)
+  <span class="hljs-comment">// Based on the metadata.id, the merkle root is obtained from a trusted source i.e: the graph, or a smart contract directly</span>
+  <span class="hljs-keyword">const</span> merkleRoot = <span class="hljs-title function_">getMerkleRoot</span>(metadata.<span class="hljs-property">id</span>)
+  <span class="hljs-comment">// Verify if the entity belongs to the Merkle Tree.</span>
+  <span class="hljs-title function_">assert</span>(
+    <span class="hljs-title function_">verifyProof</span>(
+      metadata.<span class="hljs-property">merkleProof</span>.<span class="hljs-property">index</span>,
+      metadata.<span class="hljs-property">entityHash</span>,
+      metadata.<span class="hljs-property">merkleProof</span>.<span class="hljs-property">proof</span>,
+      merkleRoot
+    )
+  )
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

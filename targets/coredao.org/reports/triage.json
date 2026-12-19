@@ -1,0 +1,538 @@
+[
+  {
+    "host": "stake.coredao.org",
+    "risk_score": 192,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 156,
+      "endpoints": 36,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 3,
+      "low": 12
+    },
+    "finding_count": 15,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...9096 (len 22)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...5667 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...ne 1 (len 14)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...7691 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...1569 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...3585 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...3593 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...4529 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...0277 (len 73)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...0285 (len 73)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 66,
+    "sensitive_endpoints": [
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/convert/tokens",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke"
+    ]
+  },
+  {
+    "host": "coredao.org",
+    "risk_score": 188,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 148,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 1,
+      "low": 36
+    },
+    "finding_count": 37,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...3139 (len 21)"
+      },
+      {
+        "type": "cloud_bucket_reference",
+        "severity": "low",
+        "value": "aws-....com (len 54)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha1...fadb (len 33)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...nFnv (len 32)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...9EkC (len 32)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha2...7972 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...9900 (len 72)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...0178 (len 73)"
+      },
+      {
+        "type": "cloud_bucket_reference",
+        "severity": "low",
+        "value": "aws-....com (len 54)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 95,
+    "sensitive_endpoints": [
+      "/api/core-auth/login",
+      "/api/core-auth/me",
+      "/api/core-auth/nonce",
+      "/api/core-auth/refresh",
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history?projectId={}${n?",
+      "/v1/convert/allowance?projectId={}&tokenAddress={}&userAddress={}",
+      "/v1/convert/tokens?projectId={}&chainId={}",
+      "/v1/profile/account",
+      "/v1/profile/account/{}?projectId={}",
+      "/v1/profile/reverse/{}?projectId={}",
+      "/v1/profile/suggestions/{}?projectId={}"
+    ]
+  },
+  {
+    "host": "safe.coredao.org",
+    "risk_score": 150,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 110,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 2,
+      "low": 10
+    },
+    "finding_count": 12,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func... 236 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "high...9EkC (len 32)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha2...7972 (len 35)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha1...fadb (len 33)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 205 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 236 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 243 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 262 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 210,
+    "sensitive_endpoints": [
+      "/AccountItem",
+      "/_next/static/chunks/pages/settings-3c97a3a3a1371628.js",
+      "/account",
+      "/api/auth/",
+      "/authTokens:generate",
+      "/internal",
+      "/internal/SwitchBase",
+      "/internal/animate",
+      "/internal/assert/assertion_error",
+      "/internal/constants",
+      "/internal/debug",
+      "/internal/errors",
+      "/internal/identifiers",
+      "/internal/parse-options",
+      "/internal/re",
+      "/internal/streams/async_iterator",
+      "/internal/streams/buffer_list",
+      "/internal/streams/destroy",
+      "/internal/streams/from",
+      "/internal/streams/state",
+      "/internal/streams/stream",
+      "/internal/svg-icons/ArrowDownward",
+      "/internal/svg-icons/ArrowDropDown",
+      "/internal/svg-icons/Cancel",
+      "/internal/svg-icons/CheckBox",
+      "/internal/svg-icons/CheckBoxOutlineBlank",
+      "/internal/svg-icons/CheckCircle",
+      "/internal/svg-icons/Close",
+      "/internal/svg-icons/ErrorOutline",
+      "/internal/svg-icons/FirstPage",
+      "/internal/svg-icons/IndeterminateCheckBox",
+      "/internal/svg-icons/InfoOutlined",
+      "/internal/svg-icons/KeyboardArrowLeft",
+      "/internal/svg-icons/KeyboardArrowRight",
+      "/internal/svg-icons/LastPage",
+      "/internal/svg-icons/Person",
+      "/internal/svg-icons/RadioButtonChecked",
+      "/internal/svg-icons/RadioButtonUnchecked",
+      "/internal/svg-icons/ReportProblemOutlined",
+      "/internal/svg-icons/SuccessOutlined",
+      "/internal/svg-icons/Warning",
+      "/internal/util/comparisons",
+      "/internals/components/CalendarOrClockPicker",
+      "/internals/components/KeyboardDateInput",
+      "/internals/components/PickerViewRoot",
+      "/internals/components/PickersArrowSwitcher",
+      "/internals/components/PickersToolbar",
+      "/internals/components/PureDateInput",
+      "/internals/components/icons",
+      "/internals/components/wrappers/DesktopWrapper",
+      "/internals/components/wrappers/MobileWrapper",
+      "/internals/components/wrappers/WrapperVariantContext",
+      "/internals/constants/dimensions",
+      "/internals/hooks/date-helpers-hooks",
+      "/internals/hooks/usePickerState",
+      "/internals/hooks/useUtils",
+      "/internals/hooks/useViews",
+      "/internals/hooks/validation/useDateValidation",
+      "/internals/utils/date-utils",
+      "/internals/utils/defaultReduceAnimations",
+      "/internals/utils/time-utils",
+      "/internals/utils/utils",
+      "/internals/utils/warning",
+      "/settings/setup?safe=",
+      "/v1/register/notifications",
+      "/welcome/accounts"
+    ]
+  },
+  {
+    "host": "scan.coredao.org",
+    "risk_score": 135,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 95,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 2,
+      "low": 5
+    },
+    "finding_count": 7,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...e 57 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...ne 1 (len 14)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...e 94 (len 70)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...e 99 (len 70)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest... 369 (len 71)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...e 23 (len 70)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 98,
+    "sensitive_endpoints": [
+      "/_app.config.js?v=0.0.0-0478d3d1f428",
+      "/api/chain/address_internalTxn",
+      "/api/chain/contract_internal_transactions",
+      "/api/chain/forget_password",
+      "/api/chain/home_search_token",
+      "/api/chain/reset_password",
+      "/api/chain/search_token_balance",
+      "/api/chain/token_holding_list",
+      "/api/chain/token_holding_page",
+      "/api/chain/token_info",
+      "/api/chain/token_price",
+      "/api/chain/top_accounts",
+      "/api/chain/transaction_authorization",
+      "/api/chain/transaction_internalTxns2",
+      "/api/chain/update_token_info",
+      "/api/user/active",
+      "/api/user/add_api_key",
+      "/api/user/add_custom_abi",
+      "/api/user/add_watch_list",
+      "/api/user/edit_api_key",
+      "/api/user/login",
+      "/api/user/logout",
+      "/api/user/modify_custom_abi",
+      "/api/user/modify_watch_list",
+      "/api/user/my_verified_addresses",
+      "/api/user/page_api_key",
+      "/api/user/page_custom_abi",
+      "/api/user/register",
+      "/api/user/user_profile_account_detail",
+      "/api/user/user_profile_account_update",
+      "/api/user/user_profile_overview",
+      "/api/user/watch_list_detail",
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/convert/tokens",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke"
+    ]
+  },
+  {
+    "host": "developer.coredao.org",
+    "risk_score": 46,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 46,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 1,
+      "low": 2
+    },
+    "finding_count": 3,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...ne 1 (len 14)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 37,
+    "sensitive_endpoints": []
+  },
+  {
+    "host": "docs.coredao.org",
+    "risk_score": 33,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 9,
+      "endpoints": 24,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 3
+    },
+    "finding_count": 3,
+    "top_findings": [
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "jwt:...DKSU (len 16)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "md5_...c9e7 (len 32)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 2 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 57,
+    "sensitive_endpoints": [
+      "/docs/Dev-Guide/core-wallet-config",
+      "/docs/Dev-Guide/erc20-tokens",
+      "/docs/Dev-Guide/network-config",
+      "/docs/Learn/core-token/tokenomics",
+      "/docs/Node/config/full-node",
+      "/docs/Node/validator/validator-register"
+    ]
+  },
+  {
+    "host": "whitepaper.coredao.org",
+    "risk_score": 10,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 6,
+      "endpoints": 4,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 2
+    },
+    "finding_count": 2,
+    "top_findings": [
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...2F%7 (len 135)"
+      },
+      {
+        "type": "reflected_param_candidate",
+        "severity": "low",
+        "value": "para...2F%7 (len 135)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 12,
+    "sensitive_endpoints": [
+      "/core-white-paper-v1.0.7/tokenomics"
+    ]
+  },
+  {
+    "host": "contract-verifier.coredao.org",
+    "risk_score": 3,
+    "max_severity": "low",
+    "score_breakdown": {
+      "findings": 3,
+      "endpoints": 0,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "low": 1
+    },
+    "finding_count": 1,
+    "top_findings": [
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...ne 1 (len 69)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 18,
+    "sensitive_endpoints": []
+  }
+]

@@ -1,0 +1,26 @@
+2026-10-13T23:35:30Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T23:35:30Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T23:35:30Z [INFO] Crawl scope anchored to authorized scope: bonfida.org
+2026-10-13T23:35:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T23:35:33Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bonfida.org/assets/services.txt
+2026-10-13T23:35:33Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T23:35:44Z [WARN] Seed https://bonfida.org redirects off-host to https://www.bonfida.org/ — crawling the redirect target
+2026-10-13T23:35:44Z [INFO] Crawl scope (registered domains): bonfida.org
+2026-10-13T23:35:44Z [INFO] Crawling with katana (depth 5)
+2026-10-13T23:35:44Z [INFO] Verbose crawl of: https://www.bonfida.org/
+2026-10-13T23:36:10Z [INFO] Crawler saw 74 total URLs before asset filtering
+2026-10-13T23:36:10Z [INFO] Crawler discovered 59 candidate assets
+2026-10-13T23:36:11Z [INFO] Classified 89 assets
+2026-10-13T23:36:16Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bonfida.org/reports/assets.json
+2026-10-13T23:36:23Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bonfida.org/reports
+2026-10-13T23:40:28Z [INFO] Discovery round 1: fetched 22 new in-scope asset(s)
+2026-10-13T23:40:34Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bonfida.org/reports
+2026-10-13T23:40:35Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-13T23:40:35Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T23:40:36Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T23:40:42Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bonfida.org)
+2026-10-14T00:30:43Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bonfida.org/reports/fuzz.json
+2026-10-14T00:30:43Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bonfida.org)
+{"pages_probed": 18, "forms_found": 17, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-14T00:30:48Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bonfida.org/reports (see triage.html)

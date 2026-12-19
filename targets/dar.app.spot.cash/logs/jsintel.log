@@ -1,0 +1,24 @@
+2026-10-17T08:32:04Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T08:32:04Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T08:32:04Z [INFO] Crawl scope anchored to authorized scope: dar.app.spot.cash
+2026-10-17T08:32:05Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-17T08:32:07Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/dar.app.spot.cash/assets/services.txt
+2026-10-17T08:32:07Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T08:32:12Z [INFO] Seed https://dar.app.spot.cash resolved to https://dar.app.spot.cash/
+2026-10-17T08:32:12Z [INFO] Crawl scope (registered domains): dar.app.spot.cash
+2026-10-17T08:32:12Z [INFO] Crawling with katana (depth 5)
+2026-10-17T08:32:12Z [INFO] Verbose crawl of: https://dar.app.spot.cash/
+2026-10-17T08:32:23Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-17T08:32:23Z [INFO] Crawler discovered 1 candidate assets
+2026-10-17T08:32:24Z [INFO] Classified 1 assets
+2026-10-17T08:32:33Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/dar.app.spot.cash/reports/assets.json
+2026-10-17T08:32:34Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/dar.app.spot.cash/reports
+2026-10-17T08:32:34Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-17T08:32:34Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T08:32:35Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-17T08:32:40Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: dar.app.spot.cash)
+2026-10-17T08:32:41Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/dar.app.spot.cash/reports/fuzz.json
+2026-10-17T08:32:41Z [INFO] Active form stage (fill + trigger JS/XHR; scope: dar.app.spot.cash)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-17T08:32:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/dar.app.spot.cash/reports (see triage.html)

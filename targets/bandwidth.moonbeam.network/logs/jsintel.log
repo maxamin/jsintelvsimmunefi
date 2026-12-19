@@ -1,0 +1,24 @@
+2026-10-13T01:28:41Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T01:28:41Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T01:28:41Z [INFO] Crawl scope anchored to authorized scope: bandwidth.moonbeam.network
+2026-10-13T01:28:41Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-13T01:28:43Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bandwidth.moonbeam.network/assets/services.txt
+2026-10-13T01:28:43Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T01:28:45Z [INFO] Seed https://bandwidth.moonbeam.network resolved to https://bandwidth.moonbeam.network/
+2026-10-13T01:28:45Z [INFO] Crawl scope (registered domains): bandwidth.moonbeam.network
+2026-10-13T01:28:45Z [INFO] Crawling with katana (depth 5)
+2026-10-13T01:28:45Z [INFO] Verbose crawl of: https://bandwidth.moonbeam.network/
+2026-10-13T01:28:55Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-13T01:28:55Z [INFO] Crawler discovered 1 candidate assets
+2026-10-13T01:28:56Z [INFO] Classified 1 assets
+2026-10-13T01:29:06Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bandwidth.moonbeam.network/reports/assets.json
+2026-10-13T01:29:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bandwidth.moonbeam.network/reports
+2026-10-13T01:29:08Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T01:29:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T01:29:09Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-13T01:29:13Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bandwidth.moonbeam.network)
+2026-10-13T01:29:14Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bandwidth.moonbeam.network/reports/fuzz.json
+2026-10-13T01:29:14Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bandwidth.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-13T01:29:17Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bandwidth.moonbeam.network/reports (see triage.html)

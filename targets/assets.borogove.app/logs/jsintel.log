@@ -1,0 +1,40 @@
+2026-10-12T11:37:51Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T11:37:51Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T11:37:51Z [INFO] Crawl scope anchored to authorized scope: assets.borogove.app
+2026-10-12T11:37:51Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T11:37:55Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/assets.borogove.app/assets/services.txt
+2026-10-12T11:37:55Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T11:37:57Z [INFO] Seed https://assets.borogove.app resolved to https://assets.borogove.app/
+2026-10-12T11:37:57Z [INFO] Crawl scope (registered domains): assets.borogove.app
+2026-10-12T11:37:57Z [INFO] Crawling with katana (depth 5)
+2026-10-12T11:37:57Z [INFO] Verbose crawl of: https://assets.borogove.app/
+2026-10-12T11:38:24Z [INFO] Crawler saw 31 total URLs before asset filtering
+2026-10-12T11:38:24Z [INFO] Crawler discovered 27 candidate assets
+2026-10-12T11:38:25Z [INFO] Classified 37 assets
+2026-10-12T11:38:30Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/assets.borogove.app/reports/assets.json
+2026-10-12T11:38:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/assets.borogove.app/reports
+Traceback (most recent call last):
+  File "/root/jsintel/modules/discover.py", line 164, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/jsintel/modules/discover.py", line 134, in main
+    cands = [u for u in _candidates(reports, in_scope, existing, a.limit * 4) if u not in attempted][:a.limit]
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jsintel/modules/discover.py", line 90, in _candidates
+    if urlsplit(u).netloc in in_scope:
+       ~~~~~~~~^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 497, in urlsplit
+    scheme, netloc, url, query, fragment = _urlsplit(url, scheme, allow_fragments)
+                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/parse.py", line 525, in _urlsplit
+    raise ValueError("Invalid IPv6 URL")
+ValueError: Invalid IPv6 URL
+2026-10-12T11:38:46Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T11:38:46Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T11:38:48Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T11:38:58Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: assets.borogove.app)
+2026-10-12T12:00:46Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/assets.borogove.app/reports/fuzz.json
+2026-10-12T12:00:46Z [INFO] Active form stage (fill + trigger JS/XHR; scope: assets.borogove.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T12:00:52Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/assets.borogove.app/reports (see triage.html)

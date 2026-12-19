@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Announcements - Sommelier Finance</title>
+    <link>https://community.sommelier.finance/c/announcements/8</link>
+    <description>Topics in the &#39;Announcements&#39; category Keep up to date with Sommelier news – you’ll be the first to know about our newest updates relevant to the greater community, including events, product updates and more.</description>
+    
+    <atom:link href="https://community.sommelier.finance/c/announcements/8.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.sommelier.finance/c/announcements/8.md" rel="alternate" type="text/markdown" />
+      <lastBuildDate>Mon, 05 Feb 2024 01:08:39 +0000</lastBuildDate>
+        <item>
+          <title>Announcing Sommelier v7: Multichain + Multistrategist + Protocol Revenue Distribution</title>
+          <dc:creator><![CDATA[collin]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <h1><a name="p-2647-sommelier-v7-1" class="anchor" href="https://community.sommelier.finance#p-2647-sommelier-v7-1" aria-label="Heading link"></a>Sommelier v7</h1>
+<p>It’s our pleasure to announce that Sommelier v7 has been released. This post is a companion to the upgrade proposal that will be going out today, Feb 4th. We are targeting an upgrade on Wednesday, Feb 7th, a small number of minutes after 17:00 UTC, at block 13010200.</p>
+<h2><a name="p-2647-whats-changing-2" class="anchor" href="https://community.sommelier.finance#p-2647-whats-changing-2" aria-label="Heading link"></a>What’s changing</h2>
+<p>This is our largest release yet, encompassing big dependency updates, new modules, and updated modules. It will see the Sommelier protocol exit its proof-of-concept phase and be the first fully-realized and decentralized version of the protocol.</p>
+<h3><a name="p-2647-dependencies-3" class="anchor" href="https://community.sommelier.finance#p-2647-dependencies-3" aria-label="Heading link"></a>Dependencies</h3>
+<ul>
+<li>cosmos-sdk v0.46.14</li>
+<li>ibc-go v6.2.0</li>
+<li>tendermint replaced with cometbft</li>
+</ul>
+<h3><a name="p-2647-new-modules-4" class="anchor" href="https://community.sommelier.finance#p-2647-new-modules-4" aria-label="Heading link"></a>New modules</h3>
+<h4><a name="p-2647-xauction-5" class="anchor" href="https://community.sommelier.finance#p-2647-xauction-5" aria-label="Heading link"></a>x/auction</h4>
+<p>The auction module will conduct dutch auctions of fee tokens collected from cellars. The chain will evaluate every 15000 blocks whether to start an auction based on how many times a given denom has been received by x/cellarfees. Prices for each token are determined by governance, and expire every 8 weeks if a proposal does not update them. Fee tokens will be purchased using SOMM (with a minimum bid of 1 SOMM). Prices for fee tokens are set artificially high (52 week highs), and the price for SOMM is set artificially low (52 week low). This will ensure that auctions start at a high price, and one will want to wait for the price to decrease into a desirable range as it decreases every 10 blocks. The longer an auction goes without a bid, the faster the price will decrease. Purchased denoms for the moment will be gravity-bridged tokens from Ethereum mainnet. If you want to transact them on Ethereum, you must bridge them back.</p>
+<p>We will be providing more detailed documentation on participating in auctions over the course of the coming week. The first auctions will not occur until block height 13110000, which is approximately Feb 14th 2024 at 07:45 UTC.</p>
+<h4><a name="p-2647-xaxelarcork-6" class="anchor" href="https://community.sommelier.finance#p-2647-xaxelarcork-6" aria-label="Heading link"></a>x/axelarcork</h4>
+<p>The axelarcork module will enable the chain to add and manage cellars on EVMs that are supported by Axelar, with the exclusion of Ethereum mainnet, which will remain managed by our own gravity bridge deployment. Cellars are added in a similar way to the existing x/cork module via governance proposal. Relaying corks to Axelar is handled via IBC and Axelar’s GMP implementation, and is permissioned to the axelarcork module account as a sender. Relays can be permissionlessly triggered by sending a MsgRelayCork with gas payment included. Additionally, our Axelar proxy contracts can be upgraded using a special governance proposal, which will, after a fixed delay of a couple days for safety, transfer cellars to be owned by the new proxy contract.</p>
+<p>Axelar corks will be sent with a target block height at which they will become relayable. They include a nonce, which will be invalidated if any higher nonce is seen for that target contract, and a deadline (in UTC epoch time), after which the proxy contract on Axelar will no longer execute them.</p>
+<p>A test cellar on Arbitrum is included in the v7 upgrade. Some mainnet testing will be conducted to ensure everything works as expected before Axelar cellars are deployed.</p>
+<h4><a name="p-2647-xpubsub-7" class="anchor" href="https://community.sommelier.finance#p-2647-xpubsub-7" aria-label="Heading link"></a>x/pubsub</h4>
+<p>The pubsub module fully decentralizes the role of strategists. During our proof-of-concept period, we worked exclusively with Seven Seas to test the protocol and develop Steward to suit the needs of strategists, and hardcoded them as an authorized publisher in Steward. Now, permissions to act as a strategist, publish updates to cellars, and for validators to subscribe to those updates are all managed on-chain.</p>
+<p>These are the elements of the system:</p>
+<ul>
+<li>Publisher: a strategist, identified by a domain name, who sends updates to cellars. Publishers will provide a TLS CA certificate that steward will use to identify authorized calls from the Publisher.</li>
+<li>Subscription ID: a string representing a cellar, in the format “&lt;chain_id&gt;:&lt;cellar_address&gt;”</li>
+<li>PublisherIntent: a publisher can use their SOMM account to indicate their intent to send updates to a given subscription ID</li>
+<li>Subscriber: a validator who wishes to receive updates from publishers and vote on cellar rebalances</li>
+<li>SubscriberIntent: a subscriber who wants to receive updates from a specific publisher for a given subscription ID</li>
+<li>DefaultSubscription: when a cellar is added, a publisher domain is included as a required field, and by default subscribers will receive updates from the Publisher indicated. A subscriber can override this default at any time by setting their own SubscriberIntent to another Publisher.</li>
+</ul>
+<p>Publishers can only be added to the system via a governance proposal. An AddPublisher proposal will contain the following fields:</p>
+<ul>
+<li>Publisher domain</li>
+<li>Publisher Sommelier account address, which will be used to control the publisher</li>
+<li>Proof URL</li>
+<li>self-signed CA certificate in PEM format</li>
+</ul>
+<p>When evaluating an AddPublisher proposal, consider the following:</p>
+<ul>
+<li>Who owns the provided domain? Are they the entity they claim to be? Should they be trusted as a publisher? Have they provided confirmation on other communication channels of their intent to become a publisher on Sommelier?</li>
+<li>The Proof URL is meant to prove ownership over the provided domain, and should be of the format:</li>
+</ul>
+<p>https://&lt;publisher_domain&gt;/&lt;publisher_account_address/cacert.pem</p>
+<p>Where, when retrieved, the contents of cacert.pem matches the provided CA certificate in the proposal. This cannot be automatically verified by the chain, so it is recommended that a voter checks this themselves before voting. The downloaded file should be a text file in PEM format, and should never be treated as an executable – anyone can submit a proposal, be careful about where you download files and what you do with them.</p>
+<p>If you are a Publisher interested in submitting a proposal to be added, it is recommended that you reach out to the team to better understand the technical requirements of integration. Further detailed documentation will be provided in the coming days on this process.</p>
+<p>Steward will compile a list of authorized client certificates by creating a trust store from the set of CAs in the list of authorized Publishers. Authorization to receive updates for a given cellar will be determined by the list of default subscriptions, which can then be overridden for individual validators who set their own subscriber intents.</p>
+<p>Rather than use the now-deprecated Steward Registry (at <a href="https://github.com/PeggyJV/steward-registry" class="inline-onebox" rel="noopener nofollow ugc">GitHub - PeggyJV/steward-registry: Temporary measure until pubsub module is complete</a>), validators should use their orchestrator keys to register their Subscriber, which will include their CA certificate and Steward URL. For validators who were already part of the Steward Registry, your Subscriber objects have been included as constants in the v7 upgrade and will be present already. For all others, the Steward binary includes a command to add your subscriber and will automatically use the orchestrator key in your Steward configuration.</p>
+<h3><a name="p-2647-updated-modules-8" class="anchor" href="https://community.sommelier.finance#p-2647-updated-modules-8" aria-label="Heading link"></a>Updated modules</h3>
+<h4><a name="p-2647-xcellarfees-9" class="anchor" href="https://community.sommelier.finance#p-2647-xcellarfees-9" aria-label="Heading link"></a>x/cellarfees</h4>
+<p>The cellarfees module was originally added as effectively a skeleton module to create a module account where cellar fees would be directed. Fees from managed cellars have since been directed into this module account as gravity-bridged Ethereum tokens.</p>
+<p>A parameter in cellarfees will trigger auctions every 15000 blocks if the denom in question has been sent to twice since the last auction. This is tracked by hooking into gravity sends to this module account and incrementing fee accrual counters.</p>
+<p>Once auctions are completed, the SOMM used to pay for the fee tokens is sent back to cellarfees, which will then distribute it pro-rata to stakers over 403200 blocks, which is approximately the same as our 28 day unbonding time.</p>
+<h4><a name="p-2647-xcork-10" class="anchor" href="https://community.sommelier.finance#p-2647-xcork-10" aria-label="Heading link"></a>x/cork</h4>
+<p>Consensus version 2 of the cork module simplifies the scheduling of corks from a strategist perspective by letting them specify a target execution height and query results of the votes for a given cork using a newly-created identifier. Additionally, proposals to add new cellars in cork now include a required publisher domain in order to create a default subscription.</p>
+<h4><a name="p-2647-xgravity-11" class="anchor" href="https://community.sommelier.finance#p-2647-xgravity-11" aria-label="Heading link"></a>x/gravity</h4>
+<p>Various small state-breaking improvements, none of which materially change the interface to gravity but should prune a lot more old state to reduce the size of the chain.</p>
+<p><strong>Validators beware that slashing will soon be enabled for Gravity. Failing to keep a properly signing Orchestrator will result in jailing and loss of some stake.</strong></p>
+<h2><a name="p-2647-upgrade-process-12" class="anchor" href="https://community.sommelier.finance#p-2647-upgrade-process-12" aria-label="Heading link"></a>Upgrade process</h2>
+<p>This upgrade will be a bit more involved than previous ones, since the node, the orchestrator, and the Steward server must all be updated. The recommend process is as follows:</p>
+<ol>
+<li>Prepare your sommelier v7.0.0 binary. With this version of the SDK, it is required to build using Go 1.19 if you are compiling it yourself.</li>
+</ol>
+<p>Release:</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://github.com/PeggyJV/sommelier/releases/tag/v7.0.0">
+  <header class="source">
+      <img src="https://github.githubassets.com/favicons/favicon.svg" class="site-icon" alt="" width="32" height="32">
+
+      <a href="https://github.com/PeggyJV/sommelier/releases/tag/v7.0.0" target="_blank" rel="noopener nofollow ugc">GitHub</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/344;"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/063ee9fcd3ca2440065f999824a6427dec1038ba_2_690x345.png" class="thumbnail" alt="" data-dominant-color="F3F6F8" width="690" height="345"></div>
+
+<h3><a href="https://github.com/PeggyJV/sommelier/releases/tag/v7.0.0" target="_blank" rel="noopener nofollow ugc">Release Release 7.0.0 · PeggyJV/sommelier</a></h3>
+
+  <p>Sommelier v7
+Requires Go 1.19
+Updates cosmos-sdk to v0.46.14, ibc-go to v6.2.0, and switches to cometbft for consensus.
+New modules:
+
+x/auction - dutch auctions of bridged cellar fee tokens for SOM...</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+<p>
+2. Prepare your steward v4.0.0 binary for your orchestrator and steward server (if you are still using gorc for your orchestrator, you will also want to use gorc v4.0.0).</p>
+<p>Steward release:</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://github.com/PeggyJV/steward/releases/tag/v4.0.0">
+  <header class="source">
+      <img src="https://github.githubassets.com/favicons/favicon.svg" class="site-icon" alt="" width="32" height="32">
+
+      <a href="https://github.com/PeggyJV/steward/releases/tag/v4.0.0" target="_blank" rel="noopener nofollow ugc">GitHub</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/344;"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/337bf7bca4072bfb74ae692fc3c43f83a3b1487e_2_690x345.png" class="thumbnail" alt="" data-dominant-color="F8F7F6" width="690" height="345"></div>
+
+<h3><a href="https://github.com/PeggyJV/steward/releases/tag/v4.0.0" target="_blank" rel="noopener nofollow ugc">Release v4.0.0 · PeggyJV/steward</a></h3>
+
+  <p>Steward v4 is intended for use with Sommelier v7, and should not be used until after that upgrade has completed.
+
+Implements TLS root stores and cellar authorization via querying the x/pubsub modul...</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>gorc release (almost everyone will not need this, do not use unless you are certain):</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://github.com/PeggyJV/gravity-bridge/releases/tag/v4.0.0">
+  <header class="source">
+      <img src="https://github.githubassets.com/favicons/favicon.svg" class="site-icon" alt="" width="32" height="32">
+
+      <a href="https://github.com/PeggyJV/gravity-bridge/releases/tag/v4.0.0" target="_blank" rel="noopener nofollow ugc">GitHub</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/344;"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/95b93b703fc71435723b4c67fc1996c8ad97dc2c_2_690x345.png" class="thumbnail" alt="" data-dominant-color="F6F8F9" width="690" height="345"></div>
+
+<h3><a href="https://github.com/PeggyJV/gravity-bridge/releases/tag/v4.0.0" target="_blank" rel="noopener nofollow ugc">Release v4.0.0 · PeggyJV/gravity-bridge</a></h3>
+
+  <p>A variety of state-breaking fixes.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+<p>
+3. Just before the upgrade height, turn off your steward server, then your orchestrator.<br>
+4. Proceed with the sommelier node upgrade process at the upgrade height. Note: this SDK version may take a bit to come back online as it rebuilds the IAVL store for faster access.<br>
+5. Update your steward (and/or gorc) binaries.<br>
+6. Turn your orchestrator back on, then your steward server.</p>
+<h2><a name="p-2647-thank-you-13" class="anchor" href="https://community.sommelier.finance#p-2647-thank-you-13" aria-label="Heading link"></a>Thank you</h2>
+<p>Many months of engineering work have gone into this, our largest upgrade yet. Special thanks to Eric Bolten, Mantas Vidutis, and Ukpai Ugochi, engineers who all contributed to the protocol and have already, or are moving on from the Sommelier team.</p>
+<p>Thank you again for your continued support of Sommelier!</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/announcing-sommelier-v7-multichain-multistrategist-protocol-revenue-distribution/1259">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/announcing-sommelier-v7-multichain-multistrategist-protocol-revenue-distribution/1259</link>
+          <pubDate>Mon, 05 Feb 2024 01:08:39 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-1259</guid>
+          <source url="https://community.sommelier.finance/t/announcing-sommelier-v7-multichain-multistrategist-protocol-revenue-distribution/1259.rss">Announcing Sommelier v7: Multichain + Multistrategist + Protocol Revenue Distribution</source>
+        </item>
+        <item>
+          <title>UniV3 Adaptor vulnerability retrospective</title>
+          <dc:creator><![CDATA[Zaki]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>On Wednesday March 8 2023, the Sommelier team discovered an exploitable issue with the UniV3Adaptor contract in the cellar. This vulnerability was discovered as part of ongoing security reviews that take place without our primary auditor Macro.  This issue has been mitigated in production on Real Yield USD.  No funds were at risk of theft from this vulnerability.</p>
+<p>The vulnerability that was discovered enabled an attacker to massively increase the gas costs of internal accounting functions used in deposits, withdrawals and rebalances within the Cellar contract. To exploit the vulnerability, the attacker would have to create many low liquidity uniswap LP positions in pools used by the strategy.  Each of these new positions would add to cost of the <code>totalAssets()</code> function call.</p>
+<p>Mitigation:</p>
+<p>Upon discovering and validating this vulnerability, the smart contract team informed Seven Seas of the mitigation plan. This plan involved directing the protocol to immediately exit all funds from UniV3 and sending a message to remove all tracked uniV3 positions.</p>
+<p>In collaboration with Macro, we developed an updated UniV3 adapter that tracks only positions created internally by the protocol. The new adapter has the added benefit of increased gas efficiency for Cellar users. The updated adapter can be found <a href="https://github.com/PeggyJV/cellar-contracts/pull/105">here</a>.</p>
+<p>The Sommelier validators deployed a new version of the steward application for validators that provide limited access to Seven Seas to setup the new UniV3 adapter in Real Yield USD and will block all calls to the vulnerable adapter in the future. See the change to Steward <a href="https://github.com/PeggyJV/steward">here</a>:</p>
+<p>Learning:</p>
+<p>This vulnerability places future emphasis on the validation of future adapters that we avoid building systems where external entities can add positions whose value will be tracked by the Cellar in totalAssets calls. We should look at techniques for detecting this surface area in our test and audit process.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/univ3-adaptor-vulnerability-retrospective/1083">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/univ3-adaptor-vulnerability-retrospective/1083</link>
+          <pubDate>Thu, 16 Mar 2023 03:32:28 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-1083</guid>
+          <source url="https://community.sommelier.finance/t/univ3-adaptor-vulnerability-retrospective/1083.rss">UniV3 Adaptor vulnerability retrospective</source>
+        </item>
+        <item>
+          <title>Sommelier Protocol Revenue Analysis</title>
+          <dc:creator><![CDATA[7seas.capital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <h3><a name="p-2186-introduction-1" class="anchor" href="https://community.sommelier.finance#p-2186-introduction-1" aria-label="Heading link"></a>Introduction</h3>
+<p>SOMM stakers participate in profit sharing on strategies being run on Sommelier. Typically a 1% management and 10% of performance fee goes to the Sommelier platform (and consequently to SOMM stakers).</p>
+<p>We can therefore compare Sommelier protocol revenue to an inflationary model using the argument that investors won’t differentiate between the two if holding either token earns the same returns. We can project what kinds of TVL are needed to generate meaningful staking returns.</p>
+<p>The Sommelier protocol earns $25M in revenue to stakers under a variety of different scenarios.</p>
+<p>Because SOMM staking revenue depends on strategy performance and TVL, we will consider two cases:</p>
+<ol>
+<li>Bull case</li>
+<li>Common case</li>
+</ol>
+<p>In the bull case we assume that the average Sommelier strategy earns 50% revenue. The expectation is that the majority of Sommelier strategies will take directional bets on a variety of tokens. During a bull market the returns of a benchmark portfolio (consisting of e.g. ETH and BTC) easily reaches 50%, therefore we believe this number to be reasonable.</p>
+<p>In the common case we assume an average return of 10% across Sommelier strategies.</p>
+<h3><a name="p-2186-highlights-2" class="anchor" href="https://community.sommelier.finance#p-2186-highlights-2" aria-label="Heading link"></a>Highlights</h3>
+<p>We assume a 1% platform fee and 10% performance fee to the protocol.</p>
+<ul>
+<li>In the bull case where Sommelier strategies earn 50% returns on average, the protocol earns $25M in revenue on $416.67M TVL.</li>
+<li>In the common case where Sommelier strategies earn 10% returns on average, the protocol earns $25M in revenue on $1.25B TVL.</li>
+</ul>
+<h3><a name="p-2186-bull-case-3" class="anchor" href="https://community.sommelier.finance#p-2186-bull-case-3" aria-label="Heading link"></a>Bull case</h3>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/ae370a5e2cabf9c26b16bf7a6ba473d55eff48b5.jpeg" data-download-href="/uploads/short-url/oRb0dMgLtjaYV5pyQxg6Es8UqFv.jpeg?dl=1" title="Protocol Revenue vs TVL - Bull Case" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/ae370a5e2cabf9c26b16bf7a6ba473d55eff48b5_2_690x345.jpeg" alt="Protocol Revenue vs TVL - Bull Case" data-base62-sha1="oRb0dMgLtjaYV5pyQxg6Es8UqFv" width="690" height="345" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/ae370a5e2cabf9c26b16bf7a6ba473d55eff48b5_2_690x345.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/ae370a5e2cabf9c26b16bf7a6ba473d55eff48b5_2_1035x517.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/ae370a5e2cabf9c26b16bf7a6ba473d55eff48b5_2_1380x690.jpeg 2x" data-dominant-color="ECEBF3"></a></div><p></p>
+<p>Assuming an average return of 50% across strategies (and a 1% management and 10% performance fee to the platform), we see that the Sommelier protocol reaches $25M revenue to stakers at a TVL of $416.67M.</p>
+<h3><a name="p-2186-common-case-4" class="anchor" href="https://community.sommelier.finance#p-2186-common-case-4" aria-label="Heading link"></a>Common case</h3>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/96f76316981e7189901f3bf6a6450852ffef7514.jpeg" data-download-href="/uploads/short-url/lxvDZ1gSv78IXsY9nh9PZf5apQU.jpeg?dl=1" title="Protocol Revenue vs TVL - Neutral Case" rel="noopener nofollow ugc"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/96f76316981e7189901f3bf6a6450852ffef7514_2_690x345.jpeg" alt="Protocol Revenue vs TVL - Neutral Case" data-base62-sha1="lxvDZ1gSv78IXsY9nh9PZf5apQU" width="690" height="345" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/96f76316981e7189901f3bf6a6450852ffef7514_2_690x345.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/96f76316981e7189901f3bf6a6450852ffef7514_2_1035x517.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/96f76316981e7189901f3bf6a6450852ffef7514_2_1380x690.jpeg 2x" data-dominant-color="ECEBF3"></a></div><p></p>
+<p>In the common case of 10% average returns across Sommelier strategies, we see that $25M protocol revenue is achieved at a TVL of $1.25B.</p>
+            <p><small>7 posts - 4 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-protocol-revenue-analysis/987">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-protocol-revenue-analysis/987</link>
+          <pubDate>Mon, 07 Nov 2022 22:08:48 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-987</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-protocol-revenue-analysis/987.rss">Sommelier Protocol Revenue Analysis</source>
+        </item>
+        <item>
+          <title>How will play to earn modify the gaming economy</title>
+          <dc:creator><![CDATA[andycrestodina]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Gaming is not just gaming anymore. Back then, games were taken up by teens for entertainment. Later it emerged as a mode of recreation even for adults. But today, there is an occupation for those who play games as professional gamers. The new creators’ economy has already brought a lot of new opportunities to the gaming economy. Gamers are already forming teams or guilds, becoming bloggers, writers, and video creators. Streaming game playing on a daily basis on various streaming platforms like Youtube, Twitch, and others is already popular among gamers today.</p>
+<p>Play-to-earn games are not just usual games; they compensate the gamers for the time, effort, and skills they put on the platform. Be it with NFTs, cryptocurrencies, or fiat, the contribution of these games is huge, and gamers are getting huge benefits from them. There were also instances in countries like the Phillippines and Vietnam where gamers left their daily jobs to pursue gaming as a profession. In a broader view, Play to earn games are not just modifying the gaming economy; they are also influencing the world economy since they are directly connected with the crypto market.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/how-will-play-to-earn-modify-the-gaming-economy/972">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/how-will-play-to-earn-modify-the-gaming-economy/972</link>
+          <pubDate>Fri, 14 Oct 2022 03:11:20 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-972</guid>
+          <source url="https://community.sommelier.finance/t/how-will-play-to-earn-modify-the-gaming-economy/972.rss">How will play to earn modify the gaming economy</source>
+        </item>
+        <item>
+          <title>SIPS-004, SIPS-005 and the CabernetFranc upgrade have passed!</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>You can read all about these 3 SIPS and the changes they include on our blog <img src="https://emoji.discourse-cdn.com/twitter/point_down.png?v=12" title=":point_down:" class="emoji" alt=":point_down:"></p>
+<p><a href="https://sommelier.finance/blog/three-things-you-need-to-know-about-sommelier-governance-this-week">Three Things You Need to Know About Sommelier Governance This Week</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sips-004-sips-005-and-the-cabernetfranc-upgrade-have-passed/581">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sips-004-sips-005-and-the-cabernetfranc-upgrade-have-passed/581</link>
+          <pubDate>Fri, 21 Jan 2022 17:26:15 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-581</guid>
+          <source url="https://community.sommelier.finance/t/sips-004-sips-005-and-the-cabernetfranc-upgrade-have-passed/581.rss">SIPS-004, SIPS-005 and the CabernetFranc upgrade have passed!</source>
+        </item>
+        <item>
+          <title>Three Things You Need to Know About Sommelier Governance This Week</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/fc79dec2994e1ef855f2846701633cdc5f3f6f22.jpeg" data-download-href="/uploads/short-url/A1vqxQvSXa3NQnQVyhSheGEzVJM.jpeg?dl=1" title="5e217b786fbfceba"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/fc79dec2994e1ef855f2846701633cdc5f3f6f22_2_690x346.jpeg" alt="5e217b786fbfceba" data-base62-sha1="A1vqxQvSXa3NQnQVyhSheGEzVJM" width="690" height="346" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/fc79dec2994e1ef855f2846701633cdc5f3f6f22_2_690x346.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/fc79dec2994e1ef855f2846701633cdc5f3f6f22_2_1035x519.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/fc79dec2994e1ef855f2846701633cdc5f3f6f22_2_1380x692.jpeg 2x" data-dominant-color="38537A"></a></div><p></p>
+<h1><a name="p-1294-summary-conclusion-1" class="anchor" href="https://community.sommelier.finance#p-1294-summary-conclusion-1" aria-label="Heading link"></a>Summary &amp; Conclusion</h1>
+<p>It’s time to open more bottles! Thanks to the engineering team working on the Sommelier protocol, governance is active. We present to you the three latest SIPS proposed by the community on the Sommelier Protocol for voting that will close on Thursday January 13, 2022. Just like with SIPS-003, these are important proposals that have to go live before we can proceed with the Airdrop of SOMM Tokens. These proposals are already live and in voting read on to understand what will happen.</p>
+<h1><a name="p-1294-sips-004-the-staging-tokens-for-airdrop-proposal-2" class="anchor" href="https://community.sommelier.finance#p-1294-sips-004-the-staging-tokens-for-airdrop-proposal-2" aria-label="Heading link"></a>[SIPS-004] The Staging Tokens for Airdrop Proposal</h1>
+<p>In order to implement the will of the community to as defined SIP-001 and SIP-002, 14.6 million SOMM will be moved into a staging multisig. These values are derived from the computations provided by VolumeFi here: <a href="https://github.com/VolumeFi/somm_airdrop" class="inline-onebox">GitHub - VolumeFi/somm_airdrop: Sommelier Finance (SOMM) token distribution for the airdrop proposed in Sips-002</a>. This multisig will have two responsibilities. First, it will send 3.4 million somm to itself on osmosis for distribution to the addresses defined in the snapshot. Second, it will send 11.2 million SOMM over the Somm gravity bridge to an merklemined distribution contract. Failure to execute these functions correctly will be considered a protocol failure and be resolved by a hardfork. The airdrop is currently under testing from the community here <a href="https://airdrop.sommelier.finance/">https://airdrop.sommelier.finance/</a>. Once the Sommelier tokens are moved to the appropriate wallets on Osmosis and Ethereum, the airdrop site will switch from testnet to mainnet. However, before this can be completed, the Sommelier network upgrade must be completed by the Sommelier validator set.</p>
+<h1><a name="p-1294-sommelier-upgrade-to-carbernet-franc-3" class="anchor" href="https://community.sommelier.finance#p-1294-sommelier-upgrade-to-carbernet-franc-3" aria-label="Heading link"></a>Sommelier Upgrade to Carbernet Franc</h1>
+<p>This proposal is a special proposal. It will require a Sommelier chain halt and an upgrade of the Sommelier protocol software to the latest version. This proposal calls for an upgrade to the Sommelier Chain to Sommelier v3 This upgrade wipes the state of the current Gravity Bridge on Ethereum to enable redeployment of the new Gravity Bridge contracts to the Ethereum mainnet. The previous Gravity Bridge will be abandoned. The Allocation Module to enable Uniswap v3 cellars will be included in this upgrade to enable demonstration of the Somm protocols data provider driven rebalancing. Current validators are asked to be prepared for the chain height alert at which the network will halt and the upgrade will be required. If you’re seeking to join Sommelier as a Validator, please make sure that you have access and are able to set up your validator for this new version. This upgrade is required before the Sommelier SIPS-004 or SIPS-005 can be executed.</p>
+<h1><a name="p-1294-sip-005-the-increase-the-governance-quorum-proposal-4" class="anchor" href="https://community.sommelier.finance#p-1294-sip-005-the-increase-the-governance-quorum-proposal-4" aria-label="Heading link"></a>[SIP-005] The Increase the Governance Quorum Proposal</h1>
+<p>The proposal is a proposal to change a parameter in the Sommelier protocol. The parameter is the minimum quorum parameter that was set at 5% but now will be 50%. This proposal increases the quorum of staked somm tokens required to vote. The upcoming airdrop enables permissionless proposals. As the Somm becomes more widely held and governance becomes more permissionless, it’s important that the quorum increases will ensure widespread buy-in from token holders for governance actions. As the network continues to come online, parameter changes like these will be important to update and share with the community.</p>
+<h1><a name="p-1294-conclusion-5" class="anchor" href="https://community.sommelier.finance#p-1294-conclusion-5" aria-label="Heading link"></a>Conclusion</h1>
+<p>Sommelier has more features planned and more proposals to come as Sommelier Cellar proposals are offered by the community. Come join our growing community and be part of the Sommelier network.</p>
+<p>To use Sommelier, try the Pairings App at <a href="https://app.sommelier.finance/">https://app.sommelier.finance/</a></p>
+<p>To follow the project on Github, please star the project <a href="https://github.com/PeggyJV/sommelier">https://github.com/PeggyJV/sommelier</a></p>
+            <p><small>4 posts - 4 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/three-things-you-need-to-know-about-sommelier-governance-this-week/555">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/three-things-you-need-to-know-about-sommelier-governance-this-week/555</link>
+          <pubDate>Thu, 13 Jan 2022 12:56:01 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-555</guid>
+          <source url="https://community.sommelier.finance/t/three-things-you-need-to-know-about-sommelier-governance-this-week/555.rss">Three Things You Need to Know About Sommelier Governance This Week</source>
+        </item>
+        <item>
+          <title>SOMMELIER ANNOUNCEMENT 11/22/2021: Weekly Protocol Update #3 &amp; SOMM Airdrop Update</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong>SOMMELIER ANNOUNCEMENT 11/22/2021: Weekly Protocol Update <span class="hashtag">#3</span> &amp; SOMM Airdrop Update</strong></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+The community spoke, and we listened. The Volume (<a href="https://volume.finance">https://volume.finance</a>) team let us know that they have implemented the airdrop proposed by the community in SIPS-002 (<a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/">https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers/</a>) and are ready to share more details with us in the coming days!</p>
+<p><strong>TL;DR SIPS-002</strong>: Is a Community Proposal for a Sommelier Token Airdrop of SOMM to select liquidity Providers on Sommelier and other protocols</p>
+<p>Ready to jump into the Governance discussion? Join <img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://community.sommelier.finance/">https://community.sommelier.finance/</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> SOMM UNISWAP APP IS BACK FOR <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+The Sommelier Pairings App is back online: <a href="https://app.sommelier.finance/">https://app.sommelier.finance/</a>. However, we are still making changes and upgrades so expect breakage. Position Manager is still not available, but we are making changes to a new data provider and we plan more updates.<img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+Welcome to the third week of the ongoing Informal audit and the team’s delivery of upgrades to the Sommelier Gravity Bridge <img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-3">https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-3</a></p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-11-22-2021-weekly-protocol-update-3-somm-airdrop-update/393">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-11-22-2021-weekly-protocol-update-3-somm-airdrop-update/393</link>
+          <pubDate>Mon, 22 Nov 2021 16:59:38 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-393</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-11-22-2021-weekly-protocol-update-3-somm-airdrop-update/393.rss">SOMMELIER ANNOUNCEMENT 11/22/2021: Weekly Protocol Update #3 &amp; SOMM Airdrop Update</source>
+        </item>
+        <item>
+          <title>Weekly Protocol Update #2 &amp; Post ETHLisbon &amp; Cosmoverse Twitter Spaces with Zaki &amp; Jack</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+Join us for a retrospect of our trip to Lisbon Portugal, and find out what insights the Sommelier Protocol team took home from ETHLisbon and the Cosmoverse conference <img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://sommelier.finance/events/twitter-spaces-with-sommelier-eth-lisbon-cosmoverse">https://sommelier.finance/events/twitter-spaces-with-sommelier-eth-lisbon-cosmoverse</a></p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/tada.png?v=10" title=":tada:" class="emoji" alt=":tada:"> We are thrilled to welcome <a href="https://mobile.twitter.com/beccaliao">Rebecca Liao</a> as DAO Advisor to Sommelier!</p>
+<p>She will help us establish a Community owned DAO from launch optimized for governance, platform growth &amp; regulatory compliance.</p>
+<p>Check out the latest SIPS and discussions here: <a href="https://community.sommelier.finance/latest" class="inline-onebox">The Sommeliers</a></p>
+<p><strong>Re SIPS-002</strong>: The VolumeFi Data Science team is working on having the full list of eligible addresses sometime this week, so stay tuned!</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> SOMM UNISWAP APP IS BACK FOR <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+The Sommelier Pairings App is back online: <a href="https://app.sommelier.finance/">https://app.sommelier.finance/</a>. However, we are still making changes and upgrades so expect breakage. Position Manager is still not available, but we are making changes to a new data provider and we plan more updates.<img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+With the ongoing Informal audit, this week’s Sommelier protocol update focuses on the improvement of the orchestrator’s asynchronous runtime for the Sommelier Gravity Bridge <img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-2">https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-2</a></p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/weekly-protocol-update-2-post-ethlisbon-cosmoverse-twitter-spaces-with-zaki-jack/379">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/weekly-protocol-update-2-post-ethlisbon-cosmoverse-twitter-spaces-with-zaki-jack/379</link>
+          <pubDate>Tue, 16 Nov 2021 17:49:31 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-379</guid>
+          <source url="https://community.sommelier.finance/t/weekly-protocol-update-2-post-ethlisbon-cosmoverse-twitter-spaces-with-zaki-jack/379.rss">Weekly Protocol Update #2 &amp; Post ETHLisbon &amp; Cosmoverse Twitter Spaces with Zaki &amp; Jack</source>
+        </item>
+        <item>
+          <title>Sommelier Protocol Team Weekly Update #1</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Sommelier Gravity Bridge is under heavy construction after the Informal audit. Check out our first progress report here that make the Gravity Bridge more secure: <a href="https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-1">https://sommelier.finance/blog/sommelier-protocol-team-weekly-update-1</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-protocol-team-weekly-update-1/352">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-protocol-team-weekly-update-1/352</link>
+          <pubDate>Wed, 10 Nov 2021 11:13:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-352</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-protocol-team-weekly-update-1/352.rss">Sommelier Protocol Team Weekly Update #1</source>
+        </item>
+        <item>
+          <title>SOMMELIER ANNOUNCEMENT 11/8/2021: Sommelier Leaves Cosmoverse and enters Solana’s Breakpoint</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+As we wrap up our time in Lisbon, Portugal - We want to thank everyone that attended one of our Meetups (We hosted 3 in total) or listened to us speak at Cosmoverse and everyone that we have met in between! A special shout out to Agoric &amp; Axelar for co-hosting our last meetup, Fast Finality, and to the whole Cosmoverse Admin team for organizing such a great event! We can’t wait for next year <img src="https://emoji.discourse-cdn.com/twitter/milky_way.png?v=10" title=":milky_way:" class="emoji" alt=":milky_way:"></p>
+<p>Sommelier will be attending Solana Breakpoint! If any Sommelier’s are at the event, send us a note and let’s meet up to talk “Sommelier Cellars in the Solana Wormhole”!</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/gorilla.png?v=10" title=":gorilla:" class="emoji" alt=":gorilla:"><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> SOMM Apes, have you heard? The Community Proposal [SIPS-002] for the SOMM Airdrop has passed!</p>
+<p>Details <img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers">https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+Look out for our latest weekly updates on the Sommelier Protocol’s launch to Cellars from <span class="mention">@Hannydevelop_somm</span>  tomorrow, Tuesday, covering the latest from the Protocol team.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> SOMM UNISWAP APP IS UNDER CONSTRUCTION?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+ALERT  Manual Cellars are coming! Please do not use the Sommelier App at this time. We will be relaunching the app with new test features as we get ready for Cellars. The pricing information on the app is not accurate. Please do not take any sips from the app until we crush new grapes! <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-11-8-2021-sommelier-leaves-cosmoverse-and-enters-solana-s-breakpoint/335">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-11-8-2021-sommelier-leaves-cosmoverse-and-enters-solana-s-breakpoint/335</link>
+          <pubDate>Mon, 08 Nov 2021 17:40:48 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-335</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-11-8-2021-sommelier-leaves-cosmoverse-and-enters-solana-s-breakpoint/335.rss">SOMMELIER ANNOUNCEMENT 11/8/2021: Sommelier Leaves Cosmoverse and enters Solana’s Breakpoint</source>
+        </item>
+        <item>
+          <title>Fast Finality, our Lisbon roof top party with Axelar &amp; Agoric is in full effect</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><img src="https://emoji.discourse-cdn.com/twitter/partying_face.png?v=10" title=":partying_face:" class="emoji" alt=":partying_face:"> Fast Finality, our Lisbon roof top party with Axelar &amp; Agoric is in full effect!</p>
+<p>Everyone on the Sommelier team had a blast during Cosmosverse and its side events. We appreciate everyone we have met and all the new friends we made. We can’t wait for next year!</p>
+<aside class="onebox twitterstatus" data-onebox-src="https://twitter.com/sommfinance/status/1457445637675438090?s=20">
+  <header class="source">
+
+      <a href="https://twitter.com/sommfinance/status/1457445637675438090?s=20" target="_blank" rel="noopener">twitter.com</a>
+  </header>
+
+  <article class="onebox-body">
+    
+<h4><a href="https://twitter.com/sommfinance/status/1457445637675438090?s=20" target="_blank" rel="noopener">sommfinance</a></h4>
+<div class="twitter-screen-name"><a href="https://twitter.com/sommfinance/status/1457445637675438090?s=20" target="_blank" rel="noopener">@sommfinance</a></div>
+
+<div class="tweet">
+  🥳 Fast Finality, our Lisbon roof top party with @axelarcore @agoric is in full effect! 
+
+🍷 Everyone on our team had a blast during @CccLisbon and its side events, we can't wait for next year!
+</div>
+
+<div class="date">
+  <a href="https://twitter.com/sommfinance/status/1457445637675438090?s=20" class="timestamp" target="_blank" rel="noopener">12:31 PM - 7 Nov 2021</a>
+
+    <span class="like">
+      <svg viewBox="0 0 512 512" width="14px" height="16px" aria-hidden="true">
+        <path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"></path>
+      </svg>
+      8
+    </span>
+
+    <span class="retweet">
+      <svg viewBox="0 0 640 512" width="14px" height="16px" aria-hidden="true">
+        <path d="M629.657 343.598L528.971 444.284c-9.373 9.372-24.568 9.372-33.941 0L394.343 343.598c-9.373-9.373-9.373-24.569 0-33.941l10.823-10.823c9.562-9.562 25.133-9.34 34.419.492L480 342.118V160H292.451a24.005 24.005 0 0 1-16.971-7.029l-16-16C244.361 121.851 255.069 96 276.451 96H520c13.255 0 24 10.745 24 24v222.118l40.416-42.792c9.285-9.831 24.856-10.054 34.419-.492l10.823 10.823c9.372 9.372 9.372 24.569-.001 33.941zm-265.138 15.431A23.999 23.999 0 0 0 347.548 352H160V169.881l40.416 42.792c9.286 9.831 24.856 10.054 34.419.491l10.822-10.822c9.373-9.373 9.373-24.569 0-33.941L144.971 67.716c-9.373-9.373-24.569-9.373-33.941 0L10.343 168.402c-9.373 9.373-9.373 24.569 0 33.941l10.822 10.822c9.562 9.562 25.133 9.34 34.419-.491L96 169.881V392c0 13.255 10.745 24 24 24h243.549c21.382 0 32.09-25.851 16.971-40.971l-16.001-16z"></path>
+      </svg>
+      1
+    </span>
+</div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/fast-finality-our-lisbon-roof-top-party-with-axelar-agoric-is-in-full-effect/331">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/fast-finality-our-lisbon-roof-top-party-with-axelar-agoric-is-in-full-effect/331</link>
+          <pubDate>Sun, 07 Nov 2021 20:34:17 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-331</guid>
+          <source url="https://community.sommelier.finance/t/fast-finality-our-lisbon-roof-top-party-with-axelar-agoric-is-in-full-effect/331.rss">Fast Finality, our Lisbon roof top party with Axelar &amp; Agoric is in full effect</source>
+        </item>
+        <item>
+          <title>SOMM Token Airdrop Proposal [SIPS-002] PASSED!</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><img src="https://emoji.discourse-cdn.com/twitter/champagne.png?v=10" title=":champagne:" class="emoji" alt=":champagne:"> It’s time to open a bottle!  The Community <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers">Proposal [SIPS-002]</a> has passed!</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/02386a6cf246e540ae42aa29b647246d9791c8d0.jpeg" data-download-href="/uploads/short-url/jDP9Af3QExk9NYl7FRuPBi7y12.jpeg?dl=1" title="image"><img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/02386a6cf246e540ae42aa29b647246d9791c8d0_2_690x222.jpeg" alt="image" data-base62-sha1="jDP9Af3QExk9NYl7FRuPBi7y12" width="690" height="222" srcset="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/02386a6cf246e540ae42aa29b647246d9791c8d0_2_690x222.jpeg, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/02386a6cf246e540ae42aa29b647246d9791c8d0_2_1035x333.jpeg 1.5x, https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/02386a6cf246e540ae42aa29b647246d9791c8d0.jpeg 2x" data-small-upload="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/optimized/1X/02386a6cf246e540ae42aa29b647246d9791c8d0_2_10x10.png"></a></div><p></p>
+<p>The Sommelier Network Token airdrop of 15 million SOMM tokens, from the 150MM Sommelier Community Pool, will go to Liquidity Providers of the <a href="https://app.sommelier.finance">Sommelier Pairings</a> application, Uniswap Liquidity Providers as well as Osmosis Liquidity Providers.</p>
+<p>You can see a live view of the votes over on the Sommelier Explorer: <a href="https://sommscan.io/governance" class="inline-onebox">Explorer | Sommelier</a></p>
+<p>You can read the full SIPS Proposal here: <a href="https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers">https://community.sommelier.finance/t/sips-002-a-proposal-for-a-sommelier-token-airdrop-of-somm-to-select-liquidity-providers</a></p>
+            <p><small>9 posts - 9 participants</small></p>
+            <p><a href="https://community.sommelier.finance/t/somm-token-airdrop-proposal-sips-002-passed/307">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/somm-token-airdrop-proposal-sips-002-passed/307</link>
+          <pubDate>Fri, 05 Nov 2021 11:50:56 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-307</guid>
+          <source url="https://community.sommelier.finance/t/somm-token-airdrop-proposal-sips-002-passed/307.rss">SOMM Token Airdrop Proposal [SIPS-002] PASSED!</source>
+        </item>
+        <item>
+          <title>Master Sommelier Zaki opens Lisbons Cosmoverse Conference with his vision of a composable Cosmos</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Our <img src="https://emoji.discourse-cdn.com/twitter/portugal.png?v=10" title=":portugal:" class="emoji" alt=":portugal:"> Lisbon Roadshow continues!</p>
+<p>Master Sommelier <a class="mention" href="https://community.sommelier.finance/u/zaki">@Zaki</a> kicked off  the Cosmoverse Conference with a vision of a composable Cosmos &amp; how Sommelier Cellars will work with EVM chains as a composable Interchain application</p>
+<aside class="onebox twitterstatus" data-onebox-src="https://twitter.com/sommfinance/status/1456578947580366856">
+  <header class="source">
+
+      <a href="https://twitter.com/sommfinance/status/1456578947580366856" target="_blank" rel="noopener">twitter.com</a>
+  </header>
+
+  <article class="onebox-body">
+    
+<h4><a href="https://twitter.com/sommfinance/status/1456578947580366856" target="_blank" rel="noopener">sommfinance</a></h4>
+<div class="twitter-screen-name"><a href="https://twitter.com/sommfinance/status/1456578947580366856" target="_blank" rel="noopener">@sommfinance</a></div>
+
+<div class="tweet">
+  Our 🇵🇹 Lisbon Roadshow continues!
+
+Master Sommelier @zmanian kicked off @CccLisbon with a vision of a composable @cosmos &amp; how @sommfinance Cellars will work with EVM chains as a composable Interchain application
+</div>
+
+<div class="date">
+  <a href="https://twitter.com/sommfinance/status/1456578947580366856" class="timestamp" target="_blank" rel="noopener">4:07 AM - 5 Nov 2021</a>
+
+    <span class="like">
+      <svg viewBox="0 0 512 512" width="14px" height="16px" aria-hidden="true">
+        <path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"></path>
+      </svg>
+      1
+    </span>
+
+</div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/master-sommelier-zaki-opens-lisbons-cosmoverse-conference-with-his-vision-of-a-composable-cosmos/305">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/master-sommelier-zaki-opens-lisbons-cosmoverse-conference-with-his-vision-of-a-composable-cosmos/305</link>
+          <pubDate>Fri, 05 Nov 2021 11:10:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-305</guid>
+          <source url="https://community.sommelier.finance/t/master-sommelier-zaki-opens-lisbons-cosmoverse-conference-with-his-vision-of-a-composable-cosmos/305.rss">Master Sommelier Zaki opens Lisbons Cosmoverse Conference with his vision of a composable Cosmos</source>
+        </item>
+        <item>
+          <title>SOMMELIER ANNOUNCEMENT 10/11/2021: Sommelier is heading to Lisbon</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+Did you miss the Twitter Spaces around SOMM and want to learn more about its Tokenomics?<br>
+Transcript and Recording are live on our Website. Head over there now to get all the details:</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/point_right.png?v=10" title=":point_right:" class="emoji" alt=":point_right:"> <a href="https://somm.fi/somm-tokenomics">https://somm.fi/somm-tokenomics</a></p>
+<p><strong>Sommelier goes to Lisbon, Portugal:</strong><br>
+Our Co-Founder Zaki Manian will be speaking at Cosmoverse  <a href="https://twitter.com/CccLisbon/status/1446532633828200458?s=20">https://twitter.com/CccLisbon/status/1446532633828200458?s=20</a></p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/ticket.png?v=10" title=":ticket:" class="emoji" alt=":ticket:"> Tickets for the event are available here: <a href="https://cosmoverse.org/pages/tickets" class="inline-onebox">Tickets – Cosmos Community Conference</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+Sommelier Protocol work on the rebalancer code continues. Check out our progress here: <a href="https://github.com/PeggyJV/cellar_rebalancer_rs" class="inline-onebox">GitHub - PeggyJV/cellar_rebalancer_rs: Eth Contract Monitor</a>  The Cellar rebalancer will deliver the automated rebalancing features for validators running the Sommelier Network! Let’s GOOO!</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> WHAT PAIRS ARE YOU BULLISH ON?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+PAIRINGS for Uniswap v3 is at <a href="https://app.sommelier.finance">https://app.sommelier.finance</a>. Sommelier now has improved slippage tolerance of 5% implemented for low liquidity pools. If you see reverted transactions, it may be due to very low liquidity.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-10-11-2021-sommelier-is-heading-to-lisbon/82">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-10-11-2021-sommelier-is-heading-to-lisbon/82</link>
+          <pubDate>Mon, 11 Oct 2021 17:03:26 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-82</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-10-11-2021-sommelier-is-heading-to-lisbon/82.rss">SOMMELIER ANNOUNCEMENT 10/11/2021: Sommelier is heading to Lisbon</source>
+        </item>
+        <item>
+          <title>Sommelier Announcement 09/29/2021: Mainnet Launch &amp; Gravity Bridge Means Time for Governance!</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+We are excited to announce the launch of Sommelier Network mainnet and Gravity Bridge on Mainnet! Gravity is a bi-directional Ethereum bridge that is managed by a global network of validators, which will allow Liquidity Providers to execute automated financial transactions, such as portfolio rebalancing, limit orders, as well as a host of other features. Read more below <img src="https://emoji.discourse-cdn.com/twitter/small_red_triangle_down.png?v=10" title=":small_red_triangle_down:" class="emoji" alt=":small_red_triangle_down:"></p><aside class="onebox allowlistedgeneric" data-onebox-src="https://sommelier.finance/blog/introducing-the-sommelier-network-mainnet-and-ethereum-gravity-bridge">
+  <header class="source">
+      <img src="https://canada1.discourse-cdn.com/flex030/uploads/sommelier/original/1X/c2d4e4678761dda6e606148d1509de6ac9a24f5a.png" class="site-icon" width="32" height="32">
+
+      <a href="https://sommelier.finance/blog/introducing-the-sommelier-network-mainnet-and-ethereum-gravity-bridge" target="_blank" rel="noopener">sommelier.finance</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://sommelier.finance/blog/introducing-the-sommelier-network-mainnet-and-ethereum-gravity-bridge" target="_blank" rel="noopener">Introducing the Sommelier Network Mainnet and Ethereum Gravity Bridge</a></h3>
+
+  <p>We are excited to announce the launch of Sommelier Network mainnet and Gravity Bridge on Mainnet! Gravity is a bi-directional Ethereum bridge that is managed by a global network of validators, which will allow Liquidity Providers to execute automated...</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+Sommelier protocol team now prepares launch of the Sommelier Cellar modules that will power liquidity management on Ethereum and any other EVM compliant chain. Sommelier mainnet continues to run smoothly. Congratulations to the Sommelier team.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> WHAT PAIRS ARE YOU BULLISH ON?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+PAIRINGS for Uniswap v3 is at <a href="https://app.sommelier.finance">https://app.sommelier.finance</a>. Sommelier now has improved slippage tolerance of 5% implemented for low liquidity pools. If you see reverted transactions, it may be due to very low liquidity.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-09-29-2021-mainnet-launch-gravity-bridge-means-time-for-governance/61">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-09-29-2021-mainnet-launch-gravity-bridge-means-time-for-governance/61</link>
+          <pubDate>Wed, 29 Sep 2021 15:51:41 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-61</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-09-29-2021-mainnet-launch-gravity-bridge-means-time-for-governance/61.rss">Sommelier Announcement 09/29/2021: Mainnet Launch &amp; Gravity Bridge Means Time for Governance!</source>
+        </item>
+        <item>
+          <title>Sommelier Announcement 09/28/2021: Sommelier Announces Stable Mainnet</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+Join us tomorrow for a Mainnet themed Twitter Spaces event with Taariq Lewis <a class="mention" href="https://community.sommelier.finance/u/lewist1">@lewist1</a>, Zaki Manian <a class="mention" href="https://community.sommelier.finance/u/zaki">@Zaki</a>  Jack Zampolin <a class="mention" href="https://community.sommelier.finance/u/jackzampolin">@jackzampolin</a> as we go deep down the Sommelier Mainnet Rabbit hole and talk about the launch Sommelier’s Gravity Bridge.</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/date.png?v=10" title=":date:" class="emoji" alt=":date:"> Date: Sep 29, 08:30AM PT / 3:30PM UTC<br>
+<img src="https://emoji.discourse-cdn.com/twitter/hourglass_flowing_sand.png?v=10" title=":hourglass_flowing_sand:" class="emoji" alt=":hourglass_flowing_sand:"> Countdown: <a href="https://sommelier.finance/events/twitter-spaces-with-the-sommeliers-mainnet-gravity-bridge">https://sommelier.finance/events/twitter-spaces-with-the-sommeliers-mainnet-gravity-bridge</a></p>
+<p>Did you miss the last Sommeliers Twitter Space where we talked about the Mysten Labs Partnership and what it brings to the Sommelier Protocol and the wider Cosmos?</p>
+<p>You can find the Transcript and Recording below <img src="https://emoji.discourse-cdn.com/twitter/small_red_triangle_down.png?v=10" title=":small_red_triangle_down:" class="emoji" alt=":small_red_triangle_down:"></p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/scroll.png?v=10" title=":scroll:" class="emoji" alt=":scroll:"> Transcript: <a href="https://sommelier.finance/blog/twitter-spaces-with-the-sommeliers-mysten-labs-partnership">https://sommelier.finance/blog/twitter-spaces-with-the-sommeliers-mysten-labs-partnership</a><br>
+<img src="https://emoji.discourse-cdn.com/twitter/record_button.png?v=10" title=":record_button:" class="emoji" alt=":record_button:"> Recording: <a href="https://youtu.be/0eFG9XKgVTE" class="inline-onebox">Sommelier Liquidity AMA with Taariq Lewis, Zaki Manian, Jack Zampolin - YouTube</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+We announce two weeks of stable mainnet running with the initial validator set. We continue to work on testing deployment of cellar contracts that will be managed by the Sommelier Gravity Bridge. Delegators are asked to start delegating their SOMM tokens to the validator set for upcoming governance testing. Let’s Go!</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> WHAT PAIRS ARE YOU BULLISH ON?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+PAIRINGS for Uniswap v3 is at <a href="https://app.sommelier.finance">https://app.sommelier.finance</a>. Sommelier now has slippage tolerance of 5% implemented for low liquidity pools. If you see reverted transactions, it may be due to very low liquidity.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-09-28-2021-sommelier-announces-stable-mainnet/59">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-09-28-2021-sommelier-announces-stable-mainnet/59</link>
+          <pubDate>Tue, 28 Sep 2021 16:53:15 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-59</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-09-28-2021-sommelier-announces-stable-mainnet/59.rss">Sommelier Announcement 09/28/2021: Sommelier Announces Stable Mainnet</source>
+        </item>
+        <item>
+          <title>Sommelier announcement 09/27/2021: Sommelier Mysten Labs AMA Tomorrow</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong>SOMMELIER ANNOUNCEMENT 09/27/2021: SOMMELIER MYSTEN LABS AMA TOMORROW!</strong></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+Don’t forget to join Taariq Lewis <span class="mention">@taariqlewis</span> &amp; Zaki Manian <span class="mention">@zakimanian</span> tomorrow as they talk to Evan Cheng and walk us through all the improvements the recent partnership will bring to Sommelier Mainnet and the Cosmos.</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/date.png?v=10" title=":date:" class="emoji" alt=":date:"> Date: Sep 28, 08:30AM PT / 3:30PM UTC<br>
+<img src="https://emoji.discourse-cdn.com/twitter/hourglass_flowing_sand.png?v=10" title=":hourglass_flowing_sand:" class="emoji" alt=":hourglass_flowing_sand:"> Countdown: <a href="https://somm.fi/mysten-ama">https://somm.fi/mysten-ama</a><br>
+<img src="https://emoji.discourse-cdn.com/twitter/globe_with_meridians.png?v=10" title=":globe_with_meridians:" class="emoji" alt=":globe_with_meridians:"> RSVP: <a href="https://twitter.com/i/spaces/1yNGaYajQevGj">https://twitter.com/i/spaces/1yNGaYajQevGj</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+The deployed Sommelier Ethereum Bridge continues to validate blocks on Sommelier and Ethereum! Cheers to all our initial validators. We are now one week with Sommelier mainnet and Gravity Ethereum bridge processing blocks!</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> WHAT PAIRS ARE YOU BULLISH ON?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong><br>
+PAIRINGS for Uniswap v3 is at <a href="https://app.sommelier.finance">https://app.sommelier.finance</a>. Over $8MM in Fees collected and distributed to nearly 900 Sommeliers. MORE FIXES and upgrades INCOMING as we prepare for Cellars.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-09-27-2021-sommelier-mysten-labs-ama-tomorrow/57">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-09-27-2021-sommelier-mysten-labs-ama-tomorrow/57</link>
+          <pubDate>Mon, 27 Sep 2021 16:22:18 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-57</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-09-27-2021-sommelier-mysten-labs-ama-tomorrow/57.rss">Sommelier announcement 09/27/2021: Sommelier Mysten Labs AMA Tomorrow</source>
+        </item>
+        <item>
+          <title>Sommelier announcement 09/24/2021: Mysten Labs AMA And Sips Are Coming!</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong></p>
+<p>Sommelier has partnered with Mysten Labs, founded by Evan Cheng who was previously the senior director at Novi Research (Facebook), to deliver high-speed transaction throughput upgrades to Sommelier. Join Taariq Lewis <span class="mention">@taariqlewis</span> &amp; Zaki Manian <span class="mention">@zakimanian</span> as they talk to Evan Cheng and walk us through all the improvements the recent partnership will bring to Sommelier and the Cosmos.</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/date.png?v=10" title=":date:" class="emoji" alt=":date:"> Date: Sep 28, 08:30AM PT / 3:30PM UTC<br>
+<img src="https://emoji.discourse-cdn.com/twitter/hourglass_flowing_sand.png?v=10" title=":hourglass_flowing_sand:" class="emoji" alt=":hourglass_flowing_sand:"> Countdown: <a href="https://somm.fi/mysten-ama">https://somm.fi/mysten-ama</a><br>
+<img src="https://emoji.discourse-cdn.com/twitter/globe_with_meridians.png?v=10" title=":globe_with_meridians:" class="emoji" alt=":globe_with_meridians:"> Twitter Spaces: <a href="https://twitter.com/i/spaces/1yNGaYajQevGj">https://twitter.com/i/spaces/1yNGaYajQevGj</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong></p>
+<p>Sommelier mainnet continues to run smoothly with validator processing blocks! You know you want to see the network alive and we’ll have that ready as we announce Sommelier mainnet this coming <strong>WEDNESDAY 09/29 at 10:30AM PDT</strong>. The community will be able to see the network alive and we’ll get ready for network governance!</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"> WHAT PAIRS ARE YOU BULLISH ON?  <img src="https://emoji.discourse-cdn.com/twitter/grapes.png?v=10" title=":grapes:" class="emoji" alt=":grapes:"></strong></p>
+<p>PAIRINGS for Uniswap v3 is at <a href="https://app.sommelier.finance">https://app.sommelier.finance</a>. Over $8MM in Fees collected and distributed to nearly 900 Sommeliers.Thank you community! Pairings Gas Estimate Errors get another fix today with an update to make gas fee estimates manual. You get more control and less errors. Special thanks to <a class="mention" href="https://community.sommelier.finance/u/devrango">@devrango</a> and Lucky Odisetti for pushing the <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:">.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-09-24-2021-mysten-labs-ama-and-sips-are-coming/53">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-09-24-2021-mysten-labs-ama-and-sips-are-coming/53</link>
+          <pubDate>Fri, 24 Sep 2021 18:06:39 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-53</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-09-24-2021-mysten-labs-ama-and-sips-are-coming/53.rss">Sommelier announcement 09/24/2021: Mysten Labs AMA And Sips Are Coming!</source>
+        </item>
+        <item>
+          <title>Sommelier Announcement 09/22/2021: Introducing Sommelier Community and Successful Mainnet Restart</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><strong><img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"> SOMMELIER COMMUNITY <img src="https://emoji.discourse-cdn.com/twitter/clinking_glasses.png?v=10" title=":clinking_glasses:" class="emoji" alt=":clinking_glasses:"></strong><br>
+The Sommelier protocol software has features that enable the Sommelier Community of users to propose and run a governance of the software itself so that the protocol broadens community participation and grows the network.</p>
+<p>Learn more: <a href="https://sommelier.finance/blog/introducing-sips-and-sommelier-s-governance-structure">https://sommelier.finance/blog/introducing-sips-and-sommelier-s-governance-structure</a></p>
+<p>Sommelier network decision-making is driven by the Sommelier community, and we want to invite everyone to these Governance discussions on our newly launched Community Forum:<br>
+<a href="https://community.sommelier.finance/">https://community.sommelier.finance/</a></p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"> THE SOMMELIER PROTOCOL <img src="https://emoji.discourse-cdn.com/twitter/wine_glass.png?v=10" title=":wine_glass:" class="emoji" alt=":wine_glass:"></strong><br>
+The Sommelier Network of validators running the Sommelier Protocol have completed a successful restart of the Sommelier Network! Six validators are now processing Sommelier blocks on the Sommelier chain and are successfully tracking the Sommelier smart contract on Ethereum of the Sommelier Gravity Bridge. Congratulations to <a class="mention" href="https://community.sommelier.finance/u/zaki">@Zaki</a>, Jack Zampolin and the validators that brought the network online. Sommelier mainnet continues smoothly.</p>
+<p><em>REMEMBER: Sommelier is in alpha. Sommelier’s smart contracts are unaudited. Sommelier is non-custodial and has no warranties. We also do not endorse any pools that we share on our channels. Pools may be compromised and things on Sommelier break all the time and you may lose your money. We are not giving you investment advice with this update and Sommelier does not control your funds. Again, all our software is alpha and undergoing daily updates and things can break all the time!</em></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/sommelier-announcement-09-22-2021-introducing-sommelier-community-and-successful-mainnet-restart/30">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/sommelier-announcement-09-22-2021-introducing-sommelier-community-and-successful-mainnet-restart/30</link>
+          <pubDate>Wed, 22 Sep 2021 16:27:05 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-30</guid>
+          <source url="https://community.sommelier.finance/t/sommelier-announcement-09-22-2021-introducing-sommelier-community-and-successful-mainnet-restart/30.rss">Sommelier Announcement 09/22/2021: Introducing Sommelier Community and Successful Mainnet Restart</source>
+        </item>
+        <item>
+          <title>About the Announcements category</title>
+          <dc:creator><![CDATA[Mariodigital]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Keep up to date with Sommelier news – you’ll be the first to know about our newest updates relevant to the greater community, including events, product updates and more.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.sommelier.finance/t/about-the-announcements-category/20">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.sommelier.finance/t/about-the-announcements-category/20</link>
+          <pubDate>Fri, 03 Sep 2021 11:18:12 +0000</pubDate>
+          <discourse:topicPinned>Yes</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.sommelier.finance-topic-20</guid>
+          <source url="https://community.sommelier.finance/t/about-the-announcements-category/20.rss">About the Announcements category</source>
+        </item>
+  </channel>
+</rss>

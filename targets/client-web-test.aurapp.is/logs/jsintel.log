@@ -1,0 +1,26 @@
+2026-10-15T07:09:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T07:09:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T07:09:31Z [INFO] Crawl scope anchored to authorized scope: client-web-test.aurapp.is
+2026-10-15T07:09:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-15T07:09:34Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/assets/services.txt
+2026-10-15T07:09:34Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T07:09:34Z [INFO] Seed https://client-web-test.aurapp.is resolved to https://client-web-test.aurapp.is/
+2026-10-15T07:09:34Z [INFO] Crawl scope (registered domains): client-web-test.aurapp.is
+2026-10-15T07:09:34Z [INFO] Crawling with katana (depth 5)
+2026-10-15T07:09:34Z [INFO] Verbose crawl of: https://client-web-test.aurapp.is/
+2026-10-15T07:10:09Z [INFO] Crawler saw 2 total URLs before asset filtering
+2026-10-15T07:10:09Z [INFO] Crawler discovered 2 candidate assets
+2026-10-15T07:10:10Z [INFO] Classified 3 assets
+2026-10-15T07:10:13Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports/assets.json
+2026-10-15T07:11:44Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports
+2026-10-15T07:11:54Z [INFO] Discovery round 1: fetched 17 new in-scope asset(s)
+2026-10-15T07:13:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports
+2026-10-15T07:13:08Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-15T07:13:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T07:13:08Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-15T07:13:19Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: client-web-test.aurapp.is)
+2026-10-15T07:34:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports/fuzz.json
+2026-10-15T07:34:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: client-web-test.aurapp.is)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-15T07:34:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports (see triage.html)

@@ -1,0 +1,93 @@
+[
+  {
+    "host": "app.goldfinch.finance",
+    "risk_score": 734,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 694,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 3,
+      "high": 2,
+      "medium": 20,
+      "low": 38
+    },
+    "finding_count": 63,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[web...ureL (len 114)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 1 (len 39)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 73,
+    "sensitive_endpoints": [
+      "/GraphQLError.mjs",
+      "/_next/static/chunks/pages/account-cd985534ab12ec25.js",
+      "/_next/static/chunks/pages/dashboard-899680e225e2a335.js",
+      "/account",
+      "/account-button",
+      "/api/gfi-grants?account=",
+      "/graphql",
+      "/graphql/generated",
+      "/graphql/subscriptions",
+      "/internal/focus-sentinel.js",
+      "/internal/hidden.js",
+      "/internal/open-closed.js",
+      "/internal/portal-force-root.js",
+      "/internal/stack-context.js",
+      "/users",
+      "/users/",
+      "/users/%5id%5.js"
+    ]
+  }
+]

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Texture tweens</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-255" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-255" />
+    <meta property="og:title" content="Texture tweens" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-255: Texture tweens</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2024-12-02T00:00:00.000Z">2024-12-02</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-255"
+              >https://adr.decentraland.org/adr/ADR-255</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nearnshaw">nearnshaw</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-255-texture-tweens.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-255-texture-tweens.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-255-texture-tweens.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes an approach for making it possible for creators to animate textures.
+      This can be used to simulate running liquids, as well as many other interesting texture
+      effects.
+    </p>
+    <p>
+      This new feature combines very well with ADR-254 (GLTF Nodes), as it enables to do the same
+      effects on the textures of any .gltf model.
+    </p>
+    <h2>
+      <a id="offset-and-tiling" class="anchor" aria-hidden="true" href="#offset-and-tiling"></a
+      >Offset and tiling
+    </h2>
+    <p>
+      Today the settings available on a texture are limited. We need to be able to also change the
+      offset and the scale of a texture. As part of this ADR we're also adding two new fields to all
+      textures:
+    </p>
+    <ul>
+      <li>
+        <code>offset</code>: <em>Vector2</em>, shifts the image from starting on the 0,0 mark.
+        Default value <code>0,0</code>
+      </li>
+      <li>
+        <code>tiling</code>: <em>Vector2</em>, determines how many times the texture fits on the
+        surface. Default value <code>1,1</code>. The behavior of the remaining space on the texture
+        will depend on the value of <code>wrapMode</code>.
+      </li>
+    </ul>
+    <p>
+      A creator could theoretically write a system that changes the <code>offset</code> value on
+      every frame, but that would be very bad for performance. If something will continually change
+      their offset, it's recommended to instead use a Tween for that.
+    </p>
+    <h2>
+      <a id="texture-tween" class="anchor" aria-hidden="true" href="#texture-tween"></a>Texture
+      tween
+    </h2>
+    <p>
+      We'll define a new type of tween that affects the Material rather than the Transform. This is
+      enabled by using the already existing Tween and TweenSequence components, with a new
+      <code>TextureMove</code> option to be added to the existing <code>Move</code>,
+      <code>Rotate</code>, and <code>Scale</code>.
+    </p>
+    <p>
+      The new <code>TextureMove</code> option on the <code>Tween</code> component will have the
+      following fields:
+    </p>
+    <ul>
+      <li>
+        <code>TextureMovementType</code>: <em>(optional)</em>, defines if the movement will be on
+        the <code>offset</code> or the <code>tiling</code> field (see section above)
+      </li>
+      <li><code>start</code>: <em>Vector2</em> the initial value of the offset or tiling</li>
+      <li><code>end</code>: <em>Vector2</em> the final value of the offset or tiling</li>
+      <li><code>duration</code>: <em>number</em> how long the transition takes, in milliseconds</li>
+      <li>
+        <code>easingFunction</code>: How the curve of movement over time changes, the default value
+        is <code>EasingFunction.EF_LINEAR</code>
+      </li>
+    </ul>
+    <p>
+      The scene can also use a <code>TweenSequence</code> to make continuos movements possible, just
+      like with other kinds of tweens.
+    </p>
+    <h2>
+      <a id="texture-layers" class="anchor" aria-hidden="true" href="#texture-layers"></a>Texture
+      layers
+    </h2>
+    <p>
+      Materials have several textures besides the albedo_texture, including bump_texture,
+      alpha_texture, emissive_texture. The <code>TextureMove</code> Tween affects the base texture,
+      so all textures move together with it.
+    </p>
+    <p>
+      This applies to changing the <code>offset</code> and <code>tiling</code> fields manually, as
+      well as using a texture tween.
+    </p>
+    <h2>
+      <a id="serialization" class="anchor" aria-hidden="true" href="#serialization"></a
+      >Serialization
+    </h2>
+    <pre><code class="language-yaml"><span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">COMPONENT_ID:</span> <span class="hljs-number">1102</span>
+  <span class="hljs-attr">COMPONENT_NAME:</span> <span class="hljs-string">core::Tween</span>
+  <span class="hljs-attr">CRDT_TYPE:</span> <span class="hljs-string">LastWriteWin-Element-Set</span>
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Texture</span> {
+  <span class="hljs-type">string</span> src = <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">optional</span> TextureWrapMode wrap_mode = <span class="hljs-number">2</span>; <span class="hljs-comment">// default = TextureWrapMode.Clamp</span>
+  <span class="hljs-keyword">optional</span> TextureFilterMode filter_mode = <span class="hljs-number">3</span>; <span class="hljs-comment">// default = FilterMode.Bilinear</span>
+
+  <span class="hljs-comment">// Final uv = offset + (input_uv * tiling)</span>
+  <span class="hljs-keyword">optional</span> Vector2 offset = <span class="hljs-number">4</span>; <span class="hljs-comment">// default = Vector2.Zero; Offset for texture positioning, only works for the texture property in PbrMaterial or UnlitMaterial.</span>
+  <span class="hljs-keyword">optional</span> Vector2 tiling = <span class="hljs-number">5</span>; <span class="hljs-comment">// default = Vector2.One; Tiling multiplier for texture repetition, only works for the texture property in PbrMaterial or UnlitMaterial.</span>
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">PBTween</span> {
+  <span class="hljs-type">float</span> duration = <span class="hljs-number">1</span>; <span class="hljs-comment">// in milliseconds</span>
+  EasingFunction easing_function = <span class="hljs-number">2</span>;
+
+  <span class="hljs-keyword">oneof</span> mode {
+    Move move = <span class="hljs-number">3</span>;
+    Rotate rotate = <span class="hljs-number">4</span>;
+    Scale scale = <span class="hljs-number">5</span>;
+    TextureMove texture_move = <span class="hljs-number">8</span>;
+  }
+
+  <span class="hljs-keyword">optional</span> <span class="hljs-type">bool</span> playing = <span class="hljs-number">6</span>; <span class="hljs-comment">// default true (pause or running)</span>
+  <span class="hljs-keyword">optional</span> <span class="hljs-type">float</span> current_time = <span class="hljs-number">7</span>; <span class="hljs-comment">// between 0 and 1</span>
+}
+
+<span class="hljs-comment">// This tween mode allows to move the texture of a PbrMaterial or UnlitMaterial.</span>
+<span class="hljs-comment">// You can also specify the movement type (offset or tiling)</span>
+<span class="hljs-keyword">message </span><span class="hljs-title class_">TextureMove</span> {
+  decentraland.common.Vector2 start = <span class="hljs-number">1</span>;
+  decentraland.common.Vector2 end = <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">optional</span> TextureMovementType movement_type = <span class="hljs-number">3</span>; <span class="hljs-comment">// default = TextureMovementType.TMT_OFFSET</span>
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">TextureMovementType</span> {
+  TMT_OFFSET = <span class="hljs-number">0</span>; <span class="hljs-comment">// default = TextureMovementType.TMT_OFFSET</span>
+  TMT_TILING = <span class="hljs-number">1</span>;
+}
+</code></pre>
+    <h2><a id="semantics" class="anchor" aria-hidden="true" href="#semantics"></a>Semantics</h2>
+    <h3><a id="example" class="anchor" aria-hidden="true" href="#example"></a>Example</h3>
+    <p>Offset texture:</p>
+    <pre><code class="language-ts"><span class="hljs-title class_">Material</span>.<span class="hljs-title function_">setPbrMaterial</span>(myEntity, {
+  <span class="hljs-attr">texture</span>: <span class="hljs-title class_">Material</span>.<span class="hljs-property">Texture</span>.<span class="hljs-title class_">Common</span>({
+    <span class="hljs-attr">src</span>: <span class="hljs-string">&quot;assets/materials/wood.png&quot;</span>,
+    <span class="hljs-attr">wrapMode</span>: <span class="hljs-title class_">TextureWrapMode</span>.<span class="hljs-property">TWM_REPEAT</span>,
+    <span class="hljs-attr">offset</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0.2</span>),
+    <span class="hljs-attr">tiling</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+  })
+})
+</code></pre>
+    <p>Simple continuos flow:</p>
+    <pre><code class="language-ts"><span class="hljs-keyword">const</span> myEntity = engine.<span class="hljs-title function_">addEntity</span>()
+
+<span class="hljs-title class_">MeshRenderer</span>.<span class="hljs-title function_">setPlane</span>(myEntity)
+
+<span class="hljs-title class_">Transform</span>.<span class="hljs-title function_">create</span>(myEntity, {
+  <span class="hljs-attr">position</span>: <span class="hljs-title class_">Vector3</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>)
+})
+
+<span class="hljs-title class_">Material</span>.<span class="hljs-title function_">setPbrMaterial</span>(myEntity, {
+  <span class="hljs-attr">texture</span>: <span class="hljs-title class_">Material</span>.<span class="hljs-property">Texture</span>.<span class="hljs-title class_">Common</span>({
+    <span class="hljs-attr">src</span>: <span class="hljs-string">&quot;materials/water.png&quot;</span>,
+    <span class="hljs-attr">wrapMode</span>: <span class="hljs-title class_">TextureWrapMode</span>.<span class="hljs-property">TWM_REPEAT</span>
+  })
+})
+
+<span class="hljs-title class_">Tween</span>.<span class="hljs-title function_">create</span>(myEntity, {
+  <span class="hljs-attr">mode</span>: <span class="hljs-title class_">Tween</span>.<span class="hljs-property">Mode</span>.<span class="hljs-title class_">TextureMove</span>({
+    <span class="hljs-attr">start</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>),
+    <span class="hljs-attr">end</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)
+  }),
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+  <span class="hljs-attr">easingFunction</span>: <span class="hljs-title class_">EasingFunction</span>.<span class="hljs-property">EF_LINEAR</span>
+})
+
+<span class="hljs-title class_">TweenSequence</span>.<span class="hljs-title function_">create</span>(myEntity, { <span class="hljs-attr">sequence</span>: [], <span class="hljs-attr">loop</span>: <span class="hljs-title class_">TweenLoop</span>.<span class="hljs-property">TL_RESTART</span> })
+</code></pre>
+    <p>Square-moving tween sequence:</p>
+    <pre><code class="language-ts"><span class="hljs-comment">//(...)</span>
+
+<span class="hljs-title class_">Tween</span>.<span class="hljs-title function_">create</span>(myEntity, {
+  <span class="hljs-attr">mode</span>: <span class="hljs-title class_">Tween</span>.<span class="hljs-property">Mode</span>.<span class="hljs-title class_">TextureMove</span>({
+    <span class="hljs-attr">start</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>),
+    <span class="hljs-attr">end</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)
+  }),
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+  <span class="hljs-attr">easingFunction</span>: <span class="hljs-title class_">EasingFunction</span>.<span class="hljs-property">EF_LINEAR</span>
+})
+
+<span class="hljs-title class_">TweenSequence</span>.<span class="hljs-title function_">create</span>(myEntity, {
+  <span class="hljs-attr">sequence</span>: [
+    {
+      <span class="hljs-attr">mode</span>: <span class="hljs-title class_">Tween</span>.<span class="hljs-property">Mode</span>.<span class="hljs-title class_">TextureMove</span>({
+        <span class="hljs-attr">start</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-attr">end</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+      }),
+      <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+      <span class="hljs-attr">easingFunction</span>: <span class="hljs-title class_">EasingFunction</span>.<span class="hljs-property">EF_LINEAR</span>
+    },
+    {
+      <span class="hljs-attr">mode</span>: <span class="hljs-title class_">Tween</span>.<span class="hljs-property">Mode</span>.<span class="hljs-title class_">TextureMove</span>({
+        <span class="hljs-attr">start</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-attr">end</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>)
+      }),
+      <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+      <span class="hljs-attr">easingFunction</span>: <span class="hljs-title class_">EasingFunction</span>.<span class="hljs-property">EF_LINEAR</span>
+    },
+    {
+      <span class="hljs-attr">mode</span>: <span class="hljs-title class_">Tween</span>.<span class="hljs-property">Mode</span>.<span class="hljs-title class_">TextureMove</span>({
+        <span class="hljs-attr">start</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>),
+        <span class="hljs-attr">end</span>: <span class="hljs-title class_">Vector2</span>.<span class="hljs-title function_">create</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+      }),
+      <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+      <span class="hljs-attr">easingFunction</span>: <span class="hljs-title class_">EasingFunction</span>.<span class="hljs-property">EF_LINEAR</span>
+    }
+  ],
+  <span class="hljs-attr">loop</span>: <span class="hljs-title class_">TweenLoop</span>.<span class="hljs-property">TL_RESTART</span>
+})
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

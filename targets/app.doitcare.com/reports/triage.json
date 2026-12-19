@@ -1,0 +1,84 @@
+[
+  {
+    "host": "app.doitcare.com",
+    "risk_score": 3574,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 3542,
+      "endpoints": 32,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "high": 3,
+      "medium": 291,
+      "low": 4
+    },
+    "finding_count": 303,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 82 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...1066 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...2024 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 100 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval... 116 (len 16)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "[web...vYeQ (len 59)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "goog...vYeQ (len 27)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "goog...vYeQ (len 27)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 33 (len 36)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 19,
+    "sensitive_endpoints": [
+      "/AuthLayout.vue?vue&type=script&lang=js&",
+      "/AuthLayout.vue?vue&type=template&id=4d5d2192&",
+      "/UserProfile.vue?vue&type=script&lang=js&",
+      "/UserProfile.vue?vue&type=template&id=79c3ddf8&",
+      "/Users.vue?vue&type=script&lang=js&",
+      "/Users.vue?vue&type=template&id=5b8cc498&",
+      "/authTokens:generate",
+      "/users"
+    ]
+  }
+]

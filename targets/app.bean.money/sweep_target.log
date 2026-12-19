@@ -1,0 +1,86 @@
+2026-10-11T18:24:43Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T18:24:43Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T18:24:43Z [INFO] Crawl scope anchored to authorized scope: app.bean.money
+2026-10-11T18:24:43Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T18:24:46Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.bean.money/assets/services.txt
+2026-10-11T18:24:46Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T18:24:47Z [INFO] Seed https://app.bean.money resolved to https://app.bean.money/
+2026-10-11T18:24:47Z [INFO] Crawl scope (registered domains): app.bean.money
+2026-10-11T18:24:47Z [INFO] Crawling with katana (depth 5)
+2026-10-11T18:24:47Z [INFO] Verbose crawl of: https://app.bean.money/
+/root/jsintel/modules/crawler.sh: line 170: 858996 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-11T18:29:22Z [INFO] Crawler saw 36 total URLs before asset filtering
+  crawled: https://app.bean.money/
+  crawled: https://app.bean.money/manifest.json
+  crawled: https://app.bean.money/assets/index-CF0HBzIe.js
+  crawled: https://app.bean.money/assets/index-CIiAaf19.css
+  crawled: https://app.bean.money/assets/vendor-XUdZ_ekI.js
+  crawled: https://app.bean.money/version.json
+  crawled: https://docs.bean.money/almanac
+  crawled: https://api.bean.money/migration?account=
+  crawled: https://docs.bean.money/almanac/protocol/asset-states
+  crawled: https://docs.bean.money/almanac/guides/governance/vote-on-proposals
+  crawled: https://docs.bean.money/almanac/guides/swap/trade-beans
+  crawled: https://docs.bean.money/almanac/governance/beanstalk/bcm-process
+  crawled: https://docs.bean.money/almanac/guides/barn/transfer-fertilizer
+  crawled: https://docs.bean.money/almanac/guides/barn/rinse
+  crawled: https://docs.bean.money/almanac/guides/unripe-assets/chop-unripe-assets
+  crawled: https://docs.bean.money/almanac/guides/swap/transfer-balances
+  crawled: https://docs.bean.money/almanac/farm/field
+  crawled: https://docs.bean.money/almanac/disclosures
+  crawled: https://docs.bean.money/almanac/protocol/glossary
+  crawled: https://docs.bean.money/almanac/guides/field/harvest
+  crawled: https://docs.bean.money/almanac/guides/silo/convert
+  crawled: https://docs.bean.money/almanac/farm/barn
+  crawled: https://docs.bean.money/almanac/guides/barn/understand-fert-vapy
+  crawled: https://docs.bean.money/almanac/community/links
+  crawled: https://docs.bean.money/almanac/guides/barn/buy-fertilizer
+  crawled: https://docs.bean.money/almanac/guides/field/sow
+  crawled: https://docs.bean.money/almanac/guides/silo/transfer
+  crawled: https://docs.bean.money/almanac/guides/silo/withdraw
+  crawled: https://docs.bean.money/almanac/protocol/contracts
+  crawled: https://docs.bean.money/almanac/guides/swap
+  crawled: https://docs.bean.money/almanac/governance/proposals
+  crawled: https://docs.bean.money/almanac/farm/silo/seed-gauge-system
+  crawled: https://docs.bean.money/almanac/guides/barn/trade-fertilizer
+  crawled: https://docs.bean.money/almanac/farm/silo
+  crawled: https://docs.bean.money/almanac/guides/field/transfer
+  crawled: https://docs.bean.money/almanac/guides/silo/understand-silo-vapy
+2026-10-11T18:29:22Z [INFO] Crawler discovered 5 candidate assets
+2026-10-11T18:29:23Z [INFO] Classified 7 assets
+2026-10-11T18:29:26Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T18:29:58Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports
+2026-10-11T18:30:40Z [INFO] Discovery round 1: fetched 16 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T18:31:00Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports
+2026-10-11T18:31:01Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T18:31:01Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T18:31:02Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T18:31:08Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.bean.money)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.bean.money [scope=['app.bean.money']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt for parameter
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/graphql.txt for graphql
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 954 finding(s); 23 in-scope path(s); 20000 candidate(s); 20000 request(s); 4 interesting; 116 error(s).
+INFO   api        9532 candidate(s)
+INFO   generic    4468 candidate(s)
+INFO   js         3000 candidate(s)
+INFO   parameter  3000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports/fuzz.json
+2026-10-11T19:10:49Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports/fuzz.json
+2026-10-11T19:10:49Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.bean.money)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "app.bean.money", "top_score": 1672}
+2026-10-11T19:10:53Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.bean.money/reports (see triage.html)

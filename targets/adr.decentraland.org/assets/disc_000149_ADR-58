@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Third Party Collections Registry V2 (Merkle Tree)</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-58" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-58" />
+    <meta property="og:title" content="Third Party Collections Registry V2 (Merkle Tree)" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-58: Third Party Collections Registry V2 (Merkle Tree)</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-06-07T00:00:00.000Z">2022-06-07</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-58"
+              >https://adr.decentraland.org/adr/ADR-58</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nicosantangelo"
+              >nicosantangelo</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/fzavalia">fzavalia</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-58-third-party-assets-integration-v2-with-merkle-tree.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-58-third-party-assets-integration-v2-with-merkle-tree.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-58-third-party-assets-integration-v2-with-merkle-tree.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="statement-of-the-problem"
+        class="anchor"
+        aria-hidden="true"
+        href="#statement-of-the-problem"
+      ></a
+      >Statement of the problem
+    </h2>
+    <p>
+      The way we thought the
+      <a href="/adr/ADR-42/#third-party-collection-smart-contract-registry"
+        >item submission and curation</a
+      >
+      by third party managers and curators respectively does not scale. Managers need to submit all
+      the items with their metadata to the blockchain, and curators need to approve them. Based on
+      Polygon's gas block limit, items can be submitted/curated in batches of ~50. For a collection
+      with 100k items that means that 2k transactions must be done. The process as designed is
+      completely time and money-consuming. By leveraging on the Decentraland catalyst status quo the
+      number of transactions can be reduced to 1.
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <p>
+      In order to make the whole process scale while keeping decentralization a set of changes to
+      the current proposed solution is needed.
+    </p>
+    <h3>
+      <a
+        id="third-party-collection-smart-contract-registry-updates"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-collection-smart-contract-registry-updates"
+      ></a
+      >Third Party Collection Smart Contract Registry updates
+    </h3>
+    <h4>
+      <a
+        id="contract-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#contract-implementation"
+      ></a
+      >Contract Implementation
+    </h4>
+    <p>
+      Third party's managers won't need to submit items to the blockchain, that means that it
+      doesn't matter the size of the collection because no transactions is needed. The only action
+      needed from the third party managers perspective is to sign a message with the third party
+      urn, the amount of items slots to be consumed and a random salt of 32 bytes every time they
+      want publish new items. From the curation part, items will be reviewed by curators by just
+      submitting a <a href="/adr/ADR-55/#item-curation">merkle tree root</a> at the third party
+      level to the blockchain along with the messages signed by the third party managers mentioned
+      before.
+    </p>
+    <ul>
+      <li>
+        <p>Updated methods:</p>
+        <ul>
+          <li>
+            <em><code>addThirdParties</code></em
+            >: when a third party is added, it can start with item slots.
+          </li>
+          <li>
+            <em><code>updateThirdParties</code></em
+            >: item slots can be increased if the method is called by a third party aggregator. It
+            must revert if the caller is not allowed.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>New methods:</p>
+        <ul>
+          <li>
+            <em><code>consumeSlots</code></em
+            >: Single method to process items consumption.
+          </li>
+          <li>
+            <em><code>reviewThirdPartyWithRoot</code></em
+            >: Curators review the third party by submitting a merkle tree root generated with the
+            items' urn and content hash to be reviewed. Optional, this method can receive item slots
+            consumption signatures to review + consume items in one transaction for curators.
+          </li>
+          <li>
+            <em><code>setRules</code></em
+            >: Curators can add rules in order to reject third party collections/items like:
+            <code>{third-party-urn}:{collection-id}:*</code> -&gt; reject all the collection's
+            items.
+            <b
+              >This method is not going to be exposed in the UI for the time being as third party
+              item rejection granularity has not been defined yet</b
+            >.
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h4><a id="roles" class="anchor" aria-hidden="true" href="#roles"></a>Roles</h4>
+    <p>The TPR smart contract supports different roles:</p>
+    <ul>
+      <li>
+        <b>Owner</b>: the address that updates core parts of the smart contract like the committee
+        smart contract address and the initial values for the third parties and their items
+        (approved or rejected).
+      </li>
+      <li>
+        <b>Third party aggregator</b>: the address that can add new third parties and item slots to
+        third parties. For the time being this address will be the Polygon DAO committee multisig.
+      </li>
+      <li>
+        <b>Committee Members (curators)</b>: the committee members, validated by querying the
+        committee smart contract directly. Committee members can approve/reject third parties,
+        review third parties items with one simple transaction by submitting a merkle tree root with
+        slots cheques (if the items are new) made from third parties managers signatures.
+      </li>
+      <li>
+        <b>Third Party Managers</b>: the third party managers are a set of addresses that can update
+        the third party metadata and sign slots consumption cheques that will be used when
+        publishing new items.
+      </li>
+    </ul>
+    <h4>
+      <a id="third-party-record" class="anchor" aria-hidden="true" href="#third-party-record"></a
+      >Third Party Record
+    </h4>
+    <p>Third party records store information about a third party.</p>
+    <p>Each record in the contract has the following structure:</p>
+    <pre><code class="language-solidity">struct ThirdParty {
+        bool isApproved;
+        bytes32 root; // New
+        uint256 maxItems;
+        uint256 consumedSlots; // New
+        uint256 registered;
+        string metadata;
+        string resolver;
+        string[] itemIds; // Deprecated
+        mapping(bytes32 =&gt; uint256) receipts; // New
+        mapping(address =&gt; bool) managers;
+        mapping(string =&gt; Item) items; // Deprecated
+        mapping(string =&gt; bool) rules; // New
+    }
+</code></pre>
+    <ul>
+      <li>
+        <em><code>isApproved</code></em
+        >: whether a third party is approved or not.
+      </li>
+      <li>
+        <em><code>root</code></em
+        >: current merkle tree root. This root is going to be used by the Decentraland catalyst to
+        check if an item deployment is valid or not.
+      </li>
+      <li>
+        <em><code>maxItems</code></em
+        >: represents the maximum number of items that a third party can have. We call them
+        <em>item slots</em>. Item slots are assigned at the time of the creation of the third party
+        record and they can be increased by the third party aggregator.
+      </li>
+      <li>
+        <em><code>consumedSlots</code></em
+        >: the number of slots consumed by a third party by publishing new items.
+      </li>
+      <li>
+        <em><code>registered</code></em
+        >: simple boolean that helps to check whether a third party has been added or not.
+      </li>
+      <li>
+        <em><code>metadata</code></em
+        >: string with the following shape: <code>type:version:name:description</code>. i.e:
+        <code>tp:1:third party 1:the third party 1 description</code>. By changing the metadata
+        version, we could modify what it contains, for example, we may include the collections
+        metadata by changing the metadata version to 2.
+      </li>
+      <li>
+        <em><code>resolver</code></em
+        >: string with the third party API resolver. This API will be used for services to get which
+        Decentraland asset should be mapped to which NFT token.
+        <em
+          >We call Decentraland asset to every asset that is submitted to the Decentraland
+          catalyst</em
+        >. i.e: <code>https://api.thirdparty1.com/v1/get-owned-nfts/:owner</code>
+      </li>
+      <li>
+        <em><code>itemIds</code></em
+        >: this is deprecated in favor of approving items using the merkle root stored in the
+        <code>root</code> property.
+      </li>
+      <li>
+        <em><code>receipts</code></em
+        >: mapping of item consumptions messages hash. We will use this in order to prevent
+        double-spending them.
+      </li>
+      <li>
+        <em><code>managers</code></em
+        >: the addresses of the third party managers.
+      </li>
+      <li>
+        <em><code>rules</code></em
+        >: third party's rules. <b>IMPORTANT</b>: Rules are not going to be used for the time being.
+        The rejection of third parties and their items is still a pending topic.
+      </li>
+    </ul>
+    <p>A third party record can't be removed but approved/rejected by a committee member.</p>
+    <p>Third parties can be looped off-chain without the need of indexing historic events.</p>
+    <h3><a id="items" class="anchor" aria-hidden="true" href="#items"></a>Items</h3>
+    <p>
+      In this implementation, items are no longer stored in the blockchain in order to reduce the
+      number of transactions needed for that purpose. The Catalysts will be responsible of holding
+      the information about the items.
+    </p>
+    <p>To loop through the third parties' items, a request to the Catalyst is needed:</p>
+    <p>Endpoint:</p>
+    <pre><code>@GET https://peer.decentraland.org/content/entities/active/collections/{collectionUrn}
+</code></pre>
+    <p>Request example:</p>
+    <pre><code>curl https://peer.decentraland.org/content/entities/active/collections/urn:decentraland:mumbai:collections-thirdparty:cryptohats
+</code></pre>
+    <p>Request response: Item pointers</p>
+    <pre><code class="language-jsonc">[
+  {
+    <span class="hljs-string">&quot;pointer&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptohats:0xbac:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd&quot;</span>,
+    <span class="hljs-string">&quot;entityId&quot;</span>: <span class="hljs-string">&quot;QmeA8RpAtqU6gCebNaWRXtM9nQs3ugzzbeQm3L7uKrP4Jp&quot;</span>
+  },
+  {
+    <span class="hljs-string">&quot;pointer&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptohats:0xbac:0xabcdefghijk&quot;</span>,
+    <span class="hljs-string">&quot;entityId&quot;</span>: <span class="hljs-string">&quot;QmdajbrYt4pdkkW2R2PcZ8iLz55uzgGceo4hJMCirHEpPK&quot;</span>
+  },
+  {
+    <span class="hljs-string">&quot;pointer&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptohats:0xRzy:0xlmnopqrst&quot;</span>,
+    <span class="hljs-string">&quot;entityId&quot;</span>: <span class="hljs-string">&quot;QmXokfUunNwLY9hw7U9x2Q3NJ7VFXt65rVDRGzFzPzEXvX&quot;</span>
+  }
+]
+</code></pre>
+    <p>These pointers can be queried as usual, using the Catalysts' entities API.</p>
+    <h3>
+      <a
+        id="item-submission-process-check-title"
+        class="anchor"
+        aria-hidden="true"
+        href="#item-submission-process-check-title"
+      ></a
+      >Item submission process (check title?)
+    </h3>
+    <h3>
+      <a
+        id="third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-collections"
+      ></a
+      >Third party collections
+    </h3>
+    <p>
+      Third party collections were kept virtually in the blockchain through the URN of the items
+      that were stored in each third party record. As there's no more items stored in the contract,
+      this changed completely. The third party collections are now stored in the builder-server's
+      database.
+    </p>
+    <p>These new collections are similar to standard collections with some changes:</p>
+    <ul>
+      <li>
+        There are now two new columns describing the collection URN, <code>third-party-id</code> and
+        <code>urn_suffix</code> (collection-id) whose pair must be unique to avoid URN conflicts.
+      </li>
+      <li>
+        The <code>eth_address</code> column is no longer set in the collection as it doesn't have a
+        single owner anymore.
+      </li>
+      <li>
+        The <code>contract_address</code> column is ignored, as there's no contract address for
+        third party collections.
+      </li>
+      <li>
+        The column <code>managers</code> is not set in the collection as the managers are retrieved
+        from the graph.
+      </li>
+      <li>The column <code>minters</code> is not set in the collection as it's not mintable.</li>
+      <li>Third party collections are considered published if any of its items is published.</li>
+    </ul>
+    <h4>
+      <a
+        id="creating-third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#creating-third-party-collections"
+      ></a
+      >Creating third party collections
+    </h4>
+    <p>
+      The creation of a new third party collection involves the user selecting a third party record
+      from the ones that they have to then fill both the name and the id of the collection. After
+      accepting the data, the builder-server is requested through the
+      <code>PUT /v1/collections/{id}</code> endpoint to create a new collection. This new collection
+      is sent as the standard collections with the parameter URN having the third party URN that it
+      was created with.
+    </p>
+    <p>
+      The third party collection creation process in the builder-server involves the creation of a
+      new collection with two restrictions in mind:
+    </p>
+    <ul>
+      <li>
+        If the user creating the collection is a third party manager of the third party record. This
+        is done by querying the graph for the list of third party managers that belong to the third
+        party record with the third-party-id provided in the URN of the collection to be created.
+      </li>
+      <li>If the provided URN is unique.</li>
+    </ul>
+    <h4>
+      <a
+        id="editing-third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#editing-third-party-collections"
+      ></a
+      >Editing third party collections
+    </h4>
+    <p>
+      Third party collections can be edited in two ways. Their names and their
+      <code>urn_suffix</code> or collection id can be changed.
+    </p>
+    <p>
+      To change the name of a third party collection, the user must provide the new name through the
+      UI that will perform a <code>PUT /v1/collections/{id}</code> request where it will send the
+      entire collection with the name changed. In comparison with the standard collections, there's
+      no restriction to when a collection name can be edited as the collection doesn't store that
+      information in a smart contract. Only third party managers can change the name of a
+      collection.
+    </p>
+    <p>
+      It is possible to change the <code>urn_suffix</code> or the collection id of a third party
+      collection. The user must provide the new collection id through the UI and it will perform a
+      <code>PUT /v1/collections/{id}</code> request where it will send the entire collection with
+      the URN changed. There are three restrictions to this procedure:
+    </p>
+    <ul>
+      <li>The user performing the edition must be a third party manager of the collection.</li>
+      <li>
+        The collection must not have published items. This is to prevent changing the URN of
+        published items.
+      </li>
+      <li>The new <code>urn_suffix</code> or collection id must be unique.</li>
+    </ul>
+    <h4>
+      <a
+        id="deleting-third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#deleting-third-party-collections"
+      ></a
+      >Deleting third party collections
+    </h4>
+    <p>
+      To delete a third party collection, a third party manager has to select the option to delete a
+      the collection in the UI. The UI will perform a
+      <code>DELETE /v1/collections/{id}</code> request which will delete the collection if and only
+      if:
+    </p>
+    <ul>
+      <li>The collection is managed by the third party manager deleting the collection.</li>
+      <li>The collection has no published items in it.</li>
+    </ul>
+    <h4>
+      <a
+        id="viewing-third-party-collections"
+        class="anchor"
+        aria-hidden="true"
+        href="#viewing-third-party-collections"
+      ></a
+      >Viewing third party collections
+    </h4>
+    <p>
+      Third party collections are viewed by every third party manager of a third party record. Every
+      third party manager will receive from the <code>GET /v1/{address}/collections</code> endpoint,
+      the list of collections that are owned (standard collections) or managed (third party
+      collections) by them. The builder-server will query the graph to retrieve the list of third
+      party records that the manager is a manager of to later return the correct list of
+      collections.
+    </p>
+    <h3>
+      <a id="third-party-items" class="anchor" aria-hidden="true" href="#third-party-items"></a
+      >Third party items
+    </h3>
+    <p>
+      Third party items are items are no longer stored in the blockchain. As the contract changes
+      explains, a big amount of transactions were needed to comply with the requirements of having
+      thousands of items per third party record. Third party items in the database have now the
+      responsibility of determining which items are published or not and which were curated or need
+      review, a task that was delegated to the smart contract before. This change of behavior means
+      that the builder-server and the Catalyst server will be responsible for the publishing and
+      storage of items, being the builder-server the source of truth for items that are published
+      and their reviews and the Catalyst for the items that were approved, deployed and ready to be
+      consumed in world.
+    </p>
+    <p>Through its life cycle, a third party item can be:</p>
+    <ol>
+      <li>A new item. (builder-server)</li>
+      <li>A published item waiting to be curated (under review). (builder-server)</li>
+      <li>An approved (builder-server) and deployed item (Catalyst).</li>
+      <li>A deployed item with changes to be pushed. (builder-server)</li>
+      <li>A re-approved (builder-server) and re-deployed item (Catalyst).</li>
+    </ol>
+    <p>We'll see the life cycle in the upcoming sections.</p>
+    <p>
+      With this change, third party items now store their <code>urn_suffix</code> or their item id.
+      In the older implementation, verifying that a URN was unique was done using the information
+      that came from the blockchain, but this is no longer the case. The builder-server is the one
+      responsible of verifying that the URN is unique.
+    </p>
+    <p>
+      The builder-server will also compute the hash of the entity that items will represent when
+      published to the Catalysts when the items are created or edited. This is done by building the
+      entity object and hashing it according to the <a href="/adr/ADR-62">ADR-62</a>. The purpose of
+      computing this hash is to have an item's checksum to match with the content of an item. This
+      will prove useful in the curation process where the Merkle Tree will be built using these
+      checksums.
+    </p>
+    <p>Third party items also differ from their standard version in that they have no rarity.</p>
+    <h4>
+      <a
+        id="creating-third-party-items"
+        class="anchor"
+        aria-hidden="true"
+        href="#creating-third-party-items"
+      ></a
+      >Creating third party items
+    </h4>
+    <p>
+      Third party items are created in a similar way to standard items. The UI, using the
+      builder-server is responsible of creating the item and storing it in the database. There are
+      three main differences between creating standard items and third party items:
+    </p>
+    <ul>
+      <li>Only third party managers can add items to a third party collection.</li>
+      <li>The creation of items can be done one by one in bulk.</li>
+      <li>
+        The URN must be unique and must match with the one of the collection (must have their third
+        party id and collection id).
+      </li>
+    </ul>
+    <p>
+      When creating a new third party item, the builder-server will check whether the collection
+      where the item is being inserted is a third party collection and if the URN is unique and
+      complies with the URN of the collection.
+    </p>
+    <p>
+      Third party items can't be created without collections, the builder-server will reject any
+      third party item creation that doesn't belong to a collection.
+    </p>
+    <h5>
+      <a
+        id="creating-items-one-by-one"
+        class="anchor"
+        aria-hidden="true"
+        href="#creating-items-one-by-one"
+      ></a
+      >Creating items one by one
+    </h5>
+    <p>
+      The creation of items one by one is practically identical to the creation of standard items.
+      The user selects that they want to create a new single item, they upload the model and set the
+      metadata of it to later save it by making a request to the builder-server that will create the
+      item and store it in the database. When creating items one by one, the UI will auto-assign an
+      URN to the item being created.
+    </p>
+    <h5>
+      <a
+        id="creating-items-in-bulk"
+        class="anchor"
+        aria-hidden="true"
+        href="#creating-items-in-bulk"
+      ></a
+      >Creating items in bulk
+    </h5>
+    <p>
+      Creating items in bulk was added for the purpose of solving the requirement of working with a
+      big amount if items. The user can select through the UI the option to upload items in bulk
+      where they are able to upload multiple ZIP files with their models and a
+      <code>wearable.json</code> file that contains the item's metadata or information. How to
+      configure the <code>wearable.json</code> file is defined in the
+      <a href="/adr/ADR-68">ADR-68</a>. Differently from the process of uploading items one by one,
+      the user can specify in their <code>wearable.json</code> file the URN that the item will have.
+      If the user doesn't provide one, the URN will be auto-assigned by the UI.
+    </p>
+    <p>
+      Upon selecting the multiple ZIP files to upload, the UI will process them one by one,
+      validating the contents of the ZIPs and generating the thumbnail for the items if they don't
+      exist or re-formatting them to have the correct shape if they exist. If the user chooses to
+      upload the items, the UI will start a concurrent process of uploading the items to the
+      builder-server. The creation of items is done by putting concurrently, but one by one, the
+      items into the <code>PUT /v1/items/{id}</code> endpoint.
+    </p>
+    <p>Created items will be shown to the third party managers in the UI.</p>
+    <h4>
+      <a
+        id="editing-third-party-items"
+        class="anchor"
+        aria-hidden="true"
+        href="#editing-third-party-items"
+      ></a
+      >Editing third party items
+    </h4>
+    <p>Editing third party items have a couple of differences from standard items:</p>
+    <ul>
+      <li>Only third party managers can edit the items of a third party collection.</li>
+      <li>
+        Users can't move items out of third party collections (there can't be any third party
+        collections without items).
+      </li>
+      <li>Users can't move third party items into other third party collections.</li>
+      <li>Users can't edit the URN of a published third party item.</li>
+      <li>If editing the item's URN, the URN must be unique.</li>
+    </ul>
+    <p>
+      Editing items have different effects accordingly to the step of the process the item is in:
+    </p>
+    <ul>
+      <li>
+        Items that are not published will be edited without any considerations in mind besides
+        having a unique URN.
+      </li>
+      <li>
+        Items that are published can be edited while their are awaiting curation without changing
+        their URN.
+      </li>
+      <li>
+        Items that were published and approved will be edited without changing their URN and need to
+        have their changes pushed so curators can re review them.
+      </li>
+    </ul>
+    <p>
+      As we've seen in the previous section, editing an item will result in its entity hash
+      re-computed. Any item will have their local content hash or current content hash, containing
+      the hash of the latest item entity that represents its current contents and a catalyst content
+      hash, representing the latest version of the entity that is stored in the Catalysts upon
+      publishing. Using these two hashes, we can compute if the item is synced or un-synced from
+      their deployed version.
+    </p>
+    <h5>
+      <a
+        id="editing-items-one-by-one"
+        class="anchor"
+        aria-hidden="true"
+        href="#editing-items-one-by-one"
+      ></a
+      >Editing items one by one
+    </h5>
+    <p>
+      Editing items one by one is done in the same way as standard items are edited. The user can
+      use the item editor UI to change the metadata or the model of the item.
+    </p>
+    <h5>
+      <a
+        id="editing-items-in-bulk"
+        class="anchor"
+        aria-hidden="true"
+        href="#editing-items-in-bulk"
+      ></a
+      >Editing items in bulk
+    </h5>
+    <p>
+      Editing items in bulk is done in a similar way as the process of creating items in bulk. Users
+      have to provide a ZIP file for each item to be updated that contains a
+      <code>wearable.json</code> with the new properties of the item. The main difference with the
+      usual process of editing an item is that in the bulk edition process the URN of the item will
+      be used as the identifier of the item to update in the database. The UI will perform
+      concurrently a <code>PUT /v1/items/{urn}</code> request for each item to be updated. The
+      builder-server will recognize the ID as a URN and will perform the update accordingly.
+    </p>
+    <h4>
+      <a
+        id="third-party-item-deletion"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-item-deletion"
+      ></a
+      >Third party item deletion
+    </h4>
+    <p>
+      Deleting third party items follows the same rules as standard with one difference, only third
+      party managers can delete third party items.
+    </p>
+    <h3>
+      <a id="publishing-items" class="anchor" aria-hidden="true" href="#publishing-items"></a
+      >Publishing items
+    </h3>
+    <p>
+      The procedure of publishing an item starts by the selection of the items. Users will be able
+      to select a block of items to publish in the UI, upon selecting them and clicking the publish
+      button, the UI will send a <code>POST /v1/collections/{collectionId}/publish</code> request to
+      the builder-server with <b>the ids of the items to publish</b> and
+      <b>a signed cheque to discount the amount of items to be published</b> from the amount of
+      remaining slots that the third party record has. If the third party record does not have
+      enough slots to accommodate the items that are going to be published, the builder-server will
+      reject the request.
+    </p>
+    <p>
+      Cheques can be explained as the way managers of Third Parties approve the expense of slots.
+      They have the following structure:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;qty&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;salt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xba02ba1a08d1bbfdaaf0cbeb84f8781d204faff90480c23bcef8a2c33ea9217d&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;thirdPartyId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aThirdPartyId&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      The quantity describes the amount of slots to be deduced, the salt is a random number to
+      prevent a duplicated cheque to be signed and the thirdPartyId is the thirdPartyId that the
+      cheque is being singed for.
+    </p>
+    <p>
+      When a cheque is received, the builder-server will verify that the performer of the request is
+      the one signing the cheque and that the signer is a third party manager to later store it in
+      the database.
+    </p>
+    <p>
+      After publishing a set of items to be reviewed, the collection gets locked from further item
+      publications until the curator has approved the items. This is done to simplify the technical
+      aspects of the process as if not, the builder-server must work with multiple cheques at the
+      same time which would make it difficult the approval process.
+    </p>
+    <p>
+      The builder-server will then create an <code>item curation</code> with a
+      <code>PENDING</code> status for each item to be published and store it in the database. Item
+      curations are similar to collection curations, but they have a stronger semantic meaning,
+      they're used to define the published state of an item and to track the curation process of
+      them. An item is considered published if they have an item curation.
+    </p>
+    <p>The cycle of the item curations is as follows:</p>
+    <ol>
+      <li>
+        An item is published and an item curation is created for the published item with a
+        <code>PENDING</code> status.
+      </li>
+      <li>The item is approved, marking the curation as <code>APPROVED</code>.</li>
+      <li>
+        The user makes changes to an already published item and pushes them, creating a new item
+        curation with a <code>PENDING</code> status.
+      </li>
+      <li>The item is re-approved, marking the curation as <code>APPROVED</code>.</li>
+    </ol>
+    <p>
+      As keeping track of the published items is a responsibility of the builder server, the server
+      will also be the source of truth for the amount of slots remaining for each specific third
+      party record. The amount of slots that a third party record has is stored in the blockchain
+      and to obtain the amount of remaining slots, the amount of published items (stored in the
+      database) must be deducted from it.
+    </p>
+    <h3><a id="curation" class="anchor" aria-hidden="true" href="#curation"></a>Curation</h3>
+    <p>
+      The curation process starts with a curator loading the third party collection to be curated.
+      After going through the items that they're required to review according to the DAO proposal,
+      the curator can choose to approve the block of items that they're reviewing. As items are
+      published in block, they're also approved in blocks. Curators will not only approve the newly
+      published items, but they will also approve items that were previously published had changes
+      pushed.
+    </p>
+    <p>The approval process is performed by the UI as follows:</p>
+    <ol>
+      <li>
+        The builder-server is asked for all items that are awaiting curation as the items that have
+        their item curations as <code>PENDING</code> have not been approved yet. This is done in a
+        paginated but concurrent way as the amount of items can be big.
+      </li>
+      <li>
+        The builder-server is asked for the approval data of the collection. This is done by
+        requesting the <code>GET /collections/{collectionId}/approvalData</code> endpoint. The
+        server will return the latest signed cheque, a flag to check if the cheque was already
+        consumed or not, a map of items and their item entity hashes and the latest Merkle Tree
+        root. The cheque and the entity hashes were stored in the previous steps in the
+        builder-server database, but the cheque consumption flag and the latest Merkle Tree root
+        used are retrieved from the third party record in the blockchain.
+      </li>
+      <li>Using the entity hashes, the Merkle Tree is built.</li>
+      <li>
+        If the Merkle Tree root that was built in the previous step is different from the one
+        returned in the 2nd step from the server, the curator will be asked to perform the approval
+        action against the blockchain. This transaction will contain the third party id, the Merkle
+        Tree root that was computed in the 4th step and the cheque if there are new items to be
+        published. The transaction will store the cheque in the contract and update the Merkle Tree
+        root to allow the deployment of the items from which the tree was made from in the
+        Catalysts.
+      </li>
+      <li>
+        A polling procedure will be performed to wait for the graph to return the new Merkle Tree
+        root to ensure the next process is performed correctly.
+      </li>
+      <li>
+        Each item is deployed to the Catalyst by building its entity as explained in the
+        <a href="/adr/ADR-62">ADR-62</a> and the item's curation is updated to
+        <code>APPROVED</code> in a concurrent manner. The item curation is updated to
+        <code>APPROVED</code> only if the item was deployed to the Catalyst.
+      </li>
+    </ol>
+    <p>
+      After the approval process is completed, all the items have their item curation as
+      <code>APPROVED</code>, unlocking for further item publications.
+    </p>
+    <h4>
+      <a
+        id="catalyst-acceptance-criteria"
+        class="anchor"
+        aria-hidden="true"
+        href="#catalyst-acceptance-criteria"
+      ></a
+      >Catalyst acceptance criteria
+    </h4>
+    <p>
+      Third party items deployed to the Catalyst have a different entity metadata than the standard
+      items. The entity metadata, defined in the <a href="/adr/ADR-62">ADR-62</a>, is a Merkle
+      Proofed entity metadata, which is an item metadata with an attached Merkle Tree proof to
+      validate that the item to be deployed belongs to a Merkle Tree.
+    </p>
+    <p>
+      Upon receiving a deployment, the Catalysts will check the graph for the latest Merkle Tree
+      root available:
+    </p>
+    <pre><code class="language-GraphQL"><span class="hljs-punctuation">{</span>
+  thirdParties<span class="hljs-punctuation">(</span><span class="hljs-symbol">where</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-symbol">isApproved</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">true</span><span class="hljs-punctuation">}</span>, <span class="hljs-symbol">block</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-symbol">number</span> <span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>blockNumber<span class="hljs-punctuation">}</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    root
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>And, following the <a href="/adr/ADR-62">ADR-62</a>, the Catalysts will:</p>
+    <ol>
+      <li>
+        Perform a checksum check of the entity metadata, by hashing the entity (using only the
+        hashing keys) and comparing it to the <code>entityHash</code> property that the entity
+        metadata contains.
+      </li>
+      <li>
+        Validate that the deployed entity belongs to the Merkle Tree root stored in the blockchain
+        by using the <code>proof</code>, the <code>index</code> and the
+        <code>entityHash</code> properties. The Decentraland catalysts will use the
+        <a href="https://github.com/decentraland/content-hash-tree">merkle-tree-content-hash</a>
+        library to perform the validation.
+      </li>
+    </ol>
+    <h3>
+      <a id="curation-tracking" class="anchor" aria-hidden="true" href="#curation-tracking"></a
+      >Curation tracking
+    </h3>
+    <p>Extending the curation section explained <a href="/adr/ADR-55/#item-curation">here</a></p>
+    <p>
+      Whenever a third party manager wants to publish new items, they need to sign a message with
+      the items' consumption receipt. Every time a curator reviews new items (not applicable for
+      item updates), the receipts are going to be submitted to the blockchain emitting a
+      <em><code>ItemSlotsConsumed</code></em> event. We will use that event in the third party
+      subgraph in order to track the number of items reviewed by curators. For algorithm-generated
+      collections, we will still submit the original number of items consumed but as the curator
+      will review just a portion of the items, we will need to use a fixed number of items to
+      compute how much we need to pay for that review to the curator. That number must be defined by
+      the DAO.
+    </p>
+    <p>
+      E.g: If the DAO defines 50 as the number of items to be paid for algorithm-generated
+      collections, the curator will receive a payment of 50 items even if the collection has 100k
+      items' consumptions.
+    </p>
+    <p>Example of a query</p>
+    <pre><code class="language-GraphQL"><span class="hljs-punctuation">{</span>
+  curations<span class="hljs-punctuation">(</span><span class="hljs-symbol">where</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-symbol">curator</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span>address<span class="hljs-punctuation">}</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    thirdPartyId
+    qty
+    receipts <span class="hljs-punctuation">{</span>
+      qty
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h2>
+      <a
+        id="checking-wearables-ownership-in-lambdas"
+        class="anchor"
+        aria-hidden="true"
+        href="#checking-wearables-ownership-in-lambdas"
+      ></a
+      >Checking wearables ownership in lambdas
+    </h2>
+    <h3>
+      <a
+        id="discover-all-third-party-integrations"
+        class="anchor"
+        aria-hidden="true"
+        href="#discover-all-third-party-integrations"
+      ></a
+      >Discover all third party integrations
+    </h3>
+    <p>This returns all the approved collections for third party wearables using the query:</p>
+    <pre><code>{
+  thirdParties(where: {isApproved: true}) {
+    id
+        metadata {
+      thirdParty {
+        name
+        description
+      }
+    }
+  }
+}
+</code></pre>
+    <pre><code class="language-bash">@GET https://peer.decentraland.org/lambdas/third-party-integrations
+
+<span class="hljs-comment"># Response:</span>
+
+{
+   <span class="hljs-string">&quot;data&quot;</span>: [
+      {
+        <span class="hljs-string">&quot;urn&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptopunks:0xContractAddressaaabbff999123:0&quot;</span>,
+        <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Jean Pier&quot;</span>,
+        <span class="hljs-string">&quot;description&quot;</span>: <span class="hljs-string">&quot;Crypto punks (third party)&quot;</span>
+      },
+      {
+        <span class="hljs-string">&quot;urn&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptohalloween:0xContractAddressaaabbff999123:14&quot;</span>,
+        <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Halloween hat&quot;</span>,
+        <span class="hljs-string">&quot;description&quot;</span>: <span class="hljs-string">&quot;Decentraland Halloween 2019&quot;</span>
+      },
+      {
+        <span class="hljs-string">&quot;urn&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptohalloween:0xContractAddressaaabbff999123:9&quot;</span>,
+        <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Halloween tshirt&quot;</span>,
+        <span class="hljs-string">&quot;description&quot;</span>: <span class="hljs-string">&quot;Decentraland Halloween 2020&quot;</span>
+      }
+    ]
+}
+</code></pre>
+    <h2>
+      <a
+        id="list-third-party-wearables-for-address"
+        class="anchor"
+        aria-hidden="true"
+        href="#list-third-party-wearables-for-address"
+      ></a
+      >List third party wearables for address
+    </h2>
+    <p>
+      Getting the endpoint <code>/wearables-by-owner</code> with the query param
+      <code>collectionId</code> only returns the items owned of that collection, and only third
+      party wearables collections are supported. To obtain that, the lambdas API does:
+    </p>
+    <ol>
+      <li>Requests to The Graph to obtain the third party ownership API URL</li>
+      <li>
+        Requests the given URL to obtain all wearables owned by the given address of the collection.
+      </li>
+    </ol>
+    <pre><code class="language-bash">@GET https://peer.decentraland.org/lambdas/wearables-by-owner/{address}?collectionId={collectionUrn}
+
+
+<span class="hljs-comment"># Fetch</span>
+https://peer.decentraland.org/lambdas/wearables-by-owner/0xAbcd?collectionId=urn:decentraland:mumbai:collections-thirdparty:cryptopunks
+
+<span class="hljs-comment"># Response</span>
+
+[
+  {
+    <span class="hljs-string">&quot;urn&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptopunks:0xContractAddressaaabbff999123:0&quot;</span>,
+    <span class="hljs-string">&quot;amount&quot;</span>: 1
+  },
+  {
+    <span class="hljs-string">&quot;urn&quot;</span>: <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:cryptopunks:0xAnotherContractAddressaaabbff999123:0&quot;</span>,
+    <span class="hljs-string">&quot;amount&quot;</span>: 1
+  }
+]
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

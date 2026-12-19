@@ -1,0 +1,36 @@
+2026-10-13T14:03:52Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T14:03:52Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T14:03:52Z [INFO] Crawl scope anchored to authorized scope: blockexplorer.boba.network
+2026-10-13T14:03:52Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T14:03:55Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/assets/services.txt
+2026-10-13T14:03:56Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T14:03:57Z [WARN] Seed https://blockexplorer.boba.network redirects off-scope to https://bobascan.com/ — NOT following; crawling https://blockexplorer.boba.network in-scope
+2026-10-13T14:03:57Z [INFO] Crawl scope (registered domains): blockexplorer.boba.network
+2026-10-13T14:03:57Z [INFO] Crawling with katana (depth 5)
+2026-10-13T14:03:57Z [INFO] Verbose crawl of: https://blockexplorer.boba.network
+2026-10-13T14:04:09Z [INFO] Crawler saw 1 total URLs before asset filtering
+  crawled: https://blockexplorer.boba.network
+2026-10-13T14:04:09Z [INFO] Crawler discovered 0 candidate assets
+2026-10-13T14:04:09Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-13T14:04:09Z [INFO] Classified 0 assets
+2026-10-13T14:04:11Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T14:04:13Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/reports
+2026-10-13T14:04:15Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-13T14:04:15Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T14:04:16Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T14:04:24Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: blockexplorer.boba.network)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network [scope=['blockexplorer.boba.network']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Read 0 finding(s); 0 in-scope path(s); 0 candidate(s); 0 request(s); 0 interesting; 0 error(s).
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/reports/fuzz.json
+2026-10-13T14:04:26Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/reports/fuzz.json
+2026-10-13T14:04:26Z [INFO] Active form stage (fill + trigger JS/XHR; scope: blockexplorer.boba.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 0, "hosts_critical_high": 0, "top_host": null, "top_score": 0}
+2026-10-13T14:04:29Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/blockexplorer.boba.network/reports (see triage.html)

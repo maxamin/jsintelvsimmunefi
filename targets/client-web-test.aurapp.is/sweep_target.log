@@ -1,0 +1,45 @@
+2026-10-15T07:09:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-15T07:09:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-15T07:09:31Z [INFO] Crawl scope anchored to authorized scope: client-web-test.aurapp.is
+2026-10-15T07:09:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-15T07:09:34Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/assets/services.txt
+2026-10-15T07:09:34Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-15T07:09:34Z [INFO] Seed https://client-web-test.aurapp.is resolved to https://client-web-test.aurapp.is/
+2026-10-15T07:09:34Z [INFO] Crawl scope (registered domains): client-web-test.aurapp.is
+2026-10-15T07:09:34Z [INFO] Crawling with katana (depth 5)
+2026-10-15T07:09:34Z [INFO] Verbose crawl of: https://client-web-test.aurapp.is/
+2026-10-15T07:10:09Z [INFO] Crawler saw 2 total URLs before asset filtering
+  crawled: https://client-web-test.aurapp.is/
+  crawled: https://client-web-test.aurapp.is/main.dart.js
+2026-10-15T07:10:09Z [INFO] Crawler discovered 2 candidate assets
+2026-10-15T07:10:10Z [INFO] Classified 3 assets
+2026-10-15T07:10:13Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T07:11:44Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports
+2026-10-15T07:11:54Z [INFO] Discovery round 1: fetched 17 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-15T07:13:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports
+2026-10-15T07:13:08Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-15T07:13:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-15T07:13:08Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-15T07:13:19Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: client-web-test.aurapp.is)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is [scope=['client-web-test.aurapp.is']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Read 72 finding(s); 19 in-scope path(s); 10479 candidate(s); 10479 request(s); 2 interesting; 105 error(s).
+INFO   api        7495 candidate(s)
+INFO   generic    1500 candidate(s)
+INFO   js         1484 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports/fuzz.json
+2026-10-15T07:34:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports/fuzz.json
+2026-10-15T07:34:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: client-web-test.aurapp.is)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "client-web-test.aurapp.is", "top_score": 10213}
+2026-10-15T07:34:43Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/client-web-test.aurapp.is/reports (see triage.html)

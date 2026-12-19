@@ -1,0 +1,69 @@
+<html>
+    <head>
+        <title>Constitution List</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+    </head>
+    <body>
+        <main>
+            <div id="main" class="container my-4">
+                <div class="text-center">
+                    Loading...
+                </div>
+            </div>
+        </main>
+        <script>
+            fetch('./constitution/list')
+                .then((response) => response.json())
+                .then((json) => {
+                    var tableElem = document.createElement('table');
+                    tableElem.className = 'table';
+                    tableElem.id = 'constitution-list';
+
+                    var tableHead = document.createElement('thead');
+                    tableElem.appendChild(tableHead);
+                    var tableHeadRow = document.createElement('tr');
+                    tableHead.appendChild(tableHeadRow);
+                    
+                    var hashHeader = document.createElement('td');
+                    tableHeadRow.appendChild(hashHeader);
+                    hashHeader.innerText = 'Hash'
+                    hashHeader.setAttribute('scope', 'col');
+                    var timeHeader = document.createElement('td');
+                    tableHeadRow.appendChild(timeHeader);
+                    timeHeader.innerText = 'Time';
+                    timeHeader.setAttribute('scope', 'col');
+
+                    var tableBody = document.createElement('tbody');
+                    tableElem.appendChild(tableBody);
+
+                    for (var i = 0; i < json.length; i++) {
+                        var item = json[i];
+
+                        var tableRow = document.createElement('tr');
+                        tableBody.appendChild(tableRow);
+
+                        var hashCol = document.createElement('td');
+                        tableRow.appendChild(hashCol);
+
+                        var hashLink = document.createElement('a');
+                        hashCol.appendChild(hashLink);
+                        hashLink.innerText = item.hash;
+                        hashLink.setAttribute('href', '/constitution/' + item.hash);
+                        hashLink.setAttribute('download', item.hash + '.adoc');
+
+                        var timeCol = document.createElement('td');
+                        tableRow.appendChild(timeCol);
+                        timeCol.innerText = (new Date(item.time * 1000)).toUTCString();
+                    }
+
+                    var headerElem = document.createElement('h1');
+                    headerElem.innerText = 'Constitution List';
+                    var mainElem = document.getElementById('main');
+                    mainElem.innerHTML = '';
+                    document.createElement
+                    mainElem.appendChild(headerElem);
+                    mainElem.appendChild(tableElem);
+                });
+        </script>
+    </body>
+</html>

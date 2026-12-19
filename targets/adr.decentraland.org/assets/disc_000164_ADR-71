@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Upgradable Collections</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-71" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-71" />
+    <meta property="og:title" content="Upgradable Collections" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-71: Upgradable Collections</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-05-31T00:00:00.000Z">2022-05-31</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-71"
+              >https://adr.decentraland.org/adr/ADR-71</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/fzavalia">fzavalia</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-71-upgradable-collections.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-71-upgradable-collections.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-71-upgradable-collections.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p><img src="./resources/ADR-71/collection-creation-old-flow.png" alt="MinimalProxy" /></p>
+    <p>This diagram shows the current flow regarding publishing collections on the blockchain.</p>
+    <p>
+      The
+      <a href="https://polygonscan.com/address/0x9D32AaC179153A991e832550d9F96441Ea27763A"
+        >CollectionManager</a
+      >
+      has a <code>createCollection</code> external function called by the creator of a collection
+      which receives both the address of the
+      <a href="https://polygonscan.com/address/0xBF6755A83C0dCDBB2933A96EA778E00b717d7004"
+        >Forwarder</a
+      >
+      and the
+      <a href="https://polygonscan.com/address/0xB549B2442b2BD0a53795BC5cDcBFE0cAF7ACA9f8"
+        >CollectionFactory</a
+      >
+    </p>
+    <p>
+      Inside this function, the Forwarder calls another <code>createCollection</code> function in
+      the CollectionFactory contract.
+    </p>
+    <p>
+      This creates a new collection in the blockchain in the form of a
+      <a href="https://eips.ethereum.org/EIPS/eip-1167">MinimalProxy</a>, which delegates all calls
+      made to it to the
+      <a href="https://polygonscan.com/address/0x006080C6061C4aF79b39Da0842a3a22A7b3f185e"
+        >CollectionImplementation</a
+      >
+      contract containing the logic of how collections should behave.
+    </p>
+    <p>
+      Without this pattern, every time a collection is created, a new CollectionImplementation
+      contract would have to be deployed. And this contract is BIG, costing a lot of gas in the
+      process.
+    </p>
+    <p>
+      Thanks to how the EVM handles storage, These proxies can delegate calls to a contract
+      containing the behavior, but updating only their own state.
+    </p>
+    <h2><a id="problem" class="anchor" aria-hidden="true" href="#problem"></a>Problem</h2>
+    <p>
+      Let's say a vulnerability is found in the CollectionImplementation contract, or a new magical
+      feature for collections is voted by the community to be added.
+    </p>
+    <p>
+      With this current implementation, sadly, there is absolutely nothing we can do. The proxies
+      delegate calls to the implementation contract directly, disallowing any kind of modification
+      or upgrade to the collection behavior because they are not upgradable proxies.
+    </p>
+    <h2><a id="solution" class="anchor" aria-hidden="true" href="#solution"></a>Solution</h2>
+    <p><img src="./resources/ADR-71/collection-creation-new-flow.png" alt="BeaconProxy" /></p>
+    <p>
+      This solution implements the
+      <a href="https://docs.openzeppelin.com/contracts/3.x/api/proxy#beacon">Beacon</a> pattern.
+    </p>
+    <p>
+      Instead of creating minimal proxies delegating calls directly to the implementation,
+      <a href="https://docs.openzeppelin.com/contracts/3.x/api/proxy#BeaconProxy">BeaconProxies</a>
+      are created.
+    </p>
+    <p>
+      These proxies know about an
+      <a href="https://docs.openzeppelin.com/contracts/3.x/api/proxy#UpgradeableBeacon"
+        >UpgradeableBeacon</a
+      >
+      which is in charge of storing the address of the implementation contract. The proxy asks for
+      this implementation address before delegating the call to that contract.
+    </p>
+    <p>
+      The owner of the UpgradableBeacon can then update the implementation contract address with
+      another one in order to update the behavior of the proxies, or fix vulnerabilities.
+    </p>
+    <h2><a id="important" class="anchor" aria-hidden="true" href="#important"></a>Important</h2>
+    <p>
+      This solution is not retroactive. Collections/Proxies created as MinimalProxies will not
+      obtain upgradable capabilities. Only collections created as BeaconProxies will gain these
+      capabilities.
+    </p>
+    <p>
+      When updating the implementation contract in the UpgradableBeacon, it is vital that no
+      contract state variables are removed or reordered. Doing so will certainly break things up.
+    </p>
+    <p>For example, out first implementation has the following variables:</p>
+    <pre><code>uint256 counter;
+bool initialized;
+bytes fingerprint;
+</code></pre>
+    <p>
+      The new implementation must have include these variables in the same order even if any of
+      those variables is not used anymore. Any new variable must be defined at the end.
+    </p>
+    <pre><code>// old variables
+uint256 counter;
+bool initialized;
+bytes fingerprint;
+
+// new variables
+uint256 newCoolCounter;
+bytes newFingerprint;
+</code></pre>
+    <p>
+      More info about this
+      <a
+        href="https://docs.openzeppelin.com/upgrades-plugins/1.x/writing-upgradeable#modifying-your-contracts"
+        >here</a
+      >.
+    </p>
+    <h2><a id="status" class="anchor" aria-hidden="true" href="#status"></a>Status</h2>
+    <p>Already being used in Polygon Mainnet.</p>
+    <p>Main contracts for this solution are:</p>
+    <ul>
+      <li>
+        <a href="https://polygonscan.com/address/0x3195e88aE10704b359764CB38e429D24f1c2f781"
+          >CollectionFactoryV3</a
+        >
+      </li>
+      <li>
+        <a href="https://polygonscan.com/address/0xDDb3781Fff645325C8896AA1F067bAa381607ecc"
+          >UpgradableBeacon</a
+        >
+      </li>
+    </ul>
+    <p>
+      The first collection created using this pattern in Polygon Mainnet is
+      <a href="https://polygonscan.com/address/0x2b8e09583832281b14116f31b198870747531f44"
+        >BEYOND COLLABS</a
+      >
+      at block <a href="https://polygonscan.com/block/28233589">28233589</a>
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

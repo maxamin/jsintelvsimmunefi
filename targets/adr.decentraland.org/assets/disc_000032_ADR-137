@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Technical Assessment for the new Friend Request</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-137" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-137" />
+    <meta property="og:title" content="Technical Assessment for the new Friend Request" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-137: Technical Assessment for the new Friend Request</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-02T00:00:00.000Z">2022-11-02</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-137"
+              >https://adr.decentraland.org/adr/ADR-137</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/sandrade-dcl">sandrade-dcl</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/lorux0">lorux0</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-137-new-friend-request.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-137-new-friend-request.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-137-new-friend-request.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="need" class="anchor" aria-hidden="true" href="#need"></a>Need</h2>
+    <p>
+      This is a technical proposal for the needs described here:
+      <a href="https://www.notion.so/PRD-New-Friend-Requests-188555225272448f91f3eea5e84f1cd3"
+        >PRD: New Friend Requests</a
+      >
+    </p>
+    <p>The intention of this document is:</p>
+    <ul>
+      <li>Identifying which teams will be involved and what responsibilities they’ll cover.</li>
+      <li>
+        Dividing the new functionality in smaller tasks that will be estimated accordingly in order
+        to create a development roadmap.
+      </li>
+      <li>Finding possible corner cases in order to preemptively identify and solve them.</li>
+      <li>
+        Reaching a consensus between different affected teams in terms of defining the different
+        functionalities and flows.
+      </li>
+    </ul>
+    <h3>
+      <a id="involved-teams" class="anchor" aria-hidden="true" href="#involved-teams"></a>Involved
+      teams
+    </h3>
+    <p>This initiative will require a cross team effort that will include the following teams:</p>
+    <ul>
+      <li>Explorer: for the UI, UI functionalities and integration with Kernel.</li>
+      <li>
+        dServices: for the creation of new functionalities required such as obtaining the info of
+        the received and sent friend requests from backend to kernel (dates, profile pictures,
+        mutual friends, etc.).
+      </li>
+    </ul>
+    <p>
+      The different responsibilities will be covered in more detail in the analysis of each part of
+      the feature. A tag to the respective team will be placed next to each functionality.
+    </p>
+    <h2><a id="approach" class="anchor" aria-hidden="true" href="#approach"></a>Approach</h2>
+    <p>
+      For this to work we need to synchronize the information between the Renderer, Kernel and
+      Matrix servers.
+    </p>
+    <p>
+      Due to the current architecture implemented in the backend side, the idea would be to use
+      always Kernel as a bridge between the Renderer and the Matrix server. So any communication
+      needed between both sides will be done through messages in Kernel↔Renderer and the message
+      exchange is defined by RPC calls.
+    </p>
+    <p>
+      In terms of needed communications, we have identified the next main dependencies between
+      Client and Backend:
+    </p>
+    <h2>
+      <a
+        id="send-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#send-a-friend-request"
+      ></a
+      >Send a Friend Request
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: The user sends a friend request from the pop-up.
+renderer-&gt;kernel: SendFriendRequest(SendFriendRequestPayload{ userId:&#x27;0x...&#x27;, messageBody=&#x27;hello!&#x27; })
+note right of kernel: Ask the server to create the friend request.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel--&gt;renderer: SendFriendRequestReply({ message: { reply: SendFriendRequestReplyOk | error: int }})
+note left of renderer: In case of success, create a new entry in the SENT requests list.
+note left of renderer: In case of error, show the error.
+</code></pre>
+    <pre><code>SendFriendRequestPayload {
+  string user_id = 1;
+  string message_body = 2;
+}
+</code></pre>
+    <pre><code>SendFriendRequestReplyOk {
+  FriendRequestInfo friend_request = 1; // Friend request info on the request you&#x27;ve sent to a user
+}
+</code></pre>
+    <pre><code>SendFriendRequestReply {
+  oneof message {
+    SendFriendRequestReplyOk reply = 1;
+    FriendshipErrorCode error = 2;
+  }
+}
+</code></pre>
+    <h2>
+      <a
+        id="cancel-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#cancel-a-friend-request"
+      ></a
+      >Cancel a Friend Request
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: The user cancels a friend request from the list.
+renderer-&gt;kernel: CancelFriendRequest(CancelFriendRequestPayload{ friendRequestId: &#x27;&lt;id&gt;&#x27; })
+note right of kernel: Ask the server to cancel the friend request.
+kernel--&gt;renderer: CancelFriendRequestReply({ message: { reply: CancelFriendRequestReplyOk | error: int }})
+note left of renderer: In case of success, remove the entry from the SENT requests list.
+note left of renderer: In case of error, show the error.
+</code></pre>
+    <pre><code>CancelFriendRequestPayload {
+  string friend_request_id = 1;
+}
+</code></pre>
+    <pre><code>CancelFriendRequestReplyOk {
+  FriendRequestInfo friend_request = 1; // Friend request info on the request you&#x27;ve canceled
+}
+</code></pre>
+    <pre><code>CancelFriendRequestReply {
+  oneof message {
+    CancelFriendRequestReplyOk reply = 1;
+    FriendshipErrorCode error = 2;
+  }
+}
+</code></pre>
+    <h2>
+      <a
+        id="accept-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#accept-a-friend-request"
+      ></a
+      >Accept a Friend Request
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: The user accepts a friend request from the pop-up.
+renderer-&gt;kernel: AcceptFriendRequest(AcceptFriendRequestPayload{ friendRequestId: &#x27;&lt;id&gt;&#x27;})
+note right of kernel: Ask the server to accept the friend request.
+kernel--&gt;renderer: AcceptFriendRequestReply({ message: { reply: AcceptFriendRequestReplyOk | error: int }})
+note left of renderer: In case of success, add a new entry in the notifications panel and remove the new entry from the RECEIVED requests list.
+note left of renderer: In case of error, show the error.
+note right of kernel: In case of success, if the friend request has a non-empty message body, it must be registered as part of the messages history of that user.
+kernel--&gt;renderer: Add the chat message and increase the unseen notifications counter for that specific user.
+note left of renderer: Display the unseen message as usual.
+</code></pre>
+    <pre><code>AcceptFriendRequestPayload {
+  string friend_request_id = 1;
+}
+</code></pre>
+    <pre><code>AcceptFriendRequestReplyOk {
+  FriendRequestInfo friend_request = 1;
+}
+</code></pre>
+    <pre><code>AcceptFriendRequestReply {
+  oneof message {
+    AcceptFriendRequestReplyOk reply = 1;
+    FriendshipErrorCode error = 2;
+  }
+}
+</code></pre>
+    <h2>
+      <a
+        id="reject-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#reject-a-friend-request"
+      ></a
+      >Reject a Friend Request
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: The user rejects a friend request from the pop-up.
+renderer-&gt;kernel: RejectFriendRequest(RejectFriendRequestPayload{ friendRequestId: &#x27;&lt;id&gt;&#x27;})
+note right of kernel: Ask the server to reject the friend request.
+kernel--&gt;renderer: RejectFriendRequestReply({ message: { reply: RejectFriendRequestReplyOk | error: int }})
+note left of renderer: In case of success, remove the new entry from the RECEIVED requests list.
+note left of renderer: In case of error, show the error.
+</code></pre>
+    <pre><code>RejectFriendRequestPayload {
+  string friend_request_id = 1;
+}
+</code></pre>
+    <pre><code>RejectFriendRequestReplyOk {
+  FriendRequestInfo friend_request = 1;
+}
+</code></pre>
+    <pre><code>RejectFriendRequestReply {
+  oneof message {
+    RejectFriendRequestReplyOk reply = 1;
+    FriendshipErrorCode error = 2;
+  }
+}
+</code></pre>
+    <h2>
+      <a
+        id="received-friend-request-push-notifications"
+        class="anchor"
+        aria-hidden="true"
+        href="#received-friend-request-push-notifications"
+      ></a
+      >Received Friend Request (push notifications)
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: During the session.
+note right of kernel: An user sends us a friend request.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel-&gt;renderer: ReceiveFriendRequest(RendererReceiveFriendRequestPayload{ friend_request: {...}} )
+note left of renderer: Create a new entry in the RECEIVED requests list.
+note left of renderer: Add a new entry in the notifications panel.
+</code></pre>
+    <pre><code>RendererReceiveFriendRequestPayload {
+    FriendRequestInfo friend_request = 1;
+}
+</code></pre>
+    <h2>
+      <a
+        id="canceled-friend-request-push-notifications"
+        class="anchor"
+        aria-hidden="true"
+        href="#canceled-friend-request-push-notifications"
+      ></a
+      >Canceled Friend Request (push notifications)
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+note left of renderer: During the session.
+note right of kernel: An user cancels us a friend request.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel-&gt;renderer: CancelFriendRequest(RendererCancelFriendRequestPayload{ &lt;&#x27;id&#x27;&gt; } )
+</code></pre>
+    <pre><code>RendererCancelFriendRequestPayload {
+    string user_id = 1;
+}
+</code></pre>
+    <h2>
+      <a
+        id="rejected-friend-request-push-notifications"
+        class="anchor"
+        aria-hidden="true"
+        href="#rejected-friend-request-push-notifications"
+      ></a
+      >Rejected Friend Request (push notifications)
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+
+note left of renderer: During the session.
+note right of kernel: An user rejects us a friend request.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel-&gt;renderer: RejectFriendRequest(RendererRejectFriendRequestPayload{ &lt;&#x27;id&#x27;&gt; } )
+</code></pre>
+    <pre><code>RendererRejectFriendRequestPayload {
+    string user_id = 1;
+}
+</code></pre>
+    <h2>
+      <a
+        id="approved-friend-request-push-notifications"
+        class="anchor"
+        aria-hidden="true"
+        href="#approved-friend-request-push-notifications"
+      ></a
+      >Approved Friend Request (push notifications)
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+
+note left of renderer: During the session.
+note right of kernel: An user approves us a friend request.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel-&gt;renderer: ApproveFriendRequest(RendererApproveFriendRequestPayload{ &lt;&#x27;id&#x27;&gt; } )
+</code></pre>
+    <pre><code>RendererApproveFriendRequestPayload {
+    string user_id = 1;
+}
+</code></pre>
+    <h2>
+      <a
+        id="get-friend-request-list"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-friend-request-list"
+      ></a
+      >Get Friend Request List
+    </h2>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant renderer
+  participant kernel
+  
+renderer-&gt;kernel: GetFriendRequests(GetFriendRequestsPayload{ sentLimit: 50, sentSkip: 0, receivedLimit: 50, receivedSkip: 0 })
+note right of kernel: Request the first (50) sent/received requests to the server.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+note left of renderer: Needed to fill in the UI info later.
+kernel--&gt;renderer: GetFriendRequestsReply({ message: { reply: GetFriendRequestsReplyOk | error: int }})
+kernel--&gt;renderer: UpdateUserPresence(userPresencePayload)
+note left of renderer: Show online/offline status of each request.
+note left of renderer: The user clicks on &quot;show more requests&quot;.
+renderer-&gt;kernel: GetFriendRequests(GetFriendRequestsPayload{sentLimit: 30, sentSkip: 50, receivedLimit: 30, receivedSkip: 50})
+note right of kernel: Requests the next 30 friend requests to server.
+kernel--&gt;renderer: AddUserProfilesToCatalog(addUserProfilesPayload)
+kernel--&gt;renderer: GetFriendRequestsReply({ message: { reply: GetFriendRequestsReplyOk | error: int }})
+kernel--&gt;renderer: UpdateUserPresence(userPresencePayload)
+</code></pre>
+    <pre><code>GetFriendRequestsPayload {
+  int32 sent_limit = 1; // Max amount of entries of sent friend requests to request
+  int32 sent_skip = 2; // The amount of entries of sent friend requests to skip
+  int32 received_limit = 3; // Max amount of entries of received friend requests to request
+  int32 received_skip = 4; // The amount of entries of received friend requests to skip
+}
+</code></pre>
+    <pre><code>GetFriendRequestsReplyOk {
+  repeated FriendRequestInfo requested_to = 1; // Friend request info on the requests you&#x27;ve sent to users
+  repeated FriendRequestInfo requested_from = 2; // Friend request info on the requests you&#x27;ve received from users
+  int32 total_received_friend_requests = 3; // Total amount of friend requests received
+  int32 total_sent_friend_requests = 4; // Total amount of friend requests sent
+}
+</code></pre>
+    <pre><code>GetFriendRequestsReply {
+  oneof message {
+    GetFriendRequestsReplyOk reply = 1;
+    FriendshipErrorCode error = 2;
+  }
+}
+</code></pre>
+    <h2>
+      <a id="common-payloads" class="anchor" aria-hidden="true" href="#common-payloads"></a>Common
+      Payloads
+    </h2>
+    <pre><code>FriendRequestInfo {
+  string friend_request_id = 1;
+  uint64 timestamp = 2;
+  string from = 3;
+  string to = 4;
+  optional string message_body = 5;
+}
+</code></pre>
+    <pre><code>FriendshipErrorCode {
+  FEC_TOO_MANY_REQUESTS_SENT = 0; // Any uncategorized friend request related error
+  FEC_NOT_ENOUGH_TIME_PASSED = 1;
+  FEC_BLOCKED_USER = 2;
+  FEC_NON_EXISTING_USER = 3;
+  FEC_INVALID_REQUEST = 4;
+  FEC_UNKNOWN = 5;
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

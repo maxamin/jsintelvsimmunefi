@@ -1,0 +1,24 @@
+2026-10-12T05:34:19Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T05:34:20Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T05:34:20Z [INFO] Crawl scope anchored to authorized scope: arm.moonbeam.network
+2026-10-12T05:34:20Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T05:34:24Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/arm.moonbeam.network/assets/services.txt
+2026-10-12T05:34:24Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T05:34:28Z [INFO] Seed https://arm.moonbeam.network resolved to https://arm.moonbeam.network/
+2026-10-12T05:34:28Z [INFO] Crawl scope (registered domains): arm.moonbeam.network
+2026-10-12T05:34:28Z [INFO] Crawling with katana (depth 5)
+2026-10-12T05:34:28Z [INFO] Verbose crawl of: https://arm.moonbeam.network/
+2026-10-12T05:34:39Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-12T05:34:39Z [INFO] Crawler discovered 1 candidate assets
+2026-10-12T05:34:39Z [INFO] Classified 1 assets
+2026-10-12T05:34:47Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/arm.moonbeam.network/reports/assets.json
+2026-10-12T05:34:48Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/arm.moonbeam.network/reports
+2026-10-12T05:34:49Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T05:34:49Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T05:34:50Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T05:34:59Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: arm.moonbeam.network)
+2026-10-12T05:35:01Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/arm.moonbeam.network/reports/fuzz.json
+2026-10-12T05:35:01Z [INFO] Active form stage (fill + trigger JS/XHR; scope: arm.moonbeam.network)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T05:35:09Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/arm.moonbeam.network/reports (see triage.html)

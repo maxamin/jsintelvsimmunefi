@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Social Service M2</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-189" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-189" />
+    <meta property="og:title" content="Social Service M2" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-189: Social Service M2</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2023-02-08T00:00:00.000Z">2023-02-08</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-189"
+              >https://adr.decentraland.org/adr/ADR-189</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/jmoguilevsky">jmoguilevsky</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-189-social-service-M2.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-189-social-service-M2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-189-social-service-M2.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      A document that compares two possible solutions to stop leveraging Matrix to handle friend
+      requests amongst users. To achieve this, the service will need to not only save the friendship
+      interactions but also have a mechanism to notify online users in real-time of the
+      interactions. The chosen mechanism will be WebSockets.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Currently, all friendship events are being stored in both Matrix and the Social Service, to
+      avoid this duplication of information this RFC proposes to start handling friendship requests
+      directly on the Social Service and stop storing the information in Matrix. The benefits of
+      this proposal include:
+    </p>
+    <ul>
+      <li>
+        Downscale the load on Matrix
+        <ul>
+          <li>The friendships events (Request, Accept, Delete, etc.)</li>
+          <li>Prevent creating rooms when a friendship hasn't been established</li>
+        </ul>
+      </li>
+      <li>
+        Be able to apply friend request policies (i.e. prevent spamming, max amount of friends,
+        blocking, etc.)
+      </li>
+      <li>Extend the friendship API to know the pending friend requests a user has</li>
+    </ul>
+    <p>
+      Also, this new approach will need to be able to notify the users in real-time about the new
+      friendship events. A new communication system will be needed to established to connect the
+      client and the server (the technical specification of this system will be explored later).
+    </p>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>There are two main approaches:</p>
+    <h3>
+      <a
+        id="websocket-long-polling"
+        class="anchor"
+        aria-hidden="true"
+        href="#websocket-long-polling"
+      ></a
+      >WebSocket / Long polling
+    </h3>
+    <p>
+      WebSocket inherently comes with the benefit of establishing a bidirectional connection,
+      enabling more features for the future (i.e. presence). Another big plus of using WebSocket is
+      that the client can leverage protobuf and RPC for communication between the server and the
+      client. On the other hand, WebSocket + RPC implies that the Social server will need to be the
+      first implementation of <a href="https://github.com/decentraland/rpc-rust">rpc-rust</a> which
+      is not yet a production-tested product.
+    </p>
+    <h3>
+      <a
+        id="server-sent-event-sse"
+        class="anchor"
+        aria-hidden="true"
+        href="#server-sent-event-sse"
+      ></a
+      >Server-Sent Event (SSE)
+    </h3>
+    <p>
+      This solution doesn't require a constant connection between the server and the client and
+      allows the existence of a notification system, it's cheap for the server and the client. The
+      biggest problem with this solution is that there isn't an existing transport in Unity for SSE,
+      and in the future, when presence is implemented, there might need to be a big refactor and a
+      replacement of the technology.
+    </p>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <p>
+      Due to the benefits explained over the SSE solution, WebSocket is the solution that will be
+      further explored in this document.
+    </p>
+    <p>The new flow for a friendship will be the following:</p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant User 1
+    participant User 2
+    participant Social Service
+    participant Matrix
+
+    User 1 -&gt;&gt; Social Service: Add friend (new friend request)
+    Social Service -&gt;&gt;  User 2: New request from user 1
+    User 2 -&gt;&gt; Social Service: Accept friendship
+    Social Service -&gt;&gt; Matrix: create room
+    Social Service --&gt;&gt;+ User 1: New FriendshipId: roomId
+    Social Service --&gt;&gt;+ User 2: New FriendshipId: roomId
+</code></pre>
+    <p>
+      This new flow implies that rooms in Matrix will not be created until the friendship is
+      established. This does not make the opposite true, if the friendship ends the room won't be
+      destroyed (to prevent the history from being lost).
+    </p>
+    <p>
+      Now, when a user logs in to Decentraland, the friendship requests will also be obtained from
+      the Social Service instead of the Matrix SDK.
+    </p>
+    <p>
+      First, the client will need to log in via HTTP. Then, establish a connection with the server.
+      Once correctly established, the server will then send two messages: one with the current
+      friends and another with the pending friend requests.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant User 1
+    participant Social Service
+    participant Matrix
+
+    User 1 -&gt;&gt;+ Social Service: Login
+    Social Service -&gt;&gt;+ Matrix: Login
+    Matrix --&gt;&gt;- Social Service: bearer token
+    Social Service --&gt;&gt;- User 1: bearer token
+    User 1 -&gt;&gt;+ Social Service: Connect via WebSocket (token)
+    Social Service -&gt;&gt; User 1: Friends
+    Social Service -&gt;&gt; User 1: Friend Requests
+    loop  Connection messages examples
+    User 1 -&gt;&gt; Social Service: Friend event (ACCEPT, DELETE, etc.)
+    Social Service --&gt;&gt; User 1: Friend event (ACCEPT, DELETE, etc.)
+    end
+    User 1 -&gt;&gt; Social Service: Disconnect WebSocket
+    Social Service --&gt;&gt;- User 1: Disconnect WebSocket
+</code></pre>
+    <h2>
+      <a id="implementation" class="anchor" aria-hidden="true" href="#implementation"></a
+      >Implementation
+    </h2>
+    <h3>
+      <a
+        id="unity-renderer-changes"
+        class="anchor"
+        aria-hidden="true"
+        href="#unity-renderer-changes"
+      ></a
+      >Unity Renderer changes
+    </h3>
+    <p>
+      Given that Browser Interface is going to be slowly migrated into Unity's codebase, the
+      implementation of this feature will also be done directly on Unity's side. To reduce the
+      dependency on Browser Interface, the code responsible for handling friends and friend requests
+      will be moved to Unity as part of this feature's implementation. However, channels, presence,
+      and messaging will remain on the Browser Interface side for now. Over time, these features
+      will also be migrated to Unity and will be able to take advantage of the new communication
+      system.
+    </p>
+    <p>
+      To prevent migrating all of the code into Unity Renderer's code and adding a lot of logic,
+      this ADR proposes adding a new C# library to handle the logic around friendships. The logic in
+      Unity Renderer would be adjusted to focus on event orchestration rather than handling all of
+      the logic directly.
+    </p>
+    <p>
+      An example of a difference between the current implementation and the proposal is the
+      following:
+    </p>
+    <h4><a id="current" class="anchor" aria-hidden="true" href="#current"></a>Current:</h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Renderer
+    participant Browser Interface
+    participant Matrix Client
+
+    Renderer -&gt;&gt;+ Browser Interface: Get friends
+    Browser Interface -&gt;&gt; Matrix Client: Get friends
+    Matrix Client --&gt;&gt; Browser Interface: friends ids []
+    Browser Interface -&gt;&gt; Browser Interface: Calculate missing profiles
+    Browser Interface -&gt;&gt; Renderer: Add profiles to catalog(Profiles [])
+    Browser Interface --&gt;&gt;- Renderer: Friends []
+</code></pre>
+    <h4><a id="proposal" class="anchor" aria-hidden="true" href="#proposal"></a>Proposal:</h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+    participant Renderer
+    participant Browser Interface
+
+    Renderer -&gt;&gt;+ C# Social client: Get friends
+    C# Social client --&gt;&gt;- Renderer: Friends list
+    Renderer -&gt;&gt;+ Browser Interface: Get missing profiles
+    Browser Interface --&gt;&gt;- Renderer: Profiles[]
+    Renderer -&gt;&gt; Renderer: Store profiles in catalog
+</code></pre>
+    <p>In this example, there are two main responsibilities of the flow:</p>
+    <ol>
+      <li>Obtaining the friendships list</li>
+      <li>Storing the profiles in the catalog (to be able to render those friends)</li>
+    </ol>
+    <p>
+      In the first example, it is the Browser Interface's responsibility to identify which profiles
+      are missing and then send this information to Unity. This makes the Browser Interface the
+      information orchestrator. In the new approach, Unity Renderer would take on this role of
+      information orchestration.
+    </p>
+    <h3>
+      <a
+        id="browser-interface-changes"
+        class="anchor"
+        aria-hidden="true"
+        href="#browser-interface-changes"
+      ></a
+      >Browser Interface changes
+    </h3>
+    <p>
+      This new structure will also require changes on the Browser Interface side. First, all of the
+      friendship logic will be deleted, except for the necessary state to ensure that channels and
+      messaging code continue to function without any issues. This will involve deleting the
+      interactions with Unity around storing the friendships, friendship requests, and the logic for
+      fetching profile information before sending the friends.
+    </p>
+    <p>
+      The biggest impact on the Browser Interface side will be in the Friends sagas, in the
+      functions <code>refreshFriends</code>, and <code>handleIncomingFriendshipUpdateStatus</code>,
+      and all the logic for the client configuration will be migrated to the new implementation on
+      the renderer's side.
+    </p>
+    <h2>
+      <a id="risk-analysis" class="anchor" aria-hidden="true" href="#risk-analysis"></a>Risk
+      analysis
+    </h2>
+    <p>Description of risk — Summary description of the risk—easy to understand.</p>
+    <p>
+      Probability of occurrence — Estimate the probability that this risk will materialize
+      (HIGH-MEDIUM-LOW).
+    </p>
+    <p>
+      Severity — The intensity of undesirable impact on the project—if the risk materializes
+      (HIGH-MEDIUM-LOW)..
+    </p>
+    <p>Action — The contingent response if the risk materializes.</p>
+    <p>
+      Loss Size — Given in hours or days, this is a measure of the negative impact on the project.
+    </p>
+    <p>Risk Exposure — Given in hours or days, this is a product of probability and loss size.</p>
+    <p>
+      Priority (optional) — This is either an independent ranking or the product of probability and
+      severity. Typically, a higher-severity risk with high probability has higher relative priority
+      (1-3) 1 being the higher.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Description of risk</th>
+          <th>Probability of occurrence</th>
+          <th>Severity</th>
+          <th>Mitigation</th>
+          <th>Loss Size</th>
+          <th>Risk Exposure</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://github.com/decentraland/rpc-rust">rpc-rust</a> can’t handle the
+            expected load
+          </td>
+          <td>Low</td>
+          <td>High</td>
+          <td>Invest time in developing the framework to make it more performant</td>
+          <td>
+            If this problem gets to prod, users might be impacted by not receiving all expected
+            messages. Or in the worst case, take down the Social Service altogether
+          </td>
+          <td>Medium</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/decentraland/rpc-rust">rpc-rust</a> has internal bugs</td>
+          <td>Medium</td>
+          <td>High</td>
+          <td>Invest time in developing the framework to reduce bugs</td>
+          <td>
+            If this problem gets to prod, users might be impacted by not receiving all expected
+            messages. Or in the worst case, take down the Social Service altogether
+          </td>
+          <td>High</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Difficulties integrating the new C# library into Unity-renderer</td>
+          <td>Medium (first-time something like this is done)</td>
+          <td>Low</td>
+          <td>Invest more in development time and involvement from the Unity team</td>
+          <td>This has no impact on the user. But can have a big impact on delaying the project</td>
+          <td>Low</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>
+            Unkown internal dependency on Browser-interface around the Friends sagas/selectors
+          </td>
+          <td>Medium/Low</td>
+          <td>High</td>
+          <td>
+            Depending on the type of dependency, this can either imply more migration to C#, or a
+            refactor internally in Browser-interface that can have a big impact in development time
+          </td>
+          <td>
+            This can be mitigated with a good testing plan, to prevent missing an existing use case.
+          </td>
+          <td>Low</td>
+          <td>2</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

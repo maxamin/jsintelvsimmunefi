@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Redirecting... | BlockPI </title>
+    <style>
+        :root {
+            --primary-color: #055137;
+            --primary-hover: #003a28;
+            --text-color: #1B1D1C;
+            --border-color: #CBD3D2;
+            --bg-color: #FFFFFF;
+            --card-bg: #ffffff;
+            --font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .container {
+            background: transparent;
+            width: 100%;
+            max-width: 574px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #111;
+        }
+
+        .url-display {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #fff;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 16px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-cancel {
+            background-color: #fff;
+            border-color: #d1d5db;
+            color: #374151;
+        }
+
+        .btn-cancel:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .btn-confirm {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 640px) {
+            .container {
+                box-shadow: none;
+                background: transparent;
+                padding: 20px;
+            }
+            .actions {
+                flex-direction: column-reverse; /* Stack buttons on mobile */
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="message">You are about to leave blockpi.io and visit a third-party website :</h2>
+        
+        <div id="target-url" class="url-display"></div>
+
+        <div class="actions">
+            <button id="cancel-btn" class="btn btn-cancel">Cancel</button>
+            <button id="confirm-btn" class="btn btn-confirm">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get query parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const locale = urlParams.get('locale') || 'en';
+            const target = urlParams.get('target');
+
+            // DOM Elements
+            const messageEl = document.getElementById('message');
+            const targetUrlEl = document.getElementById('target-url');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const confirmBtn = document.getElementById('confirm-btn');
+
+            // Translations
+            const translations = {
+                en: {
+                    message: 'You are about to leave blockpi.io and visit a third-party website:',
+                    cancel: 'Cancel',
+                    confirm: 'Continue',
+                    invalid: 'Invalid target URL'
+                },
+                cn: {
+                    message: '您即将离开blockpi.io，前往第三方网站：',
+                    cancel: '取消',
+                    confirm: '继续访问',
+                    invalid: '无效的目标链接'
+                }
+            };
+
+            // Set Language
+            const t = translations[locale] || translations.en;
+            
+            // Update UI text
+            messageEl.textContent = t.message;
+            cancelBtn.textContent = t.cancel;
+            confirmBtn.textContent = t.confirm;
+
+            // Handle Target URL
+            if (target) {
+                try {
+                    let decodedTarget = decodeURIComponent(target);
+                    
+                    // Basic security check (optional, but good practice)
+                    // If the decoded target doesn't start with http, we might want to handle it.
+                    // For now, we display it as is.
+                    
+                    targetUrlEl.innerText = decodedTarget;
+                    
+                    confirmBtn.onclick = () => {
+                        window.location.href = decodedTarget;
+                    };
+                } catch (e) {
+                    targetUrlEl.innerText = t.invalid;
+                    confirmBtn.disabled = true;
+                    confirmBtn.style.opacity = '0.5';
+                    confirmBtn.style.cursor = 'not-allowed';
+                }
+            } else {
+                targetUrlEl.innerText = t.invalid;
+                confirmBtn.disabled = true;
+                confirmBtn.style.opacity = '0.5';
+                confirmBtn.style.cursor = 'not-allowed';
+            }
+
+            cancelBtn.onclick = () => {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.close(); 
+                }
+            };
+        });
+    </script>
+</body>
+</html>

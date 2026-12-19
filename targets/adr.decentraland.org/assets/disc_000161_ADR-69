@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Importing wearables</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-69" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-69" />
+    <meta property="og:title" content="Importing wearables" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-69: Importing wearables</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-05-10T00:00:00.000Z">2022-05-10</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-69"
+              >https://adr.decentraland.org/adr/ADR-69</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/lpetaccio">lpetaccio</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-69-importing-wearables.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-69-importing-wearables.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-69-importing-wearables.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="context-and-problem-statement"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-and-problem-statement"
+      ></a
+      >Context and Problem Statement
+    </h2>
+    <p>
+      In order to import an item into the Decentraland platform, more specifically, into the
+      Builder, the user needs to upload a ZIP file containing its configuration in a file called
+      <code>asset.json</code>. This JSON file has information with mixed responsibility. The
+      <a href="/adr/ADR-69">ADR-68</a> sets up a new format to describe the properties that describe
+      a wearable but, to be able to import it into the Builder, it needs specific information about
+      the item in the platform. Besides the problem of the information having mixed
+      responsibilities, the current <code>asset.json</code> format doesn't fullfil the requirements
+      that the platform currently has, specially because there's no way to set a
+      <code>collection</code> or a <code>URN</code> for the wearable on its own.
+    </p>
+    <p>
+      The <a href="/adr/ADR-69">ADR-68</a> also provides a strict schema, based on the wearables
+      entities metadata, but the Builder platform doesn't require all of that information to import
+      an item as it can auto-generate it to make the user experience better.
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <p>To import items into the platform, a ZIP file with the following files will be required:</p>
+    <ul>
+      <li>
+        An optional builder configuration file, to set information that can be required or wanted
+        for the Builder platform.
+      </li>
+      <li>
+        A wearable configuration file, to specify every detail about the wearable that it's going to
+        be imported.
+      </li>
+      <li>The model files, that is, the GLBs, GLTFs, and texture files that the wearable has.</li>
+    </ul>
+    <h3>
+      <a
+        id="builder-configuration-file"
+        class="anchor"
+        aria-hidden="true"
+        href="#builder-configuration-file"
+      ></a
+      >Builder configuration file
+    </h3>
+    <p>
+      To be able to provide a configuration file for our platform that doesn't mix the information
+      between the wearable itself and what the platform needs, a new file, called
+      <code>builder.json</code> can be included alongside the other files.
+    </p>
+    <p>In this first version of the file, the following information can be included:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">BuilderWearableConfig</span> = {
+  <span class="hljs-comment">/** UUID of the item in the builder server */</span>
+  <span class="hljs-attr">id</span>?: <span class="hljs-built_in">string</span>
+  <span class="hljs-comment">/** UUID of the collection of the wearable in the builder server */</span>
+  <span class="hljs-attr">collectionId</span>?: <span class="hljs-built_in">string</span>
+}
+</code></pre>
+    <p>
+      Where the <code>id</code> will be used to identify which item to update or which UUID to use
+      when creating a new item, the <code>collectionId</code> will be used to identify the
+      collection where the item will be created.
+    </p>
+    <p>The following is an example of the <code>builder.json</code> file:</p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;f12313b4-a76b-4c9e-a2a3-ab460f59bd67&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;collectionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;272233f5-e539-4202-b95c-aa68b0c8f190&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      This file describes that the data about to import of a wearable will be of an item with id
+      <code>f12313b4-a76b-4c9e-a2a3-ab460f59bd67</code> and will belong to a collection with id
+      <code>272233f5-e539-4202-b95c-aa68b0c8f190</code>.
+    </p>
+    <h3>
+      <a
+        id="wearable-configuration-file"
+        class="anchor"
+        aria-hidden="true"
+        href="#wearable-configuration-file"
+      ></a
+      >Wearable configuration file
+    </h3>
+    <p>
+      The <a href="/adr/ADR-69">ADR-68</a> describes how wearables can be configured, but, to
+      simplify the user's experience, the following properties are slightly modified:
+    </p>
+    <ul>
+      <li>
+        The <code>collectionAddress</code>, <code>content</code>, <code>merkleProof</code>,
+        <code>thumbnail</code>, <code>image</code> and <code>i18n</code> although required for the
+        different type of wearables available, when importing the wearable they must be omitted as
+        they're going to be auto-generated eventually in the platform.
+      </li>
+      <li>
+        The <code>id</code> property becomes
+        <b>optional for the third party or linked wearable items</b> and
+        <b>it is ignored or shouldn't be included for the standard items</b>. The id will be used to
+        set the URN of third party or linked wearable items or to identify an item to be updated by
+        its URN.
+      </li>
+    </ul>
+    <p>The simplified wearable configuration file looks like this:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">WearableConfiguration</span> = {
+  <span class="hljs-comment">/** The URN of the wearable */</span>
+  <span class="hljs-attr">id</span>?: <span class="hljs-built_in">string</span>
+  <span class="hljs-comment">/** Name of the wearable */</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-comment">/** Description of the wearable */</span>
+  <span class="hljs-attr">description</span>?: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">data</span>: {
+    <span class="hljs-comment">/** Wearables to replace when equipping the wearable */</span>
+    <span class="hljs-attr">replaces</span>: <span class="hljs-title class_">WearableCategory</span>[]
+    <span class="hljs-comment">/** Wearables to hide when equipping the wearable */</span>
+    <span class="hljs-attr">hides</span>: <span class="hljs-title class_">WearableCategory</span>[]
+    <span class="hljs-comment">/** Tags to identify the wearable */</span>
+    <span class="hljs-attr">tags</span>: <span class="hljs-built_in">string</span>[]
+    <span class="hljs-comment">/** Representations of the wearable */</span>
+    <span class="hljs-attr">representations</span>: <span class="hljs-title class_">WearableRepresentation</span>[]
+    <span class="hljs-comment">/** Category of the wearable */</span>
+    <span class="hljs-attr">category</span>: <span class="hljs-title class_">WearableCategory</span>
+  }
+  <span class="hljs-comment">/** Rarity of the wearable () */</span>
+  <span class="hljs-attr">rarity</span>?: <span class="hljs-title class_">Rarity</span>
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">WearableRepresentation</span> = {
+  <span class="hljs-comment">/** Body shape of the representation */</span>
+  <span class="hljs-attr">bodyShapes</span>: <span class="hljs-title class_">BodyShape</span>[]
+  <span class="hljs-comment">/** File path to the main file of the representation (GLB, GLTF, etc) */</span>
+  <span class="hljs-attr">mainFile</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-comment">/** A list of the file paths of the files that belong to the representation */</span>
+  <span class="hljs-attr">contents</span>: <span class="hljs-built_in">string</span>[]
+  <span class="hljs-comment">/** Wearables to hide when equipping this representation */</span>
+  <span class="hljs-attr">overrideHides</span>: <span class="hljs-title class_">WearableCategory</span>[]
+  <span class="hljs-comment">/** Wearables to replace when equipping this representation */</span>
+  <span class="hljs-attr">overrideReplaces</span>: <span class="hljs-title class_">WearableCategory</span>[]
+}
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Rarity</span> {
+  <span class="hljs-variable constant_">UNIQUE</span> = <span class="hljs-string">&quot;unique&quot;</span>,
+  <span class="hljs-variable constant_">MYTHIC</span> = <span class="hljs-string">&quot;mythic&quot;</span>,
+  <span class="hljs-variable constant_">LEGENDARY</span> = <span class="hljs-string">&quot;legendary&quot;</span>,
+  <span class="hljs-variable constant_">EPIC</span> = <span class="hljs-string">&quot;epic&quot;</span>,
+  <span class="hljs-variable constant_">RARE</span> = <span class="hljs-string">&quot;rare&quot;</span>,
+  <span class="hljs-variable constant_">UNCOMMON</span> = <span class="hljs-string">&quot;uncommon&quot;</span>,
+  <span class="hljs-variable constant_">COMMON</span> = <span class="hljs-string">&quot;common&quot;</span>
+}
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">WearableCategory</span> {
+  <span class="hljs-variable constant_">EYEBROWS</span> = <span class="hljs-string">&quot;eyebrows&quot;</span>,
+  <span class="hljs-variable constant_">EYES</span> = <span class="hljs-string">&quot;eyes&quot;</span>,
+  <span class="hljs-variable constant_">FACIAL_HAIR</span> = <span class="hljs-string">&quot;facial_hair&quot;</span>,
+  <span class="hljs-variable constant_">HAIR</span> = <span class="hljs-string">&quot;hair&quot;</span>,
+  <span class="hljs-variable constant_">HEAD</span> = <span class="hljs-string">&quot;head&quot;</span>,
+  <span class="hljs-variable constant_">BODY_SHAPE</span> = <span class="hljs-string">&quot;body_shape&quot;</span>,
+  <span class="hljs-variable constant_">MOUTH</span> = <span class="hljs-string">&quot;mouth&quot;</span>,
+  <span class="hljs-variable constant_">UPPER_BODY</span> = <span class="hljs-string">&quot;upper_body&quot;</span>,
+  <span class="hljs-variable constant_">LOWER_BODY</span> = <span class="hljs-string">&quot;lower_body&quot;</span>,
+  <span class="hljs-variable constant_">FEET</span> = <span class="hljs-string">&quot;feet&quot;</span>,
+  <span class="hljs-variable constant_">EARRING</span> = <span class="hljs-string">&quot;earring&quot;</span>,
+  <span class="hljs-variable constant_">EYEWEAR</span> = <span class="hljs-string">&quot;eyewear&quot;</span>,
+  <span class="hljs-variable constant_">HAT</span> = <span class="hljs-string">&quot;hat&quot;</span>,
+  <span class="hljs-variable constant_">HELMET</span> = <span class="hljs-string">&quot;helmet&quot;</span>,
+  <span class="hljs-variable constant_">MASK</span> = <span class="hljs-string">&quot;mask&quot;</span>,
+  <span class="hljs-variable constant_">TIARA</span> = <span class="hljs-string">&quot;tiara&quot;</span>,
+  <span class="hljs-variable constant_">TOP_HEAD</span> = <span class="hljs-string">&quot;top_head&quot;</span>,
+  <span class="hljs-variable constant_">SKIN</span> = <span class="hljs-string">&quot;skin&quot;</span>
+}
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">WearableBodyShape</span> {
+  <span class="hljs-variable constant_">MALE</span> = <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span>,
+  <span class="hljs-variable constant_">FEMALE</span> = <span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseFemale&quot;</span>
+}
+</code></pre>
+    <p>
+      Where, although defined here, category, rarity, wearable representation and the body shapes
+      are types borrowed from the current schemas defined in the <code>common-schema</code>
+      <a href="https://github.com/decentraland/common-schemas">repository</a>.
+    </p>
+    <p>
+      The following is an example on how the <code>wearable.json</code> file for a standard wearable
+      looks like:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Special hat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;rarity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;common&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A description of the wearable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;hides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;hair&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;special&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;new&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;hat&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;representations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aMaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;aMaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;aTextureFile.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseFemale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aFemaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;aFemaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;anotherTextureFile.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      And this is an example on how a <code>wearable.json</code> file looks like for a third party
+      or linked wearable:
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:mumbai:collections-thirdparty:third-party-id:collection-id:0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Special hat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A description of the wearable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;hides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;hair&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;special&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;new&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;hat&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;representations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseMale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aMaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;aMaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;aTextureFile.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;bodyShapes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;urn:decentraland:off-chain:base-avatars:BaseFemale&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;mainFile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aFemaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;contents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;aFemaleModelFile.glb&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;anotherTextureFile.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;thumbnail.png&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideHides&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;overrideReplaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h3>
+      <a id="the-model-files" class="anchor" aria-hidden="true" href="#the-model-files"></a>The
+      model files
+    </h3>
+    <p>
+      These files are what are used by the platform to render the wearable in word and in any of our
+      services (builder, marketplace, etc).
+    </p>
+    <p>
+      Each representation, as defined in the <code>Builder configuration file</code> section,
+      defines which are the files that will be used for each of the body shapes. The included files
+      must match with the ones that are described in the <code>contents</code> property of the
+      <code>WearableRepresentation</code> object. These files are GLBs, GLFTs, png, jpg or other
+      supported file that can be loaded by the platform and, alongside them, a custom
+      <code>thumbnail</code> image can be provided. This thumbnail image is <b>optional</b> and will
+      be used to represent the wearable in the different services the platform has. Thumbnails must
+      be PNGs with a 512 by 512px size and must have a transparent background.
+    </p>
+    <h2><a id="summary" class="anchor" aria-hidden="true" href="#summary"></a>Summary</h2>
+    <p>
+      Importing wearables in the Builder platform can be done by uploading a ZIP file with the
+      following files:
+    </p>
+    <ul>
+      <li>
+        An optional <code>builder.json</code> file if there's the need to identify an item in the
+        platform to be updated or to create a new one (not required as it is usually auto
+        generated).
+      </li>
+      <li>A <code>wearable.json</code> file with the information about the wearable.</li>
+      <li>The GLB, GLTFs or other files that define the wearable's models.</li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

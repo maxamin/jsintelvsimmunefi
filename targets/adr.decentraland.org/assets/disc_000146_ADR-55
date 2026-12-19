@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Third Party Curation With Merkle Tree</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-55" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-55" />
+    <meta property="og:title" content="Third Party Curation With Merkle Tree" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-55: Third Party Curation With Merkle Tree</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-01-26T00:00:00.000Z">2022-01-26</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-55"
+              >https://adr.decentraland.org/adr/ADR-55</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/jmoguilevsky">jmoguilevsky</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/lpetaccio">lpetaccio</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nsantangelo">nsantangelo</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-55-third-party-curation-with-merkle-tree.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-55-third-party-curation-with-merkle-tree.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-55-third-party-curation-with-merkle-tree.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="statement-of-the-problem"
+        class="anchor"
+        aria-hidden="true"
+        href="#statement-of-the-problem"
+      ></a
+      >Statement of the problem
+    </h2>
+    <p>
+      Third parties may want to add one item representation per NFT. Each item may need to be
+      accepted by the Decentraland catalysts. For third parties with a small number of items, the
+      current flow of the Decentraland collection where each item is submitted and curated by using
+      the blockchain works but for projects with &gt; 500 NFTs (item representations), it does not
+      scale. Having in mind the gas limit of each transaction, we can submit batches of 40-50 items.
+      The third-party manager and the curator will need to submit around 250 transactions each for a
+      collection of 10k items. We need to find a way to optimize the managers' and curators' time
+      while keeping the process trustless and with a good UX.
+    </p>
+    <h2>
+      <a id="proposed-solution" class="anchor" aria-hidden="true" href="#proposed-solution"></a
+      >Proposed solution
+    </h2>
+    <h3>
+      <a id="item-creation" class="anchor" aria-hidden="true" href="#item-creation"></a>Item
+      creation
+    </h3>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant Creator
+  participant TP_Contract
+  participant Builder_UI
+  participant Builder_Server
+
+  Creator-&gt;&gt;Builder_UI: Get all the items
+  Builder_UI -&gt;&gt; Builder_Server: Fetch items
+  Builder_UI -&gt;&gt; Builder_UI: Generate merkle tree
+  Creator-&gt;&gt;Builder_Server: Send a signed message to review x items
+</code></pre>
+    <p>
+      Items for third parties are going to be created as usual but they are not going to be uploaded
+      to the blockchain (ThirdPartyRegistry smart contract). Third-Party managers will need to sign
+      a message every time they send items for review. This is the only blockchain-related action
+      needed for the item creation phase.
+    </p>
+    <p>
+      The main difference between the Decentraland collections is that the items and their metadata
+      are not going to be submitted to the blockchain. We will rely on the third-party API and the
+      Decentraland catalysts.
+    </p>
+    <p>
+      Not submitting the items to the blockchain reduces the number of transactions for the
+      third-party manager to just a signature every time an item needs to be reviewed. For
+      Decentraland collection we require one transaction but if we need third parties to submit all
+      of their items' ids to the blockchain, it will require a lot of transactions limited by the
+      gas cap of each block in the Polygon chain. E.g: 2k transactions for a collection with 100k
+      items.
+    </p>
+    <h3>
+      <a id="item-curation" class="anchor" aria-hidden="true" href="#item-curation"></a>Item
+      curation
+    </h3>
+    <p>
+      The current implementation of curating a Decentraland collection requires the curator to
+      submit the content hash of each item to the blockchain so the
+      <a href="/adr/ADR-41">catalysts accept</a> them. Like with the item creation, the transaction
+      for submitting the content hash to the blockchain is limited by the gas cap of each block in
+      the Polygon chain, and around 2k transactions may be needed for collection with 100k items.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant Curator
+  participant TP_Contract
+  participant Builder_UI
+  participant Builder_Server
+  participant Catalyst
+
+  Curator-&gt;&gt;Builder_UI: Get all the items to curate
+  Builder_UI -&gt;&gt; Builder_Server: Fetch items
+  Builder_UI -&gt;&gt; Builder_UI: Check items to be curated
+  Builder_UI -&gt;&gt; Builder_UI: Generate merkle tree
+  Curator-&gt;&gt;TP_Contract: Send a transaction to submit\n the merkle tree root
+  Note over Curator: Loop x times
+  Curator-&gt;&gt;Catalyst: Deploy an item
+</code></pre>
+    <p>
+      In order to do not depend on the number of items and/or the block gas limit, the curation for
+      third-party collections will use a
+      <a href="https://www.forex.academy/understanding-merkle-tree-its-importance-in-blockchain/"
+        >merkle tree</a
+      >
+      where only the Merkle root will be submitted to the blockchain. A merkle root is just a 32
+      bytes lengh char. E.g:
+      <code>0x38d34cf9e1e3fc7aff7a0a84a61a6c1b1e6b7e26bff7213a5bd3adc55a634397</code>
+    </p>
+    <figure>
+      <img src="/resources/ADR-55/Merkle-Tree.jpeg" />
+    </figure>
+    <h4>
+      <a
+        id="markle-tree-generation"
+        class="anchor"
+        aria-hidden="true"
+        href="#markle-tree-generation"
+      ></a
+      >Markle tree generation
+    </h4>
+    <p>
+      The Merkle tree will be generated by using all the items' urn and content hash. Once the
+      Merkle tree is created, the curator will submit the root of the tree to the blockchain.
+      Generating the proof is an off-chain process, submitting the root of the tree needs just 1
+      transaction. Following the image above, what is going to be added to the blockchain is
+      HABCDEFGH.
+    </p>
+    <h4>
+      <a
+        id="merkle-tree-validation"
+        class="anchor"
+        aria-hidden="true"
+        href="#merkle-tree-validation"
+      ></a
+      >Merkle Tree validation
+    </h4>
+    <p>
+      Every item deployment to the catalyst will contain, along with the normal data, an index, and
+      proof. The proof is the path that the validation method needs in order to check whether the
+      item’s urn and content hash is part of the tree or not. E.g: If we see TA as the content hash
+      + urn of the item to be deployed, the index will be <code>0</code> and the proof: [HB, HCD,
+      HEFGH]. The catalyst will process the data submitted and will get <code>HABCDEFGH</code> as
+      the root. If that root is the same as the one in the blockchain then it can ensure that the
+      deployment is valid.
+    </p>
+    <p>
+      Every time an item changes, the curator must submit the new root to the blockchain. This won’t
+      break the entity's synchronization because we will always check the root in the blockchain at
+      a specific block number. Checking the data in a specific block is what we are currently doing
+      and TheGraph supports it out of the box.
+    </p>
+    <p>
+      The entity metadata that will be stored in the Content Server will have a shape similar to:
+    </p>
+    <pre><code class="language-json5">{
+  // …, current metadata
+  &quot;index&quot;: 15, // number
+  &quot;proof&quot;: [ // Dynamic bytes array. log2 N \* 32bytes size with a complexity of O(log2 N). Where N is the number of items.
+    &quot;0xc8ae2407cffddd38e3bcb6c6f021c9e7ac21fcc60be44e76e4afcb34f637d562&quot;,
+    &quot;0x16123d205a70cdeff7643de64cdc69a0517335d9c843479e083fd444ea823172&quot;,
+    &quot;0x1fbe73f1e71f11fb4e88de5404f3177673bdfc89e93d9a496849b4ed32c9b04f&quot;,
+    &quot;0xed60c527e6774dbf6750f7e28dbf93c25a22660085f709c3a0a772606768fd91&quot;,
+    &quot;0x7aff1c982d6a98544c126a0676ac98102533072b6c4506f31b413757e38f4c30&quot;,
+    &quot;0x5f5170cdf5fdd7bb25c225d08b48361e41f05477880812f7f5954e75daa6c667&quot;,
+    &quot;0x08ae25d236fa4105b2c5136938bc42f55d339f8e4d9feb776799681b8a8a48e7&quot;,
+    &quot;0xadfcc425df780be50983856c7de4d405a3ec054b74020628a9d13fdbaff35df7&quot;,
+    &quot;0xda4ee1c4148a25eefbef12a92cc6a754c6312c1ff15c059f46e049ca4e5ca43b&quot;,
+    &quot;0x98c363c32c7b1d7914332efaa19ad2bee7e110d79d7690650dbe7ce8ba1002a2&quot;,
+    &quot;0x0bd810301fbafeb4848f7b60a378c9017a452286836d19a108812682edf8a12a&quot;,
+    &quot;0x1533c6b3879f90b92fc97ec9a1db86f201623481b1e0dc0eefa387584c5d93da&quot;,
+    &quot;0x31c2c3dbf88646a964edd88edb864b536182619a02905eaac2a00b0c5a6ae207&quot;,
+    &quot;0xc2088dbbecba4f7dd06c689b7c1a1e6a822d20d4665b2f9353715fc3a5f0d588&quot;,
+    &quot;0x9e191109e34d166ac72033dce274a82c488721a274087ae97b62c9a51944e86f&quot;,
+    &quot;0x5ff2905107fe4cce21c93504414d9548f311cd27efe5696c0e03acc059d2e445&quot;,
+    &quot;0x6c764a5d8ded16bf0b04028b5754afbd216b111fa0c9b10f2126ac2e9002e2fa&quot;
+  ]
+}
+</code></pre>
+    <p>
+      Items rejection will be handled at the third-party level for the time being. It means that the
+      entire third party will be set as rejected if any item needs a critical fix. Some ideas are
+      being evaluated to make it more granular but they are not covered by this ADR.
+    </p>
+    <h3>
+      <a id="item-upload" class="anchor" aria-hidden="true" href="#item-upload"></a>Item upload
+    </h3>
+    <p>The item upload will work the same as for the Decentraland collection.</p>
+    <h2><a id="tools" class="anchor" aria-hidden="true" href="#tools"></a>Tools</h2>
+    <p>
+      In order to make the development for this easier, a new
+      <a href="https://github.com/decentraland/content-hash-tree">lib</a> has been created. The lib
+      provides a method to generate a Merkle tree with items' urn and content hashes (Builder), and
+      a method to validate a proof (Catalyst).
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+2026-10-17T12:24:35Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T12:24:35Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T12:24:35Z [INFO] Crawl scope anchored to authorized scope: deactivated-shells.netlify.app
+2026-10-17T12:24:36Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-17T12:24:41Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/assets/services.txt
+2026-10-17T12:24:41Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T12:24:45Z [INFO] Seed https://deactivated-shells.netlify.app resolved to https://deactivated-shells.netlify.app/
+2026-10-17T12:24:45Z [INFO] Crawl scope (registered domains): deactivated-shells.netlify.app
+2026-10-17T12:24:45Z [INFO] Crawling with katana (depth 5)
+2026-10-17T12:24:45Z [INFO] Verbose crawl of: https://deactivated-shells.netlify.app/
+2026-10-17T12:25:03Z [INFO] Crawler saw 6 total URLs before asset filtering
+  crawled: https://deactivated-shells.netlify.app/
+  crawled: https://deactivated-shells.netlify.app/.chunk.js
+  crawled: https://deactivated-shells.netlify.app/manifest.json
+  crawled: https://deactivated-shells.netlify.app/static/css/main.a26eaadc.chunk.css
+  crawled: https://deactivated-shells.netlify.app/static/js/main.d13ba99f.chunk.js
+  crawled: https://deactivated-shells.netlify.app/static/js/10.0df1e84b.chunk.js
+2026-10-17T12:25:04Z [INFO] Crawler discovered 5 candidate assets
+2026-10-17T12:25:05Z [INFO] Classified 8 assets
+2026-10-17T12:25:26Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T12:26:08Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports
+2026-10-17T12:27:43Z [INFO] Discovery round 1: fetched 3 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-17T12:28:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports
+2026-10-17T12:28:46Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-17T12:28:46Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T12:28:47Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-17T12:29:05Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: deactivated-shells.netlify.app)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app [scope=['deactivated-shells.netlify.app']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 1 host(s)
+INFO Read 433 finding(s); 88 in-scope path(s); 20000 candidate(s); 20000 request(s); 9 interesting; 69 error(s).
+INFO   api        11032 candidate(s)
+INFO   file       1484 candidate(s)
+INFO   generic    4500 candidate(s)
+INFO   js         2984 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports/fuzz.json
+2026-10-17T13:09:09Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports/fuzz.json
+2026-10-17T13:09:10Z [INFO] Active form stage (fill + trigger JS/XHR; scope: deactivated-shells.netlify.app)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "deactivated-shells.netlify.app", "top_score": 83}
+2026-10-17T13:09:17Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/deactivated-shells.netlify.app/reports (see triage.html)

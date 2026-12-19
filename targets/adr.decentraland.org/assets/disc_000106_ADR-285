@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Friend Request Protocol V2</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-285" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-285" />
+    <meta property="og:title" content="Friend Request Protocol V2" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-285: Friend Request Protocol V2</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-07-25T00:00:00.000Z">2025-07-25</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-285"
+              >https://adr.decentraland.org/adr/ADR-285</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/kevinszuchet">kevinszuchet</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-285-updated-friend-request.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-285-updated-friend-request.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-285-updated-friend-request.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      This specification defines the updated friend request protocol for Decentraland, replacing the
+      previous implementation described in
+      <a href="https://adr.decentraland.org/adr/ADR-137-new-friend-request.md">ADR-137</a>. The new
+      protocol leverages the existing Social Service infrastructure and follows the established
+      patterns for real-time communication, providing a more robust and maintainable solution for
+      managing friendship relationships between users.
+    </p>
+    <p>
+      The complete protocol definition can be found in the
+      <a
+        href="https://github.com/decentraland/protocol/blob/experimental/proto/decentraland/social_service/v2/social_service_v2.proto"
+        >Decentraland Protocol repository</a
+      >.
+    </p>
+    <h2><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h2>
+    <p>
+      The original friend request implementation described in ADR-137 was designed to work with
+      Matrix as the underlying communication system. However, as outlined in
+      <a href="https://adr.decentraland.org/adr/ADR-208-private-chat.md">ADR-208</a>, Decentraland
+      has moved away from Matrix due to its complexity and cost. The current Social Service
+      implementation provides a more efficient and scalable solution for managing social
+      interactions.
+    </p>
+    <p>
+      This updated protocol leverages the existing Social Service infrastructure, which already
+      handles friendship management through the <code>UpsertFriendship</code> RPC call and real-time
+      updates via WebSocket subscriptions. The implementation follows the same patterns established
+      for private voice chats in
+      <a href="https://adr.decentraland.org/adr/ADR-284-private-voice-chat.md">ADR-284</a>.
+    </p>
+    <h2>
+      <a id="specification" class="anchor" aria-hidden="true" href="#specification"></a
+      >Specification
+    </h2>
+    <p>
+      This section specifies the interaction between the Explorer and the Social Service for
+      managing friend requests, following the established patterns for real-time communication.
+    </p>
+    <h3>
+      <a
+        id="sending-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#sending-a-friend-request"
+      ></a
+      >Sending a Friend Request
+    </h3>
+    <p>
+      Sending a friend request is done by performing the <code>UpsertFriendship</code> RPC call with
+      the <code>request</code> action to the Social Service. The request includes the target user's
+      address and an optional message.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as Requester
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: UpsertFriendship(request: { user: &quot;0x...&quot;, message: &quot;Hello!&quot; })
+  alt User is blocked or invalid
+    SS--&gt;&gt;U1: InvalidFriendshipAction error
+  else Request is successful
+    SS--&gt;&gt;U1: Accepted response with friendship details
+  end
+</code></pre>
+    <p>The RPC call is specified in the protocol as:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">UpsertFriendshipPayload</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">RequestPayload</span> {
+    User user = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> message = <span class="hljs-number">3</span>;
+  }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">AcceptPayload</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">RejectPayload</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">DeletePayload</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">CancelPayload</span> { User user = <span class="hljs-number">1</span>; }
+
+  <span class="hljs-keyword">oneof</span> action {
+    RequestPayload request = <span class="hljs-number">1</span>;
+    AcceptPayload accept = <span class="hljs-number">2</span>;
+    RejectPayload reject = <span class="hljs-number">4</span>;
+    DeletePayload delete = <span class="hljs-number">5</span>;
+    CancelPayload cancel = <span class="hljs-number">6</span>;
+  }
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">UpsertFriendshipResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Accepted</span> {
+    <span class="hljs-type">string</span> id = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int64</span> created_at = <span class="hljs-number">2</span>;
+    FriendProfile friend = <span class="hljs-number">3</span>;
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> message = <span class="hljs-number">4</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Accepted accepted = <span class="hljs-number">1</span>;
+    InvalidFriendshipAction invalid_friendship_action = <span class="hljs-number">2</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">3</span>;
+    InvalidRequest invalid_request = <span class="hljs-number">4</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> UpsertFriendship(UpsertFriendshipPayload) <span class="hljs-keyword">returns</span>
+(UpsertFriendshipResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="accepting-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#accepting-a-friend-request"
+      ></a
+      >Accepting a Friend Request
+    </h3>
+    <p>
+      Accepting a friend request is done by performing the <code>UpsertFriendship</code> RPC call
+      with the <code>accept</code> action to the Social Service with the requester's address.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U2 as Recipient
+  participant SS as Social Service
+
+  U2-&gt;&gt;SS: UpsertFriendship(accept: { user: &quot;0x...&quot; })
+  alt Request doesn&#x27;t exist or user is blocked
+    SS--&gt;&gt;U2: InvalidFriendshipAction error
+  else Request is accepted successfully
+    SS--&gt;&gt;U2: Accepted response with friendship details
+  end
+</code></pre>
+    <h3>
+      <a
+        id="rejecting-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#rejecting-a-friend-request"
+      ></a
+      >Rejecting a Friend Request
+    </h3>
+    <p>
+      Rejecting a friend request is done by performing the <code>UpsertFriendship</code> RPC call
+      with the <code>reject</code> action to the Social Service with the requester's address.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U2 as Recipient
+  participant SS as Social Service
+
+  U2-&gt;&gt;SS: UpsertFriendship(reject: { user: &quot;0x...&quot; })
+  alt Request doesn&#x27;t exist or user is blocked
+    SS--&gt;&gt;U2: InvalidFriendshipAction error
+  else Request is rejected successfully
+    SS--&gt;&gt;U2: Accepted response with friendship details
+  end
+</code></pre>
+    <h3>
+      <a
+        id="canceling-a-friend-request"
+        class="anchor"
+        aria-hidden="true"
+        href="#canceling-a-friend-request"
+      ></a
+      >Canceling a Friend Request
+    </h3>
+    <p>
+      Canceling a sent friend request is done by performing the <code>UpsertFriendship</code> RPC
+      call with the <code>cancel</code> action to the Social Service with the recipient's address.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as Requester
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: UpsertFriendship(cancel: { user: &quot;0x...&quot; })
+  alt Request doesn&#x27;t exist or user is blocked
+    SS--&gt;&gt;U1: InvalidFriendshipAction error
+  else Request is canceled successfully
+    SS--&gt;&gt;U1: Accepted response with friendship details
+  end
+</code></pre>
+    <h3>
+      <a
+        id="deleting-a-friendship"
+        class="anchor"
+        aria-hidden="true"
+        href="#deleting-a-friendship"
+      ></a
+      >Deleting a Friendship
+    </h3>
+    <p>
+      Deleting an existing friendship is done by performing the <code>UpsertFriendship</code> RPC
+      call with the <code>delete</code> action to the Social Service with the friend's address.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as User
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: UpsertFriendship(delete: { user: &quot;0x...&quot; })
+  alt Friendship doesn&#x27;t exist or user is blocked
+    SS--&gt;&gt;U1: InvalidFriendshipAction error
+  else Friendship is deleted successfully
+    SS--&gt;&gt;U1: Accepted response with friendship details
+  end
+</code></pre>
+    <h3>
+      <a
+        id="getting-friend-requests"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-friend-requests"
+      ></a
+      >Getting Friend Requests
+    </h3>
+    <p>
+      Retrieving pending friend requests is done through separate RPC calls for sent and received
+      requests.
+    </p>
+    <h4>
+      <a
+        id="getting-pending-friend-requests"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-pending-friend-requests"
+      ></a
+      >Getting Pending Friend Requests
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: GetPendingFriendshipRequests(pagination: { limit: 50, offset: 0 })
+  SS--&gt;&gt;U: PaginatedFriendshipRequestsResponse with received requests
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetFriendshipRequestsPayload</span> {
+  <span class="hljs-keyword">optional</span> Pagination pagination = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">FriendshipRequestResponse</span> {
+  FriendProfile friend = <span class="hljs-number">1</span>;
+  <span class="hljs-type">int64</span> created_at = <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> message = <span class="hljs-number">3</span>;
+  <span class="hljs-type">string</span> id = <span class="hljs-number">4</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">FriendshipRequests</span> {
+  <span class="hljs-keyword">repeated</span> FriendshipRequestResponse requests = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">PaginatedFriendshipRequestsResponse</span> {
+  <span class="hljs-keyword">oneof</span> response {
+    FriendshipRequests requests = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+  }
+  <span class="hljs-keyword">optional</span> PaginatedResponse pagination_data = <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetPendingFriendshipRequests(GetFriendshipRequestsPayload) <span class="hljs-keyword">returns</span>
+(PaginatedFriendshipRequestsResponse) </span>{}
+</code></pre>
+    <h4>
+      <a
+        id="getting-sent-friend-requests"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-sent-friend-requests"
+      ></a
+      >Getting Sent Friend Requests
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: GetSentFriendshipRequests(pagination: { limit: 50, offset: 0 })
+  SS--&gt;&gt;U: PaginatedFriendshipRequestsResponse with sent requests
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-function"><span class="hljs-keyword">rpc</span> GetSentFriendshipRequests(GetFriendshipRequestsPayload) <span class="hljs-keyword">returns</span>
+(PaginatedFriendshipRequestsResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="getting-friends-list"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-friends-list"
+      ></a
+      >Getting Friends List
+    </h3>
+    <p>
+      Retrieving the user's current friends list is done through the <code>GetFriends</code> RPC
+      call.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: GetFriends(pagination: { limit: 50, offset: 0 })
+  SS--&gt;&gt;U: PaginatedFriendsProfilesResponse with friends list
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetFriendsPayload</span> {
+  <span class="hljs-keyword">optional</span> Pagination pagination = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">PaginatedFriendsProfilesResponse</span> {
+  <span class="hljs-keyword">repeated</span> FriendProfile friends = <span class="hljs-number">1</span>;
+  PaginatedResponse pagination_data = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriends(GetFriendsPayload) <span class="hljs-keyword">returns</span> (PaginatedFriendsProfilesResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="getting-mutual-friends"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-mutual-friends"
+      ></a
+      >Getting Mutual Friends
+    </h3>
+    <p>
+      Retrieving mutual friends between two users is done through the
+      <code>GetMutualFriends</code> RPC call.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as User
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: GetMutualFriends(user: &quot;0x...&quot;, pagination: { limit: 50, offset: 0 })
+  SS--&gt;&gt;U1: PaginatedFriendsProfilesResponse with mutual friends
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetMutualFriendsPayload</span> {
+  User user = <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">optional</span> Pagination pagination = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetMutualFriends(GetMutualFriendsPayload)
+<span class="hljs-keyword">returns</span> (PaginatedFriendsProfilesResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="getting-friendship-status"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-friendship-status"
+      ></a
+      >Getting Friendship Status
+    </h3>
+    <p>
+      Checking the friendship status between two users is done by performing the
+      <code>GetFriendshipStatus</code> RPC call.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as User
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: GetFriendshipStatus(user: &quot;0x...&quot;)
+  SS--&gt;&gt;U1: GetFriendshipStatusResponse with status
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetFriendshipStatusPayload</span> {
+  User user = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">FriendshipStatus</span> {
+  REQUEST_SENT = <span class="hljs-number">0</span>;
+  REQUEST_RECEIVED = <span class="hljs-number">1</span>;
+  CANCELED = <span class="hljs-number">2</span>;
+  ACCEPTED = <span class="hljs-number">3</span>;
+  REJECTED = <span class="hljs-number">4</span>;
+  DELETED = <span class="hljs-number">5</span>;
+  BLOCKED = <span class="hljs-number">6</span>;
+  NONE = <span class="hljs-number">7</span>;
+  BLOCKED_BY = <span class="hljs-number">8</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">GetFriendshipStatusResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    FriendshipStatus status = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> message = <span class="hljs-number">2</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok accepted = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    InvalidRequest invalid_request = <span class="hljs-number">3</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetFriendshipStatus(GetFriendshipStatusPayload) <span class="hljs-keyword">returns</span>
+(GetFriendshipStatusResponse) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="subscribing-to-friendship-updates"
+        class="anchor"
+        aria-hidden="true"
+        href="#subscribing-to-friendship-updates"
+      ></a
+      >Subscribing to Friendship Updates
+    </h3>
+    <p>
+      Subscribing to friendship updates is critical for real-time friend request management. This
+      subscription is done by performing the <code>SubscribeToFriendshipUpdates</code> RPC call to
+      the Social Service.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as User 1
+  participant U2 as User 2
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: Subscribe to friendship updates
+  U2-&gt;&gt;SS: Subscribe to friendship updates
+
+  alt Friend request sent by U1
+    U1-&gt;&gt;SS: UpsertFriendship(request: { user: U2, message: &quot;Hello!&quot; })
+    SS--&gt;&gt;U2: FriendshipUpdate(request: RequestResponse)
+  else Friend request accepted by U2
+    U2-&gt;&gt;SS: UpsertFriendship(accept: { user: U1 })
+    SS--&gt;&gt;U1: FriendshipUpdate(accept: AcceptResponse)
+  else Friend request rejected by U2
+    U2-&gt;&gt;SS: UpsertFriendship(reject: { user: U1 })
+    SS--&gt;&gt;U1: FriendshipUpdate(reject: RejectResponse)
+  else Friend request canceled by U1
+    U1-&gt;&gt;SS: UpsertFriendship(cancel: { user: U2 })
+    SS--&gt;&gt;U2: FriendshipUpdate(cancel: CancelResponse)
+  else Friendship deleted by U1
+    U1-&gt;&gt;SS: UpsertFriendship(delete: { user: U2 })
+    SS--&gt;&gt;U2: FriendshipUpdate(delete: DeleteResponse)
+  else User U2 blocked by U1
+    U1-&gt;&gt;SS: BlockUser(user: U2)
+    SS--&gt;&gt;U2: FriendshipUpdate(block: BlockResponse)
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">FriendshipUpdate</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">RequestResponse</span> {
+    FriendProfile friend = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int64</span> created_at = <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">optional</span> <span class="hljs-type">string</span> message = <span class="hljs-number">3</span>;
+    <span class="hljs-type">string</span> id = <span class="hljs-number">4</span>;
+  }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">AcceptResponse</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">RejectResponse</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">DeleteResponse</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">CancelResponse</span> { User user = <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">BlockResponse</span> { User user = <span class="hljs-number">1</span>; }
+
+  <span class="hljs-keyword">oneof</span> update {
+    RequestResponse request = <span class="hljs-number">1</span>;
+    AcceptResponse accept = <span class="hljs-number">2</span>;
+    RejectResponse reject = <span class="hljs-number">3</span>;
+    DeleteResponse delete = <span class="hljs-number">4</span>;
+    CancelResponse cancel = <span class="hljs-number">5</span>;
+    BlockResponse block = <span class="hljs-number">6</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> SubscribeToFriendshipUpdates(google.protobuf.Empty) <span class="hljs-keyword">returns</span>
+(stream FriendshipUpdate) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="subscribing-to-friend-connectivity-updates"
+        class="anchor"
+        aria-hidden="true"
+        href="#subscribing-to-friend-connectivity-updates"
+      ></a
+      >Subscribing to Friend Connectivity Updates
+    </h3>
+    <p>
+      Subscribing to friend connectivity updates provides real-time information about friends'
+      online status.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: Subscribe to friend connectivity updates
+  alt Friend goes online/offline/away
+    SS--&gt;&gt;U: FriendConnectivityUpdate(friend: {...}, status: ONLINE/OFFLINE/AWAY)
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">enum </span><span class="hljs-title class_">ConnectivityStatus</span> {
+  ONLINE = <span class="hljs-number">0</span>;
+  OFFLINE = <span class="hljs-number">1</span>;
+  AWAY = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">FriendConnectivityUpdate</span> {
+  FriendProfile friend = <span class="hljs-number">1</span>;
+  ConnectivityStatus status = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> SubscribeToFriendConnectivityUpdates(google.protobuf.Empty) <span class="hljs-keyword">returns</span>
+(stream FriendConnectivityUpdate) </span>{}
+</code></pre>
+    <h3>
+      <a
+        id="blocking-and-unblocking-users"
+        class="anchor"
+        aria-hidden="true"
+        href="#blocking-and-unblocking-users"
+      ></a
+      >Blocking and Unblocking Users
+    </h3>
+    <p>
+      The protocol also supports blocking and unblocking users, which affects friend request
+      functionality.
+    </p>
+    <h4>
+      <a id="blocking-a-user" class="anchor" aria-hidden="true" href="#blocking-a-user"></a>Blocking
+      a User
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as Blocker
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: BlockUser(user: &quot;0x...&quot;)
+  alt User doesn&#x27;t exist
+    SS--&gt;&gt;U1: ProfileNotFound error
+  else User is blocked successfully
+    SS--&gt;&gt;U1: BlockUserResponse with blocked user profile
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">BlockUserPayload</span> {
+  User user = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">BlockUserResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    BlockedUserProfile profile = <span class="hljs-number">1</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    InvalidRequest invalid_request = <span class="hljs-number">3</span>;
+    ProfileNotFound profile_not_found = <span class="hljs-number">4</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> BlockUser(BlockUserPayload) <span class="hljs-keyword">returns</span> (BlockUserResponse) </span>{}
+</code></pre>
+    <h4>
+      <a id="unblocking-a-user" class="anchor" aria-hidden="true" href="#unblocking-a-user"></a
+      >Unblocking a User
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U1 as Unblocker
+  participant SS as Social Service
+
+  U1-&gt;&gt;SS: UnblockUser(user: &quot;0x...&quot;)
+  alt User doesn&#x27;t exist
+    SS--&gt;&gt;U1: ProfileNotFound error
+  else User is unblocked successfully
+    SS--&gt;&gt;U1: UnblockUserResponse with unblocked user profile
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">UnblockUserPayload</span> {
+  User user = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">UnblockUserResponse</span> {
+  <span class="hljs-keyword">message </span><span class="hljs-title class_">Ok</span> {
+    BlockedUserProfile profile = <span class="hljs-number">1</span>;
+  }
+
+  <span class="hljs-keyword">oneof</span> response {
+    Ok ok = <span class="hljs-number">1</span>;
+    InternalServerError internal_server_error = <span class="hljs-number">2</span>;
+    InvalidRequest invalid_request = <span class="hljs-number">3</span>;
+    ProfileNotFound profile_not_found = <span class="hljs-number">4</span>;
+  }
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> UnblockUser(UnblockUserPayload) <span class="hljs-keyword">returns</span> (UnblockUserResponse) </span>{}
+</code></pre>
+    <h4>
+      <a
+        id="getting-blocked-users"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-blocked-users"
+      ></a
+      >Getting Blocked Users
+    </h4>
+    <p>
+      Retrieving the list of blocked users is done through the <code>GetBlockedUsers</code> RPC
+      call.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: GetBlockedUsers(pagination: { limit: 50, offset: 0 })
+  SS--&gt;&gt;U: GetBlockedUsersResponse with blocked users list
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetBlockedUsersPayload</span> {
+  <span class="hljs-keyword">optional</span> Pagination pagination = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">GetBlockedUsersResponse</span> {
+  <span class="hljs-keyword">repeated</span> BlockedUserProfile profiles = <span class="hljs-number">1</span>;
+  PaginatedResponse pagination_data = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetBlockedUsers(GetBlockedUsersPayload)
+<span class="hljs-keyword">returns</span> (GetBlockedUsersResponse) </span>{}
+</code></pre>
+    <h4>
+      <a
+        id="getting-blocking-status"
+        class="anchor"
+        aria-hidden="true"
+        href="#getting-blocking-status"
+      ></a
+      >Getting Blocking Status
+    </h4>
+    <p>
+      Checking the blocking status between users is done through the
+      <code>GetBlockingStatus</code> RPC call.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: GetBlockingStatus()
+  SS--&gt;&gt;U: GetBlockingStatusResponse with blocking information
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">GetBlockingStatusResponse</span> {
+  <span class="hljs-keyword">repeated</span> <span class="hljs-type">string</span> blocked_users = <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">repeated</span> <span class="hljs-type">string</span> blocked_by_users = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> GetBlockingStatus(google.protobuf.Empty)
+<span class="hljs-keyword">returns</span> (GetBlockingStatusResponse) </span>{}
+</code></pre>
+    <h4>
+      <a
+        id="subscribing-to-block-updates"
+        class="anchor"
+        aria-hidden="true"
+        href="#subscribing-to-block-updates"
+      ></a
+      >Subscribing to Block Updates
+    </h4>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant U as User
+  participant SS as Social Service
+
+  U-&gt;&gt;SS: Subscribe to block updates
+  alt User is blocked/unblocked
+    SS--&gt;&gt;U: BlockUpdate(address: &quot;0x...&quot;, is_blocked: true/false)
+  end
+</code></pre>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">BlockUpdate</span> {
+  <span class="hljs-type">string</span> address = <span class="hljs-number">1</span>;
+  <span class="hljs-type">bool</span> is_blocked = <span class="hljs-number">2</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">rpc</span> SubscribeToBlockUpdates(google.protobuf.Empty) <span class="hljs-keyword">returns</span>
+(stream BlockUpdate) </span>{}
+</code></pre>
+    <h2>
+      <a
+        id="client-responsibilities"
+        class="anchor"
+        aria-hidden="true"
+        href="#client-responsibilities"
+      ></a
+      >Client Responsibilities
+    </h2>
+    <p>
+      The client implementation carries the crucial task of maintaining friend request functionality
+      and respecting user-defined social settings.
+    </p>
+    <h3>
+      <a
+        id="real-time-updates-management"
+        class="anchor"
+        aria-hidden="true"
+        href="#real-time-updates-management"
+      ></a
+      >Real-time Updates Management
+    </h3>
+    <p>
+      The client must maintain a subscription to friendship updates to receive real-time
+      notifications about friend request changes. This subscription should be established upon
+      connecting to the Social Service and maintained throughout the session.
+    </p>
+    <h3>
+      <a id="error-handling" class="anchor" aria-hidden="true" href="#error-handling"></a>Error
+      Handling
+    </h3>
+    <p>
+      The client must handle various error scenarios gracefully. All error types are defined in the
+      <a
+        href="https://github.com/decentraland/protocol/blob/experimental/proto/decentraland/social_service/errors.proto"
+        ><code>decentraland/social_service/errors.proto</code></a
+      >
+      file and include:
+    </p>
+    <ul>
+      <li>
+        <b>InvalidFriendshipAction</b>: Display appropriate error messages when friendship actions
+        are not allowed (e.g., blocked users, invalid requests)
+      </li>
+      <li><b>InternalServerError</b>: Implement retry logic for server errors</li>
+      <li><b>InvalidRequest</b>: Validate input data before sending requests</li>
+      <li><b>ProfileNotFound</b>: Handle cases where target users don't exist</li>
+      <li>
+        <b>ConflictingError</b>: Handle conflicts when multiple operations are attempted
+        simultaneously
+      </li>
+      <li><b>ForbiddenError</b>: Handle permission-related errors</li>
+      <li><b>NotFoundError</b>: Handle cases where requested resources don't exist</li>
+    </ul>
+    <h3>
+      <a id="state-management" class="anchor" aria-hidden="true" href="#state-management"></a>State
+      Management
+    </h3>
+    <p>The client must maintain local state for:</p>
+    <ul>
+      <li>Pending friend requests (both sent and received)</li>
+      <li>Current friends list</li>
+      <li>Mutual friends with other users</li>
+      <li>Blocked users list</li>
+      <li>Friendship status with other users</li>
+      <li>Friend connectivity status (online/offline/away)</li>
+    </ul>
+    <h3>
+      <a
+        id="blocking-integration"
+        class="anchor"
+        aria-hidden="true"
+        href="#blocking-integration"
+      ></a
+      >Blocking Integration
+    </h3>
+    <p>
+      The client must respect blocking functionality when displaying friend requests and managing
+      friendships. This includes:
+    </p>
+    <ul>
+      <li>Filtering blocked users from friend request lists</li>
+      <li>Preventing actions with blocked users</li>
+      <li>Respecting blocking status when managing friendships</li>
+    </ul>
+    <h2>
+      <a
+        id="migration-from-adr-137"
+        class="anchor"
+        aria-hidden="true"
+        href="#migration-from-adr-137"
+      ></a
+      >Migration from ADR-137
+    </h2>
+    <p>
+      This updated protocol replaces the previous implementation described in ADR-137. Key changes
+      include:
+    </p>
+    <ol>
+      <li>
+        <b>Unified RPC Interface</b>: All friendship actions now use the
+        <code>UpsertFriendship</code> RPC call with different action types
+      </li>
+      <li>
+        <b>Real-time Updates</b>: WebSocket-based subscription system replaces the previous
+        notification mechanism
+      </li>
+      <li><b>Enhanced Error Handling</b>: More specific error types and better error handling</li>
+      <li>
+        <b>Blocking Support</b>: Integrated blocking functionality that affects friend request
+        behavior
+      </li>
+      <li><b>Connectivity Features</b>: Real-time friend online status tracking</li>
+    </ol>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

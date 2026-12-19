@@ -1,0 +1,90 @@
+[
+  {
+    "host": "app.renzoprotocol.com",
+    "risk_score": 1869,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 1829,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 6,
+      "high": 2,
+      "medium": 108,
+      "low": 23
+    },
+    "finding_count": 139,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 162 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func... 488 (len 20)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...ne 1 (len 18)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...ureL (len 34)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "high",
+        "value": "aws-...4yMD (len 34)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 1 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...ne 3 (len 35)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 146,
+    "sensitive_endpoints": [
+      "/api/auth/login",
+      "/v1/account/{}/balance",
+      "/v1/account/{}/history",
+      "/v1/convert/tokens",
+      "/v1/governor/token_list",
+      "/v1/profile/account",
+      "/v1/profile/account/{}",
+      "/v1/profile/reverse/{}",
+      "/v1/profile/suggestions/{}",
+      "/v1/sessions/{}",
+      "/v1/sessions/{}/revoke",
+      "/v1/tokens/",
+      "/v1/tokens/{}/",
+      "https://explorer-api.zklink.io/tokens/tvl?isall=true"
+    ]
+  }
+]

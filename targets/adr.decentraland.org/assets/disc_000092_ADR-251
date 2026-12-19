@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Offchain Marketplace</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-251" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-251" />
+    <meta property="og:title" content="Offchain Marketplace" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-251: Offchain Marketplace</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2024-09-12T00:00:00.000Z">2024-09-12</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-251"
+              >https://adr.decentraland.org/adr/ADR-251</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/fzavalia">fzavalia</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-251-offchain-marketplace.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-251-offchain-marketplace.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-251-offchain-marketplace.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document delves into the advantages of implementing an Offchain Marketplace contract for
+      the Decentraland Marketplace. By leveraging off-chain trade signing and on-chain execution,
+      the proposed system introduces a more efficient, scalable, and cost-effective way to conduct
+      digital asset transactions.
+    </p>
+    <h1><a id="context" class="anchor" aria-hidden="true" href="#context"></a>Context</h1>
+    <p>
+      The Decentraland Marketplace currently operates through a series of smart contracts that
+      facilitate various marketplace functionalities, such as creating and executing orders and bids
+      for NFTs, as well as conducting primary sales of wearables.
+    </p>
+    <ol>
+      <li>
+        <p>
+          <b
+            ><a href="https://etherscan.io/address/0x8e5660b4ab70168b5a6feea0e0315cb49c8cd539"
+              >Marketplace Contract</a
+            ></b
+          >:
+        </p>
+        <p>
+          This contract enables users to list NFTs for sale and execute sales. Users can create
+          orders for their assets, allowing others to buy them. A similar version of this contract
+          is deployed on
+          <a href="https://polygonscan.com/address/0x02080031b45A3c67d338Dd4A2CC309D28756A160"
+            >Polygon</a
+          >
+          for assets in that chain.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b
+            ><a href="https://etherscan.io/address/0xe479dfd9664c693b2e2992300930b00bfde08233"
+              >Bid Contract</a
+            ></b
+          >:
+        </p>
+        <p>
+          The Bid contract allows users to place and accept bids on NFTs. This is useful for users
+          who want to make offers for assets that aren’t currently listed for sale. The contract
+          also exists on
+          <a href="https://polygonscan.com/address/0xb96697FA4A3361Ba35B774a42c58dACcaAd1B8E1"
+            >Polygon</a
+          >.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b
+            ><a href="https://polygonscan.com/address/0x214ffC0f0103735728dc66b61A22e4F163e275ae"
+              >CollectionStore Contract</a
+            ></b
+          >:
+        </p>
+        <p>
+          This contract enables primary sales of Decentraland wearables, particularly useful for
+          creators who release new collections of digital assets. The contract only exists on
+          Polygon.
+        </p>
+      </li>
+    </ol>
+    <h4>
+      <a id="current-limitations" class="anchor" aria-hidden="true" href="#current-limitations"></a
+      >Current Limitations
+    </h4>
+    <p>
+      One of the main challenges with the current smart contract architecture in Decentraland is
+      that <b>every transaction requires users to interact directly with the blockchain</b>,
+      incurring gas fees for each action. Whether a user is listing an NFT for sale, placing a bid,
+      or purchasing an item, they must submit an on-chain transaction, paying Ethereum or Polygon
+      gas fees in the process. This can be an expensive and cumbersome process, especially on
+      Ethereum during periods of high network congestion.
+    </p>
+    <p>
+      In contrast, other marketplaces such as <a href="https://opensea.io/">OpenSea</a> have
+      implemented <b>off-chain signing mechanisms</b> for creating orders and bids. Rather than
+      paying gas fees each time a user interacts with the platform, users simply sign an off-chain
+      message with their wallets, signaling their intent to list, bid, or purchase an asset. The
+      trade is only executed on-chain once a counterparty is ready to complete it, resulting in just
+      <b>one final on-chain transaction</b>—saving significant gas fees for both buyers and sellers.
+    </p>
+    <p>
+      Additionally, Decentraland's current contracts <b>lack some common features</b> typically
+      found in web2 marketplaces (such as Amazon), including:
+    </p>
+    <ul>
+      <li><b>Shopping carts</b>: The ability to buy multiple items in a single transaction.</li>
+      <li><b>Bundles</b>: Grouping multiple assets together for sale in a single order.</li>
+      <li>
+        <b>Discounts and promotions</b>: Allowing sellers to offer special pricing or discounts on
+        items for a limited time.
+      </li>
+    </ul>
+    <p>These limitations hinder the marketplace's flexibility and user experience.</p>
+    <h1><a id="proposal" class="anchor" aria-hidden="true" href="#proposal"></a>Proposal</h1>
+    <p>
+      The marketplace smart contracts found in the
+      <a href="https://github.com/decentraland/offchain-marketplace-contract"
+        >Offchain Marketplace GitHub repository</a
+      >
+      implement a flexible and efficient system for handling digital asset trades on Ethereum and
+      Polygon. The contracts aim to enhance Decentraland's existing Marketplace functionality,
+      enabling users to perform complex asset exchanges through trades while minimizing on-chain
+      transaction costs.
+    </p>
+    <h3>
+      <a
+        id="core-mechanism-off-chain-trade-signing"
+        class="anchor"
+        aria-hidden="true"
+        href="#core-mechanism-off-chain-trade-signing"
+      ></a
+      >Core Mechanism: Off-Chain Trade Signing
+    </h3>
+    <p>
+      At the heart of the system is the ability to define <code>Trade</code> structures that contain
+      all the necessary conditions for asset swaps between users. Instead of requiring every trade
+      action to be carried out on-chain, resulting in higher transaction costs, trades are created
+      off-chain and only executed on-chain when needed. This allows users to sign a trade agreement
+      with their wallets off-chain and incur no transaction fees before execution.
+    </p>
+    <p>
+      This process is made possible through the <code>accept(Trade[] _trades)</code> function, which
+      is the main entry point for executing trades. This function accepts an array of
+      <code>Trade</code> objects and executes them sequentially, if all specified conditions are
+      met.
+    </p>
+    <h3>
+      <a
+        id="key-features-of-trades"
+        class="anchor"
+        aria-hidden="true"
+        href="#key-features-of-trades"
+      ></a
+      >Key Features of Trades
+    </h3>
+    <p>
+      Trades are designed to be versatile, supporting a wide range of asset exchanges and custom
+      conditions. Each trade consists of the following critical components:
+    </p>
+    <ol>
+      <li>
+        <p><b>Signature</b></p>
+        <p>
+          A trade becomes valid once it has been signed by the creator. The signature verifies the
+          authenticity of the trade and ensures that it was indeed signed by the creator. This is
+          essential for confirming the identity of the party offering the trade and is used to
+          validate the trade's data during execution.
+        </p>
+      </li>
+      <li>
+        <p><b>Checks</b></p>
+        <p>
+          Trades incorporate multiple layers of verification to ensure they can be executed
+          correctly. These checks include:
+        </p>
+        <ul>
+          <li>
+            <p><b>Expiration Date</b></p>
+            <p>
+              Specifies when the trade can no longer be executed. Once the expiration date is
+              reached, the trade becomes invalid and cannot be used.
+            </p>
+          </li>
+          <li>
+            <p><b>Effective Date</b></p>
+            <p>
+              Determines when the trade becomes active and can be executed. This allows for trades
+              to be scheduled for future activation.
+            </p>
+          </li>
+          <li>
+            <p><b>Contract Signature Index</b></p>
+            <p>
+              A value stored in the smart contract that must be used when signing trades. The
+              contract owner can update this value to invalidate all previous trade signatures
+              created with an old index.
+            </p>
+          </li>
+          <li>
+            <p><b>Signer Signature Index</b></p>
+            <p>
+              Similar to the contract signature index but specific to each signer. The signer can
+              update this value to invalidate all previously signed trades with an outdated index.
+            </p>
+          </li>
+          <li>
+            <p><b>Allowed Executors</b></p>
+            <p>
+              Defines a list of specific addresses authorized to execute the trade. If no list is
+              provided, the trade is open to be executed by anyone.
+            </p>
+          </li>
+          <li>
+            <p><b>External Checks</b></p>
+            <p>
+              A set of additional verifications performed through external smart contracts. These
+              checks add a custom layer of validation, such as confirming ownership, balance, or
+              other on-chain conditions.
+            </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><b>Assets Involved</b></p>
+        <p>
+          Trades specify the assets that will be exchanged when the trade is executed. These assets
+          can include ERC721 tokens, ERC20 tokens, and Collection Items.
+        </p>
+        <ul>
+          <li>
+            <p><b>Assets to be Received</b>:</p>
+            <p>
+              Lists the assets that the trade creator (signer) will receive from the counterparty.
+            </p>
+          </li>
+          <li>
+            <p><b>Assets to be Sent</b>:</p>
+            <p>Lists the assets that the trade creator will give in exchange.</p>
+          </li>
+        </ul>
+        <p>
+          The system supports multiple combinations of assets, providing flexibility for diverse
+          asset swaps within a single trade.
+        </p>
+      </li>
+    </ol>
+    <h3>
+      <a
+        id="execution-flow-of-trades"
+        class="anchor"
+        aria-hidden="true"
+        href="#execution-flow-of-trades"
+      ></a
+      >Execution Flow of Trades
+    </h3>
+    <ul>
+      <li>
+        <p><b>Off-Chain Creation and Signing</b>:</p>
+        <p>
+          The Signer defines a Trade on the frontend and signs it using their wallet. This process
+          creates a cryptographically secure agreement that cannot be tampered with after signing.
+        </p>
+      </li>
+      <li>
+        <p><b>Storage and Presentation</b>:</p>
+        <p>
+          Once the Trade is signed, the Trade data and its corresponding signature are stored on a
+          server for future use. The signed Trade is then made available to all users on the
+          frontend or to a limited group of users, depending on the Trade's availability or specific
+          restrictions.
+        </p>
+      </li>
+      <li>
+        <p>
+          <b>On-Chain Execution via <code>accept(Trade[] _trades)</code></b
+          >:
+        </p>
+        <p>
+          When a user is interested in executing the Trade, they call the
+          <code>accept(Trade[] _trades)</code> function on-chain, submitting the stored Trade data
+          and signature. This triggers the on-chain validation, where the smart contract checks the
+          Trade's conditions. Once all checks are satisfied, the Trade is executed, and the assets
+          are swapped on-chain.
+        </p>
+      </li>
+    </ul>
+    <h3><a id="benefits" class="anchor" aria-hidden="true" href="#benefits"></a>Benefits</h3>
+    <ol>
+      <li>
+        <p><b>Lower Gas Costs</b>:</p>
+        <p>
+          By moving the creation and signing of trades off-chain, users avoid paying transaction
+          fees until the trade is actually executed. This significantly reduces gas costs,
+          especially for trades that are negotiated but never finalized.
+        </p>
+      </li>
+      <li>
+        <p><b>Flexibility</b>:</p>
+        <p>
+          Built to support multiple new features and advanced use cases that will add plenty of
+          value to the Decentraland Marketplace.
+        </p>
+      </li>
+    </ol>
+    <h3><a id="use-cases" class="anchor" aria-hidden="true" href="#use-cases"></a>Use Cases</h3>
+    <h4>
+      <a id="1." class="anchor" aria-hidden="true" href="#1."></a>1. <b>Creating a Public Order</b>
+    </h4>
+    <p>
+      A user wants to list an ERC721 token for sale in exchange for a specific amount of an ERC20
+      token.
+    </p>
+    <ul>
+      <li>
+        The owner of the ERC721 token signs a trade offer, specifying that they will transfer the
+        token in exchange for receiving the agreed-upon amount of ERC20 tokens.
+      </li>
+      <li>
+        This creates a <b>public order</b>, meaning any user can fulfill the conditions (by
+        providing the ERC20 tokens) to complete the trade and acquire the ERC721 token.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature allows users to list their assets for sale on the marketplace,
+      where anyone can purchase them by meeting the trade requirements.
+    </p>
+    <h4><a id="2." class="anchor" aria-hidden="true" href="#2."></a>2. <b>Creating a Bid</b></h4>
+    <p>
+      A user wants to acquire a specific ERC721 token and offers a certain amount of ERC20 tokens as
+      payment.
+    </p>
+    <ul>
+      <li>
+        The buyer signs a trade offer, proposing to send the specified amount of ERC20 tokens in
+        exchange for the ERC721 token.
+      </li>
+      <li>
+        This creates a <b>bid</b>, meaning the owner of the ERC721 token can review and accept the
+        offer to complete the transaction.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This allows buyers to make offers on assets they want to purchase, even if the
+      assets are not actively listed for sale. The bid invites the asset owner to accept the buyer's
+      offer.
+    </p>
+    <h4>
+      <a id="3." class="anchor" aria-hidden="true" href="#3."></a>3. <b>Creating a Private Order</b>
+    </h4>
+    <p>
+      A user wants to sell an ERC721 token for a certain amount of ERC20 tokens but restricts the
+      sale to specific addresses.
+    </p>
+    <ul>
+      <li>
+        The seller creates a <b>private order</b> that allows only certain addresses (specific
+        users) to purchase the ERC721 token.
+      </li>
+      <li>
+        Only users whose addresses are pre-approved by the seller can complete the transaction.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature is useful for restricted or exclusive sales, allowing sellers to
+      target specific groups of users.
+    </p>
+    <h4><a id="4." class="anchor" aria-hidden="true" href="#4."></a>4. <b>Auctions</b></h4>
+    <p>Auctions allow multiple bids for a specific asset or collection of assets.</p>
+    <ul>
+      <li>
+        Users can place bids for an ERC721 asset, offering a specific amount of ERC20 tokens. The
+        auction runs for a set duration (e.g., one week).
+      </li>
+      <li>
+        Once the auction ends, the highest bid can be accepted by the asset owner, and other bids
+        become invalid.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This provides a flexible way to run decentralized auctions while ensuring that
+      bids that are outbid are invalidated once the auction is over.
+    </p>
+    <p><b>Trade ID for Auctions</b></p>
+    <p>
+      The <b>Trade ID</b> is a unique identifier used to link trades within the same operation and
+      is crucial to the auction process. It consists of:
+    </p>
+    <ol>
+      <li>The address of the user executing the trade.</li>
+      <li>The assets received by the trade signer.</li>
+      <li>A unique salt for the trade.</li>
+    </ol>
+    <p>
+      As long as these values remain the same, the Trade ID will be identical across trades. This
+      allows all bids in an auction, though independently signed, to be associated through the same
+      Trade ID.
+    </p>
+    <p>
+      When the seller accepts the winning bid, the Trade ID is marked as &quot;used&quot; in the
+      contract, automatically invalidating all other auction bids.
+    </p>
+    <p>
+      This mechanism saves auction participants from having to manually cancel their bids for an
+      expired auction, reducing gas fees and preventing unintended trade execution.
+    </p>
+    <p><b>Creating Auctions</b></p>
+    <ol>
+      <li>
+        The seller specifies the asset(s) to be auctioned. This information, along with a randomly
+        generated value used as &quot;salt,&quot; is stored on the backend for later use.
+      </li>
+      <li>
+        Interested users participate in the auction by creating and signing trade bids, specifying
+        what they are willing to pay for the auctioned item. Each bid must include the salt
+        generated at the start of the auction.
+      </li>
+      <li>
+        The seller selects one of the bids (typically the highest offer) and executes it on the
+        blockchain, finalizing the auction.
+      </li>
+    </ol>
+    <p>
+      Since all bids are linked by the same salt and the same asset(s), once the seller accepts and
+      executes a bid, the <b>Trade ID</b> is marked as consumed. This ensures that no other bids can
+      be executed in the future, providing security for bidders by guaranteeing that their signed
+      trades cannot be misused after the auction ends.
+    </p>
+    <h4>
+      <a id="5." class="anchor" aria-hidden="true" href="#5."></a>5.
+      <b>Public Order for Multiple Items</b>
+    </h4>
+    <p>
+      A public order allows a user to sell multiple items in one transaction. The seller can bundle
+      several supported assets, specifying a single amount of ERC20 tokens to receive in exchange.
+    </p>
+    <ul>
+      <li>
+        The seller lists several items for sale, and the buyer can purchase all of them in exchange
+        for a specified amount of ERC20 tokens.
+      </li>
+    </ul>
+    <p><b>Purpose</b>: This feature is ideal for batch sales or promotions.</p>
+    <h4>
+      <a id="6." class="anchor" aria-hidden="true" href="#6."></a>6.
+      <b>Bidding for Multiple Items</b>
+    </h4>
+    <p>
+      A bidder offers to acquire several assets in exchange for a specific amount of ERC20 tokens.
+    </p>
+    <ul>
+      <li>
+        A bidder makes an offer to purchase a group of assets by specifying the amount of ERC20
+        tokens they are willing to pay.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature allows users to bid on multiple items at once, simplifying bulk
+      transactions in cases where a buyer wants to acquire a set of assets for a single price.
+    </p>
+    <h4><a id="7." class="anchor" aria-hidden="true" href="#7."></a>7. <b>Asset Swaps</b></h4>
+    <p>
+      Asset swaps enable users to trade one type of asset for another, even if they are not ERC721
+      and ERC20 tokens.
+    </p>
+    <ul>
+      <li>
+        For example, a user wants to trade an ERC721 LAND token for another ERC721 Decentraland NAME
+        token.
+      </li>
+      <li>
+        The user signs a trade offer specifying that they will send the LAND token and receive the
+        NAME token in return.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature facilitates flexible trades between different asset types
+      supported by the marketplace, beyond just ERC721 and ERC20 combinations.
+    </p>
+    <h4><a id="8." class="anchor" aria-hidden="true" href="#8."></a>8. <b>Hot Sale</b></h4>
+    <p>Hot Sales offer time-limited discounts on assets.</p>
+    <ul>
+      <li>
+        Suppose a user has a Decentraland wearable listed for 100 MANA. They decide to offer a
+        temporary discount to 50 MANA for the next 12 hours.
+      </li>
+      <li>The original trade offer specifies the item for 100 MANA.</li>
+      <li>
+        The discounted trade offer will be valid for 12 hours only, after which the price reverts to
+        the original amount.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature allows sellers to run promotions or flash sales, adjusting prices
+      dynamically for a limited period.
+    </p>
+    <h4><a id="9." class="anchor" aria-hidden="true" href="#9."></a>9. <b>Discounts</b></h4>
+    <p>Discounts can be applied to individual trades or using broader mechanisms like Coupons.</p>
+    <ul>
+      <li>
+        For example, a creator wants to offer a 50% discount on all items in a collection. They
+        first create a standard trade offer for the items at the full price.
+      </li>
+      <li>
+        Then, they generate a discount coupon that applies a 50% discount to all items in the
+        specified collection.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: Discounts make it possible to adjust pricing strategies, either for individual
+      items or entire collections, enhancing marketing flexibility and sales incentives.
+    </p>
+    <h4><a id="10." class="anchor" aria-hidden="true" href="#10."></a>10. <b>Revenue Share</b></h4>
+    <p>
+      Revenue sharing allows sellers to distribute the proceeds from a trade between multiple
+      addresses.
+    </p>
+    <ul>
+      <li>
+        For instance, a user sells a LAND token for 100 MANA but wants to allocate 20% of the MANA
+        to themselves and 80% to a charity.
+      </li>
+      <li>
+        The trade offer is structured to specify two separate ERC20 asset transfers, one for each
+        recipient.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature facilitates distributing trade proceeds to multiple
+      beneficiaries, supporting use cases like charity donations or revenue sharing among partners.
+    </p>
+    <h4><a id="11." class="anchor" aria-hidden="true" href="#11."></a>11. <b>Shopping Cart</b></h4>
+    <p>
+      The shopping cart feature enables users to bundle multiple trades into a single transaction.
+    </p>
+    <ul>
+      <li>
+        Users can add various items to their shopping cart and execute all trades together in one
+        go.
+      </li>
+      <li>
+        For example, a user might want to buy multiple LAND tokens from different trades. They can
+        add each trade to their cart and execute them in one transaction.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature streamlines the purchasing process for users, making it easier to
+      handle multiple transactions efficiently.
+    </p>
+    <h4>
+      <a id="12." class="anchor" aria-hidden="true" href="#12."></a>12. <b>External Checks</b>
+    </h4>
+    <p>External checks validate trade eligibility by querying external smart contracts.</p>
+    <ul>
+      <li>
+        For instance, a collection discount coupon can be restricted to users who own at least one
+        wearable from a specific collection. This is enforced by adding an external check to the
+        coupon.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: External checks enhance trade security and eligibility by integrating
+      additional criteria based on external contract data.
+    </p>
+    <h4>
+      <a id="13." class="anchor" aria-hidden="true" href="#13."></a>13.
+      <b>USD Pegged MANA Trades</b>
+    </h4>
+    <p>
+      USD pegged MANA trades allow users to price assets in USD, with the payment being made in
+      MANA.
+    </p>
+    <ul>
+      <li>
+        For example, a user lists a LAND token for sale at 100 USD. The amount of MANA to be
+        received is calculated based on the current USD to MANA exchange rate provided by Chainlink
+        price feeds.
+      </li>
+    </ul>
+    <p>
+      <b>Purpose</b>: This feature enables asset pricing in USD, simplifying pricing for users and
+      ensuring that the payment amount in MANA adjusts with the current exchange rate.
+    </p>
+    <h1><a id="conclusion" class="anchor" aria-hidden="true" href="#conclusion"></a>Conclusion</h1>
+    <p>
+      In summary, the off-chain marketplace contracts for Decentraland provide a powerful, flexible
+      framework for facilitating asset exchanges in a decentralized, trustless environment. By
+      combining off-chain signing with on-chain execution, the system significantly reduces gas
+      costs, supports complex trade conditions, and enhances the overall user experience for trading
+      in Decentraland.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Review
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

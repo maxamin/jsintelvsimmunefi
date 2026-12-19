@@ -1,0 +1,99 @@
+[
+  {
+    "host": "dapp.p.network",
+    "risk_score": 358,
+    "max_severity": "high",
+    "score_breakdown": {
+      "findings": 318,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "high": 5,
+      "medium": 1,
+      "low": 36
+    },
+    "finding_count": 42,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...1011 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...1020 (len 17)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...1053 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "Func...1111 (len 21)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "high",
+        "value": "eval...2097 (len 17)"
+      },
+      {
+        "type": "postmessage_missing_origin",
+        "severity": "medium",
+        "value": "wind...5570 (len 66)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha1...cec5 (len 33)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha1...748f (len 33)"
+      },
+      {
+        "type": "hardcoded_secret",
+        "severity": "low",
+        "value": "sha2...2342 (len 35)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "low",
+        "value": "nest...e 70 (len 70)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 127,
+    "sensitive_endpoints": [
+      "/v1/account/{}",
+      "/v1/account/{}/transaction/{}",
+      "/v1/account/{}/transactions",
+      "/v1/chain/get_account",
+      "/v1/chain/get_accounts_by_authorizers",
+      "/v1/chain/get_required_keys",
+      "/v1/history/get_controlled_accounts",
+      "/v1/history/get_key_accounts",
+      "/v1/key",
+      "/v1/key/export",
+      "/v1/key/import",
+      "/v1/key/list",
+      "/v1/master-key/export",
+      "/v1/multisig/export",
+      "/v2/accounts",
+      "/v2/accounts/{}",
+      "/v2/accounts/{}/applications/{}",
+      "/v2/accounts/{}/apps-local-state",
+      "/v2/accounts/{}/assets",
+      "/v2/accounts/{}/assets/{}",
+      "/v2/accounts/{}/created-applications",
+      "/v2/accounts/{}/created-assets",
+      "/v2/accounts/{}/transactions",
+      "/v2/accounts/{}/transactions/pending"
+    ]
+  }
+]

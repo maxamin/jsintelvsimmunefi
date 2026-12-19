@@ -1,0 +1,25 @@
+2026-10-16T05:59:44Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-16T05:59:44Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-16T05:59:44Z [INFO] Crawl scope anchored to authorized scope: contracts.synthetix.io
+2026-10-16T05:59:44Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-16T05:59:46Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/contracts.synthetix.io/assets/services.txt
+2026-10-16T05:59:46Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-16T05:59:48Z [WARN] Seed https://contracts.synthetix.io redirects off-scope to https://synthetix.io/ — NOT following; crawling https://contracts.synthetix.io in-scope
+2026-10-16T05:59:48Z [INFO] Crawl scope (registered domains): contracts.synthetix.io
+2026-10-16T05:59:48Z [INFO] Crawling with katana (depth 5)
+2026-10-16T05:59:48Z [INFO] Verbose crawl of: https://contracts.synthetix.io
+2026-10-16T06:01:27Z [INFO] Crawler saw 7788 total URLs before asset filtering
+2026-10-16T06:01:27Z [INFO] Crawler discovered 0 candidate assets
+2026-10-16T06:01:27Z [WARN] No assets found. Check that seeds are in scope and reachable, that the target's JS ends in .js/.mjs/.map/.json/.wasm, and re-run with -v to see katana's output.
+2026-10-16T06:01:28Z [INFO] Classified 0 assets
+2026-10-16T06:01:28Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/contracts.synthetix.io/reports/assets.json
+2026-10-16T06:01:29Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/contracts.synthetix.io/reports
+2026-10-16T06:01:29Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-16T06:01:29Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-16T06:01:30Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-16T06:01:34Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: contracts.synthetix.io)
+2026-10-16T06:01:35Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/contracts.synthetix.io/reports/fuzz.json
+2026-10-16T06:01:35Z [INFO] Active form stage (fill + trigger JS/XHR; scope: contracts.synthetix.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-16T06:01:37Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/contracts.synthetix.io/reports (see triage.html)

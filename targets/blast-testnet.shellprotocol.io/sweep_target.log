@@ -1,0 +1,48 @@
+2026-10-13T13:04:19Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-13T13:04:19Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-13T13:04:19Z [INFO] Crawl scope anchored to authorized scope: blast-testnet.shellprotocol.io
+2026-10-13T13:04:19Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-13T13:04:22Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/assets/services.txt
+2026-10-13T13:04:23Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-13T13:04:25Z [INFO] Seed https://blast-testnet.shellprotocol.io resolved to https://blast-testnet.shellprotocol.io/
+2026-10-13T13:04:25Z [INFO] Crawl scope (registered domains): blast-testnet.shellprotocol.io
+2026-10-13T13:04:25Z [INFO] Crawling with katana (depth 5)
+2026-10-13T13:04:25Z [INFO] Verbose crawl of: https://blast-testnet.shellprotocol.io/
+2026-10-13T13:04:41Z [INFO] Crawler saw 3 total URLs before asset filtering
+  crawled: https://blast-testnet.shellprotocol.io/
+  crawled: https://blast-testnet.shellprotocol.io/main.e2a52aa645646d8e594f.css
+  crawled: https://blast-testnet.shellprotocol.io/index.0133943c62b583d5fc6b.js
+2026-10-13T13:04:41Z [INFO] Crawler discovered 2 candidate assets
+2026-10-13T13:04:41Z [INFO] Classified 3 assets
+2026-10-13T13:04:58Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T13:05:45Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports
+2026-10-13T13:06:19Z [INFO] Discovery round 1: fetched 22 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-13T13:06:44Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports
+2026-10-13T13:06:45Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-13T13:06:45Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-13T13:06:45Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-13T13:06:52Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: blast-testnet.shellprotocol.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io [scope=['blast-testnet.shellprotocol.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Read 867 finding(s); 25 in-scope path(s); 12410 candidate(s); 12410 request(s); 2 interesting; 15 error(s).
+INFO   api        7491 candidate(s)
+INFO   directory  3000 candidate(s)
+INFO   generic    419 candidate(s)
+INFO   js         1500 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports/fuzz.json
+2026-10-13T13:30:35Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports/fuzz.json
+2026-10-13T13:30:35Z [INFO] Active form stage (fill + trigger JS/XHR; scope: blast-testnet.shellprotocol.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "blast-testnet.shellprotocol.io", "top_score": 218}
+2026-10-13T13:30:41Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/blast-testnet.shellprotocol.io/reports (see triage.html)

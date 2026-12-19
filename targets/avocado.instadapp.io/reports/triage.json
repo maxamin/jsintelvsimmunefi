@@ -1,0 +1,97 @@
+[
+  {
+    "host": "avocado.instadapp.io",
+    "risk_score": 644,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 604,
+      "endpoints": 40,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 1,
+      "medium": 45,
+      "low": 18
+    },
+    "finding_count": 64,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...e 82 (len 19)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 2 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 4 (len 50)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 42 (len 46)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 82 (len 40)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...ne 4 (len 38)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 16 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 20 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 39 (len 39)"
+      },
+      {
+        "type": "taint_to_sink",
+        "severity": "medium",
+        "value": "loca...e 83 (len 38)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 45,
+    "sensitive_endpoints": [
+      "/accounts/utils/parseAccount.js",
+      "/accounts/utils/publicKeyToAddress.js",
+      "/api/_auth/session",
+      "/api/auth/login",
+      "/api/auth/logout",
+      "/api/auth/nonce",
+      "/api/tokens",
+      "/api/user/contact",
+      "/api/user/contacts",
+      "/api/user/settings",
+      "/authorization/serializeAuthorizationList.js",
+      "/internal.js",
+      "/internal/bytes.js",
+      "/internal/constants",
+      "/internal/debug",
+      "/internal/errors.js",
+      "/internal/hex.js",
+      "/internal/identifiers",
+      "/internal/lrucache",
+      "/internal/open-closed.js",
+      "/internal/parse-options",
+      "/internal/re"
+    ]
+  }
+]

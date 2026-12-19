@@ -1,0 +1,24 @@
+2026-10-17T04:47:29Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-17T04:47:29Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-17T04:47:29Z [INFO] Crawl scope anchored to authorized scope: d-70zmbh79p7.execute-api.us-east-2.amazonaws.com
+2026-10-17T04:47:29Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-17T04:47:31Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/assets/services.txt
+2026-10-17T04:47:31Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-17T04:47:35Z [INFO] Seed https://d-70zmbh79p7.execute-api.us-east-2.amazonaws.com resolved to https://d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/
+2026-10-17T04:47:35Z [INFO] Crawl scope (registered domains): d-70zmbh79p7.execute-api.us-east-2.amazonaws.com
+2026-10-17T04:47:35Z [INFO] Crawling with katana (depth 5)
+2026-10-17T04:47:35Z [INFO] Verbose crawl of: https://d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/
+2026-10-17T04:47:46Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-17T04:47:47Z [INFO] Crawler discovered 1 candidate assets
+2026-10-17T04:47:47Z [INFO] Classified 1 assets
+2026-10-17T04:47:57Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/reports/assets.json
+2026-10-17T04:47:58Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/reports
+2026-10-17T04:47:59Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-17T04:47:59Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-17T04:48:00Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-17T04:48:09Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: d-70zmbh79p7.execute-api.us-east-2.amazonaws.com)
+2026-10-17T04:48:09Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/reports/fuzz.json
+2026-10-17T04:48:09Z [INFO] Active form stage (fill + trigger JS/XHR; scope: d-70zmbh79p7.execute-api.us-east-2.amazonaws.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-17T04:48:11Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/d-70zmbh79p7.execute-api.us-east-2.amazonaws.com/reports (see triage.html)

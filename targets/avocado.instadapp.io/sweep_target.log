@@ -1,0 +1,51 @@
+2026-10-12T21:19:31Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T21:19:31Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T21:19:31Z [INFO] Crawl scope anchored to authorized scope: avocado.instadapp.io
+2026-10-12T21:19:31Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-12T21:19:33Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/assets/services.txt
+2026-10-12T21:19:33Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T21:19:36Z [INFO] Seed https://avocado.instadapp.io resolved to https://avocado.instadapp.io/
+2026-10-12T21:19:36Z [INFO] Crawl scope (registered domains): avocado.instadapp.io
+2026-10-12T21:19:36Z [INFO] Crawling with katana (depth 5)
+2026-10-12T21:19:36Z [INFO] Verbose crawl of: https://avocado.instadapp.io/
+2026-10-12T21:25:19Z [INFO] Crawler saw 6 total URLs before asset filtering
+  crawled: https://avocado.instadapp.io/
+  crawled: https://avocado.instadapp.io/_nuxt/entry.CEjxZjsr.css
+  crawled: https://avocado.instadapp.io
+  crawled: https://avocado.instadapp.io/icons/site.webmanifest
+  crawled: https://avocado.instadapp.io/_nuxt/
+  crawled: https://avocado.instadapp.io/_nuxt/CjtE5CwA.js
+2026-10-12T21:25:19Z [INFO] Crawler discovered 4 candidate assets
+2026-10-12T21:25:19Z [INFO] Classified 5 assets
+2026-10-12T21:25:30Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T21:25:51Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports
+2026-10-12T21:27:28Z [INFO] Discovery round 1: fetched 37 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-12T21:27:43Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports
+2026-10-12T21:27:43Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-12T21:27:43Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T21:27:44Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-12T21:27:48Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: avocado.instadapp.io)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io [scope=['avocado.instadapp.io']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+WARNING Candidate cap 20000 reached; spread across 5 host(s)
+INFO Read 2410 finding(s); 55 in-scope path(s); 20000 candidate(s); 20000 request(s); 757 interesting; 148 error(s).
+INFO   directory  10500 candidate(s)
+INFO   generic    500 candidate(s)
+INFO   js         9000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports/fuzz.json
+2026-10-12T22:18:29Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports/fuzz.json
+2026-10-12T22:18:29Z [INFO] Active form stage (fill + trigger JS/XHR; scope: avocado.instadapp.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "avocado.instadapp.io", "top_score": 644}
+2026-10-12T22:18:37Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/avocado.instadapp.io/reports (see triage.html)

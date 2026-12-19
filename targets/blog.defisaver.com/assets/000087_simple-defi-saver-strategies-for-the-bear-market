@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple DeFi Saver strategies for the crab market</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="Simple DeFi strategies which you can try out on the DeFi Saver app. Leveraged staking, Short BTC/ETH ratio, Yield farming with Chicken Bonds etc.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/simple-defi-saver-strategies-for-the-bear-market/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Simple DeFi Saver strategies for the crab market">
+    <meta property="og:description" content="A few simple, basic strategies to consider for this post-merge era, together with DeFi Saver.">
+    <meta property="og:url" content="https://blog.defisaver.com/simple-defi-saver-strategies-for-the-bear-market/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/11/Cover--4--1.png">
+    <meta property="article:published_time" content="2022-11-29T12:20:39.000Z">
+    <meta property="article:modified_time" content="2025-11-21T14:13:30.000Z">
+    <meta property="article:tag" content="Guides">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simple DeFi Saver strategies for the crab market">
+    <meta name="twitter:description" content="A few simple, basic strategies to consider for this post-merge era, together with DeFi Saver.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/simple-defi-saver-strategies-for-the-bear-market/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2022/11/Cover--4--1.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Nikola Milinkovic">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Guides">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@miliboii">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Nikola Milinkovic",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2021/08/dude2.png",
+            "width": 320,
+            "height": 320
+        },
+        "url": "https://blog.defisaver.com/author/mili/",
+        "sameAs": [
+            "https://x.com/miliboii"
+        ]
+    },
+    "headline": "Simple DeFi Saver strategies for the crab market",
+    "url": "https://blog.defisaver.com/simple-defi-saver-strategies-for-the-bear-market/",
+    "datePublished": "2022-11-29T12:20:39.000Z",
+    "dateModified": "2025-11-21T14:13:30.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2022/11/Cover--4--1.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Guides",
+    "description": "A few simple, basic strategies to consider for this post-merge era, together with DeFi Saver.",
+    "mainEntityOfPage": "https://blog.defisaver.com/simple-defi-saver-strategies-for-the-bear-market/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-guides tag-hash-import-2024-11-01-14-24 is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-guides tag-hash-import-2024-11-01-14-24">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/guides/">Guides</a>
+
+                <h1 class="gh-article-title">Simple DeFi Saver strategies for the crab market</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/mili/">
+                        <img src="https://blog.defisaver.com/content/images/2021/08/dude2.png" alt="Nikola Milinkovic">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/mili/">Nikola Milinkovic</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2022-11-29">Nov 29, 2022</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">11 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">A few simple, basic strategies to consider for this post-merge era, together with DeFi Saver.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2022/11/Cover--4--1.png 300w,
+                    /content/images/size/w720/2022/11/Cover--4--1.png 720w,
+                    /content/images/size/w960/2022/11/Cover--4--1.png 960w,
+                    /content/images/size/w1200/2022/11/Cover--4--1.png 1200w,
+                    /content/images/size/w2000/2022/11/Cover--4--1.png 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2022/11/Cover--4--1.png"
+            alt="Simple DeFi Saver strategies for the crab market"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p><strong><em>Buy when there’s blood on the streets, even if the blood is your own. - Nathan Rothschild</em></strong></p><p>There are really a lot of things you can do in DeFi nowadays. The ecosystem has exploded since the term was coined, and we also launched DeFi Saver somewhere along the line. Even in a bear, or shall we say, crab market, opportunities are everywhere, and CT is swarming with folks shilling various airdrop-degen-highly-efficient trading strategies. Did you miss Aptos? Here are five more blockchains launching. Didn’t get $OP? Don’t miss the Arbitrum airdrop. And what’s the hottest yield farming strategy with double-digit APY? If you’re not aping, are you even doing something in DeFi…?</p><p>Let’s tone it down a notch, though. Not everyone wants to ape in the next Terra and Luna. And, if anything, the number of people burned this year has only grown more since then. <a href="https://twitter.com/chainalysis/status/1580312145451180032?ref=blog.defisaver.com">According to Chainalysis</a>, October 2022 was the biggest month in the biggest year in terms of hacking activity, with $718 million stolen from DeFi protocols across 11 different exploits. “<em>At this rate, 2022 will likely surpass 2021 as the biggest year for hacking on record. So far, hackers have grossed over $3 billion across 25 hacks.” </em>Closing the month, The Defiant cites an even bigger figure, concluding that the amount is double that of 2021 and close to 12 times the 2020 total, dubbing it appropriately <em>Hacktober. </em>Let’s not even get started on the most recent FTX fiasco. That would need a <em>long</em> post of its own…</p><p>All things considered, relying on stable, trusted, battle-tested protocols in this climate and market conditions shouldn’t be considered conservative but wise and desirable. Bear market teaches the adage that downplaying your moves can often be the best strategy to save your assets and money.</p><p>That being said, here are some new and classic, simple strategies that didn’t go out of style. Some have a twist in the form of incentives, some might be considered an airdrop strategy, and some you might find risky. But all of them are sound and take advantage of only the most used and battle-tested protocols in space. There are no surprises. They’re sensible and use our signature features, making complex things simple for your convenience.</p><p><strong>Here are some mid-bear strategies for the end of 2022.</strong></p><h2 id="leveraged-staking-stetheth-with-aave-v2">Leveraged staking (stETH/ETH) with Aave v2</h2><p></p><p>One of the more stable DeFi yield strategies we shared with our users and community, and the one that gained some momentum post-merge, is the leveraged stETH/ETH position on <a href="https://help.defisaver.com/protocols/aave/aave-versions-comparison?ref=blog.defisaver.com#aave-v2" rel="noreferrer">Aave v2</a>has  designed for increased staking rewards. <em>It's available as a premade recipe in our </em><a href="https://help.defisaver.com/features/recipe-creator?ref=blog.defisaver.com" rel="noreferrer"><em>Recipe Creator</em></a><em> dashboard with 3x leverage, though you can also decrease the ratio if you wanna stay more on the safe side, depending on your risk profile.</em></p><p>Here are some details that make this strategy worthy of your consideration.</p><p>Earlier this year, Aave integrated Lido’s stETH as one of the collateral assets you can borrow assets against, all the while retaining Ethereum staking rewards. stETH is a liquid token representing staked ETH. Whenever you stake ETH with Lido, you receive a stETH token in return. This token rebases daily to reflect staking rewards and will be redeemable for ETH once withdrawals on the beacon chain are supported.</p><p>Hence, the strategy is useful as an option for both those already staking their ETH via Lido or those just looking to make the most of the increased staking rewards since stETH is also tradeable on the market. Aave v2 allows you to leverage Lido ETH staking returns by using its stETH token in the protocol. The way <strong>strategy works </strong>is <strong>by borrowing ETH against stETH,</strong> and<strong> re-staking ETH for more stETH</strong>, increasing the amount of leverage.</p><p>To simplify the strategy as much as possible, we introduced a flashloan from Balancer with no fee. The process involves taking out a loan with Balancer, increasing the leverage 3x, exchanging ETH for stETH, supplying it to Aave, and repaying the Balancer loan by borrowing ETH from Aave. <strong>APY currently stands around a stable ~10%.</strong></p><p>There are, of course, risks to also consider. Aave ETH borrow APY is variable and can be both lower and higher than the amount of staking rewards received (info available in the Aave dashboard). Secondly, since stETH is liquid, its value against ETH is also variable. Therefore, stETH/ETH ratio can make this position risky. Adding to that, the risk of liquidation is certainly there in the case of this position, the info for which is also available in the Aave dashboard upon position creation. </p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2022/11/recipe.png" class="kg-image" alt="" loading="lazy" width="743" height="523" srcset="https://blog.defisaver.com/content/images/size/w600/2022/11/recipe.png 600w, https://blog.defisaver.com/content/images/2022/11/recipe.png 743w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">The recipe contains a sell action with a service fee of 0.1%.</span></figcaption></figure><p>The premade recipe in the Recipe Creator allows you to insert the amount of ETH you'd like to leverage and execute the strategy in a single transaction! How awesome is that?</p><h2 id="short-btceth-ratio-with-automated-leverage-management">Short BTC/ETH ratio with automated leverage management<br></h2><p>In its run-up to the Merge, as it drew ever closer, Ethereum surged against Bitcoin and significantly outperformed it. ETH:BTC ratio climbed to a 2022 high in the week leading to the historical event, topping 0.084 for the first time since December 2021. However, the ratio dropped sharply afterwards, until last week, posting its biggest weekly gain since July, fueled by the significant issuance reduction.<strong> Ether’s annualised inflation rate dropped from 3.6% to 0%.</strong></p><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/bozc1c03c9uKXIqguLqoBXagy6D1FjNFr3JPl1suOb0F8wBO7QThldgB6ejHDBDGvy8cLkGvLkkRbEA51OkosQ4W0f_bpNnN_IP8YS1MWTvi5dmXCxJ-TsGWeRmXVOX2TZia50UnQzjaRUKiyhmDYxoZIxjOoiK4z122c6heWdLhq2Jgp8Q8XZwQ-XiV5w" class="kg-image" alt="" loading="lazy"></figure><p>The metric forms the basis behind the famous <a href="https://ratiogang.com/?ref=blog.defisaver.com"><strong>Flippening theory</strong></a> - where the total market cap of Ethereum surpasses and becomes greater than that of Bitcoin. If you’re among the believers that Ethereum will eventually surpass Bitcoin, you might want to short the <strong>BTC/ETH ratio</strong>. What you’re doing essentially by creating a position to short the ratio is borrowing Bitcoin to acquire more Ethereum. As the value of Ethereum increases more than that of Bitcoin, you’ll be paying back less of the borrowed amount. Jokes and sentiment aside, you can short any two pairs supported by the DeFi Saver integrated protocols. The process is the same. </p><p>To be able to short non-stablecoin pairs like this one, you should <strong>pick either </strong><a href="https://help.defisaver.com/protocols/compound?ref=blog.defisaver.com" rel="noreferrer"><strong>Compound v2</strong></a><strong> or </strong><a href="https://help.defisaver.com/protocols/aave?ref=blog.defisaver.com" rel="noreferrer"><strong>Aave</strong></a> letting you borrow non-stablecoin assets. You can even do it on the mainnet or one of the Layer 2 networks using Aave v3, though the number of pairs is a lot smaller.</p><h3 id="here-are-the-basic-steps">Here are the basic steps:</h3><ol><li>Choose between <a href="https://app.defisaver.com/compound?ref=blog.defisaver.com"><strong>Compound</strong></a> v2 and <a href="https://app.defisaver.com/aave?ref=blog.defisaver.com"><strong>Aave</strong></a></li><li>Create a position by clicking in the upper right dashboard corner</li><li>Choose to create a leveraged position</li><li>Choose <strong>ETH</strong> as collateral and input desired amount</li><li>Choose <strong>WBTC</strong> as debt and input desired amount</li><li>Pay attention to the stats section changes</li><li>After creating the position, go to the <a href="https://help.defisaver.com/features/automation?ref=blog.defisaver.com" rel="noreferrer"><strong>Automate tab</strong></a></li><li>Select the <a href="https://help.defisaver.com/general/use-cases-of-defi-saver/automated-leverage-management?ref=blog.defisaver.com" rel="noreferrer"><strong>Automated Leverage Management strategy</strong></a> and input the desired ratio at which to repay the debt automatically</li><li>Go to <a href="https://help.defisaver.com/features/notify?ref=blog.defisaver.com" rel="noreferrer"><strong>Notify tab</strong></a> and enable notifications for your newly created position</li></ol><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://lh3.googleusercontent.com/N6m7TMJDn_FqBU9Zypv_iMFVoQXIOaQnL5h11DtXtUnm9te55w1lI4H2TlVO8F8GumVTN5sH8oYm6gpGGTTjfWASgqle7pK4Ud_0ODKgYVcBuWJd-3VL_zaSQ-rIcwaA3CeWSuqbtPZGkF73Wcb5hY9FN6SYToWAPQU-hnnEwTY_k-qPLWwO7RJKOjwatw" class="kg-image" alt="" loading="lazy"><figcaption><span style="white-space: pre-wrap;">Notification options for DeFi Saver managed positions.</span></figcaption></figure><h2 id="arbitrum-l2-asset-bridge-airdrop-hunting">Arbitrum L2 asset bridge airdrop hunting</h2><p></p><p><strong>Optimism</strong> airdrop was among the most highly-anticipated ones this year and led to many early users earning multi-figure assets for just being that - early. For many in this cycle, it was the first airdrop they ever received. This sparked rumours of whether the other true Layer 2 network will also provide some relief to its users. After the airdrop, <a href="https://twitter.com/sgoldfed/status/1516896690019647488?ref=blog.defisaver.com"><strong>Steven Goldfeder, the co-founder of Arbitrum, tweeted</strong></a>, <strong>“<em>the appetizer is always served before the main course.</em>”</strong> eliminating any doubt in the minds of airdrop hunters about whether Arbitrum will follow suit.</p><p>Using our <a href="https://help.defisaver.com/features/bridge?ref=blog.defisaver.com" rel="noreferrer">Bridge feature</a>, you can do any of the two previously mentioned strategies by bridging your assets to Arbitrum. You can long or short crypto assets and also specific pairs.  After all, drastically lower transaction costs make doing anything on L2s more appealing to the broader masses and the general audience. In a bear market, when every dollar matters, it can make all the difference. By interacting with Arbitrum, you’re ensuring you’ll be on the airdrop list.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://lh3.googleusercontent.com/ITzwv6Q3J_lgcKz11hxXrt-aLbwHpsQkjCYn4nOVvu8B2kYbNQtxqn5bDGTr8x3StMPNnrwwejgeLU2abPGdm7bSh3eW-5I84IUolInNNMGmRzzrZl4JTaKQUzS9Bs7yUCqw1jsnORby3h0LOqJT5JSKTTT2eUrGIIFxjn5bhGT-Epmur6LbYAaht0tAhA" class="kg-image" alt="" loading="lazy"><figcaption><span style="white-space: pre-wrap;">Bridge feature in DeFi Saver app</span></figcaption></figure><p>Since for the mentioned Bridge feature, we rely on our friends from <a href="https://li.fi/?ref=blog.defisaver.com"><strong>LI.FI.</strong></a> and their advanced bridge and DEX aggregation solution, which <strong>ensures that you get the best rates during any of their bridging activities</strong>, by doing this strategy, you’re also exposing yourself to the long-awaited LI.FI. airdrop. You can also rely on any <a href="https://li.fi/?ref=blog.defisaver.com">LI.FI.</a> integrated bridge that still hasn’t launched its own token, in hopes that it might will one day. </p><p>We ourselves do not intend to launch a token and are not huge fans of airdrop hunting as a strategy. However, for many of our users and community members, it’s a legitimate strategy of acquiring or earning more crypto assets through additional project exposure or by being their early users. For example, <a href="https://twitter.com/OlimpioCrypto?ref=blog.defisaver.com"><strong>Twitter user Olimpio</strong></a> is famous for finding solid airdrop opportunities and sharing them with his followers, so you can consider following him if you’d like to employ this strategy more. </p><h3 id="here-are-the-basic-steps-1">Here are the basic steps:</h3><ol><li>Select the <a href="https://app.defisaver.com/bridge?ref=blog.defisaver.com"><strong>Bridge feature</strong></a></li><li>Select the chains between which you want to transfer the assets</li><li>Bridge assets to the <strong>Arbitrum network</strong> by choosing one of the offered bridge options</li><li><strong>Wait </strong>on your funds to arrive</li><li><strong>Switch to the Arbitrum</strong> network in the upper right corner next to the wallet icon</li><li><strong>Create a Smart wallet</strong> if it is your first time doing it on Arbitrum</li><li><strong>Create or manage a position</strong> ensuring airdrop potential</li></ol><h2 id="yield-farming-with-liquity-chicken-bonds">Yield farming with Liquity Chicken Bonds</h2><p></p><p><a href="https://app.defisaver.com/liquity/smart-wallet/manage?ref=blog.defisaver.com"><strong>Liquity</strong></a> has become a darling among CT and our users as well. It became famous in the crypto and DeFi space for being a fully immutable protocol with a stablecoin that is true to the principle.</p><p>Sure, it’s not all sunshine and roses. Liquity is currently only available on the Ethereum mainnet, which can be an issue for those with fewer resources. Furthermore, its slightly more complex liquidation mechanism can be confusing. (<em>We only recommend Liquity for long-term borrowing with a high collateralisation factor to avoid the risk of redemptions. Its built-in LUSD redemption mechanism enables anyone to swap 1 LUSD for $1 of ETH using the protocol and is a process that uses the least collateralised Troves.</em>) </p><p>Moving on. To get started with Liquity, you need to either create a new Trove in DeFi Saver (previously created Troves, using other Front-end solutions, do not work with our app) or shift an active position in other protocols to Liquity easily using our cool Loan Shifter feature, creating a Trove in the process. If you’re unfamiliar with Loan Shifter, it enables you to easily shift collateral, debt or entire position between integrated DeFi protocols.</p><p>Liquity <a href="https://blog.defisaver.com/liquity-chicken-bonds-now-available-on-defi-saver/">released a separate protocol that enables you to create bonds</a> and earn amplified yield. It immediately raised a lot of attention, and we decided to support the new Liquity innovation from the get-go. The novel bonding protocol called <a href="https://help.defisaver.com/no-longer-available/chicken-bonds?ref=blog.defisaver.com" rel="noreferrer">Chicken bonds</a> allows you to earn amplified yield (from multiple yield sources) on protected principal. Since there is no maturity date and no lock-up, you accrue bLUSD tokens over time which you can claim (Chicken In) at will or withdraw your principal at any time (Chicken Out). You can withdraw 100% of your initial investment at any time and cancel the bond, though you will then, of course, forgo the accrued yield in the process.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://lh4.googleusercontent.com/rxdwi7CLnRiU3Qers8dKupdB7twLP38aBoA5cGlpNBSe9ddgAMAOyuTfO7L43KFdMutlUFphreummJjNLewDjDI3GG_Y-D4cKeLVaAhnQQDSsV0J0eDjZTMkOy1UYBdegYngxtzr4A0TohiK62AI_WHMgAWVdSHs1p1hDUglaHkb_tg1mz-hZ6h1M1JHmw" class="kg-image" alt="" loading="lazy"><figcaption><span style="white-space: pre-wrap;">Liquity Chicken Bonds user options</span></figcaption></figure><p>To create a Chicken Bond,<strong> you need to have Liquity’s stablecoin LUSD</strong> at your disposal, which you can either get by opening a Trove (supplying ETH and borrowing it) or by acquiring it on one of the exchanges, in case you find Liquity’s redemption mechanism is not your cup of tea. After that, you can explore our new Chicken Bonds tab within the Liquity dashboard with unique options to claim, claim and sell, rebond or transfer your bond.</p><p>The decision boils down to the premium at which <strong>bLUSD</strong> is trading on the market.</p><p><strong>To help you really make the most out of Chicken Bonds,</strong> <a href="https://blog.defisaver.com/automated-perpetual-rebonding-strategy-on-defi-saver/"><strong>we've just released the first-ever continuous auto-rebond strategy</strong></a>. Simply put, instead of manually choosing to Rebond your bond, <strong>the new strategy will automatically do it for you</strong> at the optimal rebonding time! Since it's a continuous strategy, it will rebond for as long you have it enabled and LUSD supplied.</p><h3 id="here-are-the-basic-steps-2">Here are the basic steps:</h3><ol><li>Acquire <strong>LUSD</strong> by either creating a <strong>Trove</strong> or by buying it using the exchange feature</li><li>Go to the <a href="https://app.defisaver.com/liquity/bonds?ref=blog.defisaver.com"><strong>Liquity Bonds</strong></a> dashboard and create a bond</li><li>Decide on the amount of LUSD you want to supply (bond)</li><li>Take notice of the info panel to the right</li><li><strong>Decide whether to:</strong></li></ol><blockquote><strong>Chicken In </strong>- Claim the accrued bLUSD interest and forgo the LUSD deposit</blockquote><blockquote><strong>Claim</strong> accrued bLUSD interest and sell it instantly for LUSD</blockquote><blockquote><strong>Rebond</strong> - Claim the accrued bLUSD interest and sell it instantly for LUSD, creating a new bond in the process</blockquote><blockquote><strong>Chicken Out</strong> - withdraw principal LUSD, cancel the bond at any time and forgo any accrued interest</blockquote><blockquote><strong>Automate - </strong>enable automatic, recursive rebonding at the optimal rebonding time to maximize yield gain over time. Do note: enabling the strategy is possible only for positions with more than 10K LUSD supplied due to high transaction fees on the mainnet, making it not recommended for smaller bonds.</blockquote><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://lh3.googleusercontent.com/Th_hiCdGfqk3O9S3-a7pBkncqAKvdoVjjiQJ3WkvTUjaIxS0hLKWgcjJg-xtvNSIRvauybRJHHrySY-HPMU5p4oG9-JZiQkJwyL28u77KixA8kRd6m7BKrY1TvCKqJmSC0WQV4faQxuKuckUMO2iScM5OKVZpO-_shuOJqhef643QQjG7nJXbzmjZQIT7Q" class="kg-image" alt="" loading="lazy"><figcaption><span style="white-space: pre-wrap;">Chicken Bond creation modal in DeFi Saver</span></figcaption></figure><h2 id="comp-v3-smart-savings-strategy">Comp v3 + Smart Savings strategy</h2><p></p><p>Lastly, a good, reliable, stable yield is always a good idea. One such strategy worth considering if you’re a DFS user relies on Compound's latest protocol version. Immediately after its recent launch, Compound introduced a token incentive scheme for borrowing its only base asset, USDC, which, bundled with any other yield farming protocol, can offer some excellent returns. You can supply several assets as collateral, but for the story's stake, ETH or BTC make sense. USDC borrowing interest is offset by the COMP token distribution incentives, which is variable but at some 3-4% at the moment.</p><p>You can then take your newly-acquired USDC and park it in any yield farming protocol. Currently integrated into our <a href="https://app.defisaver.com/smart-savings/manage?ref=blog.defisaver.com"><strong>Smart Savings dashboard</strong></a> are <strong>Yearn</strong>, <strong>Convex</strong>, and <strong>mStable</strong>, among which mStable Vault offers the highest APY, around 4.5%. Taken together, ~8% interest from a combination of battle-tested protocols is pretty good, all things considered. </p><p>As you probably already know, we offer a solid toolkit for advanced DeFi trading. One feature heavily relied upon by advanced traders and users is the Recipe Creator. Now, you can do this strategy manually, but why not use the RC and execute everything in a single transaction? Let’s cook up this simple yield farming strategy.</p><h3 id="here-are-the-basic-steps-3">Here are the basic steps:</h3><ol><li>Open the <a href="https://app.defisaver.com/recipes/book?ref=blog.defisaver.com"><strong>Recipe Creator dashboard</strong></a></li><li>Click <strong>Create Recipe</strong></li><li>From the protocol choosing section at the bottom, select first the DeFi Saver utility option</li><li>Choose the <strong>Wrap ETH</strong> option and input the desired amount</li><li>Select <strong>Compound v3</strong> and add the option to supply to the recipe</li><li>Next, add the step to borrow <strong>USDC</strong> from <strong>Compound v3</strong></li><li>Pick the final recipe ingredient - to supply borrowed <strong>USDC</strong> to <strong>mStable</strong> Vault</li><li><strong>Optional:</strong> Enable Automated Leverage Management in the <a href="https://app.defisaver.com/compound/smart-wallet/v3?ref=blog.defisaver.com"><strong>Compound v3</strong></a> <strong>Automate tab</strong></li></ol><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://lh3.googleusercontent.com/zPZhWEOBpIxfb9LdUYhj6Wl5o1mm03lUSQTAy0ogWSSL9rHuAuz_eFs8ca9hzXbEdIAmayQTDJA0IMODFNQfqo4dhs5sz7MEl5s-omDuom4AmN5lAJatHXVblZi5oVgOPM-RqSQzRZgYKgPI6pvhzgXvLtfpJzMZYpuGYJh94LevDhfGu0kJyNWZ7_XcJg" class="kg-image" alt="" loading="lazy"><figcaption><span style="white-space: pre-wrap;">Comp v3 Recipe within Recipe Creator feature in DeFi Saver</span></figcaption></figure><p>It’s a straightforward and short recipe. We always suggest staying on the safe side when creating borrowing positions. No matter your risk profile, you can never be too careful, so you can include an added optional step of turning on Automation for the Compound position to sleep better at night.</p><p>So, there you have it—something for everyone. A few simple, basic strategies to consider for this post-merge era, together with DeFi Saver. It’s worth pointing out that new strategies and opportunities emerge each week, so you can keep track of our <a href="https://twitter.com/DeFiSaver?ref=blog.defisaver.com"><strong>Twitter</strong></a> and <a href="https://t.co/xkSTMUoSbi?ref=blog.defisaver.com"><strong>Discord</strong></a> to stay up to date with our latest releases and announcements, as well as occasional helpful advice from our team members.</p><p><strong><em>By all means, please take all the suggestions here merely as ideas and make sure to do your own research for each option.  Our Simulation mode should be a great tool for testing anything before proceeding, and our Discord is always a great place to ask for any additional info.</em></strong></p><p><strong>Stay connected:</strong><br>🌍: <a href="https://defisaver.com/?ref=blog.defisaver.com">DeFiSaver.com</a><br>💬: <a href="https://discordapp.com/invite/XGDJHhZ?ref=blog.defisaver.com">Official Discord</a><br>📢: <a href="https://twitter.com/defisaver?ref=blog.defisaver.com">Official Twitter</a><br>🗣️: <a href="http://forum.defisaver.com/?ref=blog.defisaver.com">DeFi Saver Forum</a><br></p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/mastering-hyperliquid-a-hands-on-guide-2/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/06/Hyperliquid---live-DFS---5.jpg 300w,
+                            /content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg 720w,
+                            /content/images/size/w960/2026/06/Hyperliquid---live-DFS---5.jpg 960w,
+                            /content/images/size/w1200/2026/06/Hyperliquid---live-DFS---5.jpg 1200w,
+                            /content/images/size/w2000/2026/06/Hyperliquid---live-DFS---5.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/06/Hyperliquid---live-DFS---5.jpg"
+                    alt="Mastering Hyperliquid on DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Mastering Hyperliquid on DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">We&#39;ve already covered the new Hyperliquid integration on DeFi Saver, complete with feature-rich support from day one. We&#39;ve also introduced our first-ever DFS Rewards campaign. But today, we&#39;re walking you through everything you need to know about mastering the Hyperliquid UI on DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">defi_milos</span>
+                <time class="gh-card-date" datetime="2026-06-29">Jun 29, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/sky-and-usds-are-here-use-defi-saver-to-access-them/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 300w,
+                            /content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 720w,
+                            /content/images/size/w960/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 960w,
+                            /content/images/size/w1200/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 1200w,
+                            /content/images/size/w2000/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2024/10/1200x675-sky-protocol-live-at-dfs-cover@2x.jpg"
+                    alt="Sky protocol now live at DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">SKY and USDS are here. Use DeFi Saver to access them.</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Sky, until recently MakerDAO, has introduced USDS and SKY for all users.
+
+
+What’s happening with MakerDAO?
+
+MakerDAO officially rebranded to Sky on September 18th, introducing a few big updates at the time. The biggest changes are DAI upgrading to USDS, and MKR to its successor, SKY. But the shift</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">JoFilip, nikola_j</span>
+                <time class="gh-card-date" datetime="2024-10-02">Oct 2, 2024</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/defi-saver-is-now-live-on-base/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2023/10/cover@2x.png 300w,
+                            /content/images/size/w720/2023/10/cover@2x.png 720w,
+                            /content/images/size/w960/2023/10/cover@2x.png 960w,
+                            /content/images/size/w1200/2023/10/cover@2x.png 1200w,
+                            /content/images/size/w2000/2023/10/cover@2x.png 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2023/10/cover@2x.png"
+                    alt="DeFi Saver is now LIVE on Base"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">DeFi Saver is now LIVE on Base</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">DeFi Saver launches on a third (optimistic) layer 2 solution - Base, expanding the lending possibilities on L2s with the support for Compound v3 and Aave v3.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">definikola</span>
+                <time class="gh-card-date" datetime="2023-10-04">Oct 4, 2023</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

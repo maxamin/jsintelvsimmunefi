@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Synchronization of CRDT messages between scenes and Renderer</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-148" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-148" />
+    <meta
+      property="og:title"
+      content="Synchronization of CRDT messages between scenes and Renderer"
+    />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">
+        ADR-148: Synchronization of CRDT messages between scenes and Renderer
+      </h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-12-08T00:00:00.000Z">2022-12-08</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-148"
+              >https://adr.decentraland.org/adr/ADR-148</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-148-processing-scene-messages.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-148-processing-scene-messages.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-148-processing-scene-messages.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <!--
+Abstract is a multi-sentence (short paragraph) technical summary. This should be a very terse and human-readable version of the document section. **Someone should be able to read only the abstract to get the gist of what this document is about in its current state.** Abstracts should be always up to date with the current state of the document.
+-->
+    <p>
+      This document describes alternatives to synchronize scenes and renderers using the CRDT
+      protocol. It also presents the problem of dropped frames and frame delay between the renderer
+      and the scene. It describes the sequencing and locks of the scene loop and the render frame of
+      the renderer to optimize interactivity. An implementation similar to &quot;double
+      buffering&quot; is chosen.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <!--
+Discuss and go into detail about the subject in question. Make sure you cover:
+- Why is this decision important
+- The urgency of the decision
+- Datapoints and related background information
+- Vocabulary and key terms
+-->
+    <p>
+      Decentraland scenes run in contexts isolated from the rendering engine (<em>renderer</em> from
+      now on), in a worst-case scenario, in a different process, only being able to communicate via
+      messaging. Since scenes have an independent update loop (<em>scene frame</em> from now on)
+      clear synchronization points need to be designed to reach consistent states between the
+      renderer and the scene.
+    </p>
+    <p>
+      The context of synchronizing the scenes and the renderer is complex. Many dimensions
+      participate in the analysis:
+    </p>
+    <ul>
+      <li>Dropping scene frames due to waits or locks</li>
+      <li>Input delay (time or frames between the interaction and effect)</li>
+      <li>
+        Optimization of compute time (or what can be executed while the main thread is waiting for
+        the GPU)
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="solution-space-exploration"
+        class="anchor"
+        aria-hidden="true"
+        href="#solution-space-exploration"
+      ></a
+      >Solution Space Exploration
+    </h2>
+    <p>
+      This document will enumerate the considered alternatives and the implications of each one of
+      them.
+    </p>
+    <h3>
+      <a id="naive-approach" class="anchor" aria-hidden="true" href="#naive-approach"></a>Naive
+      approach
+    </h3>
+    <p>
+      This approach is the simplest to explain: A scene frame runs in the Scene, then sends the
+      updates to the renderer. It waits for the response to run the next scene frame.
+    </p>
+    <figure>
+      <img src="/resources/ADR-148/Frame 1.svg" />
+    </figure>
+    <h4>
+      <a id="implications" class="anchor" aria-hidden="true" href="#implications"></a>Implications
+    </h4>
+    <ul>
+      <li>
+        The scene will run at half the speed of the renderer in the best-case scenario, introducing
+        Dropped frames.
+      </li>
+      <li>
+        The renderer will maintain full speed in the rendering, but every other frame will be the
+        same as the previous one.
+      </li>
+      <li>
+        If the scene's update reaches the renderer mid-frame, then two frames will be dropped for
+        it.
+      </li>
+    </ul>
+    <h3><a id="extension" class="anchor" aria-hidden="true" href="#extension"></a>Extension</h3>
+    <p>
+      To illustrate better what happens inside the scene frame and renderer frame, we will consider
+      some stages for each of them:
+    </p>
+    <p>For the scene frame:</p>
+    <ul>
+      <li><b>Scene.Receive</b>: Read all the messages from the renderer</li>
+      <li><b>Scene.Update</b>: Execute scene logic, run systems, mutate state</li>
+      <li><b>Scene.Send</b>: Send all the updates to the renderer</li>
+    </ul>
+    <p>For the renderer frame:</p>
+    <ul>
+      <li><b>Renderer.Receive</b>: Read all the messages from the scenes</li>
+      <li><b>Renderer.Update</b>: Update transforms, calculate physics, etc.</li>
+      <li><b>Renderer.Render</b>: Batch GPU commands and send them to the GPU Process</li>
+      <li><b>Renderer.Send</b>: Send all the updates to the scene</li>
+    </ul>
+    <figure>
+      <img src="/resources/ADR-148/Frame 2.svg" />
+    </figure>
+    <h3>
+      <a
+        id="recommended-approach"
+        class="anchor"
+        aria-hidden="true"
+        href="#recommended-approach"
+      ></a
+      >Recommended approach
+    </h3>
+    <p>
+      Now that the frame is decomposed into smaller chunks, it can be observed that the RENDER part
+      doesn't necessarily need to halt the <b>Renderer.Send</b> back to the scene, but it is a
+      requirement for the <b>Renderer.Render</b>, since physics and transformations are used to
+      calculate the GPU buffers for the next frame.
+    </p>
+    <figure>
+      <img src="/resources/ADR-148/Frame 4.svg" />
+    </figure>
+    <p>
+      An extension to this optimization is that the <b>Renderer.Receive</b> can happen in parallel,
+      while the previous GPU frame is still being processed by the GPU Process. Effectively removing
+      the dropped scene frames caused by the excessive waits.
+    </p>
+    <figure>
+      <img src="/resources/ADR-148/Frame 6.svg" />
+    </figure>
+    <blockquote>
+      <p>
+        Considerations: This approach is way better on multi-threaded systems. Since it would be
+        possible to parallelize the rendering and the <b>Renderer.Send</b>
+      </p>
+    </blockquote>
+    <h4>
+      <a
+        id="working-with-multiple-scenes"
+        class="anchor"
+        aria-hidden="true"
+        href="#working-with-multiple-scenes"
+      ></a
+      >Working with multiple scenes
+    </h4>
+    <p>
+      The scenes' runtimes are RECOMMENDED to be independent and to run in parallel. It is also
+      RECOMMENDED that the Renderer can process those updates concurrently.
+    </p>
+    <p>
+      There is one explicit synchronization point that implementers MUST consider: The renderer MUST
+      NOT respond to the scene until all the messages of the previous frame have been processed and
+      the physics and camera position calculated.
+    </p>
+    <p>
+      It was considered for this design that a scene in the renderer could take several renderer
+      frames to process all the queued messages. Implementers SHOULD process all messages in order
+      and MUST prioritize first &quot;global scenes&quot; and then scenes ordered by distance.
+    </p>
+    <p>
+      If scenes are too far away, it MAY be possible that those will receive eventual updates
+      because the closest scenes MAY consume most of the processing quota.
+    </p>
+    <p>
+      This is to prioritize experiences where the user is participating while keeping the world
+      visible in the surroundings.
+    </p>
+    <p>
+      Update messages will arrive at the Renderer via sockets or shared memory. It is RECOMMENDED
+      that those operations are batched and executed while the GPU process is rendering the previous
+      frame.
+    </p>
+    <figure>
+      <img src="/resources/ADR-148/Frame 7.svg" />
+    </figure>
+    <h4>
+      <a id="first-frame" class="anchor" aria-hidden="true" href="#first-frame"></a>First frame
+    </h4>
+    <p>
+      The first frame of a scene is either sent by the scene code or by the runtime (via
+      <code>main.crdt</code> as stated in <a href="/adr/ADR-133">ADR-133</a>). The physics phase of
+      this initial frame MUST only be executed after all its messages have been processed and all
+      the models have been loaded.
+    </p>
+    <p>
+      This enables the scene to embed Raycast queries that will hit the models being loaded in this
+      first frame.
+    </p>
+    <figure>
+      <img src="/resources/ADR-148/tick.svg" />
+    </figure>
+    <h2>
+      <a
+        id="rfc-2119-and-rfc-8174"
+        class="anchor"
+        aria-hidden="true"
+        href="#rfc-2119-and-rfc-8174"
+      ></a
+      >RFC 2119 and RFC 8174
+    </h2>
+    <blockquote>
+      <p>
+        The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+        &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;,
+        &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+        &quot;OPTIONAL&quot; in this document are to be interpreted as described in RFC 2119 and RFC
+        8174.
+      </p>
+    </blockquote>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

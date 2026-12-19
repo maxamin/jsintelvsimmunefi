@@ -1,0 +1,80 @@
+[
+  {
+    "host": "alm.q.org",
+    "risk_score": 26273,
+    "max_severity": "critical",
+    "score_breakdown": {
+      "findings": 26253,
+      "endpoints": 20,
+      "exposure": 0
+    },
+    "findings_by_severity": {
+      "critical": 5,
+      "medium": 2575,
+      "low": 1
+    },
+    "finding_count": 2581,
+    "top_findings": [
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...3707 (len 22)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...9913 (len 23)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...9946 (len 23)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "eval...1831 (len 19)"
+      },
+      {
+        "type": "dangerous_eval",
+        "severity": "critical",
+        "value": "Func...3642 (len 23)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 16 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 20 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna...e 55 (len 36)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna... 160 (len 37)"
+      },
+      {
+        "type": "prototype_pollution",
+        "severity": "medium",
+        "value": "dyna... 218 (len 37)"
+      }
+    ],
+    "service_count": 0,
+    "services": [],
+    "endpoint_count": 13,
+    "sensitive_endpoints": [
+      "/account",
+      "/authCipher",
+      "/internal/streams/BufferList",
+      "/internal/streams/destroy",
+      "/internal/streams/stream"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+2026-10-12T11:22:56Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-12T11:22:56Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-12T11:22:56Z [INFO] Crawl scope anchored to authorized scope: assembly.instadapp.io
+2026-10-12T11:22:56Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-12T11:22:59Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/assembly.instadapp.io/assets/services.txt
+2026-10-12T11:23:00Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-12T11:23:03Z [INFO] Seed https://assembly.instadapp.io resolved to https://assembly.instadapp.io/
+2026-10-12T11:23:03Z [INFO] Crawl scope (registered domains): assembly.instadapp.io
+2026-10-12T11:23:04Z [INFO] Crawling with katana (depth 5)
+2026-10-12T11:23:04Z [INFO] Verbose crawl of: https://assembly.instadapp.io/
+2026-10-12T11:23:17Z [INFO] Crawler saw 1 total URLs before asset filtering
+2026-10-12T11:23:17Z [INFO] Crawler discovered 1 candidate assets
+2026-10-12T11:23:18Z [INFO] Classified 1 assets
+2026-10-12T11:23:20Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/assembly.instadapp.io/reports/assets.json
+2026-10-12T11:23:21Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/assembly.instadapp.io/reports
+2026-10-12T11:23:21Z [INFO] Discovery round 1: fetched 0 new in-scope asset(s)
+2026-10-12T11:23:21Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-12T11:23:22Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-12T11:23:29Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: assembly.instadapp.io)
+2026-10-12T11:23:30Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/assembly.instadapp.io/reports/fuzz.json
+2026-10-12T11:23:30Z [INFO] Active form stage (fill + trigger JS/XHR; scope: assembly.instadapp.io)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-12T11:23:35Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/assembly.instadapp.io/reports (see triage.html)

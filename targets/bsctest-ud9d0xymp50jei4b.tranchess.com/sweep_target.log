@@ -1,0 +1,50 @@
+2026-10-14T05:51:44Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-14T05:51:44Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-14T05:51:44Z [INFO] Crawl scope anchored to authorized scope: bsctest-ud9d0xymp50jei4b.tranchess.com
+2026-10-14T05:51:44Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-14T05:51:47Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/assets/services.txt
+2026-10-14T05:51:47Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-14T05:51:48Z [INFO] Seed https://bsctest-ud9d0xymp50jei4b.tranchess.com resolved to https://bsctest-ud9d0xymp50jei4b.tranchess.com/
+2026-10-14T05:51:49Z [INFO] Crawl scope (registered domains): bsctest-ud9d0xymp50jei4b.tranchess.com
+2026-10-14T05:51:49Z [INFO] Crawling with katana (depth 5)
+2026-10-14T05:51:49Z [INFO] Verbose crawl of: https://bsctest-ud9d0xymp50jei4b.tranchess.com/
+2026-10-14T05:52:18Z [INFO] Crawler saw 6 total URLs before asset filtering
+  crawled: https://bsctest-ud9d0xymp50jei4b.tranchess.com/
+  crawled: https://tranchess.com
+  crawled: https://bsctest-ud9d0xymp50jei4b.tranchess.com/manifest.json
+  crawled: https://bsctest-ud9d0xymp50jei4b.tranchess.com/assets/index-68f0755d.css
+  crawled: https://bsctest-ud9d0xymp50jei4b.tranchess.com/assets/index-d037d2ea.js
+  crawled: https://tranchess.com/assets/index-62929f71.js
+2026-10-14T05:52:18Z [INFO] Crawler discovered 3 candidate assets
+2026-10-14T05:52:19Z [INFO] Classified 4 assets
+2026-10-14T05:52:25Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T05:53:20Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports
+2026-10-14T05:53:26Z [INFO] Discovery round 1: fetched 6 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-14T05:54:21Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports
+2026-10-14T05:54:21Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-14T05:54:21Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-14T05:54:22Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-14T05:54:28Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: bsctest-ud9d0xymp50jei4b.tranchess.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com [scope=['bsctest-ud9d0xymp50jei4b.tranchess.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for js
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/api/api-seen-in-wild.txt for api
+INFO Read 352 finding(s); 12 in-scope path(s); 19456 candidate(s); 19456 request(s); 35 interesting; 10 error(s).
+INFO   api        13488 candidate(s)
+INFO   generic    3000 candidate(s)
+INFO   js         2968 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports/fuzz.json
+2026-10-14T06:30:47Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports/fuzz.json
+2026-10-14T06:30:47Z [INFO] Active form stage (fill + trigger JS/XHR; scope: bsctest-ud9d0xymp50jei4b.tranchess.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 1, "top_host": "bsctest-ud9d0xymp50jei4b.tranchess.com", "top_score": 1579}
+2026-10-14T06:30:56Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/bsctest-ud9d0xymp50jei4b.tranchess.com/reports (see triage.html)

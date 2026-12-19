@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Binary Management in Creator Hub</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-280" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-280" />
+    <meta property="og:title" content="Binary Management in Creator Hub" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-280: Binary Management in Creator Hub</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-01-15T00:00:00.000Z">2025-01-15</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-280"
+              >https://adr.decentraland.org/adr/ADR-280</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/cazala">cazala</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-280-binaries-creator-hub.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-280-binaries-creator-hub.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-280-binaries-creator-hub.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes the approach for managing Node.js binaries and their execution within
+      the Creator Hub Electron application. It outlines the challenges of distributing Node.js-based
+      tools within an ASAR archive and presents a solution for cross-platform binary execution.
+    </p>
+    <h1>
+      <a id="introduction" class="anchor" aria-hidden="true" href="#introduction"></a>Introduction
+    </h1>
+    <p>
+      The Creator Hub needs to run various Node.js-based tools and binaries (like
+      <code>@dcl/sdk-commands</code>) to function properly. This presents several challenges in the
+      context of an Electron application:
+    </p>
+    <ol>
+      <li>The app needs Node.js to run these binaries</li>
+      <li>NPM is required to manage and install dependencies</li>
+      <li>The app is packaged in an ASAR archive for distribution</li>
+      <li>Binary execution needs to work cross-platform (Windows and macOS)</li>
+    </ol>
+    <h2>
+      <a
+        id="asar-archive-requirements"
+        class="anchor"
+        aria-hidden="true"
+        href="#asar-archive-requirements"
+      ></a
+      >ASAR Archive Requirements
+    </h2>
+    <p>
+      ASAR (Atom Shell Archive) is crucial for our distribution process, particularly for macOS:
+    </p>
+    <ul>
+      <li>Apple's requirements for app distribution mandate proper signing and notarization</li>
+      <li>
+        ASAR provides a way to package the application into a single file that can be properly
+        signed
+      </li>
+      <li>It's similar to a ZIP file but designed specifically for Electron apps</li>
+      <li>
+        Files within ASAR can be read using Node.js APIs as if they were in a normal directory
+      </li>
+      <li>
+        However, binaries within ASAR cannot be executed directly, which is why some files must
+        remain outside
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="the-path-environment-variable"
+        class="anchor"
+        aria-hidden="true"
+        href="#the-path-environment-variable"
+      ></a
+      >The PATH Environment Variable
+    </h2>
+    <p>
+      The <code>$PATH</code> environment variable is fundamental to how operating systems locate
+      executable programs:
+    </p>
+    <ul>
+      <li>It's a list of directories separated by colons (Unix) or semicolons (Windows)</li>
+      <li>
+        When a command is run, the system searches these directories in order to find the executable
+      </li>
+      <li>
+        In our case, we need to modify the <code>$PATH</code> to ensure our forked processes can
+        find:
+        <ol>
+          <li>Our Node.js binary (the Electron binary symlink/cmd)</li>
+          <li>The NPM binaries</li>
+          <li>Any other binaries installed by NPM</li>
+          <li>The system's original executables</li>
+        </ol>
+      </li>
+    </ul>
+    <h1><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h1>
+    <p>We've implemented a multi-layered approach to handle binary execution:</p>
+    <h2>
+      <a
+        id="node.js-binary-management"
+        class="anchor"
+        aria-hidden="true"
+        href="#node.js-binary-management"
+      ></a
+      >Node.js Binary Management
+    </h2>
+    <p>
+      Instead of bundling a separate Node.js binary, we utilize Electron's built-in Node.js runtime.
+      Electron is built on Node.js, making its binary capable of running Node.js code. To make this
+      work:
+    </p>
+    <ul>
+      <li>On macOS: Create a symlink named <code>node</code> pointing to the Electron binary</li>
+      <li>On Windows: Create a <code>.cmd</code> file that redirects to the Electron binary</li>
+    </ul>
+    <h2>
+      <a
+        id="npm-and-package-management"
+        class="anchor"
+        aria-hidden="true"
+        href="#npm-and-package-management"
+      ></a
+      >NPM and Package Management
+    </h2>
+    <p>To handle NPM and package management:</p>
+    <ol>
+      <li>The <code>package.json</code> and NPM binaries are kept outside the ASAR archive</li>
+      <li>NPM binaries are accessed using the Node.js symlink/cmd created above</li>
+      <li>
+        The <code>$PATH</code> environment variable is modified in forked processes to include:
+        <ul>
+          <li>The directory containing our Node.js symlink/cmd</li>
+          <li>The directory containing NPM binaries</li>
+          <li>The system's original <code>$PATH</code></li>
+        </ul>
+      </li>
+    </ol>
+    <h2>
+      <a
+        id="installation-process"
+        class="anchor"
+        aria-hidden="true"
+        href="#installation-process"
+      ></a
+      >Installation Process
+    </h2>
+    <p>The installation process follows these steps:</p>
+    <ol>
+      <li>Create Node.js symlink/cmd pointing to Electron binary</li>
+      <li>Set up proper <code>$PATH</code> environment variable</li>
+      <li>Use the Node.js symlink to run NPM</li>
+      <li>Install dependencies from the unpackaged <code>package.json</code></li>
+      <li>Track installation versions to handle updates</li>
+    </ol>
+    <h2>
+      <a
+        id="running-arbitrary-binaries"
+        class="anchor"
+        aria-hidden="true"
+        href="#running-arbitrary-binaries"
+      ></a
+      >Running Arbitrary Binaries
+    </h2>
+    <p>To run binaries like <code>sdk-commands</code>:</p>
+    <ol>
+      <li>Fork a new process using Electron's <code>utilityProcess</code></li>
+      <li>Inject the modified <code>$PATH</code> containing Node.js and NPM locations</li>
+      <li>Execute the binary using the forked process</li>
+      <li>Provide utilities for output handling and process management</li>
+    </ol>
+    <h2>
+      <a id="process-monitoring" class="anchor" aria-hidden="true" href="#process-monitoring"></a
+      >Process Monitoring
+    </h2>
+    <p>
+      The forked processes are augmented with monitoring capabilities through a wrapper that
+      provides:
+    </p>
+    <ol>
+      <li>
+        <p>Pattern-based Output Monitoring</p>
+        <ul>
+          <li><code>on(pattern, handler)</code>: Subscribe to output matching a RegExp pattern</li>
+          <li><code>once(pattern, handler)</code>: Listen for a single pattern match</li>
+          <li><code>off(index)</code>: Unsubscribe from a pattern</li>
+          <li>Supports filtering by stream type (stdout, stderr, or both)</li>
+        </ul>
+      </li>
+      <li>
+        <p>Process Control</p>
+        <ul>
+          <li>
+            <code>wait()</code>: Promise that resolves with complete output or rejects on error
+          </li>
+          <li>
+            <code>waitFor(resolvePattern, rejectPattern)</code>: Promise that resolves/rejects based
+            on output patterns
+          </li>
+          <li><code>kill()</code>: Graceful process termination with force-kill fallback</li>
+          <li><code>alive()</code>: Check if process is still running</li>
+        </ul>
+      </li>
+      <li>
+        <p>Logging and Debugging</p>
+        <ul>
+          <li>Automatic logging of process execution details</li>
+          <li>Process lifecycle events (spawn, exit)</li>
+          <li>Output streaming to application logs</li>
+          <li>Error handling with detailed context</li>
+        </ul>
+      </li>
+    </ol>
+    <p>Example monitoring usage:</p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">const</span> process = <span class="hljs-title function_">run</span>(<span class="hljs-string">&quot;@dcl/sdk-commands&quot;</span>, <span class="hljs-string">&quot;sdk-commands&quot;</span>, {
+  <span class="hljs-attr">args</span>: [<span class="hljs-string">&quot;start&quot;</span>]
+})
+
+<span class="hljs-comment">// Wait for specific output</span>
+<span class="hljs-keyword">await</span> process.<span class="hljs-title function_">waitFor</span>(<span class="hljs-regexp">/Server is listening/</span>)
+
+<span class="hljs-comment">// Monitor errors</span>
+process.<span class="hljs-title function_">on</span>(<span class="hljs-regexp">/Error:/</span>, <span class="hljs-function">(<span class="hljs-params">error</span>) =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&quot;SDK error:&quot;</span>, error)
+})
+
+<span class="hljs-comment">// Graceful shutdown</span>
+<span class="hljs-keyword">await</span> process.<span class="hljs-title function_">kill</span>()
+</code></pre>
+    <h1>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h1>
+    <h2><a id="positive" class="anchor" aria-hidden="true" href="#positive"></a>Positive</h2>
+    <ul>
+      <li>No need to bundle separate Node.js runtime</li>
+      <li>Cross-platform compatibility</li>
+      <li>Clean separation between packaged and executable files</li>
+      <li>Reliable binary execution environment</li>
+    </ul>
+    <h2><a id="negative" class="anchor" aria-hidden="true" href="#negative"></a>Negative</h2>
+    <ul>
+      <li>Complex setup process</li>
+      <li>Dependency on Electron's Node.js version</li>
+      <li>Need to maintain files outside ASAR archive</li>
+    </ul>
+    <h2><a id="risks" class="anchor" aria-hidden="true" href="#risks"></a>Risks</h2>
+    <ul>
+      <li>Electron Node.js version updates might affect compatibility</li>
+      <li>Cross-platform differences in binary execution</li>
+      <li>Installation process interruption handling</li>
+    </ul>
+    <h1>
+      <a
+        id="implementation-details"
+        class="anchor"
+        aria-hidden="true"
+        href="#implementation-details"
+      ></a
+      >Implementation Details
+    </h1>
+    <pre><code class="language-typescript"><span class="hljs-comment">// Example of PATH setup</span>
+<span class="hljs-variable constant_">PATH</span> = <span class="hljs-title function_">joinEnvPaths</span>(
+  path.<span class="hljs-title function_">dirname</span>(nodeCmdPath), <span class="hljs-comment">// Node.js location</span>
+  path.<span class="hljs-title function_">dirname</span>(npmBinPath), <span class="hljs-comment">// NPM location</span>
+  process.<span class="hljs-property">env</span>.<span class="hljs-property">PATH</span> <span class="hljs-comment">// System PATH</span>
+)
+
+<span class="hljs-comment">// Example of binary execution run(package, bin, args)</span>
+<span class="hljs-keyword">const</span> child = <span class="hljs-title function_">run</span>(<span class="hljs-string">&quot;@dcl/sdk-commands&quot;</span>, <span class="hljs-string">&quot;sdk-commands&quot;</span>, {
+  <span class="hljs-attr">args</span>: [<span class="hljs-string">&quot;start&quot;</span>]
+})
+</code></pre>
+    <h1><a id="references" class="anchor" aria-hidden="true" href="#references"></a>References</h1>
+    <ul>
+      <li>
+        <a href="https://www.electronjs.org/docs/latest/tutorial/asar-archives"
+          >Electron ASAR Documentation</a
+        >
+      </li>
+      <li>
+        <a href="https://nodejs.org/api/process.html#process_process_env"
+          >Node.js Process Documentation</a
+        >
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Final
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

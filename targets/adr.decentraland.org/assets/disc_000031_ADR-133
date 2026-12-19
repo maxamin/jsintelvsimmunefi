@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Scene runtime definition</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-133" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-133" />
+    <meta property="og:title" content="Scene runtime definition" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-133: Scene runtime definition</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-11-17T00:00:00.000Z">2022-11-17</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-133"
+              >https://adr.decentraland.org/adr/ADR-133</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-133-scene-runtime.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-133-scene-runtime.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-133-scene-runtime.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This ADR describes the outline of the &quot;scene runtime&quot; for Decentraland, it includes
+      a minimum set of required environment functions to run a scene, including the formalization of
+      the RPC protocol to load other parts i.e. the Rendering engine (Renderer from now on).
+    </p>
+    <h2>
+      <a id="what-is-a-scene" class="anchor" aria-hidden="true" href="#what-is-a-scene"></a>What is
+      a scene?
+    </h2>
+    <p>
+      Decentraland Explorers (defined in <a href="/adr/ADR-102">ADR-102</a> are often compared with
+      operative systems that run programs. <b>A scene is a deployable JavaScript program</b> that
+      controls a set of entities in-world, the user-interface, and also may add functionality to the
+      Explorer. Those programs run in a sandboxed environment exposing a set of functions to enable
+      the scene to communicate with other components like the Rendering engine.
+    </p>
+    <h3>
+      <a id="loading-scenes" class="anchor" aria-hidden="true" href="#loading-scenes"></a>Loading
+      scenes
+    </h3>
+    <p>
+      The deployed scenes MUST comply with the Scene schema defined in
+      <a href="/adr/ADR-51">ADR-51</a>. And the format used to represent the deployment is the one
+      used in the content servers as defined in <a href="/adr/ADR-80">ADR-80</a>. Entities can be
+      loaded as scenes if their metadata matches the <code>scene.json</code> schema. For the sake of
+      simplicity in this specification, we are assuming a minimum <code>scene.json</code> in the
+      shape of <code>{&quot;main&quot;: &quot;bin/scene.js&quot;}</code> to illustrate how to load
+      and run the code.
+    </p>
+    <ol>
+      <li>
+        First the information of the entity is fetched, it includes the list of deployed files.
+        Based on the entity information, the renderer and runtime will know how to resolve assets.
+      </li>
+      <li>
+        Then the runtime will create an isolated runtime environment for the program of the scene.
+      </li>
+      <li>
+        The runtime will use the entity information to fetch the code from
+        <code>bin/scene.js</code> and run it. The mechanism to resolve files based on deployed
+        entities is explained in detail in <a href="/adr/ADR-79">ADR-79</a>.
+      </li>
+      <li>
+        After that first eval, the scene may load the entities from the EngineAPI module, and it
+        will start a main loop tight after.
+      </li>
+    </ol>
+    <h3>
+      <a
+        id="program-states-lifecycle"
+        class="anchor"
+        aria-hidden="true"
+        href="#program-states-lifecycle"
+      ></a
+      >Program states &amp; lifecycle
+    </h3>
+    <pre><code class="language-mermaid">stateDiagram
+    [*] --&gt; CreateSceneContext
+
+    state Renderer {
+      CreateSceneContext --&gt; LoadInitialScenes(&quot;main.crdt&quot;)
+      LoadInitialScenes(&quot;main.crdt&quot;) --&gt; CreateRuntime(Entity)
+      LoadInitialScenes(&quot;main.crdt&quot;) --&gt; crdtGetState
+    }
+
+
+
+    CreateRuntime(Entity) --&gt; FetchCode(Entity)
+
+    crdtGetState --&gt; .OnStart()
+
+    state RuntimeSandbox {
+      FetchCode(Entity) --&gt; Eval(code)
+      RequireModules --&gt; Eval(code)
+
+    .OnStart()
+    Eval(code) --&gt; .OnStart()
+
+      .OnStart() --&gt; .OnUpdate(dt)
+
+
+      state MainLoop {
+        .OnUpdate(dt) --&gt; crdtSendToRenderer
+        crdtSendToRenderer --&gt; .OnUpdate(dt)
+      }
+    }
+
+    MainLoop --&gt; [*]
+</code></pre>
+    <h3>
+      <a
+        id="exposed-functions-and-objects"
+        class="anchor"
+        aria-hidden="true"
+        href="#exposed-functions-and-objects"
+      ></a
+      >Exposed functions and objects
+    </h3>
+    <p>
+      The runtime for the SDK7 is compatible with
+      <a href="https://en.wikipedia.org/wiki/CommonJS">CommonJS</a>'s <code>require</code> to load
+      RPC modules. This is so to enable a wide variety of bundlers to create compatible Decentraland
+      scenes.
+    </p>
+    <p>
+      The exposed RPC modules are defined in the
+      <a
+        href="https://github.com/decentraland/protocol/blob/main/proto/decentraland/kernel/apis/engine_api.proto"
+        >protocol repository</a
+      >.
+    </p>
+    <pre><code class="language-ts"><span class="hljs-comment">// `require` instantiates a proxy to a RPC module. Every exposed function</span>
+<span class="hljs-comment">// of the module returns a promise.</span>
+<span class="hljs-comment">// require must fail immediately if the moduleName is invalid or unknown,</span>
+<span class="hljs-comment">// and it must return a Module or Proxy synchronously</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">require</span>(<span class="hljs-params"><span class="hljs-attr">moduleName</span>: <span class="hljs-built_in">string</span></span>): <span class="hljs-title class_">Module</span>
+
+<span class="hljs-comment">// Commonjs-compatible modules</span>
+<span class="hljs-keyword">const</span> <span class="hljs-attr">exports</span>: <span class="hljs-title class_">Object</span>
+<span class="hljs-keyword">const</span> <span class="hljs-attr">module</span>: {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">exports</span>: <span class="hljs-keyword">typeof</span> <span class="hljs-built_in">exports</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">setImmediate</span>(<span class="hljs-params"><span class="hljs-attr">fn</span>: <span class="hljs-title class_">Function</span></span>): <span class="hljs-built_in">void</span>
+</code></pre>
+    <h4>
+      <a id="fetch-websocket-api" class="anchor" aria-hidden="true" href="#fetch-websocket-api"></a
+      >Fetch &amp; WebSocket API
+    </h4>
+    <ul>
+      <li>
+        Only secure connection MUST be allowed for <code>Fetch API</code> and
+        <code>WebSocket API</code> on production mode.
+      </li>
+      <li>This is the minimal implementation and it's a subset of Web API standard.</li>
+      <li>The SDKs MUST expose this declaration and not the DOM types.</li>
+    </ul>
+    <pre><code class="language-ts"><span class="hljs-comment">/// --- Fetch ---</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">RequestRedirect</span> = <span class="hljs-string">&quot;follow&quot;</span> | <span class="hljs-string">&quot;error&quot;</span> | <span class="hljs-string">&quot;manual&quot;</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ResponseType</span> = <span class="hljs-string">&quot;basic&quot;</span> | <span class="hljs-string">&quot;cors&quot;</span> | <span class="hljs-string">&quot;default&quot;</span> | <span class="hljs-string">&quot;error&quot;</span> | <span class="hljs-string">&quot;opaque&quot;</span> | <span class="hljs-string">&quot;opaqueredirect&quot;</span>
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">RequestInit</span> {
+  <span class="hljs-comment">// Only string supported</span>
+  <span class="hljs-attr">body</span>?: <span class="hljs-built_in">string</span>
+
+  <span class="hljs-attr">headers</span>?: { [<span class="hljs-attr">index</span>: <span class="hljs-built_in">string</span>]: <span class="hljs-built_in">string</span> }
+  <span class="hljs-attr">method</span>?: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">redirect</span>?: <span class="hljs-title class_">RequestRedirect</span>
+
+  <span class="hljs-comment">// Decentraland Property</span>
+  <span class="hljs-attr">timeout</span>?: <span class="hljs-built_in">number</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">ReadOnlyHeaders</span> {
+  <span class="hljs-title function_">get</span>(<span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span>
+  <span class="hljs-title function_">has</span>(<span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">boolean</span>
+  <span class="hljs-title function_">forEach</span>(
+    <span class="hljs-attr">callbackfn</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">key</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">parent</span>: <span class="hljs-title class_">ReadOnlyHeaders</span></span>) =&gt;</span> <span class="hljs-built_in">void</span>,
+    <span class="hljs-attr">thisArg</span>?: <span class="hljs-built_in">any</span>
+  ): <span class="hljs-built_in">void</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Response</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">headers</span>: <span class="hljs-title class_">ReadOnlyHeaders</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">ok</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">redirected</span>: <span class="hljs-built_in">boolean</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">status</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">statusText</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">type</span>: <span class="hljs-title class_">ResponseType</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>
+
+  <span class="hljs-title function_">json</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">any</span>&gt;
+  <span class="hljs-title function_">text</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>&gt;
+}
+
+<span class="hljs-keyword">declare</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-params"><span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">init</span>?: <span class="hljs-title class_">RequestInit</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt;
+
+<span class="hljs-comment">/// --- WebSocket ---</span>
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Event</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">type</span>: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">MessageEvent</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Event</span> {
+  <span class="hljs-comment">/**
+   * Returns the data of the message.
+   */</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">data</span>: <span class="hljs-built_in">any</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">CloseEvent</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Event</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">code</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">reason</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">wasClean</span>: <span class="hljs-built_in">boolean</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">WebSocket</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">bufferedAmount</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">extensions</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-attr">onclose</span>: (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">this</span>: <span class="hljs-title class_">WebSocket</span>, <span class="hljs-attr">ev</span>: <span class="hljs-title class_">CloseEvent</span></span>) =&gt;</span> <span class="hljs-built_in">any</span>) | <span class="hljs-literal">null</span>
+  <span class="hljs-attr">onerror</span>: (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">this</span>: <span class="hljs-title class_">WebSocket</span>, <span class="hljs-attr">ev</span>: <span class="hljs-title class_">Event</span></span>) =&gt;</span> <span class="hljs-built_in">any</span>) | <span class="hljs-literal">null</span>
+  <span class="hljs-attr">onmessage</span>: (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">this</span>: <span class="hljs-title class_">WebSocket</span>, <span class="hljs-attr">ev</span>: <span class="hljs-title class_">MessageEvent</span></span>) =&gt;</span> <span class="hljs-built_in">any</span>) | <span class="hljs-literal">null</span>
+  <span class="hljs-attr">onopen</span>: (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">this</span>: <span class="hljs-title class_">WebSocket</span>, <span class="hljs-attr">ev</span>: <span class="hljs-title class_">Event</span></span>) =&gt;</span> <span class="hljs-built_in">any</span>) | <span class="hljs-literal">null</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">protocol</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">readyState</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-title function_">close</span>(<span class="hljs-attr">code</span>?: <span class="hljs-built_in">number</span>, <span class="hljs-attr">reason</span>?: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">void</span>
+  <span class="hljs-title function_">send</span>(<span class="hljs-attr">data</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">void</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CLOSED</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CLOSING</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CONNECTING</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">OPEN</span>: <span class="hljs-built_in">number</span>
+}
+
+<span class="hljs-keyword">declare</span> <span class="hljs-keyword">var</span> <span class="hljs-title class_">WebSocket</span>: {
+  <span class="hljs-attr">prototype</span>: <span class="hljs-title class_">WebSocket</span>
+  <span class="hljs-title function_">new</span> (<span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">protocols</span>?: <span class="hljs-built_in">string</span> | <span class="hljs-built_in">string</span>[]): <span class="hljs-title class_">WebSocket</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CLOSED</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CLOSING</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">CONNECTING</span>: <span class="hljs-built_in">number</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">OPEN</span>: <span class="hljs-built_in">number</span>
+}
+</code></pre>
+    <h3>
+      <a
+        id="loading-initial-state"
+        class="anchor"
+        aria-hidden="true"
+        href="#loading-initial-state"
+      ></a
+      >Loading initial state
+    </h3>
+    <p>
+      It is recommended that scene creators via tooling create a CRDT dump of the initial state of
+      the scene. This is so to enable many optimizations like:
+    </p>
+    <ul>
+      <li>Enabling rendering of the world before the runtime is ready</li>
+      <li>Enabling tooling to create WYSIWYG editors for scenes</li>
+      <li>Enabling tooling to create scenes with a minimum of code</li>
+      <li>
+        Preventing bloating the scene's code with imperative code only to create the initial state
+      </li>
+    </ul>
+    <p>
+      The runtime will load the initial state of the scene from the <code>main.crdt</code> file (if
+      present). This file is a CRDT dump of the scene's initial state or generated by tooling. The
+      runtime will load the file and apply the CRDT messages to the scene's state. This state will
+      be sent to the scene using the initial <code>EngineApi.crdtGetState</code> RPC call, and if
+      the <code>main.crdt</code> file was loaded, the field
+      <code>EngineApi.crdtGetState().hasEntities</code> will be set to true.
+    </p>
+    <h4>
+      <a id="static-entities" class="anchor" aria-hidden="true" href="#static-entities"></a>Static
+      entities
+    </h4>
+    <p>
+      The <code>EngineApi.crdtGetState</code> must also return all the initial state of static
+      entities like RootEntity and PlayerEntity. Details about static entities are described in
+      <a href="/adr/ADR-219">ADR-219</a>.
+    </p>
+    <h4>
+      <a
+        id="note-on-custom-components"
+        class="anchor"
+        aria-hidden="true"
+        href="#note-on-custom-components"
+      ></a
+      >Note on custom components
+    </h4>
+    <p>
+      The <code>main.crdt</code> file may contain scene-owned components, defined in code. The
+      renderer MAY ignore these components but the runtime MUST NOT. The runtime MUST send the
+      components to the scene, because these are strictly necessary to ensure the well functioning
+      of the scene.
+    </p>
+    <h3>
+      <a
+        id="synchronizing-scene-s-entities-with-the-renderer"
+        class="anchor"
+        aria-hidden="true"
+        href="#synchronizing-scene-s-entities-with-the-renderer"
+      ></a
+      >Synchronizing scene's entities with the renderer
+    </h3>
+    <p>
+      The scenes synchronize with the renderer via the <code>EngineApi.crdtSendToRenderer</code> RPC
+      using the CRDT protocol defined in <a href="/adr/ADR-117">ADR-117</a>. The renderer will keep
+      a local copy of all the entities and components required for rendering. Those components are
+      in their majority serialized using protobuf as defined in <a href="/adr/ADR-123">ADR-123</a>.
+    </p>
+    <p>
+      The <code>EngineApi.crdtSendToRenderer</code> response includes a list of CRDT messages to be
+      applied in the local scene, that is used to send information back from the renderer like the
+      position of the player.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant S as Scene
+  participant K as Runtime
+  participant R as Renderer
+
+  note over R: Create SceneContext and load initial entities
+  critical load scene
+  R-&gt;&gt;R: Create SceneContext
+  R-&gt;&gt;R: Load &quot;main.crdt&quot; initial state
+  end
+
+  note over K: Create a RuntimeSandbox for the scene to run
+  R--&gt;&gt;K: Create scene VM(ID=1,SceneId,Mappings,...)
+  K--&gt;&gt;S: Load the code of the scene and execute it (eval)
+
+  note over S: Initialize scene and load state from renderer
+
+  S-&gt;&gt;K: require(&quot;~system/EngineApi&quot;)
+  activate K
+  K--&gt;&gt;S: EngineApi
+  deactivate K
+
+  note over S: onStart()
+
+  R-&gt;&gt;S: EngineApi.crdtGetState() (initial entities travel to the scene)
+
+  opt if `.hasEntities==false`
+    S-&gt;&gt;S: Load &quot;main.crdt&quot; initial state
+  end
+
+  note over S: loop { onUpdate() }
+  loop function onUpdate(deltaTime: number)
+    S--&gt;&gt;S: engine.update(deltaTime)
+    S-&gt;&gt;R: EngineApi.crdtSendToRenderer(stateChanges)
+    activate R
+    R--&gt;&gt;R: Apply patches to the engine owned entities
+    R--&gt;&gt;R: Execute queries
+    R--&gt;&gt;S: CRDT changes (if any)
+    deactivate R
+    S--&gt;&gt;S: Apply patches to the scene owned entities
+  end
+</code></pre>
+    <h3>
+      <a
+        id="runtime-event-handlers"
+        class="anchor"
+        aria-hidden="true"
+        href="#runtime-event-handlers"
+      ></a
+      >Runtime event handlers
+    </h3>
+    <p>
+      The scene can hook up to certain events by adding functions to the
+      <code>module.exports</code> variable. The functions that can be registered are:
+    </p>
+    <ul>
+      <li>
+        <code>onStart(): Promise&lt;void&gt; | void</code> is the first function to be called in a
+        scene. It is recommended that all side-effects related to the initialization of a scene are
+        performed inside the <code>onStart</code> function.
+      </li>
+      <li>
+        <code>onUpdate(deltaTime: number): Promise&lt;void&gt; | void</code> is called every frame.
+        It is in charge of the scene itself to run the frame and send/receive changes to the
+        renderer
+      </li>
+    </ul>
+    <pre><code class="language-ts"><span class="hljs-comment">// The following example only illustrates an hypothetic scenario,</span>
+<span class="hljs-comment">// since it is a low-level API and it shouldn&#x27;t be used this way</span>
+<span class="hljs-keyword">let</span> rotation = <span class="hljs-number">0</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onUpdate</span>(<span class="hljs-params"><span class="hljs-attr">deltaTimeSeconds</span>: <span class="hljs-built_in">number</span></span>) {
+  <span class="hljs-keyword">const</span> speed = <span class="hljs-number">0.001</span>
+  rotation += deltaTimeSeconds * speed
+  <span class="hljs-title function_">updateEntityRotation</span>(rotation)
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">sendUpdatesToRenderer</span>()
+}
+</code></pre>
+    <blockquote>
+      <p>
+        💡 Since the runtime is compatible with
+        <a href="https://en.wikipedia.org/wiki/CommonJS">CommonJS</a>, the event handler functions
+        can be exported as <code>export function ...</code> and skip the
+        <code>module.exports = ...</code> for convenience.
+      </p>
+    </blockquote>
+    <h4>
+      <a
+        id="pseudocode-example-of-a-scene"
+        class="anchor"
+        aria-hidden="true"
+        href="#pseudocode-example-of-a-scene"
+      ></a
+      >Pseudocode example of a scene
+    </h4>
+    <pre><code class="language-typescript"><span class="hljs-keyword">const</span> engineApi = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;~system/EngineApi&quot;</span>)
+
+<span class="hljs-comment">// this is a lamport timestamp, required by the CRDT rules</span>
+<span class="hljs-keyword">let</span> timestamp = <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">const</span> position = <span class="hljs-title class_">Vector3</span>.<span class="hljs-title class_">Zero</span>()
+<span class="hljs-keyword">const</span> scale = <span class="hljs-title class_">Vector3</span>.<span class="hljs-title class_">One</span>()
+<span class="hljs-keyword">const</span> rotation = <span class="hljs-title class_">Quaternion</span>.<span class="hljs-title class_">Identity</span>()
+
+<span class="hljs-comment">// entities are now numbers</span>
+<span class="hljs-keyword">const</span> entityId = <span class="hljs-number">1234</span>
+
+<span class="hljs-comment">// component numbers, defined in .proto files</span>
+<span class="hljs-keyword">const</span> transformId = <span class="hljs-number">1</span>
+<span class="hljs-keyword">const</span> rendererMeshId = <span class="hljs-number">2</span>
+
+<span class="hljs-keyword">const</span> transform = <span class="hljs-title class_">Transform</span>.<span class="hljs-title function_">serialize</span>({ position, rotation, scale })
+<span class="hljs-keyword">const</span> mesh = <span class="hljs-title class_">RendererMesh</span>.<span class="hljs-title function_">serialize</span>({ <span class="hljs-attr">box</span>: {} })
+
+<span class="hljs-comment">// now we are sending the component messages from the LWW-ElementSet</span>
+<span class="hljs-comment">// this sets the transform &amp; meshRenderer for the entity</span>
+<span class="hljs-keyword">const</span> messagesBackFromRenderer = <span class="hljs-keyword">await</span> engineApi.<span class="hljs-title function_">crdtSendToRenderer</span>([
+  <span class="hljs-variable constant_">CRDT</span>.<span class="hljs-title class_">PutMessage</span>(entityId, transformId, transform, timestamp++),
+  <span class="hljs-variable constant_">CRDT</span>.<span class="hljs-title class_">PutMessage</span>(entityId, rendererMeshId, mesh, timestamp++)
+])
+
+<span class="hljs-variable language_">module</span>.<span class="hljs-property">exports</span>.<span class="hljs-property">onUpdate</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"><span class="hljs-attr">deltaTime</span>: <span class="hljs-built_in">number</span></span>) {
+  <span class="hljs-keyword">const</span> transformId = <span class="hljs-number">1</span>
+  position.<span class="hljs-property">x</span> += deltaTime
+  <span class="hljs-keyword">const</span> transform = <span class="hljs-title class_">Transform</span>.<span class="hljs-title function_">serialize</span>({ position, rotation, scale })
+
+  <span class="hljs-comment">// now we are sending the component messages from the LWW-ElementSet</span>
+  <span class="hljs-comment">// this sets the transform &amp; meshRenderer for the entity</span>
+  <span class="hljs-keyword">const</span> messagesBackFromRenderer = <span class="hljs-keyword">await</span> engineApi.<span class="hljs-title function_">crdtSendToRenderer</span>([
+    <span class="hljs-variable constant_">CRDT</span>.<span class="hljs-title class_">PutMessage</span>(entityId, transformId, transform, timestamp++)
+  ])
+}
+</code></pre>
+    <h3>
+      <a
+        id="explorers-overriding-of-sdk-runtime-features"
+        class="anchor"
+        aria-hidden="true"
+        href="#explorers-overriding-of-sdk-runtime-features"
+      ></a
+      >Explorers overriding of SDK Runtime features
+    </h3>
+    <p>
+      The SDK Runtime includes logic and systems that handle specific component features, and
+      helpers making it easier for creators to use the SDK with less boilerplate in their code.
+    </p>
+    <p>
+      If an Explorer wants to override such cases (for example, to execute the logic in a more
+      native way, independent of the scene's update frequency and have it bound to the application
+      framerate itself), a dedicated VAR in the <code>globalThis</code> object should be used.
+    </p>
+    <p>
+      New branching code has to be introduced in the SDK Runtime to avoid running the old handling
+      logic in there when the specific VAR is detected in the <code>globalThis</code> object, since
+      that means the Explorer who injected the VAR will be running the desired logic on their side.
+    </p>
+    <p>
+      Additionally,
+      <a
+        href="https://github.com/decentraland/js-sdk-toolchain/commit/6268935795bce1dc41d3f6ec9d63f230605f4a16"
+        >since the scene's installed SDK version is exposed in the scene's medatada</a
+      >
+      Explorers wishing to perform such an override have to parse this version to determine from
+      which SDK version their custom logic should apply, and avoid running it for older scenes that
+      embed the original logic in the SDK Runtime.
+    </p>
+    <h4>
+      <a id="real-example-case" class="anchor" aria-hidden="true" href="#real-example-case"></a>Real
+      example case: <code>TweenSequence</code> component handling.
+    </h4>
+    <p>
+      The handling logic for Tween sequences was originally implemented
+      <a
+        href="https://github.com/decentraland/js-sdk-toolchain/blob/7df9c3029b7e9d824a41fdecdd9f63024b16e25b/packages/@dcl/ecs/src/systems/tween.ts#L91-L159"
+        >in the SDK runtime</a
+      >
+      by injecting a dedicated ECS System.
+    </p>
+    <p>
+      Since that system runs bound to the scenes Update frequency (naturally different than the
+      Explorer framerate, usually lower), normally for complex tweens or &quot;looped&quot; tweens,
+      the steps in between tweens of the sequence are clunky and have micro freezings that can be
+      easily perceived in runtime.
+    </p>
+    <p>
+      By migrating the handling of Tween Sequences to the Explorer native code itself, that problem
+      gets solved since the handling logic runs bound to the framerate of the application itself.
+    </p>
+    <p>
+      That migration was implemented in the Foundation Explorer at
+      <a href="https://github.com/decentraland/unity-explorer/pull/5790"
+        >https://github.com/decentraland/unity-explorer/pull/5790</a
+      >
+      . The improvement can be seen in
+      <a href="https://github.com/decentraland/unity-explorer/pull/5790#issuecomment-3416096245"
+        >this comment</a
+      >
+      of the same PR.
+    </p>
+    <p>Global var used: <code>ENABLE_SDK_TWEEN_SEQUENCE</code>.</p>
+    <ul>
+      <li>
+        SDK Runtime logic:
+        <a
+          href="https://github.com/decentraland/js-sdk-toolchain/blob/7df9c3029b7e9d824a41fdecdd9f63024b16e25b/packages/@dcl/ecs/src/systems/tween.ts#L91-L159"
+          >https://github.com/decentraland/js-sdk-toolchain/blob/7df9c3029b7e9d824a41fdecdd9f63024b16e25b/packages/@dcl/ecs/src/systems/tween.ts#L91-L159</a
+        >
+      </li>
+      <li>
+        <code>globalThis</code> var filter to avoid running the logic on the SDK Runtime if an
+        Explorer injects its specific global var:
+        <a
+          href="https://github.com/decentraland/js-sdk-toolchain/blob/7df9c3029b7e9d824a41fdecdd9f63024b16e25b/packages/@dcl/ecs/src/systems/tween.ts#L161-L163"
+          >https://github.com/decentraland/js-sdk-toolchain/blob/7df9c3029b7e9d824a41fdecdd9f63024b16e25b/packages/@dcl/ecs/src/systems/tween.ts#L161-L163</a
+        >
+      </li>
+      <li>
+        Foundation Explorer enabling/disabling its native overwritten
+        <code>TweenSequence</code> logic based on the scene installed SDK version:
+        <a
+          href="https://github.com/decentraland/unity-explorer/blob/e8c82fb80589361b2b514385ccba935c75954ac2/Explorer/Assets/DCL/PluginSystem/World/TweenPlugin.cs#L21"
+          >https://github.com/decentraland/unity-explorer/blob/e8c82fb80589361b2b514385ccba935c75954ac2/Explorer/Assets/DCL/PluginSystem/World/TweenPlugin.cs#L21</a
+        >
+      </li>
+      <li>
+        Foundation Explorer parsing the SDK version from the scene's metadata:
+        <a
+          href="https://github.com/decentraland/unity-explorer/blob/e8c82fb80589361b2b514385ccba935c75954ac2/Explorer/Assets/DCL/Infrastructure/SceneRunner/Scene/SceneData.cs#L141-L217"
+          >https://github.com/decentraland/unity-explorer/blob/e8c82fb80589361b2b514385ccba935c75954ac2/Explorer/Assets/DCL/Infrastructure/SceneRunner/Scene/SceneData.cs#L141-L217</a
+        >
+      </li>
+    </ul>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

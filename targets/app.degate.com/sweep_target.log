@@ -1,0 +1,97 @@
+2026-10-11T19:20:20Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T19:20:20Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T19:20:20Z [INFO] Crawl scope anchored to authorized scope: app.degate.com
+2026-10-11T19:20:20Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+INFO Port scan (nmap): 0 open port(s) across 1 host(s)
+INFO Discovered 0 web service(s) (0 on non-standard ports) across 1 host(s) [scanner: nmap].
+2026-10-11T19:20:23Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.degate.com/assets/services.txt
+2026-10-11T19:20:24Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T19:20:26Z [INFO] Seed https://app.degate.com resolved to https://app.degate.com/en
+2026-10-11T19:20:26Z [INFO] Crawl scope (registered domains): app.degate.com
+2026-10-11T19:20:26Z [INFO] Crawling with katana (depth 5)
+2026-10-11T19:20:26Z [INFO] Verbose crawl of: https://app.degate.com/en
+/root/jsintel/modules/crawler.sh: line 170: 871131 Killed                     katana -list "$SEEDS" -d "$DEPTH" -jc -jsl -silent -c "$THREADS" ${KATANA_AUTH[@]+"${KATANA_AUTH[@]}"} < /dev/null 2>> "$LOG_FILE" > "$RAWCRAWL"
+2026-10-11T19:27:43Z [INFO] Crawler saw 53 total URLs before asset filtering
+  crawled: https://app.degate.com/en
+  crawled: https://app.degate.com/static/chunks/9481-add9c22cccfb9756.js
+  crawled: https://app.degate.com/static/chunks/9142-2ae85308cc15b87b.js
+  crawled: https://v1-mainnet-cdn.degate.com/dg-web/assets/seo/og-default.jpg%5C
+  crawled: https://app.degate.com/static/chunks/8cc6faea-99de0c302423a61f.js
+  crawled: https://app.degate.com/static/chunks/8445-1bfc0efe4d9efa36.js
+  crawled: https://app.degate.com/static/chunks/8245-71e1f01ab16e1dc6.js
+  crawled: https://app.degate.com/static/chunks/6475-12702559a2e47bb7.js
+  crawled: https://app.degate.com/static/chunks/362-655cedffdf7578b8.js
+  crawled: https://app.degate.com/static/chunks/6345-ce77cad500507dc2.js
+  crawled: https://app.degate.com/static/chunks/5244-2d0bd06270b86efb.js
+  crawled: https://app.degate.com/static/chunks/d648eb28-976dd066c46a01a7.js
+  crawled: https://app.degate.com/static/chunks/c16f53c3-86a080daaebb880d.js
+  crawled: https://app.degate.com/static/chunks/379-67af33c27391cb3a.js
+  crawled: https://app.degate.com/static/chunks/6842-07ad3aaf1f91ecaf.js
+  crawled: https://app.degate.com/static/chunks/2792-0b30df2eed1bfdd9.js
+  crawled: https://app.degate.com/static/chunks/2722-7c454d4c82ae500e.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/loading-a025435a69502458.js
+  crawled: https://app.degate.com/static/chunks/app/layout-c58a7de27b14e269.js
+  crawled: https://app.degate.com/static/chunks/6878-179b6c19aa3667c3.js
+  crawled: https://app.degate.com/static/chunks/8395-9b82f986eb97e62e.js
+  crawled: https://app.degate.com/static/chunks/4300-bcada74624376785.js
+  crawled: https://app.degate.com/static/chunks/6131-a1efa0b92997c1f9.js
+  crawled: https://app.degate.com/static/chunks/525-3f601228fa9762b0.js
+  crawled: https://app.degate.com/static/chunks/3107-5f8db3f47bb902ca.js
+  crawled: https://app.degate.com/static/chunks/aaea2bcf-acf6c57289d0d08d.js
+  crawled: https://app.degate.com/static/chunks/9185-722b58c3813a74b6.js
+  crawled: https://app.degate.com/static/chunks/4109-f5e941423b127ac6.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/page-469a685ddc3e7943.js
+  crawled: https://app.degate.com/static/chunks/9844-7263d5b01d6cd30e.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/layout-9dea05b7ee41f0d4.js
+  crawled: https://degate.com/zh-TW%5C
+  crawled: https://degate.com/zh-CN%5C
+  crawled: https://degate.com/vi%5C
+  crawled: https://app.degate.com/static/chunks/chunks/c16f53c3-86a080daaebb880d.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/loading-a025435a69502458.js
+  crawled: https://app.degate.com/static/chunks/chunks/6878-179b6c19aa3667c3.js
+  crawled: https://degate.com/en/static/chunks/app/%5Blocale%5D/layout-9dea05b7ee41f0d4.js
+  crawled: https://app.degate.com/static/chunks/chunks/6475-12702559a2e47bb7.js
+  crawled: https://degate.com/en/static/chunks/8245-71e1f01ab16e1dc6.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/loading-a025435a69502458.js
+  crawled: https://app.degate.com/static/chunks/chunks/chunks/chunks/6878-179b6c19aa3667c3.js
+  crawled: https://app.degate.com/static/chunks/chunks/3107-5f8db3f47bb902ca.js
+  crawled: https://app.degate.com/static/chunks/chunks/9844-7263d5b01d6cd30e.js
+  crawled: https://app.degate.com/static/chunks/chunks/6131-a1efa0b92997c1f9.js
+  crawled: https://app.degate.com/static/chunks/chunks/static/chunks/app/%5Blocale%5D/layout-9dea05b7ee41f0d4.js
+  crawled: https://app.degate.com/static/chunks/chunks/chunks/chunks/c16f53c3-86a080daaebb880d.js
+  crawled: https://app.degate.com/static/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/chunks/app/%5Blocale%5D/loading-a025435a69502458.js
+  crawled: https://app.degate.com/static/chunks/chunks/8395-9b82f986eb97e62e.js
+  crawled: https://app.degate.com/static/chunks/chunks/379-67af33c27391cb3a.js
+  crawled: https://app.degate.com/static/chunks/chunks/aaea2bcf-acf6c57289d0d08d.js
+  crawled: https://app.degate.com/static/chunks/chunks/525-3f601228fa9762b0.js
+  crawled: https://app.degate.com/static/chunks/chunks/8445-1bfc0efe4d9efa36.js
+2026-10-11T19:27:43Z [INFO] Crawler discovered 47 candidate assets
+2026-10-11T19:27:43Z [INFO] Classified 93 assets
+2026-10-11T19:27:54Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports/assets.json
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T19:27:55Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports
+2026-10-11T19:28:05Z [INFO] Discovery round 1: fetched 6 new in-scope asset(s)
+INFO Extraction completed with 0 recoverable errors
+2026-10-11T19:28:07Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports
+2026-10-11T19:28:08Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T19:28:08Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T19:28:08Z [INFO] Webshot: screenshotting 1 discovered service(s)
+INFO Retrying 1 failed render(s) serially
+INFO Screenshotted 0/1 service(s) into 1 visual cluster(s) [engine: /usr/bin/chromium].
+2026-10-11T19:28:15Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.degate.com)
+INFO Fuzzing /root/jsintel/sweep_2026-10-09/targets/app.degate.com [scope=['app.degate.com']]
+INFO Local wordlists detected (SecLists); preferring them over downloads
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-words.txt for generic
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-files.txt for file
+INFO Using local wordlist /usr/share/seclists/Discovery/Web-Content/raft-large-directories.txt for directory
+INFO Read 1574 finding(s); 10 in-scope path(s); 6838 candidate(s); 6838 request(s); 2722 interesting; 0 error(s).
+INFO   directory  870 candidate(s)
+INFO   file       2968 candidate(s)
+INFO   generic    3000 candidate(s)
+INFO Report written to /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports/fuzz.json
+2026-10-11T19:41:23Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports/fuzz.json
+2026-10-11T19:41:23Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.degate.com)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+{"hosts_ranked": 1, "hosts_critical_high": 0, "top_host": "app.degate.com", "top_score": 6}
+2026-10-11T19:41:25Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.degate.com/reports (see triage.html)

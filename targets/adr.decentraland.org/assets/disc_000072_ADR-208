@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Private Chat</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-208" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-208" />
+    <meta property="og:title" content="Private Chat" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-208: Private Chat</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2025-07-01T00:00:00.000Z">2025-07-01</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-208"
+              >https://adr.decentraland.org/adr/ADR-208</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/blob/main/content/ADR-208-private-chat.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-208-private-chat.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-208-private-chat.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h2>
+    <p>
+      The implementation of the new version of the Decentraland reference client does not integrate
+      with the previous Matrix System, which was used for managing private chats and channels.
+      Matrix has proven to be a costly solution, requiring complex infrastructure deployment and
+      maintenance of a large database for relatively simple use cases. This ADR explores the
+      development of a private chat system that utilizes the existing integration with LiveKit as
+      the transport layer, relying on its Selective Forwarding Unit (SFU) to efficiently deliver
+      messages to specific users.
+    </p>
+    <h2>
+      <a
+        id="context-reach-prioritization"
+        class="anchor"
+        aria-hidden="true"
+        href="#context-reach-prioritization"
+      ></a
+      >Context, Reach &amp; Prioritization
+    </h2>
+    <p>
+      Decentraland is a real-time social platform, where a text chat system is essential for
+      facilitating social interactions. This design is specifically tailored for live, real-time
+      experiences rather than asynchronous, persistent communications.
+    </p>
+    <h2><a id="decision" class="anchor" aria-hidden="true" href="#decision"></a>Decision</h2>
+    <p>
+      LiveKit serves as the existing communications transport through which the client exchanges
+      data packets and text messages between players. Its current limitation for
+      <code>~nearby</code> chat lies in the boundaries of the scene room and having a different
+      connection for each scene. This limitation prevents players in different scenes from using the
+      connection to send private messages to each other. While the ability to send text messages
+      exists, what's missing is a persistent connection that remains intact despite user movement,
+      allowing for continuous exchange of text messages.
+    </p>
+    <p>
+      The decision is to establish a new persistent connection specifically for private messaging
+      between players. This connection will remain active regardless of whether users are connected
+      to a particular archipelago island or scene room. Every user in Decentraland will have access
+      to this LiveKit room connection, enabling any client to send messages to a target user.
+      Messages in this room will always be directed to a specific user, identified by their wallet
+      identity and the LiveKit SFU will be in charge of the rely of messages for the targeted user.
+    </p>
+    <p>
+      To establish the new connection to the chat room, clients will use the new endpoint of the
+      comms gatekeeper service, <code>/private-messages/token</code>. This endpoint operates
+      similarly to <code>/get-scene-adapter</code>, requiring a signedFetch request. It returns a
+      LiveKit connection string and token, allowing the user to connect to the private chat room.
+      The token is generated based on the user's privacy message settings. The
+      <a href="https://github.com/decentraland/comms-gatekeeper">comms-gatekeeper</a> queries the
+      <a href="https://github.com/decentraland/social-service-ea/">Social Service</a> to retrieve
+      these settings, which are then used to build the user's metadata within the room. These
+      settings can only be modified through the comms-gatekeeper. If a user changes their privacy
+      settings—such as opting to communicate only with friends—the Social Service alerts the
+      comms-gatekeeper, which updates the user's metadata accordingly. As a result, if a
+      conversation involves an unknown user who changes their settings to restrict communication to
+      friends, the recipient will perceive the user as disconnected.
+    </p>
+    <h3>
+      <a
+        id="client-responsabilities"
+        class="anchor"
+        aria-hidden="true"
+        href="#client-responsabilities"
+      ></a
+      >Client responsabilities:
+    </h3>
+    <p>
+      While the backend provides the infrastructure for connecting to the dedicated chat room, the
+      client implementation carries the crucial task of maintaining one-to-one chat functionality
+      and respecting user-defined social settings.
+    </p>
+    <h4>
+      <a id="send-messages" class="anchor" aria-hidden="true" href="#send-messages"></a>Send
+      Messages
+    </h4>
+    <p>
+      <b>Targeted Messaging</b>: The client is responsible for sending private messages directly to
+      a specified identity or wallet. LiveKit SFU will use this identity to deliver the message to
+      the target user instead of broadcasting a message to the room. In case a message does not have
+      a target users, LiveKit SFU will broadcast the messages to the entire room. All private
+      message must be targeted messages.
+    </p>
+    <h4>
+      <a id="receive-messages" class="anchor" aria-hidden="true" href="#receive-messages"></a
+      >Receive Messages
+    </h4>
+    <p>
+      <b>Privacy Settings Management</b>: User privacy settings are controlled via the Social
+      Service through an RPC call. These settings determine who is permitted to communicate with the
+      user. There are two possible configurations: one allows private messages from any user on the
+      platform, while the other restricts private messages to only those who are friends.
+    </p>
+    <p>
+      <a
+        href="https://github.com/decentraland/protocol/blob/ce7a4ebfc094f4764c5182b0e41d3ebc72e7a17d/proto/decentraland/social_service/v2/social_service_v2.proto#L237"
+        >Protocol Message: Social Setttings</a
+      >
+    </p>
+    <pre><code class="language-message">  PrivateMessagePrivacySetting private_messages_privacy = 1;
+  BlockedUsersMessagesVisibilitySetting blocked_users_messages_visibility = 2;
+}
+</code></pre>
+    <p>
+      <b>Message Filtering</b>: When messages are received, the client must filter them according to
+      the user's privacy settings. If a message comes from a guest user and the recipient has
+      configured their settings to accept messages only from friends, the message should be
+      discarded. Since received messages do not specify a target field with the identity, it's not
+      possible to determine if they were broadcasted or intentionally directed to the recipient.
+      Therefore, the filter applies to all incoming messages based on the user's social settings.
+      Even if a user manages to broadcast spam through the private chat room, it cannot be directly
+      detected. The system must rely on social settings to decide whether a message should be
+      displayed to the user or not.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+participant S as SenderClient (0x111)
+participant C as CommsGateKeeper
+participant SS as SocialService
+participant L as LiveKit 
+participant R as ReceiverClient (0x123)
+S-&gt;&gt;C: /private-messages/token
+C-&gt;&gt;SS: RPC: getSocialSettings
+SS--&gt;&gt;C: { privateMessagesPrivacy }
+Note over C: generateCredentials (identity, privateMessagesPrivacy, PRIVATE_MESSAGES_ROOM_ID)
+C--&gt;&gt;S: { connectionString, key } 
+S-&gt;&gt;L: connect to priavet-chats-room (connStr, key)
+S-&gt;&gt;L: send(message: abc, identity: 0x123)
+L-&gt;&gt;R: message
+Note over R: filter(message)
+</code></pre>
+    <blockquote>
+      <p>
+        NOTE: To support the friends only privacy setting, the client must maintain continuous
+        communication with the social service to stay updated on friendship statuses and any
+        changes. This includes actions such as a user blocking or unblocking another, or accepting
+        or rejecting a friendship request. These updates, in combination with the privacy settings,
+        will determine if messages are displayed to users.
+      </p>
+    </blockquote>
+    <p>
+      As a chat system, this design presents certain flaws. By obtaining a user's identity, it
+      becomes technically feasible to programmatically generate spam messages and send them to the
+      private chat room. Additionally, messages from blocked users may still reach the target user
+      client but must be discarded by the client itself. There is no control over the LiveKit SFU to
+      provent these scenarios. However, from an implementation perspective, it's straightforward for
+      the client to establish another LiveKit room connection, similar to how scene rooms are
+      created (<a href="https://adr.decentraland.org/adr/ADR-204">ADR-204</a>). This approach
+      utilizes the existing protocol messages to facilitate private messaging and does not require
+      new third-party or backend services, making it a lightweight implementation that can be
+      further developed in the future as needed.
+    </p>
+    <h2><a id="deadline" class="anchor" aria-hidden="true" href="#deadline"></a>Deadline</h2>
+    <p>Date: Q4 2025</p>
+    <h2>
+      <a id="consequences" class="anchor" aria-hidden="true" href="#consequences"></a>Consequences
+    </h2>
+    <p>
+      Private chat will be supported exclusively through this new model, with no persistence of
+      chats in external systems like Matrix, which is set to be deprecated. This design is intended
+      for real-time communication within the platform. While clients may implement storage
+      strategies to display a history of messages to users, no data will be stored server-side.
+      Clients can utilize existing mechanisms to connect to LiveKit rooms and use the already
+      implemented protocol messages to send private messages.
+    </p>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

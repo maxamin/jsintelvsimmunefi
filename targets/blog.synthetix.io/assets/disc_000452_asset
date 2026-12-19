@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+
+    <title>SNXweave Weekly Recap 115</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="style" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="script" href="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+
+    <link rel="stylesheet" type="text/css" href="https://blog.synthetix.io/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+
+    <link rel="icon" href="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w256h256/2025/08/snx-logo-sml.png" type="image/png">
+    <link rel="canonical" href="https://blog.synthetix.io/snxweave-weekly-recap-115/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Synthetix – Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SNXweave Weekly Recap 115">
+    <meta property="og:description" content="November 15, 2023
+
+The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.
+
+👉TLDR
+
+ * SIP to deploy V3 on Base is close to a Goerli testnet deployment
+ * SIP to">
+    <meta property="og:url" content="https://blog.synthetix.io/snxweave-weekly-recap-115/">
+    <meta property="og:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/11/115.jpg">
+    <meta property="article:published_time" content="2023-11-15T21:30:45.000Z">
+    <meta property="article:modified_time" content="2023-11-15T21:30:45.000Z">
+    <meta property="article:tag" content="SNXweave-Gov">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SNXweave Weekly Recap 115">
+    <meta name="twitter:description" content="November 15, 2023
+
+The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.
+
+👉TLDR
+
+ * SIP to deploy V3 on Base is close to a Goerli testnet deployment
+ * SIP to">
+    <meta name="twitter:url" content="https://blog.synthetix.io/snxweave-weekly-recap-115/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/11/115.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="SNXweave">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="SNXweave-Gov">
+    <meta name="twitter:site" content="@synthetix_io">
+    <meta name="twitter:creator" content="@snx_weave">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Synthetix – Blog",
+        "url": "https://blog.synthetix.io/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "SNXweave",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/10/SNXweave-Logo.jpeg",
+            "width": 1200,
+            "height": 1204
+        },
+        "url": "https://blog.synthetix.io/author/snxweave/",
+        "sameAs": [
+            "https://youtube.com/@snxweave",
+            "https://x.com/snx_weave"
+        ]
+    },
+    "headline": "SNXweave Weekly Recap 115",
+    "url": "https://blog.synthetix.io/snxweave-weekly-recap-115/",
+    "datePublished": "2023-11-15T21:30:45.000Z",
+    "dateModified": "2023-11-15T21:30:45.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1200/2023/11/115.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "SNXweave-Gov",
+    "description": "November 15, 2023\n\nThe following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.\n\n👉TLDR\n\n * SIP to deploy V3 on Base is close to a Goerli testnet deployment\n * SIP to enable USDC for Andromeda on Base is in draft\n * Buyback and burn proposal discussion between SC and CCs\n * Audits for two key Perps V3 updates are currently in progress, and audit feedback for L1 Per",
+    "mainEntityOfPage": "https://blog.synthetix.io/snxweave-weekly-recap-115/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.70">
+    <link rel="alternate" type="application/rss+xml" title="Synthetix – Blog" href="https://blog.synthetix.io/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.synthetix.io/" data-key="e7c2650bc99d0004cb3705798e" data-api="https://synthetix-blog.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="e7c2650bc99d0004cb3705798e" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://synthetix-blog.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.synthetix.io/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script>
+    <script defer src="/public/ghost-stats.min.js?v=vFcCUf6ZQ0Hyhc8h" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://blog.synthetix.io/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="2b95aa77-0e57-417f-ba4f-9edc9032d7c3" tb_post_uuid="847797c3-1d5e-41eb-9f39-7bb97361ea44" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color: #15171A;}</style>
+    <script>
+  var search_api_key = '0e2a5224c4c0c6af1ed02de926';
+</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_cEfu4lk2YXe8qqrNNeFz0JFltQrtKrGtQhfL9gvFAfL', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
+<script src="https://t.ghostboard.io/min.js" async defer data-gbid="6377f62fba7e26694b0e16f4"></script><noscript><img src="https://api.ghostboard.io/noscript/6377f62fba7e26694b0e16f4/pixel.gif" alt="Ghostboard pixel" /></noscript>
+<style>
+  ::selection {
+    background: #006D85;
+  }
+  .gh-head-logo img {
+      max-height: 14px !important;
+   }
+  html, body {
+    background-color: #111114 !important;
+  }
+  html.dark-mode img {
+    opacity: 1 !important;
+  }
+  .has-cover:not(.home-template) .gh-head {
+    background-color: #111114 !important;
+  }
+  .author-profile-image, .author-profile-pic {
+    background: transparent !important;
+  }
+</style>
+
+</head>
+<body class="post-template tag-snxweave-gov is-head-left-logo has-sans-body has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="https://blog.synthetix.io">
+                        <img src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/2024/04/Blue.svg" alt="Synthetix – Blog">
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-exchange"><a href="https://exchange.synthetix.io">Exchange</a></li>
+    <li class="nav-docs"><a href="https://support.synthetix.io/">Docs</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-snxweave-gov image-small">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/snxweave-gov/">SNXweave-Gov</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">SNXweave Weekly Recap 115</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/snxweave/" class="author-avatar" aria-label="Read more of SNXweave">
+                        <img class="author-profile-image" src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w100/2023/10/SNXweave-Logo.jpeg" alt="SNXweave" loading="eager" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/snxweave/">SNXweave</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2023-11-15">15 Nov 2023</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 5 min read</span>
+                </div>
+            </div>
+
+        </section>
+        <a href="#/share" class="gh-button gh-button-share">Share</a>
+        </div>
+
+            <figure class="article-image">
+                <img
+                    class="gh-feature-image"
+                    srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2023/11/115.jpg 300w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2023/11/115.jpg 600w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2023/11/115.jpg 1000w,
+                            https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/11/115.jpg 2000w"
+                    sizes="(min-width: 1400px) 1400px, 92vw"
+                    src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2023/11/115.jpg"
+                    alt="SNXweave Weekly Recap 115"
+                    fetchpriority="high"
+                    loading="eager"
+                />
+            </figure>
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+        <p>November 15, 2023</p><p><em>The following post contains a recap of news, projects, and important updates from the Spartan Council and Core Contributors, as well as the Grants Council and Ambassador Council from last week.</em></p><p>👉TLDR</p><ul><li>SIP to <strong>deploy V3 on Base</strong> is close to a Goerli testnet deployment</li><li>SIP to <strong>enable USDC for Andromeda</strong> on Base is in draft</li><li><strong>Buyback and burn</strong> proposal discussion between SC and CCs</li><li>Audits for two key Perps V3 updates are currently in progress, and audit feedback for L1 Perps is being implemented (SIP coming soon)</li><li><strong>Descoped V3 features:</strong> Cross-margin will be live at launch, but multi-collateral portfolio margin will not be available (work is still in progress to offer support for more volatile assets — expected within a month). All of the other major features promised in V3 will be going live with the first V3 release.</li><li>Forward-looking <strong>partnerships and ecosystem alignment</strong> discussion between SC and CCs</li><li><a href="https://sips.synthetix.io/sips/sip-345/?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-345</em></strong></a><strong><em>: SNX Buyback and Burn </em></strong>presentation recap</li><li><a href="https://sips.synthetix.io/sips/sip-346?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-346</em></strong></a><strong><em>: Perps V3 Integrator Incentive </em></strong>presentation recap</li><li><a href="https://sips.synthetix.io/sips/sip-2035?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2035</em></strong></a><strong><em>: List TIA on Synthetix Perps </em></strong>presentation recap</li><li><a href="https://sips.synthetix.io/sips/sip-2039?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2039</em></strong></a><strong><em>: List MEME on Synthetix Perps </em></strong>presentation recap</li><li><a href="https://sips.synthetix.io/sips/sip-2040?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2040</em></strong></a><strong><em>: List ANKR, FET, GRT on Synthetix Perps </em></strong>presentation recap</li><li><strong>Grants Council update:</strong> new bot running in Discord (ETH / BTC Ratio), GC is proposing a retroactive grant for the Telegram Bot developer, Watcher page now includes favorites and team is discussing additional exciting social/user features to add to the site.</li></ul><h4 id="spartan-council-and-sip-updates"><strong>Spartan Council and SIP&nbsp;updates</strong></h4><p><em>Present at the November 8, 2023 Spartan Council Weekly Project Sync:<br><strong>Spartan Council:</strong> Adam, Burt, cyberduck, Genefaesius.eth (Gene), Jackson, Kain, Millie, ml_sudo<br><strong>Core Contributors:</strong> Afif, Cavalier, David, joey, jz, KALEB, Leo, Matt, meb, Rafa, Steve, troy</em></p><p>First up, the <a href="https://sips.synthetix.io/sips/sip-336?ref=blog.synthetix.io" rel="noopener">SIP</a> to deploy V3 on Base is close to a Goerli testnet deployment, and the <a href="https://sips.synthetix.io/sips/sip-348?ref=blog.synthetix.io" rel="noopener">SIP</a> to enable USDC for Andromeda on Base is in draft. The Council also had a discussion about the buyback and burn <a href="https://sips.synthetix.io/sips/sip-345/?ref=blog.synthetix.io" rel="noopener">proposal</a>, with Gene voicing some concerns as to whether the right approach was chosen. Millie informed the group that, after some research, Yearn appears to already have a contract written that can execute purchases based on the oracle price of SNX. This SIP was actually presented last week, so let’s briefly review that:</p><p><a href="https://sips.synthetix.io/sips/sip-345/?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-345</em></strong></a><strong><em>: SNX Buyback and Burn</em></strong></p><ul><li>After paying integrators, this proposes splitting the fees remaining between Base LPs and SNX stakers, where stakers would receive the rewards via a buyback and burn mechanism</li><li>Fees would be used to purchase SNX at the current market price via an already developed Yearn smart contract (as mentioned previously)</li><li>Burning would happen periodically as a manual process</li><li>This was picked due to its low complexity as a test of a potential fee sharing mechanism on Base</li><li>Gene is concerned that a buyback and burn is not the most direct way to distribute value back to stakers</li><li>Millie chimed in adding that this is just the first of what could be many deployments to different chains and it becomes very technically challenging to bring all those earnings back to a single chain</li><li>Kain suggested a possibility where the treasury could be the only wallet capable of selling SNX, which would slowly deplete treasury holdings over time and further decentralization objectives</li><li>There was also some discussion about how this should be coordinated with a possible end to inflationary rewards</li></ul><p>Next, audits for two key Perps V3 updates are currently in progress, and audit feedback for L1 Perps is being implemented (the SIP is coming soon).</p><p>In other discussion, the SC and CCs talked about descoped V3 features. Kain asked for a list of any of the promised features in V3 that had been descoped. Cross-margin will be live at launch, but multi-collateral portfolio margin will not be available, as work is still in progress to offer support for more volatile assets (multi-collateral portfolio margin support is expected within a month). The code will still be going live with the V3 launch, but only with USDC collateral enabled. All of the other major features promised in V3 will be going live with the first V3 release.</p><p>While on the topic of possible future V3 deployments, there was also a talk regarding forward-looking partnerships and ecosystem alignment, where Kain shared some ecosystem developments with the SC. Originally, Optimism planned to be a “superchain” L2 that attracted a large portion of the rollup user base. The crypto landscape has changed dramatically, and Optimism has shifted to a strategy of getting as many OP stack chains deployed as possible. However, this shift in strategy has changed the incentives they offer as well.</p><p>At the beginning, Synthetix hoped to be the premier Perp product on what was supposed to be a popular L2. Synthetix’s strategy now, as it relates to the Optimism partnership, may need to be reconsidered to optimize protocol value. This will fall to the Treasury Council to negotiate, but since the Spartan Council guides protocol improvement, there needs to be some conversation between the two on the longer-term vision.</p><p>Lastly, on top of the buyback and burn presentation, there were a few other SIPs presented last week (all presented by Burt). So let’s review them!</p><p><a href="https://sips.synthetix.io/sips/sip-346?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-346</em></strong></a><strong><em>: Perps V3 Integrator Incentive</em></strong></p><ul><li>This SIP proposes an integrator fee share mechanism for Perps V3, where integrators earn a 20% base fee in sUSD from trades executed through a Synthetix Perps integration</li><li>The process is fairly straightforward — integrators would sign up for a tracking code to track the markets they’ve deployed and would receive their 20% first</li><li>The hope is that this provides the best solution to incentivize scaling of Perps markets because they’ll have a vested interest in producing more volume</li></ul><p><a href="https://sips.synthetix.io/sips/sip-2035?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2035</em></strong></a><strong><em>: List TIA on Synthetix Perps</em></strong></p><ul><li>Proposes listing TIA on Synthetix Perps</li><li>Celestia is an upcoming Cosmos cryptocurrency with a focus on data sampling for other blockchains. It launched on October 17, which provides an early opportunity to offer TIA on Synthetix Perps</li></ul><p><a href="https://sips.synthetix.io/sips/sip-2039?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2039</em></strong></a><strong><em>: List MEME on Synthetix Perps</em></strong></p><ul><li>Proposes listing MEME on Synthetix Perps</li></ul><p><a href="https://sips.synthetix.io/sips/sip-2040?ref=blog.synthetix.io" rel="noopener"><strong><em>SIP-2040</em></strong></a><strong><em>: List ANKR, FET, GRT on Synthetix Perps</em></strong></p><ul><li>Proposes listing Ankr Network, Fetch.ai and Graph Protocol on Synthetix Perps</li></ul><p>All of these markets were chosen based on active volume on other exchanges and in line with Synthetix’s objective of continuing to capture trading volume from new markets. Listing for all three of these SIPs will require Pyth and Chainlink feeds.</p><h4 id="grants-council"><strong>Grants Council</strong></h4><p><em>Present at the November 9, 2023 Grants Council meeting:<br><strong>Grants Team:</strong> ALEXANDER, CT, MoneyManDoug, sunny, synthquest</em></p><p>In Grants Council updates, in case you missed it, there’s a new bot running in the Synthetix Discord! It’s the ETH / BTC Ratio Tracking Bot:</p><p>Speaking of bots, Alex is proposing a retroactive grant for the Telegram Bot developer. We love our bot devs ❤</p><p>Also, thanks to the GC, the watcher page now includes favorites. You’ll be able to compile all your favorite traders in one place and tag them with name overrides. <a href="https://watcher.synthetix.io/?ref=blog.synthetix.io" rel="noopener">Try it out</a>! The team is also discussing some additional exciting social/user features to add, and are working with devs on many new elements of the Watcher Site.</p><p>Meanwhile, Sunny is following up with the “Solid-Insight” AI Support/Info service and reviewing the last piece of functionality for the Overtime V3 project, and CT is continuing to reach out to other protocols to remind their OGs to come mine the Spartan Synthverse NFTs.</p><hr><h4 id="subscribe-to-our-youtube"><strong>Subscribe to our&nbsp;</strong><a href="https://www.youtube.com/@snxweave?ref=blog.synthetix.io" rel="noopener"><strong>YOUTUBE</strong></a></h4><h4 id="snxweave-anchor-podcast-httpsanchorfmsnxweave"><strong>SNXweave Anchor Podcast: </strong><a href="https://anchor.fm/snxweave?ref=blog.synthetix.io" rel="noopener"><strong>https://anchor.fm/snxweave</strong></a></h4><h4 id="follow-us-on-twitter-snxweave"><strong>Follow us on Twitter! @snx_weave</strong></h4><hr><h4 id="sipsccp-status-tracker"><strong>SIP/SCCP status&nbsp;tracker:</strong></h4><p><a href="https://sips.synthetix.io/sips/sip-336?ref=blog.synthetix.io" rel="noopener"><strong>SIP-336</strong></a><strong>: Deploy V3 Core on Base, </strong><em>Status: approved</em></p><p><a href="https://sips.synthetix.io/sips/sip-348?ref=blog.synthetix.io" rel="noopener"><strong>SIP-348</strong></a><strong>: Enable USDC for Andromeda on Base, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-345/?ref=blog.synthetix.io" rel="noopener"><strong>SIP-345</strong></a><strong>: SNX Buyback and Burn, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-346?ref=blog.synthetix.io" rel="noopener"><strong>SIP-346</strong></a><strong>: Perps V3 Integrator Incentive, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-2035?ref=blog.synthetix.io" rel="noopener"><strong>SIP-2035</strong></a><strong>: List TIA on Synthetix Perps, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-2039?ref=blog.synthetix.io" rel="noopener"><strong>SIP-2039</strong></a><strong>: List MEME on Synthetix Perps, </strong><em>Status: draft</em></p><p><a href="https://sips.synthetix.io/sips/sip-2040?ref=blog.synthetix.io" rel="noopener"><strong>SIP-2040</strong></a><strong>: List ANKR, FET, GRT on Synthetix Perps, </strong><em>Status: draft</em></p><p></p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for updates like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/referrals-rewards-synthetix/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Referrals-2.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Referrals-2.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Referrals-2.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Referrals-2.png"
+            alt="Referrals Are Live: Refer &amp; Earn on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/referrals-rewards-synthetix/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Referrals Are Live: Refer &amp; Earn on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Referrals on Synthetix are now live.
+
+Create &amp; share your referral code and earn 25% of the trading fees from everyone who signs up with it.
+
+Rewards accrue daily and continue as your friends trade. Anyone who signs up using your code gets a 5% discount on all trading fees,</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-17">17 Jun 2026</time>
+                <span class="post-card-meta-length">2 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/eth-multicollateral-margin/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/06/Multicollateral--1-.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/06/Multicollateral--1-.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/06/Multicollateral--1-.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/06/Multicollateral--1-.png"
+            alt="Introducing ETH as Margin on Synthetix"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/eth-multicollateral-margin/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Introducing ETH as Margin on Synthetix
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Multicollateral margin is now live on Synthetix and ETH is the first non-USDT asset you can post as collateral.
+
+For the first time in the history of Ethereum, you can now utilize ETH as native collateral for trading perps on Ethereum Mainnet. Deposit ETH, trade any market, and manage</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-06-03">03 Jun 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post keep-ratio">
+
+    <a class="post-card-image-link" href="/introducing-snaxpot-weekly-rewards/">
+
+        <img class="post-card-image"
+            srcset="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w300/2026/05/Snaxpot-Blog.png 300w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png 600w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w1000/2026/05/Snaxpot-Blog.png 1000w,
+                    https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w2000/2026/05/Snaxpot-Blog.png 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="https://storage.ghost.io/c/2b/95/2b95aa77-0e57-417f-ba4f-9edc9032d7c3/content/images/size/w600/2026/05/Snaxpot-Blog.png"
+            alt="Snaxpot: Trade for Your Chance to Win $500K"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/introducing-snaxpot-weekly-rewards/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Snaxpot: Trade for Your Chance to Win $500K
+                </h2>
+            </header>
+                <div class="post-card-excerpt">The Synthetix team has been heads down for the past 9 months building out the ultimate trading venue for perpetual futures on Ethereum Mainnet. Now it’s time to add another layer to the trading experience on Synthetix and give back to traders who show up on our platform.
+
+Aside</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-05-12">12 May 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://blog.synthetix.io">Synthetix – Blog</a> &copy; 2026</section>
+            <div class="site-footer-center">
+                <div class="site-footer-social-links">
+                        <a href="https://x.com/synthetix_io" target="_blank" rel="noopener" aria-label="X">
+<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
+</svg>                        </a>
+                </div>
+                <nav class="site-footer-nav">
+                    <ul class="nav">
+    <li class="nav-home"><a href="https://blog.synthetix.io/">Home</a></li>
+</ul>
+
+                </nav>
+            </div>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://blog.synthetix.io/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
+
+<script>
+function trackBlogLoaded() {
+  if (typeof analytics !== 'undefined') {
+    analytics.track('Blog Loaded', {
+      env: 'production',
+      version: '1.0',
+      build_id: Date.now().toString(),
+      user_agent: navigator.userAgent,
+      locale: navigator.language || 'en',
+      screen: {
+        w: window.screen.width,
+        h: window.screen.height
+      }
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', trackBlogLoaded);
+} else {
+  trackBlogLoaded();
+}
+</script>
+
+</body>
+</html>

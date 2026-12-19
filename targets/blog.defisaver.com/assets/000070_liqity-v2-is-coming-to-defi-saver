@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liquity V2 Live on DeFi Saver</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=vlqmlKI1vXL_Bmx8">
+
+    <meta name="description" content="DeFi Saver supports Liquity V2 launch day one. Enjoy 1-tx leverage management, automated features, and multi-collateral borrowing with WETH, rETH, wstETH.">
+    <link rel="icon" href="https://blog.defisaver.com/content/images/size/w256h256/2021/09/DFSPNG2.png" type="image/png">
+    <link rel="canonical" href="https://blog.defisaver.com/liqity-v2-is-coming-to-defi-saver/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="DeFi Saver Blog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Liquity V2 Live on DeFi Saver">
+    <meta property="og:description" content="Liquity V2 launches on January 23rd with instant DeFi Saver support.">
+    <meta property="og:url" content="https://blog.defisaver.com/liqity-v2-is-coming-to-defi-saver/">
+    <meta property="og:image" content="https://blog.defisaver.com/content/images/size/w1200/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg">
+    <meta property="article:published_time" content="2025-01-22T14:13:46.000Z">
+    <meta property="article:modified_time" content="2025-11-20T11:07:21.000Z">
+    <meta property="article:tag" content="Product">
+    <meta property="article:tag" content="Protocols">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Liquity V2 Live on DeFi Saver">
+    <meta name="twitter:description" content="Liquity V2 launches on January 23rd with instant DeFi Saver support.">
+    <meta name="twitter:url" content="https://blog.defisaver.com/liqity-v2-is-coming-to-defi-saver/">
+    <meta name="twitter:image" content="https://blog.defisaver.com/content/images/size/w1200/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="nikola_j">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Product, Protocols">
+    <meta name="twitter:site" content="@DeFiSaver">
+    <meta name="twitter:creator" content="@_nikolajankovic">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "DeFi Saver Blog",
+        "url": "https://blog.defisaver.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "nikola_j",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://blog.defisaver.com/author/nikola_j/",
+        "sameAs": [
+            "https://x.com/_nikolajankovic"
+        ]
+    },
+    "contributor": [
+        {
+            "@type": "Person",
+            "name": "JoFilip",
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://blog.defisaver.com/content/images/2025/06/2025-06-16-16.06.47.jpg"
+            },
+            "url": "https://blog.defisaver.com/author/filip/",
+            "sameAs": []
+        }
+    ],
+    "headline": "Liquity V2 Live on DeFi Saver",
+    "url": "https://blog.defisaver.com/liqity-v2-is-coming-to-defi-saver/",
+    "datePublished": "2025-01-22T14:13:46.000Z",
+    "dateModified": "2025-11-20T11:07:21.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.defisaver.com/content/images/size/w1200/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Product, Protocols",
+    "description": "Liquity V2 launches on January 23rd with instant DeFi Saver support.",
+    "mainEntityOfPage": "https://blog.defisaver.com/liqity-v2-is-coming-to-defi-saver/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.68">
+    <link rel="alternate" type="application/rss+xml" title="DeFi Saver Blog" href="https://blog.defisaver.com/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.71/umd/portal.min.js" data-i18n="true" data-ghost="https://blog.defisaver.com/" data-key="91ca045c5a369b82940f448e02" data-api="https://blog.defisaver.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="91ca045c5a369b82940f448e02" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://blog.defisaver.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://blog.defisaver.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=ShRHxgy4po8zN-Wf"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=WwnU9jw5ancNC8Gc">
+    <script defer src="/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color: #005831;}</style>
+    <!-- plausible -->
+<script defer data-domain="app.defisaver.com" src="https://plausible.io/js/script.js"></script>
+<!-- plausible -->
+
+
+<link href='https://fonts.googleapis.com/css2?family=Montserrat&display=swap' rel='stylesheet'>
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+</style>
+
+<style>
+  .post-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+</style>
+
+<style>
+  .site-header-content {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body class="post-template tag-product tag-protocols is-head-stacked has-serif-body">
+<div class="gh-site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner gh-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    
+                    <a class="gh-head-logo" href="https://blog.defisaver.com">
+                            <img src="https://blog.defisaver.com/content/images/2023/09/defi-saver-dark-text.png" alt="DeFi Saver Blog">
+                    </a>
+                    
+                </div>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://defisaver.com/">Home</a></li>
+    <li class="nav-blog"><a href="https://blog.defisaver.com/">Blog</a></li>
+    <li class="nav-newsletters"><a href="https://blog.defisaver.com/tag/newsletter/">Newsletters</a></li>
+    <li class="nav-protocols"><a href="https://blog.defisaver.com/tag/protocols/">Protocols</a></li>
+    <li class="nav-product"><a href="https://blog.defisaver.com/tag/product/">Product</a></li>
+    <li class="nav-guides"><a href="https://blog.defisaver.com/tag/guides/">Guides</a></li>
+    <li class="nav-news"><a href="https://blog.defisaver.com/tag/news/">News</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-btn gh-btn gh-primary-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    
+<main class="gh-main">
+        <article class="gh-article post tag-product tag-protocols">
+
+            <header class="gh-article-header gh-canvas">
+                    <a class="gh-article-tag" href="https://blog.defisaver.com/tag/product/">Product</a>
+
+                <h1 class="gh-article-title">Liquity V2 is now live at DeFi Saver</h1>
+
+                    <aside class="gh-article-sidebar">
+
+        <div class="gh-author-image-list">
+                <a class="gh-author-image" href="/author/nikola_j/">
+                        <img src="//www.gravatar.com/avatar/a3ec7596e7994451301964e66510f721?s&#x3D;250&amp;d&#x3D;mm&amp;r&#x3D;x" alt="nikola_j">
+                </a>
+                <a class="gh-author-image" href="/author/filip/">
+                        <img src="https://blog.defisaver.com/content/images/2025/06/2025-06-16-16.06.47.jpg" alt="JoFilip">
+                </a>
+        </div>
+
+        <div class="gh-author-name-list">
+                <h4 class="gh-author-name">
+                    <a href="/author/nikola_j/">nikola_j</a>
+                </h4>
+                ,&nbsp;
+                <h4 class="gh-author-name">
+                    <a href="/author/filip/">JoFilip</a>
+                </h4>
+                
+        </div>
+
+        <div class="gh-article-meta">
+            <div class="gh-article-meta-inner">
+                <time class="gh-article-date" datetime="2025-01-22">Jan 22, 2025</time>
+                    <span class="gh-article-meta-sep"></span>
+                    <span class="gh-article-length">5 min</span>
+            </div>
+        </div>
+
+    </aside>
+
+                    <p class="gh-article-excerpt">Liquity V2 launches on January 23rd with instant DeFi Saver support.</p>
+
+                    <figure class="gh-article-image">
+        <img
+            srcset="/content/images/size/w300/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg 300w,
+                    /content/images/size/w720/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg 720w,
+                    /content/images/size/w960/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg 960w,
+                    /content/images/size/w1200/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg 1200w,
+                    /content/images/size/w2000/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg 2000w"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            src="/content/images/size/w1200/2025/01/1200x675-liquity-v2-live-at-dfs-cover2@2x.jpg"
+            alt="Liquity V2 is now live at DeFi Saver"
+        >
+    </figure>
+            </header>
+
+            <section class="gh-content gh-canvas">
+                <p><a href="https://help.defisaver.com/protocols/liquity-v1?ref=blog.defisaver.com" rel="noreferrer">Liquity V1</a> came to life in 2021 as a fully automated, governance-free, decentralized borrowing protocol. The novelty Liquity brought to the space was interest-free loans against Ether as collateral. You’d put your ETH in a <a href="https://help.defisaver.com/protocols/liquity-v1/what-is-a-trove?ref=blog.defisaver.com" rel="noreferrer">Trove</a> (where you take out and maintain your loan) and get paid out in LUSD with a big-hearted collateralization ratio of 110%. LUSD is directly redeemable, meaning you can return your LUSD at face value for the underlying collateral at any time.</p><p>Besides its primary USD-pegged stablecoin, V1 also introduced its protocol token, LQTY. LQTY rewards only go to Stability providers — those who deposit LUSD to <a href="https://help.defisaver.com/protocols/liquity-v1/what-is-a-stability-pool?ref=blog.defisaver.com" rel="noreferrer">the Stability Pool</a>, frontends who facilitate the deposits, and liquidity providers of the LUSD: ETH Uniswap pool.</p><p>The protocol quickly became noticed for its efficiency and, over time, for its security (zero exploits to date). <a href="https://help.defisaver.com/protocols/liquity-v1/liquity-v1-redemptions?ref=blog.defisaver.com" rel="noreferrer">Liquity V1</a> also piled up over $4bn in TVL, becoming one of the most important players in the whole DeFi ecosystem.</p><p>Yet, V1 wasn’t flawless, mainly because the fixed (and rather low) borrowing costs combined with the redemption mechanism started to show its limitations. This feature allows you to redeem your LUSD tokens for ETH at a fixed ratio against Troves with the lowest collateral ratio. Specifically, it allows anyone to convert any amount of LUSD to ETH at a fixed rate of 1 LUSD = $1 ETH.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2025/01/liquity-v2-screenshot-01@2x.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="860" srcset="https://blog.defisaver.com/content/images/size/w600/2025/01/liquity-v2-screenshot-01@2x.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2025/01/liquity-v2-screenshot-01@2x.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2025/01/liquity-v2-screenshot-01@2x.jpg 1600w, https://blog.defisaver.com/content/images/2025/01/liquity-v2-screenshot-01@2x.jpg 2400w" sizes="(min-width: 720px) 720px"><figcaption><i><em class="italic" style="white-space: pre-wrap;">Liquity V1 historical TVL. Source: </em></i><a href="https://defillama.com/?ref=blog.defisaver.com"><i><em class="italic" style="white-space: pre-wrap;">https://defillama.com/</em></i></a></figcaption></figure><p>While redemptions play a central role in maintaining the peg with USD, they’ve become aggressively high over time, leading to forced deleveraging of positions and souring the user experience.</p><h2 id="liquity-v2-addresses-v1%E2%80%99s-shortcomings-and-offers-more">Liquity V2 addresses V1’s shortcomings and offers more</h2><p>Earlier in 2024, the team behind Liquity announced the second iteration of this protocol, and the public release of the <a href="https://help.defisaver.com/protocols/liquity-v2/dashboard-and-use-case?ref=blog.defisaver.com" rel="noreferrer">V2</a> codebase happened in September. As expected, V2 continues to uphold the protocol’s vision, again launching as fully immutable, while bringing new features to improve efficiency and user experience.</p><p>Here’s a quick recap of what matters the most:&nbsp;</p><h3 id="a-bold-stablecoin">A BOLD stablecoin</h3><p>The new stablecoin is designed to be resilient with some distinctive features compared to notable counterparts like DAI, crvUSD, and GHO. BOLD will also be immutable and backed entirely by crypto assets. Plus, it’s crafted to again be directly redeemable, so you can convert it anytime. Compared to Liquity V1, <a href="https://help.defisaver.com/protocols/liquity-v2/dashboard-and-use-case?ref=blog.defisaver.com" rel="noreferrer">Liquity V2</a> also directs 100% of protocol revenue (from interest payments) towards growing BOLD between two venues: 75% to the various Stability Pools, and 25% to drive Protocol-Incentivized-Liquidity.</p><h3 id="user-set-interest-rates">User-set Interest Rates</h3><p>In Liquity V2, you can set your interest rate when opening a Trove, anywhere between 0.5% and 1000%, and change it when you want to. Interest builds up continuously but only compounds when your Trove is interacted with, and your total debt gets periodically minted as BOLD.</p><p>Unlike V1, where redemptions targeted Troves with the lowest collateral ratios, redemptions now focus on those with the lowest interest rates.</p><p>This differs from MakerDAO, for instance, where interest rates are set through governance, or crvUSD, which uses a dynamic peg system.</p><h3 id="multi-collateral-system">Multi-collateral system</h3><p>Liquity V2 uses a multi-collateral setup where different types of collateral are managed in separate branches. Each branch has its own rules for collateral ratios and its own Trove Manager and a separate, dedicated Stability Pool. Troves in a branch only hold one type of collateral, and liquidations are handled within that branch, with any gains paid out in the same collateral.</p><p>Speaking of collaterals, V2 supports WETH and two currently most popular liquid staking tokens: Rocketpool's rETH and Lido's wstETH.</p><h3 id="stability-pool-and-yield">Stability Pool and Yield</h3><p>Liquity V2 offers a nice perk for Stability Pool depositors by enshrining steady yield (75%) through interest payments in BOLD. This means there should be consistent demand for holding BOLD, which helps keep it stable over the long haul.</p><p>The V2 Stability Pool is an upgrade from V1, which mainly relied on LUSD deposits to cover under-collateralized loans but didn’t provide continuous yields. Plus, Liquity V2 directs the remaining 25%&nbsp; of interest revenue to liquidity providers on DEXs, aiming to keep about 10% of the BOLD supply available on platforms like Curve and Uniswap.&nbsp;</p><h3 id="other-things-to-consider">Other things to consider</h3><p>With Liquity V2, several improvements make borrowing more appealing:</p><ul><li><a href="https://help.defisaver.com/protocols/liquity-v2?ref=blog.defisaver.com" rel="noreferrer">V2 doesn’t charge upfront fees</a>, allowing short-term borrowers to pay interest over the loan duration, which lowers initial costs and enhances flexibility.</li><li>1-click leverage allows users to quickly increase their borrowing power with minimal steps.</li><li>Transferable Troves make it easy to transfer debt positions, offering greater flexibility in managing loans.</li><li>In V1, Recovery Mode allowed loans with a collateral ratio below 150% to be liquidated if the system’s total collateralization fell below that threshold. V2 has no recovery mode. With this change, you can benefit from a permanently high LTV of up to 11x, so you won’t have to worry about being liquidated as long as you stay within the maximum LTV.</li><li>Also, in V1, each address could only have one Trove open at a time. In V2, you can have multiple Troves, even with the same collateral type, allowing you to apply different strategies to different parts of your portfolio.&nbsp;</li></ul><h3 id="what-will-happen-with-v1">What will happen with V1?</h3><p>Liquity V1 will continue to coexist with V2, and there’s no way to shut down or force migrations from V1 to V2. You are free to continue using it, though the increased risk of Trove redemptions will certainly still be there.</p><p>Let's now get to the DeFi Saver part.</p><h2 id="what-does-dfs-bring-to-the-table-for-liquity-v2-users">What does DFS bring to the table for Liquity V2 users?</h2><p>You can expect a <em>bold</em>, feature-complete support for Liquity V2 right from day one.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.defisaver.com/content/images/2025/01/liquity-v2-screenshot-02@2x.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1597" srcset="https://blog.defisaver.com/content/images/size/w600/2025/01/liquity-v2-screenshot-02@2x.jpg 600w, https://blog.defisaver.com/content/images/size/w1000/2025/01/liquity-v2-screenshot-02@2x.jpg 1000w, https://blog.defisaver.com/content/images/size/w1600/2025/01/liquity-v2-screenshot-02@2x.jpg 1600w, https://blog.defisaver.com/content/images/2025/01/liquity-v2-screenshot-02@2x.jpg 2400w" sizes="(min-width: 720px) 720px"><figcaption><i><em class="italic" style="white-space: pre-wrap;">Preview of our Liquity V2 management dashboard.</em></i></figcaption></figure><p>This includes:</p><ul><li>A custom, <strong>dedicated Liquity V2 management </strong><a href="https://help.defisaver.com/protocols/liquity-v1/dashboard-and-use-case?ref=blog.defisaver.com" rel="noreferrer"><strong>dashboard</strong></a>,</li><li>Our <a href="https://help.defisaver.com/features/boost-and-repay?ref=blog.defisaver.com" rel="noreferrer"><strong>1-tx leverage management features</strong></a> (Boost, Repay, and instantly creating or closing leveraged positions):</li><li><a href="https://help.defisaver.com/features/loan-shifter?ref=blog.defisaver.com" rel="noreferrer"><strong>Loan Shifter</strong></a><strong> support</strong> which allows moving from V1 or other supported lending protocols to Liquity V2;</li><li><strong>Multiple </strong><a href="https://help.defisaver.com/protocols/liquity-v2/compatibility-and-automations?ref=blog.defisaver.com" rel="noreferrer"><strong>automation features</strong></a>, including our signature Automated Leverage Management, as well as Stop Loss and Take Profit and recently very popular Boost on Price and Repay on Price options;</li><li>A purpose-built Liquity V2 instance of DeFi Explore.</li></ul><p>And this is just the initial rollout. We'll be listening for any feedback and requests (e.g. <a href="https://discord.com/invite/XGDJHhZ?ref=blog.defisaver.com">in our discord</a>) and we'll be looking out for any protocol specifics that we can help with. For example, automated interest rate management is something we're already looking into.</p><p>See you all on mainnet tomorrow!🫡</p>
+            </section>
+
+        </article>
+
+                <div class="gh-read-next gh-canvas">
+                <section class="gh-pagehead">
+                    <h4 class="gh-pagehead-title">Read next</h4>
+                </section>
+
+                <div class="gh-topic gh-topic-grid">
+                    <div class="gh-topic-content">
+                            <article class="gh-card post">
+    <a class="gh-card-link" href="/everything-you-need-to-know-about-on-chain-limit-orders/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/Limit-orders-at-DFS-----1200x675---1@2x.jpg"
+                    alt="Everything you need to know about on-chain limit orders"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">Everything you need to know about on-chain limit orders</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">How do on-chain limit orders actually work? Today, we take you through the nitty-gritty of their on-chain execution and answer some of the most common questions about limit orders at DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-30">Sep 30, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/the-compound-institutional-market-is-live-and-with-it-20k-in-incentives-for-dfs-users/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 300w,
+                            /content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 720w,
+                            /content/images/size/w960/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 960w,
+                            /content/images/size/w1200/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 1200w,
+                            /content/images/size/w2000/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/-20K-in-incentives-for-USDC-suppliers-on-Compound-V3-x-DeFi-Saver-----1@2x.jpg"
+                    alt="The Compound Institutional Market is live, and with it, $20k in incentives for DFS users"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">The Compound Institutional Market is live, and with it, $20k in incentives for DFS users</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">The new Compound Institutional Market is now live on DeFi Saver, along with a $20K incentives program for users who supply USDC to the new market through DeFi Saver.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-17">Sep 17, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                            <article class="gh-card post">
+    <a class="gh-card-link" href="/we-brought-polymarket-signals-to-hyperliquid-via-defi-saver/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w300/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 300w,
+                            /content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 720w,
+                            /content/images/size/w960/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 960w,
+                            /content/images/size/w1200/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 1200w,
+                            /content/images/size/w2000/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg 2000w"
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    src="/content/images/size/w720/2026/09/New-order-types-are-now-live-for-Hyperliquid-x-DeFi-Saver-1.jpg"
+                    alt="We brought Polymarket signals to Hyperliquid via DeFi Saver"
+                >
+            </figure>
+
+        <div class="gh-card-wrapper">
+            <header class="gh-card-header">
+                <h3 class="gh-card-title">We brought Polymarket signals to Hyperliquid via DeFi Saver</h3>
+            </header>
+
+                    <div class="gh-card-excerpt">Prediction markets can tell you when market expectations are changing. Now, DeFi Saver lets you turn those changes into automated Hyperliquid trades.</div>
+
+            <footer class="gh-card-footer">
+                <span class="gh-card-author">Alex</span>
+                <time class="gh-card-date" datetime="2026-09-03">Sep 3, 2026</time>
+            </footer>
+        </div>
+    </a>
+</article>                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+                <section class="gh-subscribe">
+                    <h3 class="gh-subscribe-title">Subscribe to DeFi Saver Blog</h3>
+                        <div class="gh-subscribe-description">Don&#x27;t miss out on the latest news. Sign up now to get access to the library of members-only articles.</div>
+                    <button class="gh-subscribe-btn gh-btn" data-portal="signup"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.33332 3.33334H16.6667C17.5833 3.33334 18.3333 4.08334 18.3333 5.00001V15C18.3333 15.9167 17.5833 16.6667 16.6667 16.6667H3.33332C2.41666 16.6667 1.66666 15.9167 1.66666 15V5.00001C1.66666 4.08334 2.41666 3.33334 3.33332 3.33334Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.3333 5L9.99999 10.8333L1.66666 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> Subscribe now</button>
+                </section>
+
+            <nav class="gh-foot-menu">
+                <ul class="nav">
+    <li class="nav-data-privacy"><a href="https://blog.defisaver.com/privacy/">Data &amp; privacy</a></li>
+    <li class="nav-contact"><a href="https://blog.defisaver.com/contact/">Contact</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-copyright">
+                    DeFi Saver Blog © 2026. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/built/main.min.js?v=6cvob2FS3CXxGg1C"></script>
+
+
+
+</body>
+
+</html>

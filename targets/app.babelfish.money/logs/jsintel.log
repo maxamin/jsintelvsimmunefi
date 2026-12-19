@@ -1,0 +1,26 @@
+2026-10-11T18:02:35Z [INFO] JSIntel Phase 1 started (workers: 30)
+2026-10-11T18:02:35Z [INFO] Pipeline: Crawler -> Normalizer -> Classifier -> Downloader -> Extractor -> Database -> Reports
+2026-10-11T18:02:35Z [INFO] Crawl scope anchored to authorized scope: app.babelfish.money
+2026-10-11T18:02:35Z [INFO] Port scan: 1 in-scope host(s) for web-service discovery
+2026-10-11T18:02:38Z [INFO] Port scan complete: 0 web service(s) -> /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/assets/services.txt
+2026-10-11T18:02:39Z [INFO] Crawling 1 combined seeds (input + subdomains + services)
+2026-10-11T18:02:42Z [INFO] Seed https://app.babelfish.money resolved to https://app.babelfish.money/
+2026-10-11T18:02:42Z [INFO] Crawl scope (registered domains): app.babelfish.money
+2026-10-11T18:02:42Z [INFO] Crawling with katana (depth 5)
+2026-10-11T18:02:42Z [INFO] Verbose crawl of: https://app.babelfish.money/
+2026-10-11T18:03:02Z [INFO] Crawler saw 2 total URLs before asset filtering
+2026-10-11T18:03:02Z [INFO] Crawler discovered 2 candidate assets
+2026-10-11T18:03:04Z [INFO] Classified 3 assets
+2026-10-11T18:03:09Z [INFO] Download manifest updated: /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/reports/assets.json
+2026-10-11T18:04:41Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/reports
+2026-10-11T18:04:49Z [INFO] Discovery round 1: fetched 4 new in-scope asset(s)
+2026-10-11T18:06:14Z [INFO] Extraction reports written to /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/reports
+2026-10-11T18:06:14Z [INFO] Discovery round 2: fetched 0 new in-scope asset(s)
+2026-10-11T18:06:14Z [INFO] Analyzing live services (security headers / GraphQL / JWT)
+{"live_findings": 0, "by_severity": {}}
+2026-10-11T18:06:15Z [INFO] Webshot: screenshotting 1 discovered service(s)
+2026-10-11T18:06:19Z [INFO] Fuzzing discovered paths against Assetnote wordlists (scope: app.babelfish.money)
+2026-10-11T18:33:56Z [INFO] Fuzzing report written to /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/reports/fuzz.json
+2026-10-11T18:33:56Z [INFO] Active form stage (fill + trigger JS/XHR; scope: app.babelfish.money)
+{"pages_probed": 0, "forms_found": 0, "forms_submitted": 0, "discovered_endpoints": 0}
+2026-10-11T18:34:01Z [INFO] Completed successfully. Reports: /root/jsintel/sweep_2026-10-09/targets/app.babelfish.money/reports (see triage.html)

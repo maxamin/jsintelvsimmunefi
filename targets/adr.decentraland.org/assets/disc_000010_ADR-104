@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Communications protocol for explorers</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-104" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-104" />
+    <meta property="og:title" content="Communications protocol for explorers" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-104: Communications protocol for explorers</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2022-09-14T00:00:00.000Z">2022-09-14</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-104"
+              >https://adr.decentraland.org/adr/ADR-104</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/hugoarregui">hugoarregui</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/marianogoldman"
+              >marianogoldman</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-104-comms-protocol.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-104-comms-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-104-comms-protocol.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h1><a id="abstract" class="anchor" aria-hidden="true" href="#abstract"></a>Abstract</h1>
+    <p>
+      This document describes the minimum protocol for comms to connect explorers with each other
+      and see other people in the world. It does not describe the transport layers or connection
+      topologies.
+    </p>
+    <h2>
+      <a id="wire-protocol" class="anchor" aria-hidden="true" href="#wire-protocol"></a>Wire
+      protocol
+    </h2>
+    <p>
+      Protocol messages are serialized using protocolbuffers, this document also uses the protobuf
+      language to specify the schemas.
+    </p>
+    <p>
+      All messages are assumed to be broadcast to all peers at all times. That is, there are no
+      one-to-one messages in any topology. As a side note, optimizations on top of this protocol are
+      possible; an example is Archipelago (ADR-35) which connects peers all-to-all in a island-based
+      topology to optimize resource allocations based on physical (in-world) location.
+    </p>
+    <p>
+      All of those messages are part of an envelope message called <code>CommsPacket</code> which is
+      used to differentiate all kinds of user-sent packages using the <code>oneof</code> feature of
+      protobuf.
+    </p>
+    <pre><code class="language-protobuf">syntax = <span class="hljs-string">&quot;proto3&quot;</span>;
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">CommsPacket</span> {
+  <span class="hljs-keyword">oneof</span> message {
+    Position position = <span class="hljs-number">2</span>;
+    Profile profile = <span class="hljs-number">3</span>;
+    ProfileRequest profile_request = <span class="hljs-number">4</span>;
+    ProfileResponse profile_response = <span class="hljs-number">5</span>;
+    Chat chat = <span class="hljs-number">6</span>;
+    Scene scene = <span class="hljs-number">7</span>;
+    Voice voice = <span class="hljs-number">8</span>;
+  }
+}
+</code></pre>
+    <p>
+      The transports have the responsibility to also provide the address of the sender. The
+      suggested interface to listen for messages from a transport could look like this:
+    </p>
+    <pre><code class="language-typescript"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PacketMetadata</span> = {
+  <span class="hljs-attr">sender_address</span>: <span class="hljs-built_in">string</span>
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">OnPacketDelegate</span> = <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">packet</span>: <span class="hljs-title class_">CommsPacket</span>, <span class="hljs-attr">meta</span>: <span class="hljs-title class_">PacketMetadata</span></span>) =&gt;</span> <span class="hljs-built_in">void</span>
+</code></pre>
+    <h2>
+      <a id="seeing-other-people" class="anchor" aria-hidden="true" href="#seeing-other-people"></a
+      >Seeing other people
+    </h2>
+    <p>
+      To see other people around you, it is necessary to know both their <code>Position</code> and
+      their <code>Profile</code> (wearables, name, emotes, colors, etc...). To that extent, when you
+      log-in, your avatar's position needs to be broadcast using the <code>Position</code> message.
+      The Profile instead is sent through comms on a need-to-know basis to optimize network and CPU
+      resources.
+    </p>
+    <blockquote>
+      <p>
+        Note: For simplicity the following diagram has two actors but indeed all messages are
+        broadcast all-to-all
+      </p>
+    </blockquote>
+    <h3>
+      <a
+        id="resolving-profile-information-when-a-third-party-alice-is-connected"
+        class="anchor"
+        aria-hidden="true"
+        href="#resolving-profile-information-when-a-third-party-alice-is-connected"
+      ></a
+      >Resolving profile information when a third party (Alice) is connected
+    </h3>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant B as Bob
+  participant A as Alice
+  A-&gt;&gt;A: connect to comms
+  A-&gt;&gt;B: Broadcast ProfileVersion($version)
+  B-&gt;&gt;B: Do I have Alice&#x27;s profile version==$version?
+  B-&gt;&gt;A: Broadcast ProfileRequest(address,version)
+  A-&gt;&gt;B: Broadcast ProfileResponse(address,data,version)
+  B-&gt;&gt;B: Update local information about Alice
+</code></pre>
+    <h3>
+      <a
+        id="resolving-profile-information-when-i-receive-a-position-from-an-unknown-peer"
+        class="anchor"
+        aria-hidden="true"
+        href="#resolving-profile-information-when-i-receive-a-position-from-an-unknown-peer"
+      ></a
+      >Resolving profile information when I receive a position from an unknown peer
+    </h3>
+    <p>
+      This case happens when Alice was already connected to the server and therefore, I couldn't
+      listen to the <code>ProfileVersion</code> packet. In this opportunity I will become aware of
+      Alice via Position messages directly.
+    </p>
+    <blockquote>
+      <p>
+        Note: This process can be triggered by any message received from a remote peer except for
+        <code>ProfileResponse</code>
+      </p>
+    </blockquote>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant B as Bob
+  participant A as Alice
+  B-&gt;&gt;B: connect to comms
+  A-&gt;&gt;B: Broadcast Position
+  B-&gt;&gt;B: Do I have Alice&#x27;s profile?
+  B-&gt;&gt;A: Broadcast ProfileRequest(address,version=0)
+  A-&gt;&gt;B: Broadcast ProfileResponse(address,data,version=N)
+  B-&gt;&gt;B: Update local information about Alice
+</code></pre>
+    <h3>
+      <a
+        id="caching-profileresponse-messages"
+        class="anchor"
+        aria-hidden="true"
+        href="#caching-profileresponse-messages"
+      ></a
+      >Caching ProfileResponse messages
+    </h3>
+    <p>
+      Assuming that other peers are also exchanging ProfileRequest and ProfileResponses, it is
+      convenient to process those ProfileResponses because those may become handy if the version is
+      greater than the one cached locally.
+    </p>
+    <pre><code class="language-mermaid">sequenceDiagram
+  participant B as Bob
+  participant A as Alice
+  A-&gt;&gt;B: Broadcast ProfileResponse(address,data,version)
+  B-&gt;&gt;B: Update local information about Alice if version&gt;localVersion
+</code></pre>
+    <h2>
+      <a id="position-message" class="anchor" aria-hidden="true" href="#position-message"></a
+      >Position message
+    </h2>
+    <p>
+      Position messages MAY be &quot;Unreliable&quot; in the UDP way of unreliable, that is
+      unordered and with legal packet loss. That configuration should be provided to the transport
+      as a hint, since it is not mandatory.
+    </p>
+    <p>
+      Position messages are suggested to be sent at 10Hz when the player is moving (changing any of
+      the values of the Position message). And 1Hz when the player is still.
+    </p>
+    <p>
+      To interpolate and correct errors, a command number <code>index</code> is sent in every
+      position message. This applies the semantics of Overwatch net code, being the command number a
+      monotonic counter that grows with every sent message.
+    </p>
+    <p>The position message looks like this:</p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Position</span> {
+  <span class="hljs-comment">// command number</span>
+  <span class="hljs-type">uint32</span> index = <span class="hljs-number">1</span>;
+  <span class="hljs-comment">// world position</span>
+  <span class="hljs-type">float</span> position_x = <span class="hljs-number">3</span>;
+  <span class="hljs-type">float</span> position_y = <span class="hljs-number">4</span>;
+  <span class="hljs-type">float</span> position_z = <span class="hljs-number">5</span>;
+  <span class="hljs-comment">// quaternion</span>
+  <span class="hljs-type">float</span> rotation_x = <span class="hljs-number">6</span>;
+  <span class="hljs-type">float</span> rotation_y = <span class="hljs-number">7</span>;
+  <span class="hljs-type">float</span> rotation_z = <span class="hljs-number">8</span>;
+  <span class="hljs-type">float</span> rotation_w = <span class="hljs-number">9</span>;
+}
+</code></pre>
+    <h2>
+      <a id="chat-message" class="anchor" aria-hidden="true" href="#chat-message"></a>Chat message
+    </h2>
+    <p>
+      Chat message is used to send text messages to all the people connected to the same comms as we
+      are. It is the simplest message containing only the string of the message to be sent.
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Chat</span> {
+  <span class="hljs-type">string</span> message = <span class="hljs-number">1</span>;
+  <span class="hljs-type">uint32</span> time = <span class="hljs-number">2</span>;
+}
+</code></pre>
+    <h2>
+      <a id="voice-message" class="anchor" aria-hidden="true" href="#voice-message"></a>Voice
+      message
+    </h2>
+    <p>
+      The voice message is used to send compressed voice samples to other peers. At the time of
+      writing this specification the only supported codec is OPUS, which is the codec number 0 in
+      the enum of enabled codecs. The voice message MUST also be hinted as UNRELIABLE to prevent
+      network congestion.
+    </p>
+    <p>
+      The voice message also contains an &quot;index&quot; field which is a monotinic counter of
+      voice messages, used to concatenate and order de incoming messages in the audio encoder.
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">Voice</span> {
+  <span class="hljs-type">bytes</span> encoded_samples = <span class="hljs-number">1</span>;
+  <span class="hljs-type">uint32</span> index = <span class="hljs-number">2</span>;
+  VoiceCodec codec = <span class="hljs-number">3</span>;
+  <span class="hljs-keyword">enum </span><span class="hljs-title class_">VoiceCodec</span> {
+    VoiceCodec_OPUS = <span class="hljs-number">0</span>;
+  }
+}
+</code></pre>
+    <h2>
+      <a id="scene-message" class="anchor" aria-hidden="true" href="#scene-message"></a>Scene
+      message
+    </h2>
+    <p>
+      Scene messages are like chat messages that are sent between instances of the same scene
+      running in peer's machines. The message contains the id of the scene that is sending and
+      receiving the message (URN) and a binary payload. Like voice messages, SceneMessages SHOULD
+      have low priority and need to be considered UNRELIABLE when the transport supports it to
+      prevent network congestions caused by the code of the scene.
+    </p>
+    <pre><code class="language-protobuf"><span class="hljs-keyword">message </span><span class="hljs-title class_">SceneMessage</span> {
+  <span class="hljs-type">string</span> scene_id = <span class="hljs-number">1</span>; <span class="hljs-comment">// urn</span>
+  <span class="hljs-type">bytes</span> payload = <span class="hljs-number">2</span>;
+}
+</code></pre>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="https://adr.decentraland.org" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Third Party Integration</title>
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <!-- rel prev and next -->
+    <link rel="stylesheet" href="https://adr.decentraland.org/main.css" />
+
+    <link rel="icon" href="https://decentraland.org/favicon-32x32.png" type="image/png" />
+    <link rel="icon" href="https://decentraland.org/favicon.svg" type="image/svg+xml" />
+
+    <!-- Canonical link tag -->
+    <link rel="canonical" href="https://adr.decentraland.org/adr/ADR-42" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adr.decentraland.org/adr/ADR-42" />
+    <meta property="og:title" content="Third Party Integration" />
+    <meta property="og:image" content="https://decentraland.org/favicon.svg" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Decentraland ADR & RFC" />
+    <meta property="og:locale" content="en-us" />
+
+    <script>
+      !(function () {
+        var analytics = (window.analytics = window.analytics || [])
+        if (!analytics.initialize)
+          if (analytics.invoked)
+            window.console && console.error && console.error("Segment snippet included twice.")
+          else {
+            analytics.invoked = !0
+            analytics.methods = [
+              "trackSubmit",
+              "trackClick",
+              "trackLink",
+              "trackForm",
+              "pageview",
+              "identify",
+              "reset",
+              "group",
+              "track",
+              "ready",
+              "alias",
+              "debug",
+              "page",
+              "once",
+              "off",
+              "on",
+              "addSourceMiddleware",
+              "addIntegrationMiddleware",
+              "setAnonymousId",
+              "addDestinationMiddleware",
+            ]
+            analytics.factory = function (e) {
+              return function () {
+                var t = Array.prototype.slice.call(arguments)
+                t.unshift(e)
+                analytics.push(t)
+                return analytics
+              }
+            }
+            for (var e = 0; e < analytics.methods.length; e++) {
+              var key = analytics.methods[e]
+              analytics[key] = analytics.factory(key)
+            }
+            analytics.load = function (key, e) {
+              var t = document.createElement("script")
+              t.type = "text/javascript"
+              t.async = !0
+              t.src = "https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js"
+              var n = document.getElementsByTagName("script")[0]
+              n.parentNode.insertBefore(t, n)
+              analytics._loadOptions = e
+            }
+            analytics._writeKey = "0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG"
+            analytics.SNIPPET_VERSION = "4.15.3"
+            analytics.load("0ZQ80U27nML5VsBbQzqO7CfJteJ7h6NG")
+            analytics.page()
+          }
+      })()
+    </script>
+  </head>
+  <body class="spec toc-inline">
+    <header role="banner">
+      <nav role="navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="head">
+      <p class="logos">
+        <a class="logo" href="https://decentraland.org/"
+          ><img
+            crossorigin=""
+            alt="Decentraland logo"
+            src="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDM2IDM2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3ByZWZpeF9fYScgeDE9Jzg1LjM1NSUnIHgyPScxNC42NDUlJyB5MT0nMTQuNjQ1JScgeTI9Jzg1LjM1NSUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRkJDNUInLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19iJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ncHJlZml4X19jJyB4MT0nNDkuOTY2JScgeDI9JzQ5Ljk2NiUnIHkxPScwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyNBNTI0QjMnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyNGRjJENTUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSdub25lJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnPjxjaXJjbGUgY3g9JzE4JyBjeT0nMTgnIHI9JzE4JyBmaWxsPSd1cmwoI3ByZWZpeF9fYSknLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxLjQ0IDExLjcpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYiknIHBvaW50cz0nMTEuMzEzIDAgMTEuMzEzIDEzLjUgMjIuNTYzIDEzLjUnLz48cG9seWdvbiBmaWxsPScjRkZGJyBwb2ludHM9Jy4wNjMgMTMuNSAxMS4zMTMgMTMuNSAxMS4zMTMgMCcvPjwvZz48cGF0aCBmaWxsPScjRkYyRDU1JyBkPSdNNy4yIDMyLjRBMTcuOTI1IDE3LjkyNSAwIDAgMCAxOCAzNmM0LjA1IDAgNy43OTQtMS4zNDEgMTAuOC0zLjZINy4yWicvPjxwYXRoIGZpbGw9JyNGQzk5NjUnIGQ9J00zLjYgMjguOGExOC40MzUgMTguNDM1IDAgMCAwIDMuNiAzLjZoMjEuNmExOC40MzUgMTguNDM1IDAgMCAwIDMuNi0zLjZIMy42WicvPjxwYXRoIGZpbGw9JyNGRkJDNUInIGQ9J00yNC4xNDcgMjUuMkgxLjUwM0ExNy45MjMgMTcuOTIzIDAgMCAwIDMuNiAyOC44aDIwLjU1NnYtMy42aC0uMDA5WicvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDE1Ljg0IDE4LjkpJz48cG9seWdvbiBmaWxsPSd1cmwoI3ByZWZpeF9fYyknIHBvaW50cz0nOC4zMDcgMCA4LjMwNyA5LjkgMTYuNTYgOS45Jy8+PHBvbHlnb24gZmlsbD0nI0ZGRicgcG9pbnRzPScuMDYzIDkuOSA4LjMwNyA5LjkgOC4zMDcgMCcvPjwvZz48Y2lyY2xlIGN4PScyNC4xNDcnIGN5PScxMS43JyByPSc0LjUnIGZpbGw9JyNGRkM5NUInLz48Y2lyY2xlIGN4PScxMi43NTMnIGN5PSc2Ljc1JyByPScyLjI1JyBmaWxsPScjRkZDOTVCJy8+PC9nPjwvc3ZnPg=="
+            height="100"
+          />
+        </a>
+      </p>
+      <h1 id="title" class="title">ADR-42: Third Party Integration</h1>
+      <p id="w3c-state">
+        <time class="dt-published" datetime="2021-10-04T00:00:00.000Z">2021-10-04</time>
+      </p>
+      <details open="">
+        <summary>More details about this document</summary>
+        <dl>
+          <dt>Latest published version:</dt>
+          <dd>
+            <a href="https://adr.decentraland.org/adr/ADR-42"
+              >https://adr.decentraland.org/adr/ADR-42</a
+            >
+          </dd>
+
+          <dt>Authors:</dt>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/menduz">menduz</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/pentreathm">pentreathm</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/agusaldasoro">agusaldasoro</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/guidota">guidota</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/jmoguilevsky">jmoguilevsky</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/LautaroPetaccio"
+              >LautaroPetaccio</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nicosantangelo"
+              >nicosantangelo</a
+            >
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/fzavalia">fzavalia</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/cazala">cazala</a>
+          </dd>
+          <dd class="editor p-author h-card vcard">
+            <a class="u-url url p-name fn" href="https://github.com/nachomazzara">nachomazzara</a>
+          </dd>
+
+          <dt>Feedback:</dt>
+          <dd>
+            <a href="https://github.com/decentraland/adr/">GitHub decentraland/adr</a>
+            (<a href="https://github.com/decentraland/adr/pulls/">pull requests</a>,
+            <a href="https://github.com/decentraland/adr/issues/new/choose">new issue</a>,
+            <a href="https://github.com/decentraland/adr/issues/">open issues</a>)
+          </dd>
+
+          <dt>Edit this documentation:</dt>
+          <dd>
+            <a
+              href="https://github.com/decentraland/adr/blob/main/content/ADR-42-third-party-assets-integration.md"
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/decentraland/adr/commits/main/content/ADR-42-third-party-assets-integration.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits</a
+            >
+            <a
+              href="https://github.githistory.xyz/decentraland/adr/blob/main/content/ADR-42-third-party-assets-integration.md"
+              rel="nofollow"
+              target="_blank"
+              >View commits on githistory.xyz</a
+            >
+          </dd>
+        </dl>
+      </details>
+
+      <hr title="Separator for header" />
+    </div>
+    <h2>
+      <a
+        id="statement-of-the-problem"
+        class="anchor"
+        aria-hidden="true"
+        href="#statement-of-the-problem"
+      ></a
+      >Statement of the problem
+    </h2>
+    <p>
+      Multiple third parties with their own NFT contracts (ERC721, ERC1155, etc) want to be part of
+      Decentraland, but the current Decentraland collections implementations are not always a good
+      fit for their use cases. Therefore, a smart contract is going to be created to have a
+      decentralized way where they can map 3d assets to their already created NFTs.
+    </p>
+    <h2>
+      <a
+        id="third-party-item-urn"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-item-urn"
+      ></a
+      >Third Party item URN
+    </h2>
+    <p>
+      <code
+        >urn:decentraland:{protocol}:collections-thirdparty:{third-party-name}:{collection-id}:{item-id}</code
+      >
+    </p>
+    <h4><a id="examples" class="anchor" aria-hidden="true" href="#examples"></a>Examples</h4>
+    <ul>
+      <li>
+        <p>
+          <code
+            >urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:0</code
+          >
+        </p>
+      </li>
+      <li>
+        <p><code>urn:decentraland:matic:collections-thirdparty:cryptohats:summer:hat1</code></p>
+      </li>
+    </ul>
+    <h3>
+      <a id="considerations" class="anchor" aria-hidden="true" href="#considerations"></a
+      >Considerations
+    </h3>
+    <ul>
+      <li>
+        <em>{protocol}</em>: We will use <code>matic</code> in production environments because the
+        smart contract registry will be deployed in the Polygon network. For testing purposes, we
+        will use <code>mumbai</code>.
+      </li>
+      <li>
+        <em>collections-thirdparty</em>: Identifier used to check whether an urn belongs a third
+        party collection or not.
+      </li>
+      <li><em>{third-party-name}</em>: Name of the third party.</li>
+      <li>
+        <em>{collection-id}</em>: Collection identifier. It is recommended to use the NFT contract
+        address to easily map it to the already existing NFT implementation.
+      </li>
+      <li>
+        <em>{item-id}</em>: Item identifier. It can be anything. It is recommended to use a token Id
+        to easily map it to the already existing NFT implementation.
+      </li>
+    </ul>
+    <h2>
+      <a
+        id="third-party-resolver"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-resolver"
+      ></a
+      >Third Party resolver
+    </h2>
+    <p>Each Third Party will require to create and maintain an API with these endpoints:</p>
+    <ul>
+      <li>
+        <code>@GET /registry/:registry-id/owners-bloom-filter</code> get a
+        <a href="https://en.wikipedia.org/wiki/Bloom_filter">bloom filter</a> as a hex value
+        comprising all the owners a registry has
+      </li>
+      <li>
+        <code>@GET /registry/:registry-id/address/:address/assets</code> get a list of assets
+        associated with a given address
+      </li>
+      <li>
+        <code>@GET /registry/:registry-id/address/:address/assets/:id</code> get if a dcl item is
+        owned by a given address
+      </li>
+      <li>
+        <code>@POST /registry/:registry-id/ownership</code> that receives an array of data and
+        performs validations in batch.
+      </li>
+    </ul>
+    <blockquote>
+      <p>
+        It is recommended to accept any format for the <code>:address</code> parameter: checksummed,
+        lowercased, uppercased, mixed, etc. You can always checksum and validate if it is a valid
+        Ethereum address later.
+      </p>
+    </blockquote>
+    <h3>
+      <a
+        id="get-registry-registry-id-owners-bloom-filter"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-registry-registry-id-owners-bloom-filter"
+      ></a
+      >@GET /registry/:registry-id/owners-bloom-filter
+    </h3>
+    <h4><a id="request" class="anchor" aria-hidden="true" href="#request"></a>Request</h4>
+    <pre><code class="language-http">GET /registry/:registry-id/owners-bloom-filter
+<span class="hljs-attribute">Example</span><span class="hljs-punctuation">: </span>https://api.cryptohats.io/registry/cryptohats/owners-bloom-filter
+</code></pre>
+    <h4><a id="response" class="anchor" aria-hidden="true" href="#response"></a>Response</h4>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00100000000000000000000000000000080010000800000000000000000000000080000000000000000000000000000000000000000000000000000000000002000000000004000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000800000000040000000000000000000000000000020000000000000280000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040040000000000000000000000000000000010000000000000000000000000000&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      If the registry is invalid or non-existent, the data property should return an empty string.
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h3>
+      <a
+        id="get-registry-registry-id-address-address-assets"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-registry-registry-id-address-address-assets"
+      ></a
+      >@GET /registry/:registry-id/address/:address/assets
+    </h3>
+    <h4><a id="request" class="anchor" aria-hidden="true" href="#request"></a>Request</h4>
+    <pre><code class="language-http">GET /registry/:registry-id/address/:address/assets
+<span class="hljs-attribute">Example</span><span class="hljs-punctuation">: </span>https://api.cryptohats.io/registry/cryptohats/address/0x0f5d2fb29fb7d3cfee444a200298f468908cc942/assets
+</code></pre>
+    <h4><a id="response" class="anchor" aria-hidden="true" href="#response"></a>Response</h4>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x0f5d2fb29fb7d3cfee444a200298f468908cc942&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;assets&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:0&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;decentraland&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:0&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;decentraland&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">100</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;page&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;next&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://....&amp;startAt=1234&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      If the registry is invalid or the address does not own assets the <code>assets</code> prop
+      should be an empty array. The <code>next</code> property should be a falsy value, preferebly
+      an empty string for this scenario and when the last page is reached too.
+    </p>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0x0f5d2fb29fb7d3cfee444a200298f468908cc942&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;assets&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;page&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;next&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <h3>
+      <a
+        id="get-registry-registry-id-address-address-assets-id"
+        class="anchor"
+        aria-hidden="true"
+        href="#get-registry-registry-id-address-address-assets-id"
+      ></a
+      >GET /registry/:registry-id/address/:address/assets/:id
+    </h3>
+    <h4><a id="request" class="anchor" aria-hidden="true" href="#request"></a>Request</h4>
+    <pre><code class="language-http">GET /registry/:registry-id/address/:address/assets/:id
+<span class="hljs-attribute">Example</span><span class="hljs-punctuation">: </span>https://api.cryptohats.io/registry/cryptohats/address/0x0f5d2fb29fb7d3cfee444a200298f468908cc942
+/assets/0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1
+</code></pre>
+    <h4><a id="response" class="anchor" aria-hidden="true" href="#response"></a>Response</h4>
+    <pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;urn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;decentraland&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    <p>
+      If the registry is invalid, the address does not own the asset, or the id non-existent the
+      <code>urn</code> prop should set <code>decentraland</code> as an empty string.
+    </p>
+    <pre><code>{
+  &quot;id&quot;: &quot;0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;,
+  &quot;amount&quot;: 0,
+  &quot;urn&quot;: {
+    &quot;decentraland&quot;: &quot;&quot;
+  }
+}
+</code></pre>
+    <h3>
+      <a
+        id="post-registry-registry-id-ownership"
+        class="anchor"
+        aria-hidden="true"
+        href="#post-registry-registry-id-ownership"
+      ></a
+      >POST /registry/:registry-id/ownership
+    </h3>
+    <p>
+      When provided with a list of owners and their respective items, the expected functionality is
+      to determine whether each owner owns the corresponding item or not.
+    </p>
+    <h4><a id="request" class="anchor" aria-hidden="true" href="#request"></a>Request</h4>
+    <pre><code>POST /registry/:registry-id/ownership
+Example: https://api.cryptohats.io/registry/cryptohats/ownership
+</code></pre>
+    <p><b>body:</b></p>
+    <pre><code>[
+ { 
+   &quot;urn_decentraland&quot;: &quot;urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;, 
+   &quot;address&quot;: &quot;0x0f5d2fb29fb7d3cfee444a200298f468908cc942&quot; 
+ },
+ {
+   &quot;urn_decentraland&quot;: &quot;...&quot;, 
+   &quot;address&quot;: &quot;...&quot;
+ },
+ ...
+]
+</code></pre>
+    <h4><a id="response" class="anchor" aria-hidden="true" href="#response"></a>Response</h4>
+    <pre><code>[
+ { 
+   &quot;urn_decentraland&quot;: &quot;urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1&quot;, 
+   &quot;address&quot;: &quot;0x0f5d2fb29fb7d3cfee444a200298f468908cc942&quot;, 
+   &quot;owned&quot;: true
+ },
+ {
+   &quot;urn_decentraland&quot;: &quot;...&quot;,
+   &quot;address&quot;: &quot;...&quot;,
+   &quot;owned&quot;: [true|false]
+ }
+  ...
+]
+</code></pre>
+    <h2>
+      <a
+        id="third-party-collection-smart-contract-registry"
+        class="anchor"
+        aria-hidden="true"
+        href="#third-party-collection-smart-contract-registry"
+      ></a
+      >Third Party Collection Smart Contract Registry
+    </h2>
+    <h2>
+      <a
+        id="contract-implementation"
+        class="anchor"
+        aria-hidden="true"
+        href="#contract-implementation"
+      ></a
+      >Contract Implementation
+    </h2>
+    <p>
+      The TPR smart contract is going to be deployed on Polygon and support meta-transactions with
+      the EIP-712 to reduce operational costs. The contract can be easily migrated because it
+      doesn't store or mint any tokens. The main purposes of this registry is to have an on-chain
+      way to check whether an item has been approved by a committee member and therefore can be
+      submitted to the Decentraland catalysts. And, to check whether a third party or item has been
+      approved or rejected.
+    </p>
+    <p>
+      The contract is not a storage-gas-consumption top efficient because it prioritizes looping
+      through third parties and items without the need of indexing historical data.
+    </p>
+    <h3><a id="roles" class="anchor" aria-hidden="true" href="#roles"></a>Roles</h3>
+    <p>The TPR smart contract supports different roles:</p>
+    <ul>
+      <li>
+        Owner: the address that updates core parts of the smart contract like the accepted token
+        (MANA), the committee smart contract address, the fee collector address, and the initial
+        values for third parties and their items (approved or rejected).
+      </li>
+      <li>
+        Third party agregator: an address that can add third party records. For the time being this
+        address will be the Polygon DAO committee multisig.
+      </li>
+      <li>
+        Committee Members: the committee members are going to be validated by querying the committee
+        smart contract directly. Committee members can approve/reject third parties and their items.
+      </li>
+      <li>
+        Third Party Managers: the third party managers are a set of addresses that can add items to
+        the third party record, previously added by someone on the committee, and update the third
+        party and items metadata.
+      </li>
+    </ul>
+    <h3>
+      <a id="third-party-records" class="anchor" aria-hidden="true" href="#third-party-records"></a
+      >Third Party Records
+    </h3>
+    <p>
+      The third party record is going to be identified by a unique id. For simplicity and in order
+      to support different uses cases, this id is going to be a string. By using a string, we can
+      support ids as URNs, UUIDs, auto incremental values, etc. The current identifier used in
+      Decentraland is the URN, therefore, an id urn like
+      <code>urn:decentraland:matic:collections-thirdparty1</code> is what we expect to be using.
+    </p>
+    <p>
+      Each third party record can only be added by a committee member and it has the following
+      properties:
+    </p>
+    <pre><code class="language-solidity">struct ThirdParty {
+    string metadata;
+    string resolver;
+    uint256 maxItems;
+    bool isApproved;
+    mapping(address =&gt; bool) managers;
+    mapping(string =&gt; Item) items;
+    string[] itemIds;
+    uint256 registered;
+}
+</code></pre>
+    <ul>
+      <li>
+        <em><code>metadata</code></em
+        >: string with the following shape: <code>type:version:name:description</code>. i.e:
+        <code>tp:1:third party 1:the third party 1 description</code>.
+      </li>
+      <li>
+        <em><code>resolver</code></em
+        >: string with the third party API resolver. This API will be used for services to get which
+        Decentraland asset should be mapped to which NFT token.
+        <em
+          >We call Decentraland asset to every asset that is submitted to the Decentraland
+          catalyst</em
+        >. i.e: <code>https://api.thirdparty1.com/v1/get-owned-nfts/:owner</code>
+      </li>
+      <li>
+        <em><code>maxItems</code></em
+        >: represents the maximum number of items that a third party can have. We call them
+        <em>item slots</em>. Item slots can be bought by everyone at any time, in multiple
+        occasions, by using MANA. So, it is not necessary to be a third party manager to buy item
+        slots. Item slots are going to be bought by tiers (tier1: 100 items, tier2: 1000 items,
+        tier3: 1000, etc.). The tiers' value and price are going to be defined in another smart
+        contract called Tiers that will allow querying the tiers' price and value by its index.
+      </li>
+      <li>
+        <em><code>isApproved</code></em
+        >: whether a third party is approved or not.
+      </li>
+      <li>
+        <em><code>managers</code></em
+        >: third party managers.
+      </li>
+      <li>
+        <em><code>items</code></em
+        >: third party's items. An item has its own properties defined <a href="#items">here</a>.
+      </li>
+      <li>
+        <em><code>itemIds</code></em
+        >: in order to allow looping through the items added without the need of indexing historic
+        events, we need to keep track of their ids.
+      </li>
+      <li>
+        <em><code>registered</code></em
+        >: simple boolean that helps to check whether a third party has been added or not.
+      </li>
+    </ul>
+    <p>A third party record can't be removed but approved/rejected by a committee member.</p>
+    <p>
+      As we mentioned with the items, the third parties can be looped off-chain without the need of
+      indexing historic events.
+    </p>
+    <h3><a id="items" class="anchor" aria-hidden="true" href="#items"></a>Items</h3>
+    <p>
+      Items are going to be identifying with an id like the third party records. In order to support
+      the concept of erc721 contracts or collections, the item id will looks like:
+      <code>collection:item</code>. i.e:
+      <code>0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:1</code> (NFT smart contract:
+      0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd, NFT tokenId: 1),
+      <code>great_collection:type1</code>, etc.
+    </p>
+    <p>
+      As you may notice, the concept of a collection is merely &quot;virtual&quot; and will be part
+      of the item id. If there is a use case where a third party has multiple collections, they can
+      be easily filtered by comparing strings off-chain.
+    </p>
+    <p>Items can only be added to a third party if there are item slots available.</p>
+    <pre><code class="language-solidity">struct Item {
+    string metadata;
+    string contentHash;
+    bool isApproved;
+    uint256 registered;
+}
+</code></pre>
+    <ul>
+      <li>
+        <em><code>metadata</code></em
+        >: string with the following shape:
+        <code>type:version:name:description:category:bodyshapes</code>. i.e:
+        <code
+          >w:1:third party item 1:the third party item 1 description:hat:BaseMale,BaseFemale</code
+        >.
+      </li>
+      <li>
+        <em><code>contentHash</code></em
+        >: string with the content hash of the item. We are using content hashing like IPFS.
+      </li>
+      <li>
+        <em><code>isApproved</code></em
+        >: whether an item is approved or not.
+      </li>
+      <li>
+        <em><code>registered</code></em
+        >: simple boolean that helps to check whether an item has been added or not.
+      </li>
+    </ul>
+    <p>
+      Similar to third parties, items can't be removed but approved/rejected by committee members.
+    </p>
+    <h2>
+      <a
+        id="catalyst-acceptance-criteria"
+        class="anchor"
+        aria-hidden="true"
+        href="#catalyst-acceptance-criteria"
+      ></a
+      >Catalyst acceptance criteria
+    </h2>
+    <p>
+      Each deployment must check if the URN has <code>collections-thirdparty</code> in order to know
+      that the <a href="https://github.com/decentraland/tpr-graph">tpr-graph</a> should be used. The
+      query to that subgraph must check:
+    </p>
+    <ol>
+      <li>If there is a record with the urn:</li>
+    </ol>
+    <p>
+      <code
+        >urn:decentraland:matic:collections-thirdparty:cryptohats:0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:0</code
+      >.
+    </p>
+    <ol start="2">
+      <li>
+        If the content hash of the item with id
+        <code>0xc04528c14c8ffd84c7c1fb6719b4a89853035cdd:0</code> is the same as the content hash of
+        the item that is being uploaded
+      </li>
+    </ol>
+
+    <h2>License</h2>
+
+    Copyright and related rights waived via <a href="/LICENSE">CC0-1.0</a>.
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="500" class="floating-tag">
+      <g
+        style="font: 750 70px Arial, sans-serif; letter-spacing: 3px"
+        fill="#F6f8fa"
+        stroke="#a6a8aa"
+        stroke-width="3"
+      >
+        <text
+          x="50%"
+          y="50%"
+          transform="translate(50 200) rotate(-90) translate(-140 -190)"
+          style="text-anchor: middle"
+        >
+          Living
+        </text>
+      </g>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.sequenceConfig = {
+        diagramMarginX: 0,
+        diagramMarginY: 0,
+      }
+      mermaid.initialize({ startOnLoad: true, fontFamily: "sans-serif" })
+      mermaid.init(undefined, ".language-mermaid")
+      for (const dot of document.querySelectorAll(".language-x-dot")) {
+        const figure = document.createElement("figure")
+        const pre = dot.parentElement
+        figure.appendChild(dot)
+        pre.parentElement.replaceChild(figure, pre)
+      }
+    </script>
+  </body>
+</html>
